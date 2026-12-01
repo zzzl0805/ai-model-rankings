@@ -118,3 +118,17 @@ cli cloud functions deploy --env cloud1-d7g5tmh916383e8b5 \
 | v1.10.0 | 2026-11-27 上传 | 首页更紧凑/海报入口移位/暗金点缀；跨类目搜索（混元4）；同步频率改每小时 |
 | v1.10.1 | 2026-11-27 上传 | 首页海报改前 8 名、拉开行距，增加呼吸感 |
 | v1.10.2 | 2026-11-27 上传 | 暗金系统加量：TabBar 选中金色、头部金线、冠军行/详情星标 |
+| v1.12.0 | 2026-12-01 上传 | 3 个场景榜 canary（写作/数学解题/视觉理解）+ 全关键词标题 + navigator 内链 |
+
+
+## 数据更新兜底（2026-12-01）
+
+GitHub Actions 的 `schedule` 可能延迟数小时甚至漏跑（12-01 当天到 11:24 仍未触发）。
+Workflow 已改为同一天 3 个 cron：18:00 / 21:00 / 00:00 UTC（北京 02:00 / 05:00 / 08:00），并保留 `workflow_dispatch`。
+
+仍然没更新时：
+
+1. Actions 页面手动 `Run workflow`，或向 `main` push 任意提交触发 `push` 构建
+2. 等 `vYYYY-MM-DD` tag 生成
+3. 手动调用 `syncRankings`（或等每小时触发器）更新云端指针
+4. `python3 scripts/health_check.py --cloud` 验证

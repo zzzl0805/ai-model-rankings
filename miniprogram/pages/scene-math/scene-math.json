@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "AI数学解题模型排行",
+  "usingComponents": {
+    "board": "/components/board/board"
+  }
+}

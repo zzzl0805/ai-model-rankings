@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "AI写作模型排行",
+  "usingComponents": {
+    "board": "/components/board/board"
+  }
+}

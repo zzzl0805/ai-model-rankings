@@ -13,3 +13,34 @@ page { background: #F5F7FA; }
 .hero { background: #0F172A; border-bottom: 2rpx solid #C8A24A; }
 .hero-sub, .hero-desc { color: rgba(255,255,255,0.78); }
 .more-link { border-color: #E5EAF2; }
+
+/* v1.12 场景榜正文/互链 */
+.scene-body {
+  margin: 20rpx 24rpx 0;
+  padding: 24rpx;
+  background: #FFFFFF;
+  border: 1rpx solid #E5EAF2;
+  border-radius: 12rpx;
+}
+.scene-p {
+  display: block;
+  font-size: 14px;
+  line-height: 1.75;
+  color: #334155;
+  margin-bottom: 14rpx;
+}
+.scene-p:last-child { margin-bottom: 0; }
+.scene-links { margin: 20rpx 24rpx 0; }
+.scene-links-label {
+  display: block;
+  font-size: 12px;
+  color: #7A8494;
+  margin-bottom: 8rpx;
+}
+.scene-links-row { display: flex; flex-wrap: wrap; }
+.scene-link {
+  margin: 0 20rpx 8rpx 0;
+  font-size: 13px;
+  color: #0F5EF0;
+}
+.more-link { display: block; }

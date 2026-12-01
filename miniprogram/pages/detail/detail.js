@@ -474,7 +474,7 @@ Page({
     var shareTitle = displayName + (primaryRank ? ' ' + (primaryCatId === 'text' ? '综合' : primaryCatName) + '第' + primaryRank + '名' : '') + '｜AI模型排行';
     that.setData({ shareTitle: shareTitle });
     try {
-      wx.setNavigationBarTitle({ title: '模型详情' });
+      wx.setNavigationBarTitle({ title: displayName + ' 排名与价格' });
     } catch (e) {}
   },
 

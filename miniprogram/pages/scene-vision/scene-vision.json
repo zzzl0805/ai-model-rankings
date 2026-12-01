@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "AI视觉理解模型排行",
+  "usingComponents": {
+    "board": "/components/board/board"
+  }
+}

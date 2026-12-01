@@ -1,0 +1,26 @@
+<view class="page">
+  <view class="hero">
+    <text class="hero-title">AI数学解题模型排行</text>
+    <text class="hero-sub">按数学维度排名 · LMArena 人类盲测 · 每日更新</text>
+    <text class="hero-desc">看主流文本模型在数学题与推理任务上的盲测排名，并结合价格与上下文做初筛。</text>
+  </view>
+  <board id="board" category="text" dim="math" limit="{{20}}" />
+  <view class="scene-body">
+    <text class="scene-p">数学榜以竞赛题和形式化推理为主，分数反映模型在数学题上的盲测偏好；它不等同于数学建模、工程计算或业务数据分析。</text>
+    <text class="scene-p">先看题型是否匹配：需要步骤可读、公式稳定或工具调用时，应结合模型详情和实际试用；名次只做初筛，不作为采购结论。</text>
+    <text class="scene-p">覆盖 OpenAI、Anthropic、Google、DeepSeek、Qwen、Kimi、GLM 等主流模型。</text>
+    <text class="scene-p">数学能力还要区分“会做题”和“能可靠执行”：涉及长链推理、公式排版或代码计算时，建议在模型详情里确认模态、上下文与价格，并用真实题目测试，排名不能替代验证。</text>
+    <text class="scene-p">数学榜单也不覆盖单位、量纲和数据来源错误；生产环境应保留人工复核和计算工具校验。</text>
+    <text class="scene-p">最终以真实题目和人工复核为准。请结合实测。</text>
+  </view>
+  <view class="scene-links">
+    <text class="scene-links-label">相关场景</text>
+    <view class="scene-links-row">
+      <navigator class="scene-link" url="/pages/scene-writing/scene-writing">AI写作模型排行</navigator>
+      <navigator class="scene-link" url="/pages/scene-vision/scene-vision">AI视觉理解模型排行</navigator>
+      <navigator class="scene-link" url="/pages/methodology/methodology">评分方法论</navigator>
+    </view>
+  </view>
+  <navigator class="more-link" open-type="switchTab" url="/pages/index/index">查看完整榜单 →</navigator>
+  <view class="page-foot"><text>数据来自 LMArena 人类盲测；名次为同榜点估计，不构成选型结论。</text></view>
+</view>

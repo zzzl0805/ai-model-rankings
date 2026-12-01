@@ -102,6 +102,9 @@
     <text class="action" data-url="/pages/board-cn/board-cn" bindtap="onMoreBoardTap">国产榜</text>
     <text class="action" data-url="/pages/board-image/board-image" bindtap="onMoreBoardTap">画图榜</text>
     <text class="action" data-path="/pages/budget/budget" bindtap="onLandingTap">预算选型</text>
+    <navigator class="action" url="/pages/scene-writing/scene-writing">AI写作模型排行</navigator>
+    <navigator class="action" url="/pages/scene-math/scene-math">AI数学解题模型排行</navigator>
+    <navigator class="action" url="/pages/scene-vision/scene-vision">AI视觉理解模型排行</navigator>
   </view>
 
   <!-- 脚注 -->
