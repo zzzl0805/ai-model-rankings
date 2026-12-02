@@ -42,6 +42,8 @@ for f in CONF['families']:
 
 # scene generation
 for sc in CONF.get('scenes', []):
+    if sc.get('generate') is False:
+        continue
     slug = sc['slug']
     folder = MP / 'pages' / ('scene-' + slug)
     folder.mkdir(parents=True, exist_ok=True)
@@ -59,7 +61,7 @@ for sc in CONF.get('scenes', []):
     paras = sc.get('paragraphs', [])
     para_xml = '\n'.join('    <text class="scene-p">' + html.escape(x) + '</text>' for x in paras)
     related = [x for x in CONF.get('scenes', []) if x['slug'] != slug and x['slug'] in sc.get('related', [])]
-    rel_xml = '\n'.join('      <navigator class="scene-link" url="/pages/scene-' + html.escape(r['slug']) + '/scene-' + html.escape(r['slug']) + '">' + html.escape(r['navTitle']) + '</navigator>' for r in related)
+    rel_xml = '\n'.join('      <navigator class="scene-link" url="' + html.escape(r.get('pagePath') or ('/pages/scene-' + r['slug'] + '/scene-' + r['slug'])) + '">' + html.escape(r['navTitle']) + '</navigator>' for r in related)
     wxml = ('<view class="page">\n'
             '  <view class="hero">\n'
             '    <text class="hero-title">' + html.escape(sc['title']) + '</text>\n'
@@ -88,7 +90,8 @@ for m in CONF['models']:
 for f in CONF['families']:
     paths.append(f"pages/family-{f['slug']}/family-{f['slug']}")
 for sc in CONF.get('scenes', []):
-    paths.append(f"pages/scene-{sc['slug']}/scene-{sc['slug']}")
+    if sc.get('generate') is not False:
+        paths.append(f"pages/scene-{sc['slug']}/scene-{sc['slug']}")
 for p in paths:
     if p not in app['pages']:
         app['pages'].append(p)

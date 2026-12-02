@@ -66,8 +66,8 @@
   <view wx:if="{{!searchText}}" class="scene-strip">
     <text class="scene-strip-label">场景榜</text>
     <scroll-view scroll-x class="scene-strip-scroll" enhanced show-scrollbar="{{false}}">
+      <navigator class="scene-strip-link" url="/pages/board-coding/board-coding">AI编程模型排行</navigator>
       <navigator class="scene-strip-link" url="/pages/scene-writing/scene-writing">AI写作模型排行</navigator>
-      <navigator class="scene-strip-link" url="/pages/scene-math/scene-math">AI数学解题模型排行</navigator>
       <navigator class="scene-strip-link" url="/pages/scene-vision/scene-vision">AI视觉理解模型排行</navigator>
     </scroll-view>
   </view>
@@ -122,13 +122,12 @@
       <scroll-view scroll-y class="more-scroll">
         <text class="sheet-label">场景榜</text>
         <view class="more-row">
+          <navigator class="more-chip" url="/pages/board-coding/board-coding">AI编程模型排行</navigator>
           <navigator class="more-chip" url="/pages/scene-writing/scene-writing">AI写作模型排行</navigator>
-          <navigator class="more-chip" url="/pages/scene-math/scene-math">AI数学解题模型排行</navigator>
           <navigator class="more-chip" url="/pages/scene-vision/scene-vision">AI视觉理解模型排行</navigator>
         </view>
         <text class="sheet-label">固定榜单</text>
         <view class="more-row">
-          <navigator class="more-chip" url="/pages/board-coding/board-coding">AI编程模型排行</navigator>
           <navigator class="more-chip" url="/pages/board-cn/board-cn">国产AI模型排行</navigator>
           <navigator class="more-chip" url="/pages/board-image/board-image">AI画图模型排行</navigator>
         </view>

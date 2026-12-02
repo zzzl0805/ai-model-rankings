@@ -41,7 +41,6 @@
     "pages/budget/budget",
     "pages/model-hunyuan-4/model-hunyuan-4",
     "pages/scene-writing/scene-writing",
-    "pages/scene-math/scene-math",
     "pages/scene-vision/scene-vision"
   ],
   "subpackages": [

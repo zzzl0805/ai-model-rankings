@@ -8,6 +8,23 @@
 
   <board id="board" category="text" dim="coding" limit="{{20}}" />
 
-  <view class="more-link" bindtap="goAll"><text>查看完整榜单（全部类目与维度）→</text></view>
+  <view class="scene-body">
+    <text class="scene-p">编程榜测的是盲测用户对代码生成、调试和重构的偏好；它不等同于 SWE-bench、私有仓库实测，也不保证一次生成即可运行。</text>
+    <text class="scene-p">先确认语言、框架和任务类型（补全、重构、Agent），再比较上下文、价格与工具调用能力；名次接近时，用真实代码样本验证，不要只看排名。</text>
+    <text class="scene-p">覆盖 Claude、GPT、Gemini、DeepSeek、Qwen、Kimi、GLM、混元等主流模型；不同类目的分数不可直接比较。</text>
+    <text class="scene-p">这个页面适合做初筛，不适合直接作为生产选型结论；请结合模型详情、许可证和 API 价格。名次只是初筛，最终以真实代码实测为准。</text>
+    <text class="scene-p">如果你的团队有私有代码库或特定框架，建议先用脱敏样本做小规模对比；榜单分数不能替代代码审查、测试和成本核算。</text>
+  </view>
+
+  <view class="scene-links">
+    <text class="scene-links-label">相关场景</text>
+    <view class="scene-links-row">
+      <navigator class="scene-link" url="/pages/scene-writing/scene-writing">AI写作模型排行</navigator>
+      <navigator class="scene-link" url="/pages/scene-vision/scene-vision">AI视觉理解模型排行</navigator>
+      <navigator class="scene-link" url="/pages/methodology/methodology">评分方法论</navigator>
+    </view>
+  </view>
+
+  <navigator class="more-link" open-type="switchTab" url="/pages/index/index">查看完整榜单（全部类目与维度）→</navigator>
   <view class="page-foot"><text>数据每日自动更新 · $ 为美元 / 百万 tokens · 代理为 OpenRouter 渠道价</text></view>
 </view>

@@ -150,6 +150,22 @@
  ],
  "scenes": [
   {
+   "slug": "coding",
+   "title": "AI编程模型排行",
+   "navTitle": "AI编程模型排行",
+   "category": "text",
+   "dim": "coding",
+   "generate": false,
+   "pagePath": "/pages/board-coding/board-coding",
+   "subtitle": "按编程维度排名 · LMArena 人类盲测 · 每日更新",
+   "heroDesc": "看主流文本模型在编程维度上的盲测排名，并结合上下文、价格与模型档案做选型。",
+   "paragraphs": [],
+   "related": [
+    "writing",
+    "vision"
+   ]
+  },
+  {
    "slug": "writing",
    "title": "AI写作模型排行",
    "navTitle": "AI写作模型排行",
@@ -166,28 +182,7 @@
     "名次只是初筛，最终以你的任务实测为准。"
    ],
    "related": [
-    "math",
-    "vision"
-   ]
-  },
-  {
-   "slug": "math",
-   "title": "AI数学解题模型排行",
-   "navTitle": "AI数学解题模型排行",
-   "category": "text",
-   "dim": "math",
-   "subtitle": "按数学维度排名 · LMArena 人类盲测 · 每日更新",
-   "heroDesc": "看主流文本模型在数学题与推理任务上的盲测排名，并结合价格与上下文做初筛。",
-   "paragraphs": [
-    "数学榜以竞赛题和形式化推理为主，分数反映模型在数学题上的盲测偏好；它不等同于数学建模、工程计算或业务数据分析。",
-    "先看题型是否匹配：需要步骤可读、公式稳定或工具调用时，应结合模型详情和实际试用；名次只做初筛，不作为采购结论。",
-    "覆盖 OpenAI、Anthropic、Google、DeepSeek、Qwen、Kimi、GLM 等主流模型。",
-    "数学能力还要区分“会做题”和“能可靠执行”：涉及长链推理、公式排版或代码计算时，建议在模型详情里确认模态、上下文与价格，并用真实题目测试，排名不能替代验证。",
-    "数学榜单也不覆盖单位、量纲和数据来源错误；生产环境应保留人工复核和计算工具校验。",
-    "最终以真实题目和人工复核为准。请结合实测。"
-   ],
-   "related": [
-    "writing",
+    "coding",
     "vision"
    ]
   },
@@ -208,8 +203,8 @@
     "最终以真实图片样本的实测为准。请结合实测。"
    ],
    "related": [
-    "writing",
-    "math"
+    "coding",
+    "writing"
    ]
   }
  ]

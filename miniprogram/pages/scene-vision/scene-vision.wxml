@@ -16,8 +16,8 @@
   <view class="scene-links">
     <text class="scene-links-label">相关场景</text>
     <view class="scene-links-row">
+      <navigator class="scene-link" url="/pages/board-coding/board-coding">AI编程模型排行</navigator>
       <navigator class="scene-link" url="/pages/scene-writing/scene-writing">AI写作模型排行</navigator>
-      <navigator class="scene-link" url="/pages/scene-math/scene-math">AI数学解题模型排行</navigator>
       <navigator class="scene-link" url="/pages/board-image/board-image">AI画图模型排行</navigator>
       <navigator class="scene-link" url="/pages/methodology/methodology">评分方法论</navigator>
     </view>
