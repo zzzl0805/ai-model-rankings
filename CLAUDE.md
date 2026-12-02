@@ -75,13 +75,15 @@ python3 scripts/health_check.py --cloud  # 含云端指针，需开发者工具�
 |-----------|------|
 | 了解系统结构 | `docs/ARCHITECTURE.md` |
 | 改数据管道/抓取 | `docs/DATA_PIPELINE.md` |
-| 做新功能/优化 | `docs/ROADMAP.md` + `docs/features/` 对应文档 |
+| 做新功能/优化 | `docs/ops/product-change-sop.md` + `docs/ROADMAP.md` + `docs/features/` 对应文档 |
 | 发布小程序 | `docs/ops/release.md` |
 | 排查线上问题 | `docs/TROUBLESHOOTING.md` |
 | 知道为什么这么做 | `docs/DECISIONS.md` |
 
 ## 工作约定
 
+- **所有 L1+ 产品改动必须先读 `docs/ops/product-change-sop.md`，并在 Claude Code 中调用 `product-change-loop` skill**；L0（错别字/纯文案/微样式）可跳过。
+- **评审未全部返回前不得开工；L2/L3 上线前必须有独立 Post-review。**
 - **新需求/优化必须先写文档**（用 `docs/templates/feature.md`），再改代码
 - 改动涉及数据管道时，同步更新 `docs/DATA_PIPELINE.md`
 - 做出重大技术选择时，在 `docs/DECISIONS.md` 追加一条 ADR

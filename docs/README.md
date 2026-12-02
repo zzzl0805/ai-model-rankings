@@ -16,9 +16,11 @@
 | [DECISIONS.md](./DECISIONS.md) | 关键技术决策与理由（ADR）| 想推翻某个设计前 |
 | [ROADMAP.md](./ROADMAP.md) | 路线图、当前进度 | 规划下一步 / 接上下文 |
 | [TROUBLESHOOTING.md](./TROUBLESHOOTING.md) | 常见故障排查 | 线上出问题时 |
+| [ops/product-change-sop.md](./ops/product-change-sop.md) | 产品改动分级、评审门禁、测试与闭环 | 所有 L1+ 需求 |
 | [ops/release.md](./ops/release.md) | 发布流程、检查清单 | 要发版时 |
 | [features/](./features/) | 每个需求/功能的详细文档 | 做具体功能时 |
 | [templates/feature.md](./templates/feature.md) | 功能文档模板 | 写新需求文档时 |
+| [templates/review.md](./templates/review.md) | 独立评审/Post-review 模板 | 评审时 |
 
 ## 功能文档列表
 
