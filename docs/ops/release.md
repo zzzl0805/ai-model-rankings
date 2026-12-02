@@ -98,6 +98,19 @@ cli cloud functions deploy --env cloud1-d7g5tmh916383e8b5 \
 
 ---
 
+## 版本记录字段（v1.12.2 起）
+
+| 字段 | 说明 |
+|---|---|
+| 版本 | x.y.z |
+| feature | `docs/features/...` |
+| review | `docs/reviews/...`（manifest + convergence） |
+| Gate 2 | N/N 与时间 |
+| 数据 | tag / 日期 / health check |
+| 上传 | 时间 / 体验版 |
+| 状态 | 已上传 / 审核中 / 已发布 / 已否决 |
+| 预览码 | 保存路径（不写死临时目录） |
+
 ## 版本记录
 
 | 版本 | 日期 | 内容 |

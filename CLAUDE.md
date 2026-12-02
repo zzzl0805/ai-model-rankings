@@ -82,8 +82,8 @@ python3 scripts/health_check.py --cloud  # 含云端指针，需开发者工具�
 
 ## 工作约定
 
-- **所有 L1+ 产品改动必须先读 `docs/ops/product-change-sop.md`，并在 Claude Code 中调用 `product-change-loop` skill**；L0（错别字/纯文案/微样式）可跳过。分级理由写入功能文档或评审记录。
-- **以 `docs/reviews/` 的 reviewer manifest 为准：N/N 全部返回且无 reject 才能开工；L2/L3 上线前必须有独立 Post-review。**
+- **所有 L1+ 产品改动必须先读 `docs/ops/product-change-sop.md`，并在 Claude Code 中调用 `product-change-loop` skill**；L0（错别字/纯文案/微样式）可跳过。首条回复写明级别和依据，分级理由写入功能文档或评审记录。
+- **以 `docs/reviews/` 的 reviewer manifest 为准：N/N 全部返回且无 reject 才能开工；L1+ 上线前必须有独立 Post-review。**
 - **L1+ 新需求/优化必须先写文档**（用 `docs/templates/feature.md`），再改代码
 - 改动涉及数据管道时，同步更新 `docs/DATA_PIPELINE.md`
 - 做出重大技术选择时，在 `docs/DECISIONS.md` 追加一条 ADR

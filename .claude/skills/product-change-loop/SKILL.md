@@ -30,12 +30,13 @@ L0 也要做基础回归、数据安全阀、隐私/平台合规检查。级别�
    - L3：8 个研究角色 + 2 个红队 + 收敛
    - 使用 `references/review-workflow.md`、`references/reviewer-prompts.md`、`references/review-output.schema.json`
 4. **N/N 屏障：所有已登记评审 + convergence 返回，且无 reject，才能实现。失败/超时重试一次后停止。**
-5. 用户未明确授权闭环时，评审后先汇报再开工；已授权闭环则直接执行，但不得跳过评审。
+5. 首条回复写明级别与依据；用户未明确授权闭环时，评审后先汇报再开工；已授权闭环则直接执行，但不得跳过评审。
 6. 按**评审后的方案范围**实现，覆盖全部 must_change；不做范围外改动；偏离必须重新评审。
-7. 测试按 `references/gate-checklists.md`：app.json 全页面、0 console error、空数据/云端晚到、fixture、node --check、包体；截图不提交。
-8. L2/L3 必须有独立 Post-review；不通过不上传。
+7. 测试按 `references/gate-checklists.md`：L1 改动页+入口+空数据/云端晚到+目标 fixture；L2/L3 app.json 全页面+0 console error；`health_check.py`（登录加 --cloud）；node --check/包体；截图不提交。
+8. **L1+ 必须有独立 Post-review**；不通过不上传。
 9. 上传后更新 `docs/ops/release.md`、功能文档状态、ROADMAP（按需 DATA_PIPELINE/ADR）；删除测试截图/临时脚本。
-10. “已上传”不等于“已发布”；发布需管理员在公众平台操作。
+10. Gate 0 预检开发者工具登录；未登录只阻塞测试/上传，报告写“代码完成，未上传（原因）”。
+11. “已上传”不等于“已发布”；发布需管理员在公众平台操作。
 
 ## 禁止
 
