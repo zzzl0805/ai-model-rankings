@@ -1,49 +1,46 @@
 ---
 name: product-change-loop
-description: 本项目所有 L1+ 产品改动（新功能、页面、数据、UI、SEO、入口结构）的强制闭环。先方案，再分角色独立评审/红队，全部返回后才实现，测试、Post-review、上传并更新文档；L0 错别字/纯文案/微样式可跳过。
+description: 本项目所有 L1+ 产品/工程改动的强制闭环（新功能、bug 修复、数据修正、数据管道、云函数、页面/UI、SEO/入口、改版、落地、开工、实现、发版）。先方案，再分角色独立评审/红队，N/N 全部返回且无 reject 后实现，测试、Post-review、上传并更新文档。只读问答、方案咨询、代码评审、L0 错别字/纯文案/微样式不触发。
 ---
 
 # product-change-loop
 
-用于本项目任何 **L1 及以上** 的产品改动。先读 `docs/ops/product-change-sop.md`，严格按其中的 Gate 执行。
+**SOP 是唯一事实源：`docs/ops/product-change-sop.md`。** 本 Skill 只负责触发、分级、路由、屏障和产物；不要在这里另写一套 Gate 规则。
 
-## 何时使用
+## 先分级
 
-- 新功能、新页面、新数据源、数据管道、SEO/入口结构、UI 结构变化：L1+
-- 产品定位、商业模式、数据模型、重大改版：L3
-- **不要**用于 L0：错别字、纯文案、单页微样式、无逻辑小修
+L0 仅限：错别字、纯文案、单页微样式、无逻辑小修。  
+**L0/L1 判定 5 问（任一 Yes 即 L1+，不确定按 L1+）：**
 
-## 必须遵守
+1. 是否改数据/接口/云函数/上传链路？
+2. 是否跨页或改交互逻辑？
+3. 是否影响用户可见结论/价格/排名/合规？
+4. 是否改构建/发布/版本流程？
+5. 是否无法在 10 分钟内完成基础自测？
 
-1. 先分级：L1 / L2 / L3；不确定就高一级。
-2. 在 `docs/features/` 写方案；没有方案不评审、不开工。
-3. 用 **独立 agent** 评审，不能自评：
+L0 也要做基础回归、数据安全阀、隐私/平台合规检查。级别和理由写入功能文档或评审记录。
+
+## 强制流程
+
+1. 读 SOP；L1+ 先写 `docs/features/v<版本>-<主题>.md`（模板 `docs/templates/feature.md`）。
+2. 在 `docs/reviews/v<版本>-<主题>.md` 登记 reviewer manifest（角色/agent id/pending）。
+3. 并行分派只读评审，互不可见：
    - L1：1 个评审
    - L2：2–3 个相关角色 + 1 个红队
    - L3：8 个研究角色 + 2 个红队 + 收敛
-4. **所有评审 + 收敛返回前，不写实现代码。**
-5. 只实现 `must_change`；偏离必须说明并重新评审。
-6. 测试：相关页面、空数据/云端晚到、全量页面回归、数据 fixture、包体。
-7. L2/L3 必须有独立 Post-review；不通过不上传。
-8. 用户未明确授权闭环时，评审后先汇报再开工；已授权闭环则直接执行，但不得跳过评审。
-9. 上传后更新 release/功能文档/ROADMAP；删除测试截图与临时脚本。
+   - 使用 `references/review-workflow.md`、`references/reviewer-prompts.md`、`references/review-output.schema.json`
+4. **N/N 屏障：所有已登记评审 + convergence 返回，且无 reject，才能实现。失败/超时重试一次后停止。**
+5. 用户未明确授权闭环时，评审后先汇报再开工；已授权闭环则直接执行，但不得跳过评审。
+6. 按**评审后的方案范围**实现，覆盖全部 must_change；不做范围外改动；偏离必须重新评审。
+7. 测试按 `references/gate-checklists.md`：app.json 全页面、0 console error、空数据/云端晚到、fixture、node --check、包体；截图不提交。
+8. L2/L3 必须有独立 Post-review；不通过不上传。
+9. 上传后更新 `docs/ops/release.md`、功能文档状态、ROADMAP（按需 DATA_PIPELINE/ADR）；删除测试截图/临时脚本。
 10. “已上传”不等于“已发布”；发布需管理员在公众平台操作。
 
-## 输出格式
+## 禁止
 
-- 方案：`docs/features/v<版本>-<主题>.md`
-- 评审：`docs/reviews/v<版本>-<主题>.md`（模板 `docs/templates/review.md`）
-- 结论必须包含：`approve | approve_with_changes | reject`、`must_change`、证据、停止条件。
-
-## 评审提示词要点
-
-每个评审 agent 必须：
-- 只读评审，不改文件
-- 尝试反驳，而不是附和
-- 引用代码/数据/官方来源
-- 给 verdict 和 must_change
-- 明确“不通过就不该开工”的理由
-
-## 停止条件
-
-评审 reject、合规一票否决、数据口径不成立、测试失败、开发者工具未登录导致无法上传 → 停，报告真实状态，不伪装闭环。
+- 评审未 N/N 就开工
+- 实现者自评/自收敛
+- 把未返回的评审当通过
+- 因工具不可用降级为 L0；应停止上报
+- 用页面回归代替数据正确性

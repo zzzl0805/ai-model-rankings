@@ -4,6 +4,7 @@
 > 适用范围：本项目所有 L1 及以上的产品、功能、页面、数据、UI 改动
 > 执行入口：`.claude/skills/product-change-loop/SKILL.md`
 > 目的：避免“没想清楚就开工”“评审没回来就动手”“自己实现自己验收”
+> **本文件是唯一事实源；Skill 只负责触发、分级、路由和屏障，不重复定义规则。**
 
 ## 1. 分级
 
@@ -14,7 +15,15 @@
 | L2 | 新页面、新功能、数据管道、SEO/入口结构变化 | 方案 + 2–3 个角色独立评审 + 红队 + 实现 + 测试 + 独立 Post-review + 上传 | 8 角色全量调研 |
 | L3 | 产品定位、商业模式、数据模型、重大改版 | 8 个研究角色 + 2 个独立红队 + 最终可行性 + 分阶段实现 + Post-review | 无 |
 
-**不确定时按高一级处理。** L0 也不得绕过数据安全阀、隐私、平台合规和基础回归。
+**L0/L1 判定 5 问（任一 Yes 即 L1+，不确定按 L1+）：**
+
+1. 是否改数据/接口/云函数/上传链路？
+2. 是否跨页或改交互逻辑？
+3. 是否影响用户可见结论/价格/排名/合规？
+4. 是否改构建/发布/版本流程？
+5. 是否无法在 10 分钟内完成基础自测？
+
+L0 也不得绕过数据安全阀、隐私、平台合规和基础回归。
 
 ## 2. 角色矩阵
 
@@ -36,8 +45,9 @@
 
 ### Gate 0：Intake
 
-- 写清：需求、目标、非目标、用户、风险、级别
+- 写清：需求、目标、非目标、用户、风险、级别、理由
 - 明确这是“功能/增长/数据/合规/UI”哪类
+- 清单见 `references/gate-checklists.md`
 - 若已知违反平台规则或隐私，直接停止
 
 ### Gate 1：方案
@@ -52,14 +62,16 @@
 - L1：1 个评审
 - L2：2–3 个相关角色 + 1 个红队
 - L3：8 个研究角色 + 2 个红队 + 1 个收敛
-- 评审必须输出：
-  - `approve` / `approve_with_changes` / `reject`
-  - `must_change` 列表
-  - 证据/代码/数据引用
-  - 风险与停止条件
-- **所有评审和收敛返回前，不得写实现代码。**
+- 先在 `docs/reviews/v<版本>-<主题>.md` 登记 reviewer manifest（角色/agent id/pending）
+- 并行分派只读评审，互不可见；用 `review-output.schema.json`
+- 评审输出：`approve` / `approve_with_changes` / `reject`、带 id 的 must_change、证据、blocking_risks、stop_conditions
+- **N/N 屏障：`N_received == N_registered` 才能进 Build；失败/超时视为未返回，重试一次后停止。**
+- **任一 reject 或未 N/N，不得写实现代码。**
+- 收敛 agent 不得由实现者担任。
+- 工具与模板：`references/review-workflow.md`（manifest/N/N）、`references/review-output.schema.json`（评审输出）、`references/reviewer-prompts.md`（独立评审/红队 prompt）、`references/gate-checklists.md`（Gate 0/4/5/6 清单）。
 - `reject`：停止，记录原因，不实现。
-- `approve_with_changes`：只实现 must_change；如需偏离，必须说明并重新评审。
+- `approve_with_changes`：按**评审后的方案范围**实现，覆盖全部 must_change；不做范围外改动；偏离必须说明并重新评审。
+- `approve` 且 must_change 为空：按评审通过的方案范围实现，不是“什么都不做”。
 
 ### Gate 2.5：用户确认（按授权）
 
@@ -69,8 +81,8 @@
 
 ### Gate 3：实现
 
-- 只做评审通过的范围
-- 不做“顺手加”的功能
+- 按评审后的方案范围实现，覆盖全部 must_change
+- 不做范围外改动，不“顺手加”功能
 - 数据/文案/入口变化必须同步文档
 
 ### Gate 4：测试
@@ -85,7 +97,7 @@
 
 - L1：建议；L2/L3：必须
 - 由未参与实现的 agent 复核：
-  - 是否只做了 must_change
+  - 实现范围是否等于评审后方案（含全部 must_change）
   - 是否引入回归/合规风险
   - 测试是否覆盖
 - 不通过：修复后重跑；不得直接上传
@@ -104,7 +116,7 @@
 3. 证据：每个关键结论引用代码/数据/官方文档/来源。
 4. 分级：不要把 L1 跑成 L3；也不要拿 L1 流程做 L3。
 5. 收敛：多角色意见冲突时，产品负责人必须裁决并记录理由。
-6. 记录：评审结论写入 `docs/reviews/` 或功能文档“评审”章节。
+6. 记录：评审结论统一写入 `docs/reviews/v<版本>-<主题>.md`（模板 `docs/templates/review.md`）；功能文档只放摘要/链接。
 7. 停止：No-Go/登录阻塞/测试失败时，不伪装闭环。
 
 ## 5. 必需产物
@@ -112,7 +124,7 @@
 | 产物 | 路径 |
 |---|---|
 | 功能方案 | `docs/features/v<版本>-<主题>.md` |
-| 评审记录 | `docs/reviews/v<版本>-<主题>.md`（模板：`docs/templates/review.md`） |
+| 评审记录 | `docs/reviews/v<版本>-<主题>.md`（manifest + 逐评审者 + convergence，模板：`docs/templates/review.md`） |
 | 发布记录 | `docs/ops/release.md` |
 | 预览码 | `~/Downloads/ai-model-rankings-preview-<版本>.png` |
 | 测试结果 | 命令/截图说明（截图不提交） |
@@ -136,4 +148,5 @@
 
 - Claude Code 中调用 `product-change-loop` skill
 - 多 agent 用 `Workflow`；评审/红队用独立 agent
-- 没有 Workflow 时，至少用独立 subagent；没有独立评审就降级为 L0，或明确不做
+- 没有 Workflow 时，用独立 subagent；两者都不可用时**停止并上报用户，不得实现**。
+- **禁止降级为 L0。** 只有用户明确同意豁免时才能跳过，并在评审记录写明豁免人/范围/理由。
