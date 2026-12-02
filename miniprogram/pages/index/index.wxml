@@ -24,6 +24,7 @@
     <picker range="{{['全部','国产','海外']}}" bindchange="onRegionPick">
       <view class="region-btn"><text>{{regionLabel}}</text><view class="caret"></view></view>
     </picker>
+    <text class="more-trigger" bindtap="openMore">更多</text>
   </view>
 
   <!-- 今日概览 -->
@@ -61,6 +62,16 @@
     <text class="ov-note">{{conclusion}}</text>
   </view>
 
+  <!-- 场景榜：首屏直达，不再放进底部 -->
+  <view wx:if="{{!searchText}}" class="scene-strip">
+    <text class="scene-strip-label">场景榜</text>
+    <scroll-view scroll-x class="scene-strip-scroll" enhanced show-scrollbar="{{false}}">
+      <navigator class="scene-strip-link" url="/pages/scene-writing/scene-writing">AI写作模型排行</navigator>
+      <navigator class="scene-strip-link" url="/pages/scene-math/scene-math">AI数学解题模型排行</navigator>
+      <navigator class="scene-strip-link" url="/pages/scene-vision/scene-vision">AI视觉理解模型排行</navigator>
+    </scroll-view>
+  </view>
+
   <!-- 列头 -->
   <view class="col-head">
     <text class="ch-rank">#</text>
@@ -95,39 +106,54 @@
     </view>
   </view>
 
-  <!-- 更多入口（不再抢首屏） -->
-  <view class="actions">
-    <text wx:if="{{displayModels.length}}" class="action" bindtap="onGeneratePoster">{{generatingPoster ? '生成中…' : '生成榜单图片'}}</text>
-    <text class="action" data-url="/pages/board-coding/board-coding" bindtap="onMoreBoardTap">编程榜</text>
-    <text class="action" data-url="/pages/board-cn/board-cn" bindtap="onMoreBoardTap">国产榜</text>
-    <text class="action" data-url="/pages/board-image/board-image" bindtap="onMoreBoardTap">画图榜</text>
-    <text class="action" data-path="/pages/budget/budget" bindtap="onLandingTap">预算选型</text>
-    <navigator class="action" url="/pages/scene-writing/scene-writing">AI写作模型排行</navigator>
-    <navigator class="action" url="/pages/scene-math/scene-math">AI数学解题模型排行</navigator>
-    <navigator class="action" url="/pages/scene-vision/scene-vision">AI视觉理解模型排行</navigator>
-  </view>
-
-  <!-- 脚注 -->
-  <view wx:if="{{displayModels.length}}" class="footnote">
-    <text class="foot-line">{{ctxNote}}</text>
-    <text class="foot-line">统计：名次按 Elo 点估计，CI 重叠不代表差异显著；样本 &lt;1000 仅在详情标注。</text>
-    <text class="foot-line">价格：≈ 为汇率折算，「代理」为 OpenRouter 渠道价；以厂商官网为准。</text>
-    <text class="foot-line">计分：各榜独立计分，Elo 不可跨榜比较；筛选后名次按当前榜单重排。</text>
-  </view>
-
-  <!-- 热门模型/系列（搜索内链） -->
-  <view class="landing-links">
-    <text class="landing-title">热门模型</text>
-    <view class="landing-chips">
-      <text wx:for="{{hotLinks}}" wx:key="label" class="landing-chip" data-path="{{item.path}}" bindtap="onLandingTap">{{item.label}}</text>
-    </view>
-    <text class="landing-title">模型系列</text>
-    <view class="landing-chips">
-      <text wx:for="{{familyLinks}}" wx:key="label" class="landing-chip" data-path="{{item.path}}" bindtap="onLandingTap">{{item.label}}</text>
-    </view>
+  <view wx:if="{{hasMore}}" class="load-more" bindtap="onLoadMore">
+    <text>加载更多（还有 {{filteredCount - displayModels.length}} 个）</text>
   </view>
 
   <poster id="poster" />
+
+  <!-- 更多：次级入口统一收口 -->
+  <view wx:if="{{showMore}}" class="sheet-mask" bindtap="closeMore">
+    <view class="more-sheet" catchtap="noop">
+      <view class="sheet-head">
+        <text class="sheet-title">更多</text>
+        <text class="sheet-done" bindtap="closeMore">完成</text>
+      </view>
+      <scroll-view scroll-y class="more-scroll">
+        <text class="sheet-label">场景榜</text>
+        <view class="more-row">
+          <navigator class="more-chip" url="/pages/scene-writing/scene-writing">AI写作模型排行</navigator>
+          <navigator class="more-chip" url="/pages/scene-math/scene-math">AI数学解题模型排行</navigator>
+          <navigator class="more-chip" url="/pages/scene-vision/scene-vision">AI视觉理解模型排行</navigator>
+        </view>
+        <text class="sheet-label">固定榜单</text>
+        <view class="more-row">
+          <navigator class="more-chip" url="/pages/board-coding/board-coding">AI编程模型排行</navigator>
+          <navigator class="more-chip" url="/pages/board-cn/board-cn">国产AI模型排行</navigator>
+          <navigator class="more-chip" url="/pages/board-image/board-image">AI画图模型排行</navigator>
+        </view>
+        <text class="sheet-label">工具</text>
+        <view class="more-row">
+          <navigator class="more-chip" url="/pages/budget/budget">预算选型</navigator>
+          <view class="more-chip" bindtap="onPosterFromMore">{{generatingPoster ? '生成中…' : '生成榜单图片'}}</view>
+          <navigator class="more-chip" url="/pages/methodology/methodology">评分方法论</navigator>
+        </view>
+        <text class="sheet-label">热门模型</text>
+        <view class="more-row">
+          <navigator wx:for="{{hotLinks}}" wx:key="label" class="more-chip" url="{{item.path}}">{{item.label}}</navigator>
+        </view>
+        <text class="sheet-label">模型系列</text>
+        <view class="more-row">
+          <navigator wx:for="{{familyLinks}}" wx:key="label" class="more-chip" url="{{item.path}}">{{item.label}}</navigator>
+        </view>
+        <text class="sheet-label">数据说明</text>
+        <text class="more-note">{{ctxNote}}</text>
+        <text class="more-note">统计：名次按 Elo 点估计，CI 重叠不代表差异显著；样本 &lt;1000 仅在详情标注。</text>
+        <text class="more-note">价格：≈ 为汇率折算，「代理」为 OpenRouter 渠道价；以厂商官网为准。</text>
+        <text class="more-note">计分：各榜独立计分，Elo 不可跨榜比较；筛选后名次按当前榜单重排。</text>
+      </scroll-view>
+    </view>
+  </view>
 
   <!-- 榜单选择 sheet -->
   <view wx:if="{{showFilter}}" class="sheet-mask" bindtap="closeFilter">

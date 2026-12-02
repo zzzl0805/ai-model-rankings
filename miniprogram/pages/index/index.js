@@ -71,6 +71,11 @@ Page({
     activeDimensionName: '',
     regionLabel: '全部',
     showFilter: false,
+    showMore: false,
+    visibleCount: 50,
+    filteredCount: 0,
+    hasMore: false,
+    filteredModels: [],
     hotLinks: [],
     familyLinks: [],
   },
@@ -499,7 +504,8 @@ Page({
         dimensions: availableDimensions,
         isAgent: isAgent,
         searchText: '',
-    searchMode: false,
+        searchMode: false,
+        visibleCount: 50,
       });
       that.applyFilter();
     } catch (e) {
@@ -521,7 +527,7 @@ Page({
     var vals = ['all', 'cn', 'intl'];
     var labels = ['全部', '国产', '海外'];
     var i = Number(e.detail.value) || 0;
-    this.setData({ region: vals[i] || 'all', regionLabel: labels[i] || '全部' });
+    this.setData({ region: vals[i] || 'all', regionLabel: labels[i] || '全部', visibleCount: 50 });
     this.applyFilter();
   },
 
@@ -539,18 +545,18 @@ Page({
 
   onSearchInput: function (e) {
     var text = (e.detail.value || '').toLowerCase().trim();
-    this.setData({ searchText: text });
+    this.setData({ searchText: text, visibleCount: 50 });
     this.applyFilter();
   },
 
   onSearchClear: function () {
-    this.setData({ searchText: '' });
+    this.setData({ searchText: '', visibleCount: 50 });
     this.applyFilter();
   },
 
   toggleSort: function () {
     var newOrder = this.data.sortOrder === 'desc' ? 'asc' : 'desc';
-    this.setData({ sortOrder: newOrder });
+    this.setData({ sortOrder: newOrder, visibleCount: 50 });
     this.applyFilter();
   },
 
@@ -724,8 +730,12 @@ Page({
 
     var VISUAL_CATS = ['text-to-image', 'image-edit', 'text-to-video', 'image-to-video', 'video-edit'];
     var isVisual = VISUAL_CATS.indexOf(this.data.activeCategory) >= 0;
+    var visible = this.data.visibleCount || 50;
     this.setData({
-      displayModels: sorted,
+      filteredModels: sorted,
+      filteredCount: sorted.length,
+      displayModels: sorted.slice(0, visible),
+      hasMore: sorted.length > visible,
       searchMode: searchMode,
       overview: searchMode ? null : this.buildOverview(sorted),
       priceUnit: region === 'cn' ? '¥' : '$',
@@ -737,6 +747,29 @@ Page({
       conclusion: this.buildConclusion(sorted, region),
       cnCount: allModels.filter(function (m) { return m.isCN; }).length,
     });
+  },
+
+  openMore: function () { this.setData({ showMore: true }); },
+
+  closeMore: function () { this.setData({ showMore: false }); },
+
+  onPosterFromMore: function () {
+    this.setData({ showMore: false });
+    this.onGeneratePoster();
+  },
+
+  onLoadMore: function () {
+    var all = this.data.filteredModels || [];
+    var next = (this.data.visibleCount || 50) + 50;
+    this.setData({
+      visibleCount: next,
+      displayModels: all.slice(0, next),
+      hasMore: all.length > next,
+    });
+  },
+
+  onReachBottom: function () {
+    if (this.data.hasMore && !this.data.loading) this.onLoadMore();
   },
 
   onRulesTap: function () {

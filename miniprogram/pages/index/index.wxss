@@ -22,7 +22,7 @@ page {
 
 /* 一行筛选 */
 .filter-bar { display: flex; align-items: center; padding: 10rpx 20rpx; background: #FFFFFF; border-bottom: 1rpx solid var(--line); }
-.filter-btn { flex-shrink: 0; display: flex; align-items: center; max-width: 210rpx; margin-right: 14rpx; font-size: 13px; color: var(--ink); }
+.filter-btn { flex-shrink: 0; display: flex; align-items: center; max-width: 190rpx; margin-right: 10rpx; font-size: 13px; color: var(--ink); }
 .filter-btn text:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .caret { width: 10rpx; height: 10rpx; margin-left: 8rpx; margin-top: -4rpx; border-right: 2rpx solid #7A8494; border-bottom: 2rpx solid #7A8494; transform: rotate(45deg); }
 .search-box { flex: 1; display: flex; align-items: center; height: 32px; padding: 0 10rpx; background: #F5F7FA; border: 1rpx solid var(--line); border-radius: 8rpx; }
@@ -129,3 +129,17 @@ page {
 .search-cat { font-size: 11px; color: #8A6420; }
 .row-top .elo { font-size: 17px; }
 .rank-crown { width: 15px; height: 15px; margin-right: 4rpx; flex-shrink: 0; }
+
+/* v1.12.1 场景榜前置 / 更多 sheet / 分段加载 */
+.more-trigger { flex-shrink: 0; margin-left: 10rpx; font-size: 12px; color: var(--blue); }
+.scene-strip { display: flex; align-items: center; padding: 10rpx 20rpx; background: #FFFFFF; border-bottom: 1rpx solid var(--line); }
+.scene-strip-label { flex-shrink: 0; margin-right: 12rpx; font-size: 10px; color: var(--text-3); }
+.scene-strip-scroll { flex: 1; white-space: nowrap; overflow: hidden; }
+.scene-strip-link { display: inline-block; margin-right: 18rpx; font-size: 12px; color: var(--blue); }
+.load-more { margin: 0 20rpx 20rpx; padding: 20rpx 0; text-align: center; background: #FFFFFF; border: 1rpx solid var(--line); border-radius: 12rpx; font-size: 13px; color: var(--blue); }
+.more-sheet { width: 100%; max-height: 82vh; display: flex; flex-direction: column; background: #FFFFFF; border-radius: 20rpx 20rpx 0 0; padding: 28rpx 24rpx calc(32rpx + env(safe-area-inset-bottom)); }
+.more-scroll { flex: 1; max-height: 68vh; }
+.more-row { display: flex; flex-wrap: wrap; }
+.more-chip { display: inline-block; margin: 0 10rpx 10rpx 0; padding: 12rpx 16rpx; font-size: 12px; color: var(--ink); background: #F5F7FA; border: 1rpx solid var(--line); border-radius: 8rpx; }
+.more-chip:active { background: #EEF3FF; color: var(--blue); }
+.more-note { display: block; margin-top: 6rpx; font-size: 11px; line-height: 1.6; color: var(--text-3); }
