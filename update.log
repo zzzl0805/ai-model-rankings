@@ -1,0 +1,113 @@
+==========================================
+  AI模型排行 - 数据更新
+  2026-12-03 18:40:03
+==========================================
+
+[1/4] 抓取 LMArena 排行榜...
+启动 Chrome...
+
+========== Agent ==========
+⚠️ 未找到 Sessions 列
+
+========== Text ==========
+  overall: 0个模型
+
+========== WebDev ==========
+
+========== Vision ==========
+
+========== Document ==========
+
+========== Search ==========
+
+========== Image-to-WebDev ==========
+
+========== Text to Image ==========
+
+========== Image Edit ==========
+
+========== Text to Video ==========
+
+========== Image to Video ==========
+
+========== Video Edit ==========
+
+✅ 保存到 /home/runner/work/ai-model-rankings/ai-model-rankings/pipeline/rankings.json
+总计: 12个大类 × 8个维度 = 0条数据
+
+✅ 完成
+  本次爬取条目: 0
+
+⚠️  网页爬取失败（通常是被 Cloudflare 拦截）
+[1b/4] 改用 LMArena 官方 HuggingFace 数据集...
+============================================================
+从 HuggingFace 官方数据集抓取 LMArena 排行
+============================================================
+  未配置代理，直连
+  找到 1 个 config
+  ⚠️ text: config text_style_control 不可用
+  ⚠️ webdev: config webdev 不可用
+  ⚠️ vision: config vision 不可用
+  ⚠️ document: config document 不可用
+  ⚠️ search: config search 不可用
+  ⚠️ agent: config agent 不可用
+  ⚠️ text-to-image: config text_to_image 不可用
+  ⚠️ image-edit: config image_edit 不可用
+  ⚠️ text-to-video: config text_to_video 不可用
+  ⚠️ image-to-video: config image_to_video 不可用
+  ⚠️ video-edit: config video_edit 不可用
+  ⚠️ image-to-webdev: 数据源无对应 config，留空
+  ↺ image-to-webdev 用上次数据兜底（64 条，可能偏旧）
+
+✅ 已写入 /home/runner/work/ai-model-rankings/ai-model-rankings/pipeline/rankings.json
+   最新发布日期:  | 总条目: 64
+   image-to-webdev: overall(64), coding(0), math(0), writing(0), hardprompts(0), instruction(0), expert(0), multiturn(0)
+
+[2/4] Agent 排行已由 HF 数据集提供，跳过
+
+[3/4] 抓取国产模型定价...
+=== 国产模型定价抓取 ===
+
+📊 抓取 智谱AI...
+  提取到 2 个模型定价
+    glm-5.4: ¥8/¥28
+    glm-5.3-flash: ¥0.8/¥2.8
+
+📊 抓取 Kimi(月之暗面)...
+  提取到 2 个表格
+  解析出 0 个模型定价
+
+📊 抓取 阿里通义...
+  提取到 283 个表格
+  解析出 534 个模型定价
+    qwen4-max: ¥10/¥30
+    qwen3.8-max: ¥12/¥36
+    qwen3.8-max-0902: ¥12/¥36
+    qwen3.7-max: ¥12/¥36
+    qwen3.7-max-2026-06-08: ¥12/¥36
+
+✅ 保存到 /home/runner/work/ai-model-rankings/ai-model-rankings/pipeline/cn_prices.json
+   共 171 个模型定价
+   智谱官网: 2个
+   阿里云官网: 169个
+
+[4/4] 构建 rankings.js...
+  已加载 171 个自动抓取的国产定价
+============================================================
+构建小程序排行数据
+============================================================
+
+📊 加载 rankings.json...
+  大类: ['text', 'webdev', 'vision', 'document', 'search', 'agent', 'text-to-image', 'image-edit', 'text-to-video', 'image-to-video', 'video-edit', 'image-to-webdev']
+
+📡 获取 OpenRouter 定价...
+  获取到 468 个模型
+
+💱 获取汇率...
+  1 USD = 6.675 CNY
+
+🔧 处理数据...
+📈 排名变化：已对比 2026-12-02 快照，0 个模型有变动
+
+❌ 只处理出 64 条数据（<500），拒绝覆盖 rankings.js
+   请检查爬虫 / HF 数据源是否可用
