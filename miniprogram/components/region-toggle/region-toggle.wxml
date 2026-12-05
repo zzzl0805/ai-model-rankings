@@ -1,0 +1,8 @@
+<view class="region-toggle">
+  <view class="rt-item {{value === 'all' ? 'rt-on' : ''}}" data-value="all" bindtap="onTap">
+    <text>全部</text><text class="rt-count">{{total}}</text>
+  </view>
+  <view class="rt-item {{value === 'cn' ? 'rt-on' : ''}}" data-value="cn" bindtap="onTap">
+    <text>仅国产</text><text class="rt-count">{{domestic}}</text>
+  </view>
+</view>

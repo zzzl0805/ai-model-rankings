@@ -1,3 +1,6 @@
 {
-  "navigationBarTitleText": "AI模型场景推荐"
+  "navigationBarTitleText": "AI模型场景推荐",
+  "usingComponents": {
+    "region-toggle": "/components/region-toggle/region-toggle"
+  }
 }

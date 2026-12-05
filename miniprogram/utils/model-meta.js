@@ -54,6 +54,9 @@ function getProviderCN(name) {
   if (/claude|opus|sonnet|haiku|fable/.test(n)) return 'Anthropic';
   if (/gpt|chatgpt|^o[1-9]-|^o[1-9]$|o4-mini/.test(n)) return 'OpenAI';
   if (/gemini/.test(n)) return 'Google';
+  if (/^yi[\s-]|^yi$/.test(n)) return '零一万物';
+  if (/internlm|intern-?lm/.test(n)) return '上海AI实验室';
+  if (/^spark-?4/.test(n)) return '讯飞星火';
   if (/deepseek/.test(n)) return '深度求索';
   if (/glm/.test(n)) return '智谱AI';
   if (/kimi/.test(n)) return '月之暗面';
@@ -84,6 +87,7 @@ function getProviderCN(name) {
 
 // 国产厂商白名单（按厂商注册地，取值见 docs/DATA_PIPELINE.md）
 var CN_PROVIDERS = {
+  '01ai': 1, '01.ai': 1, 'internlm': 1, 'iflytek': 1,
   'alibaba': 1, 'ant-group': 1, 'aorizon': 1, 'baidu': 1, 'bytedance': 1,
   'deepseek': 1, 'hidream': 1, 'kling': 1, 'meituan': 1, 'minimax': 1,
   'moonshot': 1, 'shengshu': 1, 'skyreel': 1, 'stepfun': 1, 'tencent': 1,
@@ -112,6 +116,7 @@ var CN_DISPLAY_NAMES = {
   '阿里': 1, '阿里通义': 1, '阿里万相': 1, '深度求索': 1, '月之暗面': 1, '智谱': 1, '智谱ai': 1,
   '百度': 1, '腾讯': 1, '小米': 1, 'minimax': 1, '字节豆包': 1, '字节跳动': 1, '快手': 1,
   '阶跃星辰': 1, '生数': 1, '昆仑万维': 1, '美团': 1, '蚂蚁': 1, '云知声': 1,
+  '零一万物': 1, '上海ai实验室': 1, '讯飞星火': 1,
 };
 
 function getProviderDisplay(raw, name) {

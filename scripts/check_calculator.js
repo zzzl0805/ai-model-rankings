@@ -12,6 +12,6 @@ visual.forEach(function (c) { if (cats[c]) { console.error('visual leaked', c); 
   if (!has) { console.error('missing token cat', c); fail++; }
 });
 console.log('count', list.length, 'cats', Object.keys(cats).sort().join(','));
-if (list.length !== 312) { console.error('count != 312'); fail++; }
+if (list.length !== 313) { console.error('count != 313'); fail++; }
 if (fail) process.exit(1);
 console.log('OK');

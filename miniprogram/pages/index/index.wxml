@@ -21,10 +21,11 @@
       <input class="search-input" placeholder="搜索模型、厂商或任务" value="{{searchText}}" bindinput="onSearchInput" />
       <text wx:if="{{searchText}}" class="search-clear" bindtap="onSearchClear">✕</text>
     </view>
-    <picker range="{{['全部','国产','海外']}}" bindchange="onRegionPick">
-      <view class="region-btn"><text>{{regionLabel}}</text><view class="caret"></view></view>
-    </picker>
     <text class="more-trigger" bindtap="openMore">更多</text>
+  </view>
+
+  <view class="region-row">
+    <region-toggle value="{{region}}" total="{{regionCountTotal}}" domestic="{{regionCountCN}}" bind:change="onRegionToggle" />
   </view>
 
   <!-- 今日概览 -->
@@ -90,8 +91,11 @@
 
   <view wx:if="{{loading}}" class="center-box"><text>加载中</text></view>
   <view wx:elif="{{displayModels.length===0 && !(searchMode && searchScenes.length)}}" class="center-box">
-    <text>{{searchText ? '没有匹配的模型' : '该维度暂无数据'}}</text>
-    <view wx:if="{{searchMode}}" class="search-chips">
+    <text>{{region === 'cn' ? (searchText ? '国产暂无匹配，查看全部' : '该维度暂无人民币价国产模型') : (searchText ? '没有匹配的模型' : '该维度暂无数据')}}</text>
+    <view wx:if="{{region === 'cn'}}" class="search-chips">
+      <view class="search-chip" bindtap="onViewAll">查看全部 {{regionCountTotal}} 个</view>
+    </view>
+    <view wx:if="{{searchMode && region !== 'cn'}}" class="search-chips">
       <view wx:for="{{searchChips}}" wx:key="id" class="search-chip" data-path="{{item.path}}" bindtap="onSearchSceneTap">{{item.name}}</view>
     </view>
   </view>
@@ -107,7 +111,7 @@
           <text wx:elif="{{item.delta < 0}}" class="delta delta-down">{{item.delta}}</text>
           <text wx:elif="{{item.isNew}}" class="delta delta-new">新</text>
         </view>
-        <text class="row-meta">{{item.provider}}<text wx:if="{{searchMode}}" class="search-cat"> · {{item.categoryName}}</text></text>
+        <text class="row-meta">{{item.provider}}<text wx:if="{{searchMode}}" class="search-cat"> · {{item.categoryName}}</text><text wx:if="{{item.priceSource}}" class="price-source"> · {{item.priceSource}}</text></text>
       </view>
       <view class="row-right">
         <text class="elo">{{item.eloText}}{{item.isAgent ? '%' : ''}}</text>

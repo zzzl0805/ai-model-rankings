@@ -1,6 +1,7 @@
 // pages/budget/budget — 按场景与月预算选模型（同时是搜索落地页）
 var SCENES = require('../../utils/scenes.js');
 var priced = require('../../utils/priced-models.js');
+var regionUtil = require('../../utils/region.js');
 
 Page({
   data: {
@@ -18,13 +19,30 @@ Page({
     updated: '',
     modelCount: 0,
     loading: true,
+    region: 'all',
+    regionCountTotal: 0,
+    regionCountCN: 0,
   },
 
   onLoad: function () {
+    this.setData({ region: 'all' });
     this.run();
   },
 
   onCloudDataReady: function () {
+    this.run();
+  },
+
+  onRegionToggle: function (e) {
+    var v = regionUtil.normalize(e.detail.value);
+    regionUtil.save(v);
+    this.setData({ region: v });
+    this.run();
+  },
+
+  onViewAll: function () {
+    regionUtil.save('all');
+    this.setData({ region: 'all' });
     this.run();
   },
 
@@ -64,13 +82,16 @@ Page({
     if (!scene) scene = SCENES[0];
     var budget = Number(this.data.budget) || 0;
     if (budget <= 0) return;
-    var r = priced.recommend(scene, budget, this.data.priority);
+    var counts = priced.poolCounts();
+    var r = priced.recommend(scene, budget, this.data.priority, false);
     this.setData({
       results: r.items,
       overBudget: r.overBudget,
       minCost: r.minCost,
       updated: r.updated,
       modelCount: r.modelCount,
+      regionCountTotal: counts.total,
+      regionCountCN: counts.domestic,
       loading: false,
     });
   },

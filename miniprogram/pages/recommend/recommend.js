@@ -3,6 +3,7 @@ var localRankings = require('../../data/rankings.js');
 var rankings = localRankings;
 var meta = require('../../utils/model-meta.js');
 var priceDisplay = require('../../utils/price-display.js');
+var regionUtil = require('../../utils/region.js');
 
 var SCENES = [
   { id: 'chat', name: '日常对话', category: 'text', dimension: 'overall', desc: '通用聊天问答', reason: '综合文本排名最高' },
@@ -16,9 +17,12 @@ var SCENES = [
 ];
 
 
-function buildRows(scene, count) {
+function buildRows(scene, count, region) {
   var resolved = resolveRows(scene);
-  return resolved.rows.slice(0, count).map(function (m) {
+  var all = resolved.rows;
+  var filtered = regionUtil.filter(all, region);
+  var rows = filtered.slice(0, count);
+  return rows.map(function (m) {
     var pd = priceDisplay.formatPrice(m.price, resolved.category);
     return {
       rank: m.rank,
@@ -32,6 +36,7 @@ function buildRows(scene, count) {
       price: m.price,
       priceText: pd.text,
       priceUnit: pd.unit,
+      priceSource: (m.price && m.price.source) || '',
       context: m.context,
       isAgent: scene.isAgent,
     };
@@ -56,10 +61,13 @@ Page({
   goBudget: function () { wx.navigateTo({ url: '/pages/budget/budget' }); },
 
   onLoad: function () {
+    this.setData({ region: regionUtil.load() });
     this.syncRankings();
   },
 
   onShow: function () {
+    var pref = regionUtil.load();
+    if (pref !== this.data.region) this.setData({ region: pref });
     this.syncRankings();
     if (this.data.selectedScene) this.renderScene(this.data.selectedScene, this.data.maxCount);
   },
@@ -78,11 +86,30 @@ Page({
 
   renderScene: function (scene, count) {
     var resolved = resolveRows(scene);
+    var counts = regionUtil.counts(resolved.rows);
+    var rows = buildRows(scene, count, this.data.region);
+    var reason = resolved.reason;
+    if (this.data.region === 'cn' && !rows.length) reason = '暂无人民币价国产模型';
     this.setData({
-      recommendedModels: buildRows(scene, count),
-      sceneFallback: resolved.reason,
+      recommendedModels: rows,
+      sceneFallback: reason,
+      regionCountTotal: counts.total,
+      regionCountCN: counts.domestic,
       loading: false
     });
+  },
+
+  onRegionToggle: function (e) {
+    var v = regionUtil.normalize(e.detail.value);
+    regionUtil.save(v);
+    this.setData({ region: v });
+    if (this.data.selectedScene) this.renderScene(this.data.selectedScene, this.data.maxCount);
+  },
+
+  onViewAll: function () {
+    regionUtil.save('all');
+    this.setData({ region: 'all' });
+    if (this.data.selectedScene) this.renderScene(this.data.selectedScene, this.data.maxCount);
   },
 
   data: {
@@ -93,6 +120,9 @@ Page({
     loading: false,
     medals: ['01', '02', '03'],
     sceneFallback: '',
+    region: 'all',
+    regionCountTotal: 0,
+    regionCountCN: 0,
   },
 
   onSceneTap: function (e) {

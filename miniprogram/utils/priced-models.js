@@ -3,6 +3,7 @@ var local = require('../data/rankings.js');
 var catalog = require('./catalog.js');
 var meta = require('./model-meta.js');
 var priceDisplay = require('./price-display.js');
+var regionUtil = require('./region.js');
 var VISUAL_CATS = { 'text-to-image':1, 'image-edit':1, 'text-to-video':1, 'image-to-video':1, 'video-edit':1 };
 
 function getRankings() {
@@ -47,7 +48,7 @@ function build() {
     arr.forEach(function (m) {
       if (!m || !m.name || seen[m.name]) return;
       var p = m.price || {};
-      if (!(p.input > 0 || p.output > 0 || p.inputCNY > 0 || p.outputCNY > 0)) return;
+      if (!(p.input > 0 || p.output > 0 || p.inputCNY > 0 || p.outputCNY > 0 || /免费/.test(p.source || ''))) return;
       seen[m.name] = 1;
       var cm = catalog.findModel(m.name);
       models.push({
@@ -64,6 +65,9 @@ function build() {
         strengths: (cm && cm.strengths) || [],
         catId: catId,
         categoryId: catId,
+        providerRaw: m.provider || '',
+        source: p.source || '',
+        price: p,
       });
     });
   });
@@ -84,9 +88,15 @@ function rankFor(m, scene, idx) {
   return ov || null;
 }
 
-function recommend(scene, budget, priority) {
+function poolCounts() {
   var idx = build();
-  var rows = idx.models.map(function (m) {
+  return { total: idx.models.length, domestic: idx.models.filter(regionUtil.isDomesticModel).length };
+}
+
+function recommend(scene, budget, priority, domesticOnly) {
+  var idx = build();
+  var basePool = domesticOnly ? idx.models.filter(regionUtil.isDomesticCNY) : idx.models;
+  var rows = basePool.map(function (m) {
     var cost = estimateCNY(m, scene, idx.rate);
     var rk = rankFor(m, scene, idx.rankIndex);
     var rank = rk ? rk.rank : 0;
@@ -143,6 +153,7 @@ function recommend(scene, budget, priority) {
         total: x.total,
         topPct: Math.round(x.rank / x.total * 1000) / 10,
         context: x.m.context || '—',
+        source: x.m.source || '',
         priceText: (function(){var pd=priceDisplay.formatPrice(x.m.price||{currency:x.m.currency,input:x.m.inputPrice,output:x.m.outputPrice,inputCNY:x.m.inputCNY,outputCNY:x.m.outputCNY,source:x.m.source}, x.m.categoryId);return pd.text + (pd.unit||'');})(),
         strengths: (x.m.strengths || []).slice(0, 2),
         reason: overBudget ? ('超出预算 ¥' + Math.abs(left)) : ('预算剩余 ¥' + left),
@@ -151,7 +162,7 @@ function recommend(scene, budget, priority) {
     overBudget: overBudget,
     minCost: rows.length ? Math.round(rows.reduce(function (a, b) { return a.cost < b.cost ? a : b; }).cost) : 0,
     updated: idx.updated,
-    modelCount: idx.models.length,
+    modelCount: basePool.length,
   };
 }
 
@@ -167,7 +178,7 @@ function getTokenPricedModels(rankingsData) {
     arr.forEach(function (m) {
       if (!m || !m.name || seen[m.name]) return;
       var p = m.price || {};
-      if (!(p.input > 0 || p.output > 0 || p.inputCNY > 0 || p.outputCNY > 0)) return;
+      if (!(p.input > 0 || p.output > 0 || p.inputCNY > 0 || p.outputCNY > 0 || /免费/.test(p.source || ''))) return;
       seen[m.name] = 1;
       out.push({ name: m.name, price: p, categoryId: catId });
     });
@@ -176,6 +187,7 @@ function getTokenPricedModels(rankingsData) {
 }
 
 module.exports = {
+  poolCounts: poolCounts,
   getTokenPricedModels: getTokenPricedModels,
   recommend: recommend,
   estimateCNY: estimateCNY,

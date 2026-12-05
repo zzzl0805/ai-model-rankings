@@ -91,3 +91,7 @@ page { background: #F6F7F9; font-size: 14px; }
 
 /* v1.7 成本用墨色，不用危险红 */
 .result-cost { color: #0F172A; }
+
+/* v1.13.1 region toggle */
+.region-row { padding: 0 32rpx 16rpx; }
+.result-source { font-size: 20rpx; color: #8A8578; }

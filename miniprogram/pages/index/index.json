@@ -3,6 +3,7 @@
   "navigationStyle": "custom",
   "enablePullDownRefresh": true,
   "usingComponents": {
-    "poster": "/components/poster/poster"
+    "poster": "/components/poster/poster",
+    "region-toggle": "/components/region-toggle/region-toggle"
   }
 }

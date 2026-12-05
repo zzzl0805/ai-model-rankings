@@ -3,6 +3,7 @@ var localRankings = require('../../data/rankings.js');
 var rankings = localRankings;
 var meta = require('../../utils/model-meta.js');
 var store = require('../../utils/store.js');
+var regionUtil = require('../../utils/region.js');
 var VISUAL_CATS = { 'text-to-image':1, 'image-edit':1, 'text-to-video':1, 'image-to-video':1, 'video-edit':1 };
 
 function getAllPricedModels() {
@@ -16,7 +17,7 @@ function getAllPricedModels() {
       var arr = catData[dimId];
       if (!arr || !arr.length) return;
       arr.forEach(function (m) {
-        if (m && m.price && m.price.input > 0 && !modelMap[m.name]) {
+        if (m && m.price && (m.price.input > 0 || m.price.output > 0 || m.price.inputCNY > 0 || m.price.outputCNY > 0 || /免费/.test(m.price.source || '')) && !modelMap[m.name]) {
           modelMap[m.name] = {
             name: m.name,
             displayName: meta.getDisplayName(m.name),
@@ -26,6 +27,9 @@ function getAllPricedModels() {
             outputPrice: m.price.output,
             inputCNY: m.price.inputCNY,
             outputCNY: m.price.outputCNY,
+            currency: m.price.currency || 'USD',
+            source: m.price.source || '',
+            price: m.price,
             elo: m.elo,
           };
         }
@@ -68,12 +72,16 @@ Page({
       { id: '国产', label: '其他国产' },
     ],
     sortBy: 'cost',
+    region: 'all',
+    regionCountTotal: 0,
+    regionCountCN: 0,
     sortOrder: 'asc',
     currentInput: 0,
     currentOutput: 0,
   },
 
   onLoad: function () {
+    this.setData({ region: 'all' });
     var app = getApp();
     if (app.globalData && app.globalData.cloudRankings) rankings = app.globalData.cloudRankings;
     ALL_MODELS = getAllPricedModels();
@@ -125,11 +133,19 @@ Page({
   // inputTokens/outputTokens 的单位是「万 token」（界面与场景预设一致）。
   // 单价是美元/百万 token：万数 × 10000 / 1e6 = 万数 / 100
   calculate: function (inputTokens, outputTokens) {
-    var models = ALL_MODELS;
+    var that = this;
+    var region = this.data.region;
+    var all = ALL_MODELS;
+    var counts = regionUtil.counts(all);
+    var models = regionUtil.filter(all, region);
     var rate = (rankings && rankings.exchangeRate) ? rankings.exchangeRate : 7.2;
     var results = models.map(function (m) {
       var costUSD = (inputTokens / 100) * m.inputPrice + (outputTokens / 100) * m.outputPrice;
+      var costCNY = (region === 'cn' && m.currency === 'CNY')
+        ? (inputTokens / 100) * (m.inputCNY || 0) + (outputTokens / 100) * (m.outputCNY || 0)
+        : costUSD * rate;
       costUSD = Math.round(costUSD * 100) / 100;
+      costCNY = Math.round(costCNY * 100) / 100;
       return {
         name: m.name,
         displayName: m.displayName || m.name,
@@ -138,11 +154,14 @@ Page({
         inputPrice: m.inputPrice,
         outputPrice: m.outputPrice,
         monthlyCostUSD: costUSD,
-        monthlyCostCNY: Math.round(costUSD * rate * 100) / 100,
+        monthlyCostCNY: costCNY,
+        monthlyCost: region === 'cn' ? costCNY : costUSD,
+        currency: region === 'cn' ? 'CNY' : 'USD',
+        source: m.source || '',
         elo: m.elo,
       };
     });
-    this.setData({ results: results, currentInput: inputTokens, currentOutput: outputTokens });
+    this.setData({ results: results, currentInput: inputTokens, currentOutput: outputTokens, regionCountTotal: counts.total, regionCountCN: counts.domestic });
     this.applySort();
   },
 
@@ -161,13 +180,13 @@ Page({
     var sortBy = this.data.sortBy;
     var order = this.data.sortOrder;
     results.sort(function (a, b) {
-      var va = sortBy === 'cost' ? a.monthlyCostUSD : a.elo;
-      var vb = sortBy === 'cost' ? b.monthlyCostUSD : b.elo;
+      var va = sortBy === 'cost' ? a.monthlyCost : a.elo;
+      var vb = sortBy === 'cost' ? b.monthlyCost : b.elo;
       return order === 'asc' ? va - vb : vb - va;
     });
-    var maxVal = results.length > 0 ? Math.max.apply(null, results.map(function (r) { return sortBy === 'cost' ? r.monthlyCostUSD : r.elo; })) : 1;
+    var maxVal = results.length > 0 ? Math.max.apply(null, results.map(function (r) { return sortBy === 'cost' ? r.monthlyCost : r.elo; })) : 1;
     results.forEach(function (r) {
-      var val = sortBy === 'cost' ? r.monthlyCostUSD : r.elo;
+      var val = sortBy === 'cost' ? r.monthlyCost : r.elo;
       r.barWidth = maxVal > 0 ? (val / maxVal) * 100 : 0;
     });
     this.setData({ results: results });
@@ -184,7 +203,31 @@ Page({
     this.applyCalcSearch();
   },
 
+  onRegionToggle: function (e) {
+    var v = regionUtil.normalize(e.detail.value);
+    regionUtil.save(v);
+    this.setData({ region: v, activeProvider: 'all' });
+    if (this.data.useCustom) this.calculateFromCustom();
+    else {
+      var scene = null;
+      SCENES.forEach(function (s) { if (s.id === this.data.activeScene) scene = s; });
+      if (scene) this.calculate(scene.input, scene.output);
+    }
+  },
+
+  onViewAll: function () {
+    regionUtil.save('all');
+    this.setData({ region: 'all', activeProvider: 'all' });
+    if (this.data.useCustom) this.calculateFromCustom();
+    else {
+      var scene = null;
+      SCENES.forEach(function (s) { if (s.id === this.data.activeScene) scene = s; });
+      if (scene) this.calculate(scene.input, scene.output);
+    }
+  },
+
   onProviderFilter: function (e) {
+    if (this.data.region === 'cn') return;
     this.setData({ activeProvider: e.currentTarget.dataset.provider });
     this.applyCalcSearch();
   },

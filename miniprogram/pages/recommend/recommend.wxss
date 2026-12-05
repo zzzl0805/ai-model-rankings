@@ -96,3 +96,7 @@ page { background: #F6F7F9; font-size: 14px; }
 .scene-card { width: 48.5%; box-sizing: border-box; margin-bottom: 14rpx; padding: 22rpx 20rpx; }
 .scene-name { font-size: 15px; }
 .scene-desc { font-size: 12px; }
+
+/* v1.13.1 region toggle */
+.region-row { padding: 0 32rpx 16rpx; }
+.price-source { font-size: 20rpx; color: #A39D90; }

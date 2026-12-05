@@ -27,7 +27,12 @@
   </view>
 
   <view wx:if="{{overBudget}}" class="notice">
-    <text>没有模型在 ¥{{budget}} 预算内。最低约 ¥{{minCost}}/月，下面是最接近的 3 个。</text>
+    <text>{{region === 'cn' ? '当前仅国产人民币价，没有模型在预算内。最低约 ¥' + minCost + '/月。' : '没有模型在 ¥' + budget + ' 预算内。最低约 ¥' + minCost + '/月，下面是最接近的 3 个。'}}</text>
+  </view>
+
+  <view wx:if="{{region === 'cn' && !results.length}}" class="center-box">
+    <text class="center-text">当前仅国产，该预算暂无可用模型</text>
+    <view class="search-chips"><view class="search-chip" bindtap="onViewAll">查看全部</view></view>
   </view>
 
   <view wx:if="{{results.length}}" class="results">
@@ -44,7 +49,7 @@
       </view>
       <view class="result-meta">
         <text>上下文 {{item.context}}</text>
-        <text>· {{item.priceText}}</text>
+        <text>· {{item.priceText}}<text wx:if="{{item.source}}" class="price-source"> · {{item.source}}</text></text>
       </view>
       <view wx:if="{{item.strengths.length}}" class="chips">
         <text wx:for="{{item.strengths}}" wx:key="*this" class="tag">{{item}}</text>

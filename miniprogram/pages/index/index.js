@@ -5,6 +5,7 @@ var presentImage = require('../../utils/share-image.js');
 var landingConfig = require('../../utils/landing-config.js');
 var searchUtil = require('../../utils/search.js');
 var priceDisplay = require('../../utils/price-display.js');
+var regionUtil = require('../../utils/region.js');
 var rankings = localRankings;
 
 // 国产厂商判断统一走 model-meta（落地页共用同一份白名单）
@@ -61,7 +62,9 @@ Page({
     showGuide: false,
     lastUpdated: '',
     dataSource: '本地', // 云端 or 本地
-    region: 'all',      // all | cn | intl
+    region: 'all',      // all | cn
+    regionCountTotal: 0,
+    regionCountCN: 0,
     conclusion: '',     // 一句话结论
     overview: null,     // 今日概览（榜首/上升最快/样本最多）
     cnCount: 0,         // 当前榜单里的国产模型数
@@ -85,6 +88,7 @@ Page({
   },
 
   onLoad: function (options) {
+    this.setData({ region: regionUtil.load() });
     var that = this;
     var app = getApp();
     var source = '本地';
@@ -140,7 +144,7 @@ Page({
     options = options || {};
     var cat = options.category || '';
     var dim = options.dim || 'overall';
-    var region = options.region || 'all';
+    var region = options.region || regionUtil.load();
 
     // 小程序码：scene='c=7&d=0&r=1'（类目/维度按下标编码，控制在 32 字符内）
     if (options.scene) {
@@ -164,7 +168,9 @@ Page({
         }
       });
     }
-    if (['all', 'cn', 'intl'].indexOf(region) < 0) region = 'all';
+    if (region === 'intl') region = 'all';
+    if (['all', 'cn'].indexOf(region) < 0) region = 'all';
+    if (options.region) this._explicitRegion = true;
     var validCat = false;
     (this.data.categories || []).forEach(function (c) { if (c.id === cat) validCat = true; });
     this.setData({ region: region, sortOrder: 'desc', searchText: '', visibleCount: 50 });
@@ -352,6 +358,9 @@ Page({
   usePoster: presentImage,
 
   onShow: function () {
+    if (this._explicitRegion) { this._explicitRegion = false; return; }
+    var pref = regionUtil.load();
+    if (pref !== this.data.region) { this.setData({ region: pref }); this.applyFilter(); }
     var app = getApp();
     // 落地页「查看完整榜单」通过 globalData 传参（switchTab 不能带参数）
     if (app && app.globalData && app.globalData.pendingBoard) {
@@ -667,12 +676,9 @@ Page({
     // 搜索跨全部类目：Hy4 这类只在 WebDev/Agent 出现的模型也能被找到
     var filtered = searchMode ? (this.data.searchIndex || []) : allModels;
 
-    // 国产 / 海外视角
-    if (region === 'cn') {
-      filtered = filtered.filter(function (m) { return m.isCN; });
-    } else if (region === 'intl') {
-      filtered = filtered.filter(function (m) { return !m.isCN; });
-    }
+    // 全部 / 仅国产（国产 + 人民币报价）
+    var baseCounts = regionUtil.counts(filtered);
+    filtered = regionUtil.filter(filtered, region);
 
     var sceneHits = [];
     if (searchText) {
@@ -708,21 +714,22 @@ Page({
       // 整列统一币种，保证可比：国产视图用 ¥，其余用 $
       copy.priceProxy = /openrouter/i.test((m.price && m.price.source) || '');
       var pd = priceDisplay.formatPrice(m.price, m.categoryId || activeCat);
-      if (!priceDisplay.isVisual(m.categoryId || activeCat) && pd.status === 'numeric' && m.price && (m.price.input > 0 || m.price.output > 0 || m.price.inputCNY > 0 || m.price.outputCNY > 0)) {
+      if (region === 'cn') {
+        copy.priceText = pd.text || '暂无公开价';
+        copy.priceUnit = pd.unit || '';
+        copy.priceProxy = false;
+      } else if (!priceDisplay.isVisual(m.categoryId || activeCat) && pd.status === 'numeric' && m.price && (m.price.input > 0 || m.price.output > 0 || m.price.inputCNY > 0 || m.price.outputCNY > 0)) {
         var nativeCny = m.price.currency === 'CNY';
-        var approxCny = region === 'cn' ? !nativeCny : nativeCny;
-        var pre = approxCny ? '≈' : '';
-        if (region === 'cn') {
-          copy.priceText = pre + '¥' + fmtNum(m.price.inputCNY) + ' / ' + pre + '¥' + fmtNum(m.price.outputCNY);
-        } else {
-          copy.priceText = pre + '$' + fmtNum(m.price.input) + ' / ' + pre + '$' + fmtNum(m.price.output);
-        }
+        var pre = nativeCny ? '≈' : '';
+        copy.priceText = pre + '$' + fmtNum(m.price.input) + ' / ' + pre + '$' + fmtNum(m.price.output);
         copy.priceProxy = /openrouter/i.test((m.price && m.price.source) || '');
+        copy.priceUnit = pd.unit || '';
       } else {
         copy.priceText = pd.text || '';
         copy.priceProxy = false;
+        copy.priceUnit = pd.unit || '';
       }
-      copy.priceUnit = pd.unit || '';
+      copy.priceSource = (m.price && m.price.source) ? m.price.source : '';
       copy.tie = false;
       copy.lowSample = (m.votes > 0 && m.votes < 1000);
       copy.rank = copy.origRank;
@@ -751,6 +758,8 @@ Page({
       hasMore: sorted.length > visible,
       searchMode: searchMode,
       searchScenes: sceneHits,
+      regionCountTotal: baseCounts.total,
+      regionCountCN: baseCounts.domestic,
       overview: searchMode ? null : this.buildOverview(sorted),
       priceUnit: region === 'cn' ? '¥' : '$',
       priceHeader: searchMode
@@ -791,6 +800,19 @@ Page({
   },
 
   noop: function () {},
+
+  onRegionToggle: function (e) {
+    var v = regionUtil.normalize(e.detail.value);
+    regionUtil.save(v);
+    this.setData({ region: v, visibleCount: 50 });
+    this.applyFilter();
+  },
+
+  onViewAll: function () {
+    regionUtil.save('all');
+    this.setData({ region: 'all', visibleCount: 50 });
+    this.applyFilter();
+  },
 
   onSearchSceneTap: function (e) {
     var path = e.currentTarget.dataset.path || '';

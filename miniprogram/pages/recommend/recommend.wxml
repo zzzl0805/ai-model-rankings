@@ -5,6 +5,10 @@
     <text class="header-sub">选场景，查看模型排名</text>
   </view>
 
+  <view class="region-row">
+    <region-toggle value="{{region}}" total="{{regionCountTotal}}" domestic="{{regionCountCN}}" bind:change="onRegionToggle" />
+  </view>
+
   <view class="budget-entry" bindtap="goBudget"><text>按预算选模型 →</text></view>
 
   <!-- 场景选择 -->
@@ -69,7 +73,7 @@
             <text class="model-elo">{{item.elo}}{{item.isAgent ? '%' : ''}}</text>
           </view>
           <view class="model-meta">
-            <text class="model-provider">{{item.provider}}</text>
+            <text class="model-provider">{{item.provider}}<text wx:if="{{item.priceSource}}" class="price-source"> · {{item.priceSource}}</text></text>
             <text class="model-conf" style="color:{{item.confidence.color}};">·{{item.confidence.label}}</text>
             <text wx:if="{{item.votes}}" class="model-votes">·{{item.votes}}{{item.isAgent ? '会话' : '票'}}</text>
           </view>
@@ -90,7 +94,10 @@
     <!-- 空状态 -->
     <view wx:else class="center-box">
       <text class="empty-icon">🤷</text>
-      <text class="center-text">暂无该场景的推荐数据</text>
+      <text class="center-text">{{region === 'cn' ? '暂无人民币价国产模型' : '暂无该场景的推荐数据'}}</text>
+      <view wx:if="{{region === 'cn'}}" class="search-chips">
+        <view class="search-chip" bindtap="onViewAll">查看全部 {{regionCountTotal}} 个</view>
+      </view>
     </view>
   </view>
 </view>

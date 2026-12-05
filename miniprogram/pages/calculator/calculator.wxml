@@ -53,8 +53,8 @@
     <text wx:if="{{calcSearch}}" class="calc-search-clear" bindtap="onCalcSearchClear">✕</text>
   </view>
 
-  <!-- 厂商筛选 -->
-  <scroll-view scroll-x class="calc-provider-bar">
+  <!-- 厂商筛选（仅全部模式） -->
+  <scroll-view wx:if="{{region === 'all'}}" scroll-x class="calc-provider-bar">
     <view wx:for="{{providers}}" wx:key="id"
       class="calc-provider-chip {{activeProvider===item.id?'calc-provider-active':''}}"
       data-provider="{{item.id}}" bindtap="onProviderFilter">
@@ -65,7 +65,10 @@
   <!-- 结果列表 -->
   <view class="result-wrap">
     <view wx:if="{{filteredResults.length===0}}" class="center-box">
-      <text class="center-text">{{calcSearch?'未找到匹配的模型':'暂无数据'}}</text>
+      <text class="center-text">{{region === 'cn' ? '当前仅国产，暂无符合条件模型' : (calcSearch?'未找到匹配的模型':'暂无数据')}}</text>
+      <view wx:if="{{region === 'cn'}}" class="search-chips">
+        <view class="search-chip" bindtap="onViewAll">查看全部</view>
+      </view>
     </view>
 
     <view wx:else>
@@ -83,9 +86,13 @@
             <text class="result-provider">{{item.provider}}</text>
           </view>
           <view class="result-numbers">
-            <text class="result-cost">${{item.monthlyCostUSD}}</text>
-            <text class="result-cny">≈¥{{item.monthlyCostCNY}}</text>
+            <text wx:if="{{region === 'cn'}}" class="result-cost">¥{{item.monthlyCostCNY}}/月</text>
+            <block wx:else>
+              <text class="result-cost">${{item.monthlyCostUSD}}</text>
+              <text class="result-cny">≈¥{{item.monthlyCostCNY}}</text>
+            </block>
             <text class="result-elo">Elo: {{item.elo}}</text>
+            <text wx:if="{{item.source}}" class="result-source">{{item.source}}</text>
           </view>
         </view>
       </view>

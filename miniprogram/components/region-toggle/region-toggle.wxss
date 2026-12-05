@@ -1,0 +1,4 @@
+.region-toggle { display:flex; background:#F0EDE6; border-radius:999rpx; padding:4rpx; }
+.rt-item { flex:1; display:flex; align-items:center; justify-content:center; gap:6rpx; padding:12rpx 18rpx; border-radius:999rpx; font-size:24rpx; color:#6B665B; transition:all .18s ease; }
+.rt-on { background:#0F172A; color:#FFF; box-shadow:0 2rpx 8rpx rgba(15,23,42,.18); }
+.rt-count { font-size:20rpx; opacity:.75; }
