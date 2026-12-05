@@ -495,7 +495,7 @@ Component({
       } else {
         ctx.fillStyle = COLOR.faint;
         ctx.font = '28px "PingFang SC", sans-serif';
-        ctx.fillText('暂无公开 API 定价', PAD + 24, cardY + 92);
+        ctx.fillText(opts.priceText || '暂无公开 API 定价', PAD + 24, cardY + 92);
       }
 
       // 点评（最多 2 行，超出省略）
