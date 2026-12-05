@@ -150,8 +150,8 @@ Page({
     if (options.scene) {
       var that = this;
       var scene = String(options.scene);
-      if (/(^|&)r=/.test(scene)) this._explicitRegion = true;
       try { scene = decodeURIComponent(scene); } catch (e) {}
+      if (/(^|&)r=/.test(scene)) this._explicitRegion = true;
       scene.split('&').forEach(function (pair) {
         var kv = pair.split('=');
         var k = kv[0];
