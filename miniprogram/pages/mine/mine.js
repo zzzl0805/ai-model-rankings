@@ -128,10 +128,10 @@ Page({
       var priceText = '';
       if (pd && pd.status === 'numeric') {
         priceText = pd.text + (pd.unit || '');
-      } else if (pd && (pd.status === 'free' || pd.status === 'missing' || pd.status === 'invalid')) {
-        priceText = pd.text;
       } else if (snap.priceInput) {
         priceText = (snap.currency === 'CNY' ? '¥' : '$') + fmtMoney(snap.priceInput);
+      } else if (pd) {
+        priceText = pd.text;
       }
 
       return {
