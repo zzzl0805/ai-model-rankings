@@ -433,8 +433,7 @@ Page({
     });
 
     var priceRows = [
-      { key: 'inputPrice', label: '输入价格', extract: function(m) { var pd = priceDisplay.formatPrice(m.price || {}, m.categoryId); return pd.text; }, format: function(v) { return v || '-'; }, lowerIsBetter: false },
-      { key: 'outputPrice', label: '输出价格', extract: function(m) { var pd = priceDisplay.formatPrice(m.price || {}, m.categoryId); return pd.text; }, format: function(v) { return v || '-'; }, lowerIsBetter: false },
+      { key: 'price', label: '价格（输入 / 输出）', extract: function(m) { var pd = priceDisplay.formatPrice(m.price || {}, m.categoryId); return pd.text + (pd.unit || ''); }, format: function(v) { return v || '-'; }, lowerIsBetter: false },
       { key: 'context', label: '上下文窗口', extract: function(m) { return m.context || ''; }, format: function(v) { return v || '-'; }, lowerIsBetter: false },
       { key: 'votes', label: '票数', extract: function(m) { return m.votes || 0; }, format: function(v) { return v > 0 ? String(v) : '-'; }, lowerIsBetter: false },
     ];

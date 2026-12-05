@@ -131,11 +131,11 @@ Page({
     incoming.forEach(function (n) { if (merged.indexOf(n) < 0) merged.push(n); });
     if (merged.length > 3) {
       wx.showToast({ title: '对比列表已满', icon: 'none', duration: 1500 });
-      merged = existing.slice(0, 3);
+      return;
     }
     try { wx.setStorageSync('compareList', merged); } catch (e) {}
     try { if (getApp().globalData) getApp().globalData.compareList = merged; } catch (e) {}
-    wx.showToast({ title: merged.length ? '已加入对比' : '对比列表已满', icon: 'none', duration: 1200 });
+    wx.showToast({ title: '已加入对比', icon: 'none', duration: 1200 });
     setTimeout(function () { wx.switchTab({ url: '/pages/compare/compare' }); }, 800);
   },
 });

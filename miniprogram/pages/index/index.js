@@ -708,7 +708,7 @@ Page({
       // 整列统一币种，保证可比：国产视图用 ¥，其余用 $
       copy.priceProxy = /openrouter/i.test((m.price && m.price.source) || '');
       var pd = priceDisplay.formatPrice(m.price, m.categoryId || activeCat);
-      if (pd.status === 'numeric' && m.price && (m.price.input > 0 || m.price.output > 0 || m.price.inputCNY > 0 || m.price.outputCNY > 0)) {
+      if (!priceDisplay.isVisual(m.categoryId || activeCat) && pd.status === 'numeric' && m.price && (m.price.input > 0 || m.price.output > 0 || m.price.inputCNY > 0 || m.price.outputCNY > 0)) {
         var nativeCny = m.price.currency === 'CNY';
         var approxCny = region === 'cn' ? !nativeCny : nativeCny;
         var pre = approxCny ? '≈' : '';

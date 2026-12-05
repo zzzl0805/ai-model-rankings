@@ -10,7 +10,7 @@
     <view class="section">
       <text class="section-title">数据来源</text>
       <view class="card">
-        <text class="card-text">所有排行数据来自 LMArena (arena.ai)，这是公开的 AI 模型人类偏好评测平台的 AI 模型人类偏好评测平台。</text>
+        <text class="card-text">所有排行数据来自 LMArena (arena.ai)，这是公开的 AI 模型人类偏好评测平台。</text>
         <view class="source-row">
           <text class="source-label">排行数据</text>
           <text class="source-val">LMArena (arena.ai)</text>

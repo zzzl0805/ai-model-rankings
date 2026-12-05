@@ -417,7 +417,7 @@ Component({
         ctx.fillText('微信搜一搜「AI模型排行」', PAD, H - 110);
         ctx.fillStyle = 'rgba(255,255,255,0.66)';
         ctx.font = '21px "PingFang SC", sans-serif';
-        ctx.fillText('LMArena 人类盲测数据按构建日更新', PAD, H - 68);
+        ctx.fillText('LMArena 人类盲测 · 数据按构建日更新', PAD, H - 68);
       }
     },
 

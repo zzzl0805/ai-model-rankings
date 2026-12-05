@@ -2,6 +2,7 @@
 var localRankings = require('../../data/rankings.js');
 var rankings = localRankings;
 var meta = require('../../utils/model-meta.js');
+var priceDisplay = require('../../utils/price-display.js');
 var store = require('../../utils/store.js');
 
 var DIM_NAMES = { overall: '综合', coding: '编程', math: '数学', writing: '写作', hardprompts: '难题', instruction: '指令', expert: '专家', multiturn: '长对话' };
@@ -114,6 +115,7 @@ Page({
 
       var curPrice = cur.price || null;
       var currency = (curPrice && curPrice.currency) || snap.currency || 'USD';
+      var pd = curPrice ? priceDisplay.formatPrice(curPrice, cur.catId) : null;
       var priceNow = curPrice
         ? (currency === 'CNY' ? (curPrice.inputCNY || 0) : (curPrice.input || 0))
         : 0;
@@ -124,8 +126,10 @@ Page({
       }
       // 当前数据缺失时展示收藏时的价格（不参与涨跌）
       var priceText = '';
-      if (priceNow) {
-        priceText = (currency === 'CNY' ? '¥' : '$') + fmtMoney(priceNow);
+      if (pd && pd.status === 'numeric') {
+        priceText = pd.text + (pd.unit || '');
+      } else if (pd && (pd.status === 'free' || pd.status === 'missing' || pd.status === 'invalid')) {
+        priceText = pd.text;
       } else if (snap.priceInput) {
         priceText = (snap.currency === 'CNY' ? '¥' : '$') + fmtMoney(snap.priceInput);
       }
