@@ -94,7 +94,7 @@
     <!-- 空状态 -->
     <view wx:else class="center-box">
       <text class="empty-icon">🤷</text>
-      <text class="center-text">{{region === 'cn' ? '暂无人民币价国产模型' : '暂无该场景的推荐数据'}}</text>
+      <text class="center-text">{{region === 'cn' ? '暂无国产模型' : '暂无该场景的推荐数据'}}</text>
       <view wx:if="{{region === 'cn'}}" class="search-chips">
         <view class="search-chip" bindtap="onViewAll">查看全部 {{regionCountTotal}} 个</view>
       </view>

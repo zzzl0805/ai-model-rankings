@@ -150,6 +150,7 @@ Page({
     if (options.scene) {
       var that = this;
       var scene = String(options.scene);
+      if (/(^|&)r=/.test(scene)) this._explicitRegion = true;
       try { scene = decodeURIComponent(scene); } catch (e) {}
       scene.split('&').forEach(function (pair) {
         var kv = pair.split('=');
@@ -717,7 +718,7 @@ Page({
       if (region === 'cn') {
         copy.priceText = pd.text || '暂无公开价';
         copy.priceUnit = pd.unit || '';
-        copy.priceProxy = false;
+        copy.priceProxy = /openrouter/i.test((m.price && m.price.source) || '');
       } else if (!priceDisplay.isVisual(m.categoryId || activeCat) && pd.status === 'numeric' && m.price && (m.price.input > 0 || m.price.output > 0 || m.price.inputCNY > 0 || m.price.outputCNY > 0)) {
         var nativeCny = m.price.currency === 'CNY';
         var pre = nativeCny ? '≈' : '';
@@ -762,7 +763,7 @@ Page({
       regionCountCN: baseCounts.domestic,
       overview: searchMode ? null : this.buildOverview(sorted),
       priceUnit: region === 'cn' ? '¥' : '$',
-      priceHeader: searchMode
+      priceHeader: (searchMode || region === 'cn')
         ? '价格'
         : (isVisual ? '价格' : ('价格 ' + (region === 'cn' ? '¥' : '$') + '/M')),
       allProxy: aProxy,

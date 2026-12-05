@@ -89,7 +89,7 @@ Page({
     var counts = regionUtil.counts(resolved.rows);
     var rows = buildRows(scene, count, this.data.region);
     var reason = resolved.reason;
-    if (this.data.region === 'cn' && !rows.length) reason = '暂无人民币价国产模型';
+    if (this.data.region === 'cn' && !rows.length) reason = '暂无国产模型';
     this.setData({
       recommendedModels: rows,
       sceneFallback: reason,

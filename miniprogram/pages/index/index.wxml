@@ -91,7 +91,7 @@
 
   <view wx:if="{{loading}}" class="center-box"><text>加载中</text></view>
   <view wx:elif="{{displayModels.length===0 && !(searchMode && searchScenes.length)}}" class="center-box">
-    <text>{{region === 'cn' ? (searchText ? '国产暂无匹配，查看全部' : '该维度暂无人民币价国产模型') : (searchText ? '没有匹配的模型' : '该维度暂无数据')}}</text>
+    <text>{{region === 'cn' ? (searchText ? '国产暂无匹配，查看全部' : '该维度暂无国产模型') : (searchText ? '没有匹配的模型' : '该维度暂无数据')}}</text>
     <view wx:if="{{region === 'cn'}}" class="search-chips">
       <view class="search-chip" bindtap="onViewAll">查看全部 {{regionCountTotal}} 个</view>
     </view>
@@ -115,7 +115,7 @@
       </view>
       <view class="row-right">
         <text class="elo">{{item.eloText}}{{item.isAgent ? '%' : ''}}</text>
-        <text wx:if="{{item.priceText}}" class="price">{{item.priceText}}<text wx:if="{{searchMode && item.priceUnit}}" class="price-unit">{{item.priceUnit}}</text></text>
+        <text wx:if="{{item.priceText}}" class="price">{{item.priceText}}<text wx:if="{{(searchMode || region === 'cn') && item.priceUnit}}" class="price-unit">{{item.priceUnit}}</text></text>
         <text wx:else class="price price-none">—</text>
       </view>
     </view>
