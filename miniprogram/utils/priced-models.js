@@ -47,7 +47,7 @@ function build() {
     arr.forEach(function (m) {
       if (!m || !m.name || seen[m.name]) return;
       var p = m.price || {};
-      if (!(p.input > 0 || p.output > 0)) return;
+      if (!(p.input > 0 || p.output > 0 || p.inputCNY > 0 || p.outputCNY > 0)) return;
       seen[m.name] = 1;
       var cm = catalog.findModel(m.name);
       models.push({

@@ -141,7 +141,7 @@ Page({
             if (arr[i] && arr[i].name === name) {
               if (!catScores[catId]) catScores[catId] = {};
               catScores[catId][dimId] = arr[i];
-              if (!price && arr[i].price && (arr[i].price.input > 0 || arr[i].price.output > 0 || arr[i].price.inputCNY > 0 || arr[i].price.outputCNY > 0)) price = arr[i].price;
+              if (!price && arr[i].price) { var pp = arr[i].price; if (pp.input > 0 || pp.output > 0 || pp.inputCNY > 0 || pp.outputCNY > 0 || pp.source) price = pp; }
               if (!votes && arr[i].votes) votes = arr[i].votes;
               if (!context && arr[i].context) context = arr[i].context;
               if (!rawProvider) rawProvider = arr[i].provider || '';
