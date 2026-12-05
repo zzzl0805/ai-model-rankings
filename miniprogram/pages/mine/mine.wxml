@@ -121,10 +121,6 @@
         <text class="link-title">隐私保护指引</text>
         <text class="link-arrow">›</text>
       </view>
-      <view class="row" bindtap="goExport">
-        <text class="link-title">导出数据</text>
-        <text class="link-arrow">›</text>
-      </view>
     </view>
   </view>
 

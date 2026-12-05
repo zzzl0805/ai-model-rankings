@@ -33,7 +33,6 @@ ai-model-rankings/
 │   └── uploadRankings/       # 云函数：上传排行数据（超时60秒）
 ├── assets/tabbar/            # TabBar图标（已用emoji替代）
 ├── package-about/            # 子包：关于、隐私政策
-└── package-export/           # 子包：导出功能（占位）
 
 data-pipeline/                # 数据抓取工具（Python + Node.js）
 ├── scrape_lmarena.js         # LMArena爬虫（Puppeteer）

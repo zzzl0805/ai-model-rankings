@@ -2,6 +2,7 @@
 var localRankings = require('../../data/rankings.js');
 var rankings = localRankings;
 var meta = require('../../utils/model-meta.js');
+var priceDisplay = require('../../utils/price-display.js');
 var store = require('../../utils/store.js');
 var presentImage = require('../../utils/share-image.js');
 
@@ -389,7 +390,7 @@ Page({
           if (found) {
             if (!modelData.categories[catId]) modelData.categories[catId] = {};
             modelData.categories[catId][dimId] = found;
-            if (!modelData.price && found.price && found.price.input > 0) modelData.price = found.price;
+            if (!modelData.price && found.price && (found.price.input > 0 || found.price.output > 0 || found.price.inputCNY > 0 || found.price.outputCNY > 0)) { modelData.price = found.price; modelData.categoryId = catId; }
             if (!modelData.votes && found.votes) modelData.votes = found.votes;
             if (!modelData.context && found.context) modelData.context = found.context;
             if (!modelData.providerRaw) modelData.providerRaw = found.provider || '';
@@ -432,10 +433,8 @@ Page({
     });
 
     var priceRows = [
-      { key: 'inputPrice', label: '输入价格($)', extract: function(m) { return m.price ? m.price.input : 0; }, format: function(v) { return v > 0 ? '$' + v + '/M' : '-'; }, lowerIsBetter: true },
-      { key: 'outputPrice', label: '输出价格($)', extract: function(m) { return m.price ? m.price.output : 0; }, format: function(v) { return v > 0 ? '$' + v + '/M' : '-'; }, lowerIsBetter: true },
-      { key: 'inputCNY', label: '输入价格(¥)', extract: function(m) { return m.price ? m.price.inputCNY : 0; }, format: function(v) { return v > 0 ? '¥' + v + '/M' : '-'; }, lowerIsBetter: true },
-      { key: 'outputCNY', label: '输出价格(¥)', extract: function(m) { return m.price ? m.price.outputCNY : 0; }, format: function(v) { return v > 0 ? '¥' + v + '/M' : '-'; }, lowerIsBetter: true },
+      { key: 'inputPrice', label: '输入价格', extract: function(m) { var pd = priceDisplay.formatPrice(m.price || {}, m.categoryId); return pd.text; }, format: function(v) { return v || '-'; }, lowerIsBetter: false },
+      { key: 'outputPrice', label: '输出价格', extract: function(m) { var pd = priceDisplay.formatPrice(m.price || {}, m.categoryId); return pd.text; }, format: function(v) { return v || '-'; }, lowerIsBetter: false },
       { key: 'context', label: '上下文窗口', extract: function(m) { return m.context || ''; }, format: function(v) { return v || '-'; }, lowerIsBetter: false },
       { key: 'votes', label: '票数', extract: function(m) { return m.votes || 0; }, format: function(v) { return v > 0 ? String(v) : '-'; }, lowerIsBetter: false },
     ];

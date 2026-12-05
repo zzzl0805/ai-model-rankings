@@ -5,7 +5,7 @@
     <view class="hero">
       <view class="hero-mark">AI</view>
       <text class="hero-name">AI模型排行</text>
-      <text class="hero-version">v1.12.2</text>
+      <text class="hero-version">v1.13.0</text>
     </view>
 
     <!-- Description -->
@@ -74,7 +74,7 @@
         · 价格来自厂商官网或 OpenRouter 等公开渠道；代理价会标注「代理」，实际价格以厂商为准。
       </text>
       <text class="section-body">
-        · 榜单数据每日自动更新；模型档案来自 OpenRouter 与官方公开信息，页面标注核对日期。
+        · 榜单数据数据按构建日更新；模型档案来自 OpenRouter 与官方公开信息，页面标注核对日期。
       </text>
       <text class="section-body">
         · 本产品提供选型参考，不构成采购或投资建议。

@@ -1,7 +1,7 @@
 <view class="page">
   <view class="hero">
     <text class="hero-title">AI视觉理解模型排行</text>
-    <text class="hero-sub">按视觉理解排名 · LMArena 人类盲测 · 每日更新</text>
+    <text class="hero-sub">按视觉理解排名 · LMArena 人类盲测</text>
     <text class="hero-desc">看主流多模态模型在图片、图表、截图与文档视觉理解上的盲测排名。</text>
   </view>
   <board id="board" category="vision" dim="overall" limit="{{20}}" />

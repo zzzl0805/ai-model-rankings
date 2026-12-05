@@ -2,6 +2,8 @@
 var local = require('../data/rankings.js');
 var catalog = require('./catalog.js');
 var meta = require('./model-meta.js');
+var priceDisplay = require('./price-display.js');
+var VISUAL_CATS = { 'text-to-image':1, 'image-edit':1, 'text-to-video':1, 'image-to-video':1, 'video-edit':1 };
 
 function getRankings() {
   try {
@@ -40,6 +42,7 @@ function build() {
   var models = [];
   var seen = {};
   Object.keys(data).forEach(function (catId) {
+    if (VISUAL_CATS[catId]) return;
     var arr = ((data[catId] || {}).overall) || [];
     arr.forEach(function (m) {
       if (!m || !m.name || seen[m.name]) return;
@@ -53,11 +56,14 @@ function build() {
         provider: meta.getProviderDisplay(m.provider, m.name),
         inputPrice: p.input || 0,
         outputPrice: p.output || 0,
+        inputCNY: p.inputCNY || 0,
+        outputCNY: p.outputCNY || 0,
         currency: p.currency || 'USD',
         elo: m.elo || 0,
         context: cm && cm.contextTokens ? catalog.formatTokens(cm.contextTokens) : (m.context || ''),
         strengths: (cm && cm.strengths) || [],
         catId: catId,
+        categoryId: catId,
       });
     });
   });
@@ -66,6 +72,7 @@ function build() {
 }
 
 function estimateCNY(m, scene, rate) {
+  if (m.currency === 'CNY') return (scene.input / 100 * (m.inputCNY || 0) + scene.output / 100 * (m.outputCNY || 0));
   return (scene.input / 100 * m.inputPrice + scene.output / 100 * m.outputPrice) * rate;
 }
 
@@ -136,7 +143,7 @@ function recommend(scene, budget, priority) {
         total: x.total,
         topPct: Math.round(x.rank / x.total * 1000) / 10,
         context: x.m.context || '—',
-        priceText: '$' + fmt(x.m.inputPrice) + ' / $' + fmt(x.m.outputPrice) + ' /M',
+        priceText: (function(){var pd=priceDisplay.formatPrice(x.m.price||{currency:x.m.currency,input:x.m.inputPrice,output:x.m.outputPrice,inputCNY:x.m.inputCNY,outputCNY:x.m.outputCNY,source:x.m.source}, x.m.categoryId);return pd.text + (pd.unit||'');})(),
         strengths: (x.m.strengths || []).slice(0, 2),
         reason: overBudget ? ('超出预算 ¥' + Math.abs(left)) : ('预算剩余 ¥' + left),
       };
@@ -148,7 +155,28 @@ function recommend(scene, budget, priority) {
   };
 }
 
+
+function getTokenPricedModels(rankingsData) {
+  var r = rankingsData || getRankings();
+  var data = r.data || {};
+  var out = [];
+  var seen = {};
+  Object.keys(data).forEach(function (catId) {
+    if (VISUAL_CATS[catId]) return;
+    var arr = ((data[catId] || {}).overall) || [];
+    arr.forEach(function (m) {
+      if (!m || !m.name || seen[m.name]) return;
+      var p = m.price || {};
+      if (!(p.input > 0 || p.output > 0 || p.inputCNY > 0 || p.outputCNY > 0)) return;
+      seen[m.name] = 1;
+      out.push({ name: m.name, price: p, categoryId: catId });
+    });
+  });
+  return out;
+}
+
 module.exports = {
+  getTokenPricedModels: getTokenPricedModels,
   recommend: recommend,
   estimateCNY: estimateCNY,
 };

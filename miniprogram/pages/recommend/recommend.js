@@ -2,24 +2,87 @@
 var localRankings = require('../../data/rankings.js');
 var rankings = localRankings;
 var meta = require('../../utils/model-meta.js');
+var priceDisplay = require('../../utils/price-display.js');
 
 var SCENES = [
-  { id: 'chat', name: '日常对话', category: 'text', dimension: 'overall', desc: '通用聊天问答', reason: '综合文本能力最强' },
-  { id: 'code', name: '写代码', category: 'webdev', dimension: 'overall', desc: '编程、调试、建站', reason: 'Web开发能力最强' },
-  { id: 'reasoning', name: '数学推理', category: 'text', dimension: 'math', desc: '数学、逻辑、科学', reason: '数学推理最强' },
-  { id: 'writing', name: '写作创作', category: 'text', dimension: 'writing', desc: '文案、故事、创意', reason: '创意写作最强' },
-  { id: 'hard', name: '复杂难题', category: 'text', dimension: 'hardprompts', desc: '高难度任务', reason: '处理复杂任务最强' },
-  { id: 'agent', name: 'Agent工具', category: 'agent', dimension: 'overall', desc: '工具调用、自动化', reason: 'Agent能力最强', isAgent: true },
-  { id: 'vision', name: '图片理解', category: 'vision', dimension: 'overall', desc: '看图、OCR、视觉', reason: '视觉理解最强' },
-  { id: 'doc', name: '文档处理', category: 'document', dimension: 'overall', desc: '读文档、总结', reason: '文档理解最强' },
+  { id: 'chat', name: '日常对话', category: 'text', dimension: 'overall', desc: '通用聊天问答', reason: '综合文本排名最高' },
+  { id: 'coding', name: '写代码', category: 'text', dimension: 'coding', desc: '编程、调试', reason: '编程能力排名最高' },
+  { id: 'math', name: '数学推理', category: 'text', dimension: 'math', desc: '数学、逻辑、科学', reason: '数学推理排名最高' },
+  { id: 'writing', name: '写作创作', category: 'text', dimension: 'writing', desc: '文案、故事、创意', reason: '创意写作排名最高' },
+  { id: 'hard', name: '复杂难题', category: 'text', dimension: 'hardprompts', desc: '高难度任务', reason: '处理复杂任务排名最高' },
+  { id: 'agent', name: 'Agent工具', category: 'agent', dimension: 'overall', desc: '工具调用、自动化', reason: 'Agent能力排名最高', isAgent: true },
+  { id: 'vision', name: '图片理解', category: 'vision', dimension: 'overall', desc: '看图、OCR、视觉', reason: '视觉理解排名最高' },
+  { id: 'document', name: '文档处理', category: 'document', dimension: 'overall', desc: '读文档、总结', reason: '文档理解排名最高' },
 ];
+
+
+function buildRows(scene, count) {
+  var resolved = resolveRows(scene);
+  return resolved.rows.slice(0, count).map(function (m) {
+    var pd = priceDisplay.formatPrice(m.price, resolved.category);
+    return {
+      rank: m.rank,
+      name: m.name,
+      displayName: meta.getDisplayName(m.name),
+      provider: meta.getProviderDisplay(m.provider, m.name),
+      confidence: meta.getConfidence(m.votes),
+      elo: m.elo,
+      margin: m.margin,
+      votes: m.votes,
+      price: m.price,
+      priceText: pd.text,
+      priceUnit: pd.unit,
+      context: m.context,
+      isAgent: scene.isAgent,
+    };
+  });
+}
+
+function resolveRows(scene) {
+  var catData = rankings.data[scene.category] || {};
+  var dim = scene.dimension;
+  var rows = catData[dim] || [];
+  var reason = '';
+  if (!rows.length && dim !== 'overall') {
+    dim = 'overall';
+    rows = catData.overall || [];
+    reason = '该维度暂无数据，显示同类目综合榜';
+  }
+  if (!rows.length) reason = '该场景暂无数据';
+  return { rows: rows, category: scene.category, dimension: dim, reason: reason };
+}
 
 Page({
   goBudget: function () { wx.navigateTo({ url: '/pages/budget/budget' }); },
 
   onLoad: function () {
-    var app = getApp();
-    if (app.globalData && app.globalData.cloudRankings) rankings = app.globalData.cloudRankings;
+    this.syncRankings();
+  },
+
+  onShow: function () {
+    this.syncRankings();
+    if (this.data.selectedScene) this.renderScene(this.data.selectedScene, this.data.maxCount);
+  },
+
+  onCloudDataReady: function () {
+    this.syncRankings();
+    if (this.data.selectedScene) this.renderScene(this.data.selectedScene, this.data.maxCount);
+  },
+
+  syncRankings: function () {
+    try {
+      var app = getApp();
+      if (app && app.globalData && app.globalData.cloudRankings) rankings = app.globalData.cloudRankings;
+    } catch (e) {}
+  },
+
+  renderScene: function (scene, count) {
+    var resolved = resolveRows(scene);
+    this.setData({
+      recommendedModels: buildRows(scene, count),
+      sceneFallback: resolved.reason,
+      loading: false
+    });
   },
 
   data: {
@@ -29,6 +92,7 @@ Page({
     maxCount: 5,
     loading: false,
     medals: ['01', '02', '03'],
+    sceneFallback: '',
   },
 
   onSceneTap: function (e) {
@@ -38,50 +102,15 @@ Page({
       if (SCENES[i].id === sceneId) { scene = SCENES[i]; break; }
     }
     if (!scene) return;
-
     this.setData({ selectedScene: scene, loading: true });
-
-    try {
-      var catData = rankings.data[scene.category] || {};
-      var models = catData[scene.dimension] || [];
-      var top = models.slice(0, this.data.maxCount).map(function (m) {
-        return {
-          rank: m.rank,
-          name: m.name,
-          displayName: meta.getDisplayName(m.name),
-          provider: meta.getProviderDisplay(m.provider, m.name),
-          confidence: meta.getConfidence(m.votes),
-          elo: m.elo,
-          margin: m.margin,
-          votes: m.votes,
-          price: m.price,
-          context: m.context,
-          isAgent: scene.isAgent,
-        };
-      });
-      this.setData({ recommendedModels: top, loading: false });
-    } catch (err) {
-      this.setData({ loading: false, recommendedModels: [] });
-    }
+    this.renderScene(scene, this.data.maxCount);
   },
 
   onCountChange: function (e) {
-    var count = parseInt(e.currentTarget.dataset.count);
+    var count = parseInt(e.currentTarget.dataset.count, 10);
     if (!count) return;
     this.setData({ maxCount: count });
-    if (this.data.selectedScene) {
-      var scene = this.data.selectedScene;
-      var catData = rankings.data[scene.category] || {};
-      var models = catData[scene.dimension] || [];
-      this.setData({ recommendedModels: models.slice(0, count).map(function(m) {
-        return {
-          rank: m.rank, name: m.name, displayName: meta.getDisplayName(m.name),
-          provider: meta.getProviderDisplay(m.provider, m.name), confidence: meta.getConfidence(m.votes),
-          elo: m.elo, margin: m.margin, votes: m.votes, price: m.price, context: m.context,
-          isAgent: scene.isAgent,
-        };
-      })});
-    }
+    if (this.data.selectedScene) this.renderScene(this.data.selectedScene, count);
   },
 
   onBackToScenes: function () {
@@ -94,9 +123,19 @@ Page({
   },
 
   goToCompare: function () {
-    var names = this.data.recommendedModels.slice(0, 3).map(function (m) { return m.name; });
-    try { wx.setStorageSync('compareList', names); } catch (e) {}
-    wx.showToast({ title: '已加入对比', duration: 1200 });
+    var incoming = this.data.recommendedModels.slice(0, 3).map(function (m) { return m.name; });
+    var existing = [];
+    try { existing = wx.getStorageSync('compareList') || []; } catch (e) {}
+    if (!Array.isArray(existing)) existing = [];
+    var merged = existing.slice();
+    incoming.forEach(function (n) { if (merged.indexOf(n) < 0) merged.push(n); });
+    if (merged.length > 3) {
+      wx.showToast({ title: '对比列表已满', icon: 'none', duration: 1500 });
+      merged = existing.slice(0, 3);
+    }
+    try { wx.setStorageSync('compareList', merged); } catch (e) {}
+    try { if (getApp().globalData) getApp().globalData.compareList = merged; } catch (e) {}
+    wx.showToast({ title: merged.length ? '已加入对比' : '对比列表已满', icon: 'none', duration: 1200 });
     setTimeout(function () { wx.switchTab({ url: '/pages/compare/compare' }); }, 800);
   },
 });

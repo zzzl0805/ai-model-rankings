@@ -157,7 +157,7 @@
    "dim": "coding",
    "generate": false,
    "pagePath": "/pages/board-coding/board-coding",
-   "subtitle": "按编程维度排名 · LMArena 人类盲测 · 每日更新",
+   "subtitle": "按编程维度排名 · LMArena 人类盲测",
    "heroDesc": "看主流文本模型在编程维度上的盲测排名，并结合上下文、价格与模型档案做选型。",
    "paragraphs": [],
    "related": [
@@ -171,7 +171,7 @@
    "navTitle": "AI写作模型排行",
    "category": "text",
    "dim": "writing",
-   "subtitle": "按写作维度排名 · LMArena 人类盲测 · 每日更新",
+   "subtitle": "按写作维度排名 · LMArena 人类盲测",
    "heroDesc": "看主流文本模型在写作维度上的盲测排名，并结合上下文、价格与模型档案做选型。",
    "paragraphs": [
     "写作榜测的是文本组织、表达和说服力的盲测偏好；它不等同于中文文案能力，也不验证事实正确性。",
@@ -192,7 +192,7 @@
    "navTitle": "AI视觉理解模型排行",
    "category": "vision",
    "dim": "overall",
-   "subtitle": "按视觉理解排名 · LMArena 人类盲测 · 每日更新",
+   "subtitle": "按视觉理解排名 · LMArena 人类盲测",
    "heroDesc": "看主流多模态模型在图片、图表、截图与文档视觉理解上的盲测排名。",
    "paragraphs": [
     "视觉理解榜混合 OCR、图表、截图和自然图像理解，综合分数不代表单一 OCR 或表格抽取能力；画图生成请看画图榜，不是本页。",

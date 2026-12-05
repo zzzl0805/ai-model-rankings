@@ -4,6 +4,7 @@
 
 var localRankings = require('../data/rankings.js');
 var meta = require('./model-meta.js');
+var priceDisplay = require('./price-display.js');
 
 function getRankings() {
   try {
@@ -33,27 +34,7 @@ function buildBoard(category, dim, region, limit) {
 
   var rows = list.map(function (m) {
     var full = meta.getDisplayName(m.name);
-    var price = m.price || {};
-    var isCNY = price.currency === 'CNY';
-    var hasPrice = price.input > 0 || price.output > 0 || price.inputCNY > 0 || price.outputCNY > 0;
-    var priceText = '';
-    // 人民币原生价的美元字段可能被舍入成 0，用汇率反推
-    var usdIn = price.input || (isCNY && price.inputCNY ? price.inputCNY / rate : 0);
-    var usdOut = price.output || (isCNY && price.outputCNY ? price.outputCNY / rate : 0);
-
-    if (hasPrice) {
-      if (region === 'cn') {
-        // 国产视图统一用人民币；原生美元价为折算值，加 ≈
-        var pre = isCNY ? '' : '≈';
-        priceText = pre + '¥' + fmtPrice(isCNY ? price.inputCNY : (price.inputCNY || price.input * rate)) +
-          ' / ' + pre + '¥' + fmtPrice(isCNY ? price.outputCNY : (price.outputCNY || price.output * rate));
-      } else {
-        // 海外/全部视图统一用美元；人民币原生价加 ≈
-        var preUsd = isCNY ? '≈' : '';
-        priceText = preUsd + '$' + fmtPrice(usdIn) + ' / ' + preUsd + '$' + fmtPrice(usdOut);
-      }
-    }
-
+    var pd = priceDisplay.formatPrice(m.price, category);
     return {
       rank: m.rank || 0,
       name: m.name,
@@ -62,8 +43,10 @@ function buildBoard(category, dim, region, limit) {
       isCN: meta.isDomestic(m.provider, m.name),
       elo: m.elo ? (Math.round(m.elo * 10) / 10).toFixed(1) : '-',
       votes: m.votes || 0,
-      priceText: priceText,
-      priceProxy: /openrouter/i.test(price.source || ''),
+      priceText: pd.text,
+      priceUnit: pd.unit,
+      priceStatus: pd.status,
+      priceProxy: /openrouter/i.test((m.price && m.price.source) || ''),
     };
   });
 

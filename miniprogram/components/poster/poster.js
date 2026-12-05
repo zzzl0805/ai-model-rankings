@@ -409,7 +409,7 @@ Component({
         ctx.fillText('扫码看完整榜单', PAD, H - 130);
         ctx.fillStyle = 'rgba(255,255,255,0.66)';
         ctx.font = '22px "PingFang SC", sans-serif';
-        ctx.fillText('AI模型排行 · 每日自动更新', PAD, H - 88);
+        ctx.fillText('AI模型排行 · 数据按构建日更新', PAD, H - 88);
         ctx.fillText('数据来自 LMArena 人类盲测', PAD, H - 52);
       } else {
         ctx.fillStyle = '#FFFFFF';
@@ -417,7 +417,7 @@ Component({
         ctx.fillText('微信搜一搜「AI模型排行」', PAD, H - 110);
         ctx.fillStyle = 'rgba(255,255,255,0.66)';
         ctx.font = '21px "PingFang SC", sans-serif';
-        ctx.fillText('LMArena 人类盲测 · 每日自动更新', PAD, H - 68);
+        ctx.fillText('LMArena 人类盲测数据按构建日更新', PAD, H - 68);
       }
     },
 
@@ -481,7 +481,7 @@ Component({
       ctx.fill();
       ctx.fillStyle = COLOR.sub;
       ctx.font = '21px "PingFang SC", sans-serif';
-      ctx.fillText('API 价格（每百万 tokens）', PAD + 24, cardY + 36);
+      ctx.fillText('API 价格', PAD + 24, cardY + 36);
       if (opts.hasPrice) {
         ctx.fillStyle = COLOR.ink;
         ctx.font = 'bold 34px "PingFang SC", sans-serif';

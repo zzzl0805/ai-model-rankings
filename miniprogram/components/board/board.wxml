@@ -5,7 +5,7 @@
 
   <block wx:else>
     <view class="board-meta">
-      <text>共 {{total}} 个模型{{region === 'cn' ? '（国产）' : ''}} · 数据截至 {{updated}}</text>
+      <text>共 {{total}} 个模型{{region === 'cn' ? '（国产）' : ''}} · 构建于 {{updated}}</text>
     </view>
 
     <view wx:for="{{rows}}" wx:key="name" class="board-row" data-name="{{item.name}}" bindtap="onModelTap">
@@ -15,7 +15,7 @@
         <view class="row-sub">
           <text class="row-provider">{{item.provider}}</text>
           <text wx:if="{{item.priceProxy}}" class="row-proxy">代理</text>
-          <text wx:if="{{item.priceText}}" class="row-price">{{item.priceText}} /M</text>
+          <text wx:if="{{item.priceText}}" class="row-price">{{item.priceText}}<text wx:if="{{item.priceUnit}}">{{item.priceUnit}}</text></text>
           <text wx:else class="row-price row-price-none">价格待补</text>
         </view>
       </view>

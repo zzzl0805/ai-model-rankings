@@ -50,12 +50,6 @@
         "pages/about/about",
         "pages/privacy/privacy"
       ]
-    },
-    {
-      "root": "package-export",
-      "pages": [
-        "pages/export/export"
-      ]
     }
   ],
   "window": {

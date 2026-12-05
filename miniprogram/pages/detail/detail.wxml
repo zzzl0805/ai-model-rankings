@@ -32,7 +32,7 @@
       </view>
       <view class="metric">
         <text class="metric-label">价格</text>
-        <text wx:if="{{priceView.has}}" class="metric-value">{{priceView.inputText}}<text class="metric-sub">{{priceView.unitSuffix}}</text></text>
+        <text wx:if="{{priceView.text && priceView.text !== '—'}}" class="metric-value">{{priceView.text}}<text wx:if="{{priceView.displayUnit}}" class="metric-sub">{{priceView.displayUnit}}</text></text>
         <text wx:else class="metric-value metric-none">—</text>
       </view>
       <view class="metric">
@@ -40,7 +40,8 @@
         <text class="metric-value">{{contextText}}</text>
       </view>
     </view>
-    <text wx:if="{{priceView.has}}" class="price-note">输入 {{priceView.inputText}}{{priceView.unitSuffix}} · 输出 {{priceView.outputText}}{{priceView.unitSuffix}}</text>
+    <text wx:if="{{priceView.has}}" class="price-note">{{priceView.text}}{{priceView.displayUnit}}</text>
+    <text wx:elif="{{priceView.text}}" class="price-note">{{priceView.text}}</text>
     <text wx:if="{{priceView.has}}" class="price-note">来源：{{priceView.source}}{{priceView.isProxy ? '（代理）' : ''}} · {{priceView.asOf}}</text>
     <text wx:if="{{priceView.alt}}" class="price-note">OpenRouter 参考价 {{priceView.alt.inputText}} / {{priceView.alt.outputText}}</text>
 
@@ -141,7 +142,7 @@
         </view>
         <view class="more-block">
           <text class="more-title">数据来源</text>
-          <text class="section-note">排名：LMArena · 数据截至 {{updatedDate}}</text>
+          <text class="section-note">排名：LMArena · 构建于 {{updatedDate}}</text>
           <text wx:if="{{verifiedAt}}" class="section-note">档案：OpenRouter / 官方公开信息 · 核对于 {{verifiedAt}}</text>
           <text class="text-link" bindtap="copySources">复制来源链接</text>
         </view>

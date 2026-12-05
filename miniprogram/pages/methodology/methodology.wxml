@@ -10,7 +10,7 @@
     <view class="section">
       <text class="section-title">数据来源</text>
       <view class="card">
-        <text class="card-text">所有排行数据来自 LMArena (arena.ai)，这是全球最权威的 AI 模型人类偏好评测平台。</text>
+        <text class="card-text">所有排行数据来自 LMArena (arena.ai)，这是公开的 AI 模型人类偏好评测平台的 AI 模型人类偏好评测平台。</text>
         <view class="source-row">
           <text class="source-label">排行数据</text>
           <text class="source-val">LMArena (arena.ai)</text>
@@ -112,7 +112,7 @@
       <text class="footer-text">High / Max 表示厂商提供的推理强度档位（reasoning effort），不是能力等级；模型名里的 Max（如 Qwen3.8-Max）属于模型名本身，与档位无关。</text>
       <text class="footer-text">名次按 Elo 点估计排序；± 为 bootstrap 95% 置信区间（半宽）。置信区间重叠不能直接判定差异不显著，显著性需两两检验。</text>
       <text class="footer-text">各子榜（综合/编程/数学…）独立计分，分数不可跨榜比较。</text>
-      <text class="footer-text">数据更新频率：每日自动更新</text>
+      <text class="footer-text">数据更新频率：数据按构建日更新</text>
       <button class="feedback-btn" open-type="feedback">💬 意见反馈</button>
     </view>
 

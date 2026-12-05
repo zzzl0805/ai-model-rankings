@@ -4,9 +4,9 @@
   <view class="masthead" style="padding-top:{{statusBarHeight}}px;">
     <view class="masthead-row" style="padding-right:{{menuRight}}px;">
       <text class="wordmark">AI 模型排行</text>
-      <text class="masthead-date">{{lastUpdated}}</text>
+      <text class="masthead-date">构建 {{lastUpdated}}</text>
     </view>
-    <text class="masthead-sub" style="padding-right:{{menuRight}}px;">LMArena 人类盲测 · 每日更新</text>
+    <text class="masthead-sub" style="padding-right:{{menuRight}}px;">LMArena 人类盲测</text>
   </view>
 
   <!-- 一行筛选：榜单 / 搜索 / 视角 -->
@@ -18,7 +18,7 @@
     </view>
     <view class="search-box">
       <icon class="search-icon" type="search" size="14" color="#6E6A60" />
-      <input class="search-input" placeholder="搜索模型或厂商" value="{{searchText}}" bindinput="onSearchInput" />
+      <input class="search-input" placeholder="搜索模型、厂商或任务" value="{{searchText}}" bindinput="onSearchInput" />
       <text wx:if="{{searchText}}" class="search-clear" bindtap="onSearchClear">✕</text>
     </view>
     <picker range="{{['全部','国产','海外']}}" bindchange="onRegionPick">
@@ -77,12 +77,23 @@
     <text class="ch-rank">#</text>
     <text class="ch-model">模型</text>
     <text class="ch-elo">{{searchMode ? '分数' : (isAgent ? '净提升率' : 'Elo')}}</text>
-    <text class="ch-price">价格 /M</text>
+    <text class="ch-price">{{priceHeader}}</text>
+  </view>
+
+  <view wx:if="{{searchMode && searchScenes.length}}" class="search-scenes">
+    <text class="search-scenes-label">榜单 / 场景</text>
+    <view wx:for="{{searchScenes}}" wx:key="id" class="search-scene" data-path="{{item.path}}" bindtap="onSearchSceneTap">
+      <text>{{item.name}}</text>
+      <text class="search-scene-arrow">›</text>
+    </view>
   </view>
 
   <view wx:if="{{loading}}" class="center-box"><text>加载中</text></view>
-  <view wx:elif="{{displayModels.length===0}}" class="center-box">
+  <view wx:elif="{{displayModels.length===0 && !(searchMode && searchScenes.length)}}" class="center-box">
     <text>{{searchText ? '没有匹配的模型' : '该维度暂无数据'}}</text>
+    <view wx:if="{{searchMode}}" class="search-chips">
+      <view wx:for="{{searchChips}}" wx:key="id" class="search-chip" data-path="{{item.path}}" bindtap="onSearchSceneTap">{{item.name}}</view>
+    </view>
   </view>
 
   <view wx:else class="list">
@@ -100,7 +111,7 @@
       </view>
       <view class="row-right">
         <text class="elo">{{item.eloText}}{{item.isAgent ? '%' : ''}}</text>
-        <text wx:if="{{item.price.input > 0}}" class="price">{{item.priceText}}</text>
+        <text wx:if="{{item.priceText}}" class="price">{{item.priceText}}<text wx:if="{{searchMode && item.priceUnit}}" class="price-unit">{{item.priceUnit}}</text></text>
         <text wx:else class="price price-none">—</text>
       </view>
     </view>

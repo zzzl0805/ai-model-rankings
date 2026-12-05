@@ -64,7 +64,7 @@
       </view>
 
       <view class="source">
-        <text>排名：LMArena · 数据截至 {{updated}}</text>
+        <text>排名：LMArena · 构建于 {{updated}}</text>
         <text wx:if="{{sourceNote}}">{{sourceNote}}</text>
       </view>
     </view>

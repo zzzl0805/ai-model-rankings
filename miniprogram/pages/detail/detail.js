@@ -5,6 +5,7 @@ var meta = require('../../utils/model-meta.js');
 var store = require('../../utils/store.js');
 var presentImage = require('../../utils/share-image.js');
 var catalogUtil = require('../../utils/catalog.js');
+var priceDisplay = require('../../utils/price-display.js');
 var landingData = require('../../utils/landing-data.js');
 
 var DIM_NAMES = { overall: '综合', coding: '编程', math: '数学', writing: '写作', hardprompts: '难题', instruction: '指令', expert: '专家', multiturn: '长对话' };
@@ -140,7 +141,7 @@ Page({
             if (arr[i] && arr[i].name === name) {
               if (!catScores[catId]) catScores[catId] = {};
               catScores[catId][dimId] = arr[i];
-              if (!price && arr[i].price && arr[i].price.input > 0) price = arr[i].price;
+              if (!price && arr[i].price && (arr[i].price.input > 0 || arr[i].price.output > 0 || arr[i].price.inputCNY > 0 || arr[i].price.outputCNY > 0)) price = arr[i].price;
               if (!votes && arr[i].votes) votes = arr[i].votes;
               if (!context && arr[i].context) context = arr[i].context;
               if (!rawProvider) rawProvider = arr[i].provider || '';
@@ -239,6 +240,7 @@ Page({
     var currency = (sourcePrice && sourcePrice.currency) || 'USD';
     var isCNY = currency === 'CNY';
     var hasPrice = !!(sourcePrice && (sourcePrice.input > 0 || sourcePrice.output > 0 || sourcePrice.inputCNY > 0 || sourcePrice.outputCNY > 0));
+    var pd = priceDisplay.formatPrice(sourcePrice || {}, primaryCatId);
     var pin = sourcePrice ? (isCNY ? sourcePrice.inputCNY : sourcePrice.input) : 0;
     var pout = sourcePrice ? (isCNY ? sourcePrice.outputCNY : sourcePrice.output) : 0;
     var sym = isCNY ? '¥' : '$';
@@ -246,7 +248,7 @@ Page({
     var priceSource = (sourcePrice && sourcePrice.source) || '';
 
     var altPrice = null;
-    if (price && cm && cm.price && (cm.price.input > 0 || cm.price.output > 0)) {
+    if (price && cm && cm.price && (cm.price.input > 0 || cm.price.output > 0 || cm.price.inputCNY > 0 || cm.price.outputCNY > 0)) {
       if (Math.abs((cm.price.input || 0) - (price.input || 0)) > 0.01 ||
           Math.abs((cm.price.output || 0) - (price.output || 0)) > 0.01) {
         altPrice = {
@@ -258,6 +260,9 @@ Page({
     }
     var priceView = {
       has: hasPrice,
+      text: pd.text,
+      displayUnit: pd.unit,
+      status: pd.status,
       inputText: hasPrice ? sym + fmtPrice(pin) : '',
       outputText: hasPrice ? sym + fmtPrice(pout) : '',
       currency: currency,
@@ -376,7 +381,7 @@ Page({
             displayName: meta.getDisplayName(x.m.name),
             provider: meta.getProviderDisplay(x.m.provider, x.m.name),
             rank: x.m.rank || 0,
-            priceText: cny ? ('¥' + fmtPrice(x.m.price.inputCNY) + '/M') : ('$' + fmtPrice(x.m.price.input) + '/M'),
+            priceText: priceDisplay.formatPrice(x.m.price || {}, primaryCatId).text + priceDisplay.formatPrice(x.m.price || {}, primaryCatId).unit,
           };
         });
       }
@@ -487,8 +492,8 @@ Page({
   onShareAppMessage: function () {
     var name = this.data.modelName;
     var title = this.data.shareTitle || (this.data.displayName + '｜AI模型排行');
-    if (this.data.price && this.data.price.input > 0) {
-      title += '，$' + this.data.price.input + '/百万token';
+    if (this.data.priceView && this.data.priceView.status === 'numeric' && this.data.priceView.text && this.data.priceView.text !== '—') {
+      title += '，' + this.data.priceView.text;
     }
     return {
       title: title,

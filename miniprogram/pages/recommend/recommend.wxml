@@ -2,7 +2,7 @@
 <view class="page">
   <view class="header">
     <text class="header-title">智能推荐</text>
-    <text class="header-sub">选场景，秒出最佳模型</text>
+    <text class="header-sub">选场景，查看模型排名</text>
   </view>
 
   <view class="budget-entry" bindtap="goBudget"><text>按预算选模型 →</text></view>
@@ -28,7 +28,7 @@
       <view class="result-header-left">
         <view>
           <text class="result-title">{{selectedScene.name}}</text>
-          <text class="result-reason">{{selectedScene.reason}}</text>
+          <text class="result-reason">{{selectedScene.reason}}<text wx:if="{{sceneFallback}}" class="scene-fallback"> · {{sceneFallback}}</text></text>
         </view>
       </view>
       <view class="back-btn" bindtap="onBackToScenes"><text>换场景</text></view>
@@ -59,7 +59,7 @@
             <text>{{medals[index]}}</text>
           </view>
           <text wx:else class="rank-num">{{index + 1}}</text>
-          <text wx:if="{{index === 0}}" class="best-tag">最佳</text>
+          <text wx:if="{{index === 0}}" class="best-tag">榜首</text>
         </view>
 
         <!-- 模型信息 -->
@@ -73,10 +73,9 @@
             <text class="model-conf" style="color:{{item.confidence.color}};">·{{item.confidence.label}}</text>
             <text wx:if="{{item.votes}}" class="model-votes">·{{item.votes}}{{item.isAgent ? '会话' : '票'}}</text>
           </view>
-          <view wx:if="{{item.price.input > 0}}" class="model-price">
-            <text class="price-tag">¥{{item.price.inputCNY}}/¥{{item.price.outputCNY}}/百万token</text>
+          <view class="model-price">
+            <text class="price-tag">{{item.priceText}}<text wx:if="{{item.priceUnit}}">{{item.priceUnit}}</text></text>
           </view>
-          <text wx:elif="{{item.price.input === 0}}" class="model-free">免费</text>
         </view>
       </view>
 

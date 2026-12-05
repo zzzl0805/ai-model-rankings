@@ -252,9 +252,6 @@ Page({
     wx.navigateTo({ url: '/package-about/pages/privacy/privacy' });
   },
 
-  goExport: function () {
-    wx.navigateTo({ url: '/package-export/pages/export/export' });
-  },
 
   goRanking: function () {
     wx.switchTab({ url: '/pages/index/index' });

@@ -55,7 +55,7 @@
 
   <view class="note">
     <text>只统计有公开 API 价格的文本模型（{{modelCount}} 个），按每月 {{usageText}} 估算，未含缓存/批量折扣；实际价格以厂商为准。</text>
-    <text>数据截至 {{updated}}</text>
+    <text>构建于 {{updated}}</text>
   </view>
 
   <view class="footer-link" bindtap="goRanking"><text>去看完整排行 →</text></view>

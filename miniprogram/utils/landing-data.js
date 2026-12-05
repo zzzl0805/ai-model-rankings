@@ -3,6 +3,7 @@ var local = require('../data/rankings.js');
 var catalog = require('./catalog.js');
 var meta = require('./model-meta.js');
 var cfg = require('./landing-config.js');
+var priceDisplay = require('./price-display.js');
 
 function getRankings() {
   try {
@@ -54,11 +55,9 @@ function findRow(data, name) {
   return found;
 }
 
-function priceText(row) {
-  var p = row.price || {};
-  if (!(p.input > 0 || p.output > 0 || p.inputCNY > 0 || p.outputCNY > 0)) return '暂无公开 API 价格';
-  if (p.currency === 'CNY') return '¥' + fmt(p.inputCNY) + ' / ¥' + fmt(p.outputCNY) + ' /M';
-  return '$' + fmt(p.input) + ' / $' + fmt(p.output) + ' /M';
+function priceText(row, categoryId) {
+  var pd = priceDisplay.formatPrice(row.price || {}, categoryId);
+  return pd.text + (pd.unit || '');
 }
 
 function modelData(name) {
@@ -97,7 +96,7 @@ function modelData(name) {
   primary = primary || ranks[0] || null;
 
   var context = (cm && cm.contextTokens) ? catalog.formatTokens(cm.contextTokens) : (row && row.context ? (catalog.formatTokens(catalog.parseContext(row.context)) || row.context) : '');
-  var price = row ? priceText(row) : (cm && cm.price ? '$' + fmt(cm.price.input) + ' / $' + fmt(cm.price.output) + ' 每百万 tokens' : '暂无公开 API 价格');
+  var price = row ? priceText(row, hit && hit.catId) : (cm && cm.price ? priceDisplay.formatPrice(cm.price, '').text : '暂无公开价');
   var score = row ? (row.elo ? Math.round(row.elo * 10) / 10 : '-') : '-';
 
   var summary = (cm && cm.summary) || '';
@@ -178,7 +177,7 @@ function familyData(familyId) {
     var p = MODEL_PAGE[name] || MODEL_PAGE_BASE[baseName(name)] || '';
     links.push({
       label: m.displayName,
-      meta: rank ? ('#' + rank + ' / ' + total + ' · ' + priceText(row || {})) : '暂无排名',
+      meta: rank ? ('#' + rank + ' / ' + total + ' · ' + priceText(row || {}, hit && hit.catId)) : '暂无排名',
       path: p || ('/pages/detail/detail?name=' + encodeURIComponent(name)),
     });
   });
@@ -194,7 +193,7 @@ function familyData(familyId) {
     strengths: [],
     stats: [
       { label: '系列版本', value: String(members.length) },
-      { label: '系列最佳', value: best ? '#' + best.rank + ' / ' + best.total : '—' },
+      { label: '系列最高', value: best ? '#' + best.rank + ' / ' + best.total : '—' },
       { label: '代表模型', value: best ? best.name : '—' },
     ],
     ranks: [],

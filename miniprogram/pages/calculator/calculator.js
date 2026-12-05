@@ -3,11 +3,13 @@ var localRankings = require('../../data/rankings.js');
 var rankings = localRankings;
 var meta = require('../../utils/model-meta.js');
 var store = require('../../utils/store.js');
+var VISUAL_CATS = { 'text-to-image':1, 'image-edit':1, 'text-to-video':1, 'image-to-video':1, 'video-edit':1 };
 
 function getAllPricedModels() {
   var modelMap = {};
   var data = rankings.data;
   Object.keys(data).forEach(function (catId) {
+    if (VISUAL_CATS[catId]) return;
     var catData = data[catId];
     if (!catData || typeof catData !== 'object') return;
     Object.keys(catData).forEach(function (dimId) {

@@ -3,6 +3,8 @@ var localRankings = require('../../data/rankings.js');
 var meta = require('../../utils/model-meta.js');
 var presentImage = require('../../utils/share-image.js');
 var landingConfig = require('../../utils/landing-config.js');
+var searchUtil = require('../../utils/search.js');
+var priceDisplay = require('../../utils/price-display.js');
 var rankings = localRankings;
 
 // 国产厂商判断统一走 model-meta（落地页共用同一份白名单）
@@ -52,6 +54,8 @@ Page({
     loading: false,
     searchText: '',
     searchMode: false,
+    searchScenes: [],
+    searchChips: searchUtil.SEARCH_SCENES,
     sortOrder: 'desc',
     isAgent: false,
     showGuide: false,
@@ -294,7 +298,7 @@ Page({
         name: m.displayName,
         provider: m.provider,
         elo: m.eloText + unit,
-        priceText: m.priceText ? (m.priceText + '/M') : '',
+        priceText: m.priceText ? (m.priceText + (m.priceUnit || '')) : '',
         delta: m.delta > 0 ? '+' + m.delta : (m.delta < 0 ? String(m.delta) : ''),
       };
     });
@@ -494,6 +498,7 @@ Page({
             })(),
             price: m.price,
             context: m.context,
+            categoryId: categoryId,
           };
         }),
         displayModels: [],
@@ -505,6 +510,8 @@ Page({
         isAgent: isAgent,
         searchText: '',
         searchMode: false,
+    searchScenes: [],
+    searchChips: searchUtil.SEARCH_SCENES,
         visibleCount: 50,
       });
       that.applyFilter();
@@ -620,7 +627,7 @@ Page({
     // 规则 2：榜首海外 + 有国产上榜
     if (!top1.isCN && cnList.length) {
       var bestCN = cnList[0];
-      return prefix + '榜首 ' + top1.baseName + '，国产最强 ' + bestCN.baseName + ' 排第 ' + bestCN.rank;
+      return prefix + '榜首 ' + top1.baseName + '，国产最高 ' + bestCN.baseName + ' 排第 ' + bestCN.rank;
     }
     // 规则 3：榜首是国产
     if (top1.isCN) {
@@ -667,11 +674,14 @@ Page({
       filtered = filtered.filter(function (m) { return !m.isCN; });
     }
 
+    var sceneHits = [];
     if (searchText) {
+      sceneHits = searchUtil.matchScenes(searchText);
       filtered = filtered.filter(function (m) {
-        return (m.displayName || '').toLowerCase().indexOf(searchText) >= 0 ||
-               (m.provider || '').toLowerCase().indexOf(searchText) >= 0 ||
-               (m.name || '').toLowerCase().indexOf(searchText) >= 0;
+        return searchUtil.matchModel(searchText, [
+          m.name || '', m.displayName || '', m.baseName || '',
+          m.provider || '', m.categoryName || ''
+        ]);
       });
     }
 
@@ -685,7 +695,8 @@ Page({
 
     // 筛选后重新编号；搜索跨类目，保留各类目自身名次
     var renumber = (!searchMode && region !== 'all');
-    var catNameForBadge = this.getCatName(this.data.activeCategory);
+    var activeCat = this.data.activeCategory;
+    var catNameForBadge = this.getCatName(activeCat);
     sorted = sorted.map(function (m, i) {
       var copy = {};
       for (var k in m) copy[k] = m[k];
@@ -696,7 +707,8 @@ Page({
       copy.votesText = m.votes >= 1000 ? (m.votes / 1000).toFixed(1) + 'k' : String(m.votes || '');
       // 整列统一币种，保证可比：国产视图用 ¥，其余用 $
       copy.priceProxy = /openrouter/i.test((m.price && m.price.source) || '');
-      if (m.price && m.price.input > 0) {
+      var pd = priceDisplay.formatPrice(m.price, m.categoryId || activeCat);
+      if (pd.status === 'numeric' && m.price && (m.price.input > 0 || m.price.output > 0 || m.price.inputCNY > 0 || m.price.outputCNY > 0)) {
         var nativeCny = m.price.currency === 'CNY';
         var approxCny = region === 'cn' ? !nativeCny : nativeCny;
         var pre = approxCny ? '≈' : '';
@@ -707,9 +719,10 @@ Page({
         }
         copy.priceProxy = /openrouter/i.test((m.price && m.price.source) || '');
       } else {
-        copy.priceText = '';
+        copy.priceText = pd.text || '';
         copy.priceProxy = false;
       }
+      copy.priceUnit = pd.unit || '';
       copy.tie = false;
       copy.lowSample = (m.votes > 0 && m.votes < 1000);
       copy.rank = copy.origRank;
@@ -737,11 +750,12 @@ Page({
       displayModels: sorted.slice(0, visible),
       hasMore: sorted.length > visible,
       searchMode: searchMode,
+      searchScenes: sceneHits,
       overview: searchMode ? null : this.buildOverview(sorted),
       priceUnit: region === 'cn' ? '¥' : '$',
-      priceHeader: isVisual
+      priceHeader: searchMode
         ? '价格'
-        : ('价格 ' + (region === 'cn' ? '¥' : '$') + '/M'),
+        : (isVisual ? '价格' : ('价格 ' + (region === 'cn' ? '¥' : '$') + '/M')),
       allProxy: aProxy,
       ctxNote: this.buildCtxNote(region, renumber, aProxy),
       conclusion: this.buildConclusion(sorted, region),
@@ -777,6 +791,23 @@ Page({
   },
 
   noop: function () {},
+
+  onSearchSceneTap: function (e) {
+    var path = e.currentTarget.dataset.path || '';
+    if (!path) return;
+    if (path.indexOf('/pages/index/index?') === 0) {
+      var q = {};
+      path.split('?')[1].split('&').forEach(function (kv) {
+        var a = kv.split('=');
+        q[a[0]] = decodeURIComponent(a[1] || '');
+      });
+      if (q.category) q.category = decodeURIComponent(q.category);
+      this.applyDeepLink({ category: q.category, dim: q.dim, region: 'all' });
+      this.setData({ searchText: '', searchScenes: [] });
+      return;
+    }
+    wx.navigateTo({ url: path });
+  },
 
   onModelTap: function (e) {
     var name = e.currentTarget.dataset.name;

@@ -1,7 +1,7 @@
 <view class="page">
   <view class="hero">
     <text class="hero-title">AI写作模型排行</text>
-    <text class="hero-sub">按写作维度排名 · LMArena 人类盲测 · 每日更新</text>
+    <text class="hero-sub">按写作维度排名 · LMArena 人类盲测</text>
     <text class="hero-desc">看主流文本模型在写作维度上的盲测排名，并结合上下文、价格与模型档案做选型。</text>
   </view>
   <board id="board" category="text" dim="writing" limit="{{20}}" />

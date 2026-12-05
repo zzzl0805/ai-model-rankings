@@ -415,9 +415,9 @@
   "rankingName": "Claude Opus 4.8 (High)",
   "companyZh": "Anthropic",
   "familyName": "Claude Opus",
-  "summaryZh": "Anthropic Opus 家族中能力最强的正式可用模型，具备推理能力，支持文本、图像与文件输入并输出文本。上下文窗口达 100 万 tokens。",
+  "summaryZh": "Anthropic Opus 家族中能力排名最高的正式可用模型，具备推理能力，支持文本、图像与文件输入并输出文本。上下文窗口达 100 万 tokens。",
   "strengths": [
-   "最强可用",
+   "排名最高可用",
    "推理支持",
    "多模态输入",
    "1M 上下文"
@@ -620,9 +620,9 @@
   "rankingName": "Claude Fable 5.2 (xHigh)",
   "companyZh": "Anthropic",
   "familyName": "Claude Fable",
-  "summaryZh": "Anthropic 的 Claude Fable 5.2 是面向最苛刻技术工作的最强模型，编程、推理与视觉较 Fable 5.1 均有提升，预发布测试完成高难任务。支持百万上下文与图像、文件输入。",
+  "summaryZh": "Anthropic 的 Claude Fable 5.2 是面向最苛刻技术工作的排名最高模型，编程、推理与视觉较 Fable 5.1 均有提升，预发布测试完成高难任务。支持百万上下文与图像、文件输入。",
   "strengths": [
-   "最强技术模型",
+   "排名最高技术模型",
    "编程推理提升",
    "视觉能力提升",
    "百万级上下文"
@@ -1406,7 +1406,7 @@
   "rankingName": "Claude Sonnet 4.6",
   "companyZh": "Anthropic",
   "familyName": "Claude Sonnet",
-  "summaryZh": "Anthropic Sonnet 级最强模型，面向编程、Agent 与专业工作，擅长迭代开发与大型代码库导航。",
+  "summaryZh": "Anthropic Sonnet 级排名最高模型，面向编程、Agent 与专业工作，擅长迭代开发与大型代码库导航。",
   "strengths": [
    "Sonnet 旗舰",
    "编程",
