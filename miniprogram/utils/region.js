@@ -1,4 +1,4 @@
-// utils/region.js — 全部 / 仅国产（国产 + 人民币报价）共享逻辑
+// utils/region.js — 全部 / 仅国产（按厂商归属，含 USD/缺价国产）共享逻辑
 var meta = require('./model-meta.js');
 
 function normalize(v) {
@@ -19,7 +19,8 @@ function save(v) {
 
 function isDomesticModel(m) {
   if (!m) return false;
-  var provider = m.providerRaw || m.provider || '';
+  if (typeof m.isCN === 'boolean') return m.isCN;
+  var provider = (m.providerRaw === undefined || m.providerRaw === null) ? (m.provider || '') : m.providerRaw;
   return meta.isDomestic(provider, m.name);
 }
 
