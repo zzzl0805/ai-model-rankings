@@ -140,6 +140,7 @@ Component({
         priceOut: opts.priceOut || '',
         hasPrice: !!opts.hasPrice,
         priceProxy: !!opts.priceProxy,
+        priceText: opts.priceText || '',
         contextText: opts.contextText || '',
         votesText: opts.votesText || '',
         confidenceText: opts.confidenceText || '',

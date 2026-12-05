@@ -167,7 +167,7 @@ Page({
     if (['all', 'cn', 'intl'].indexOf(region) < 0) region = 'all';
     var validCat = false;
     (this.data.categories || []).forEach(function (c) { if (c.id === cat) validCat = true; });
-    this.setData({ region: region });
+    this.setData({ region: region, sortOrder: 'desc', searchText: '', visibleCount: 50 });
     this.loadRankings(validCat ? cat : 'text', dim);
   },
 

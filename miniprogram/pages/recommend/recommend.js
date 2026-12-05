@@ -133,9 +133,10 @@ Page({
       wx.showToast({ title: '对比列表已满', icon: 'none', duration: 1500 });
       return;
     }
+    var addedCount = merged.length - existing.length;
     try { wx.setStorageSync('compareList', merged); } catch (e) {}
     try { if (getApp().globalData) getApp().globalData.compareList = merged; } catch (e) {}
-    wx.showToast({ title: '已加入对比', icon: 'none', duration: 1200 });
+    wx.showToast({ title: addedCount > 0 ? '已加入对比' : '已在对比列表', icon: 'none', duration: 1200 });
     setTimeout(function () { wx.switchTab({ url: '/pages/compare/compare' }); }, 800);
   },
 });

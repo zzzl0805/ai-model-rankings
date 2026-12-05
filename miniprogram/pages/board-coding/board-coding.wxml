@@ -26,5 +26,5 @@
   </view>
 
   <navigator class="more-link" open-type="switchTab" url="/pages/index/index">查看完整榜单（全部类目与维度）→</navigator>
-  <view class="page-foot"><text>数据按构建日更新 · $ 为美元 / 百万 tokens · 代理为 OpenRouter 渠道价</text></view>
+  <view class="page-foot"><text>数据按构建日更新 · 价格按模型原生币种（¥/美元）/百万 tokens · 代理为 OpenRouter 渠道价</text></view>
 </view>
