@@ -68,7 +68,7 @@ jobs:
           google-chrome --version
 
       - name: 抓取并构建数据（update.sh）
-        # 抓取失败不阻断：回退用仓库已提交的 rankings.js，保证 Pages 总有数据可发布
+        # 抓取失败则终止：不发布旧数据，保留上一日 tag 作为 last-good
         # 日志同时写到 pipeline/update.log，便于排查（会随数据一起推到 data 分支）
         run: |
           cd pipeline
@@ -77,13 +77,13 @@ jobs:
           rc=${PIPESTATUS[0]}
           if [ "$rc" -ne 0 ]; then
             echo "SCRAPE_FAILED=true" >> "$GITHUB_ENV"
-            echo "::warning::update.sh 退出码 $rc，将发布仓库中上次构建的数据"
+            echo "::warning::update.sh 退出码 $rc，本次将终止发布"
           fi
           exit 0
 
       - name: 提示抓取失败（可选）
         if: env.SCRAPE_FAILED == 'true'
-        run: echo "::warning::本次抓取失败，将发布仓库中上次构建的数据"
+        run: echo "::warning::本次抓取失败，将终止发布"
 
       - name: 抓取失败则终止（不发布旧数据）
         if: env.SCRAPE_FAILED == 'true'
