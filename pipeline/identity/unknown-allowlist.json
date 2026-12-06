@@ -32,7 +32,32 @@
       "reason": "provider 为空且名称不可识别"
     },
     {
+      "name": "Reka Core (20240904)",
+      "providerRaw": "",
+      "reason": "provider 为空且名称不可识别"
+    },
+    {
+      "name": "Gemma 2 9B IT SimPO",
+      "providerRaw": "",
+      "reason": "provider 为空且名称不可识别"
+    },
+    {
+      "name": "Reka Flash (20240904)",
+      "providerRaw": "",
+      "reason": "provider 为空且名称不可识别"
+    },
+    {
       "name": "Jamba 1.5 Mini",
+      "providerRaw": "",
+      "reason": "provider 为空且名称不可识别"
+    },
+    {
+      "name": "Reka Flash 21B (Online, 20240226)",
+      "providerRaw": "",
+      "reason": "provider 为空且名称不可识别"
+    },
+    {
+      "name": "Reka Flash 21B (20240226)",
       "providerRaw": "",
       "reason": "provider 为空且名称不可识别"
     },
@@ -67,6 +92,11 @@
       "reason": "provider 为空且名称不可识别"
     },
     {
+      "name": "OpenHermes 2.5 Mistral 7B",
+      "providerRaw": "",
+      "reason": "provider 为空且名称不可识别"
+    },
+    {
       "name": "Vicuna 33B",
       "providerRaw": "",
       "reason": "provider 为空且名称不可识别"
@@ -78,6 +108,16 @@
     },
     {
       "name": "Starling LM 7B Alpha",
+      "providerRaw": "",
+      "reason": "provider 为空且名称不可识别"
+    },
+    {
+      "name": "Nous Hermes 2 Mixtral 8x7B DPO",
+      "providerRaw": "",
+      "reason": "provider 为空且名称不可识别"
+    },
+    {
+      "name": "Dolphin 2.2.1 Mistral 7B",
       "providerRaw": "",
       "reason": "provider 为空且名称不可识别"
     },
@@ -137,6 +177,11 @@
       "reason": "provider 为空且名称不可识别"
     },
     {
+      "name": "GPT4All 13B Snoozy",
+      "providerRaw": "",
+      "reason": "provider 为空且名称不可识别"
+    },
+    {
       "name": "MPT 7B Chat",
       "providerRaw": "",
       "reason": "provider 为空且名称不可识别"
@@ -170,6 +215,11 @@
       "name": "LLaVA 1.6 34B",
       "providerRaw": "Llava",
       "reason": "provider 未识别"
+    },
+    {
+      "name": "gemini-3.5-flash",
+      "providerRaw": "",
+      "reason": "provider 为空且名称不可识别"
     },
     {
       "name": "P-Image",

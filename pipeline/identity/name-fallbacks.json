@@ -7,8 +7,10 @@
       "providerName": "未知厂商",
       "isDomestic": false,
       "recognized": false,
-      "source": "name-inference",
-      "reason": "名称不可识别"
+      "source": "no-source",
+      "reason": "provider 为空且无确认厂商，不猜",
+      "basis": "none",
+      "displayName": "Alpaca 13B"
     },
     {
       "name": "Athene 70B (0725)",
@@ -16,8 +18,10 @@
       "providerName": "未知厂商",
       "isDomestic": false,
       "recognized": false,
-      "source": "name-inference",
-      "reason": "名称不可识别"
+      "source": "no-source",
+      "reason": "provider 为空且无确认厂商，不猜",
+      "basis": "none",
+      "displayName": "Athene 70B (0725)"
     },
     {
       "name": "Athene V2 Chat",
@@ -25,35 +29,43 @@
       "providerName": "未知厂商",
       "isDomestic": false,
       "recognized": false,
-      "source": "name-inference",
-      "reason": "名称不可识别"
+      "source": "no-source",
+      "reason": "provider 为空且无确认厂商，不猜",
+      "basis": "none",
+      "displayName": "Athene V2 Chat"
     },
     {
       "name": "ChatGLM 6B",
-      "providerId": "ai",
-      "providerName": "智谱AI",
+      "providerId": "zai",
+      "providerName": "智谱",
       "isDomestic": true,
       "recognized": true,
       "source": "name-inference",
-      "reason": "名称推断国产"
+      "reason": "国产名称推断：智谱 ChatGLM/GLM",
+      "basis": "name-fallback",
+      "displayName": "ChatGLM 6B"
     },
     {
       "name": "ChatGLM2 6B",
-      "providerId": "ai",
-      "providerName": "智谱AI",
+      "providerId": "zai",
+      "providerName": "智谱",
       "isDomestic": true,
       "recognized": true,
       "source": "name-inference",
-      "reason": "名称推断国产"
+      "reason": "国产名称推断：智谱 ChatGLM/GLM",
+      "basis": "name-fallback",
+      "displayName": "ChatGLM2 6B"
     },
     {
       "name": "ChatGLM3 6B",
-      "providerId": "ai",
-      "providerName": "智谱AI",
+      "providerId": "zai",
+      "providerName": "智谱",
       "isDomestic": true,
       "recognized": true,
       "source": "name-inference",
-      "reason": "名称推断国产"
+      "reason": "国产名称推断：智谱 ChatGLM/GLM",
+      "basis": "name-fallback",
+      "displayName": "ChatGLM3 6B"
     },
     {
       "name": "DBRX Instruct Preview",
@@ -61,8 +73,10 @@
       "providerName": "未知厂商",
       "isDomestic": false,
       "recognized": false,
-      "source": "name-inference",
-      "reason": "名称不可识别"
+      "source": "no-source",
+      "reason": "provider 为空且无确认厂商，不猜",
+      "basis": "none",
+      "displayName": "DBRX Instruct Preview"
     },
     {
       "name": "Dolly 2.0 12B",
@@ -70,17 +84,21 @@
       "providerName": "未知厂商",
       "isDomestic": false,
       "recognized": false,
-      "source": "name-inference",
-      "reason": "名称不可识别"
+      "source": "no-source",
+      "reason": "provider 为空且无确认厂商，不猜",
+      "basis": "none",
+      "displayName": "Dolly 2.0 12B"
     },
     {
       "name": "Dolphin 2.2.1 Mistral 7B",
-      "providerId": "mistral",
-      "providerName": "Mistral",
+      "providerId": "unknown",
+      "providerName": "未知厂商",
       "isDomestic": false,
-      "recognized": true,
-      "source": "name-inference",
-      "reason": "名称不可识别"
+      "recognized": false,
+      "source": "no-source",
+      "reason": "provider 为空且无确认厂商，不猜",
+      "basis": "none",
+      "displayName": "Dolphin 2.2.1 Mistral 7B"
     },
     {
       "name": "Falcon 180B Chat",
@@ -88,8 +106,10 @@
       "providerName": "未知厂商",
       "isDomestic": false,
       "recognized": false,
-      "source": "name-inference",
-      "reason": "名称不可识别"
+      "source": "no-source",
+      "reason": "provider 为空且无确认厂商，不猜",
+      "basis": "none",
+      "displayName": "Falcon 180B Chat"
     },
     {
       "name": "FastChat-T5 3B",
@@ -97,35 +117,43 @@
       "providerName": "未知厂商",
       "isDomestic": false,
       "recognized": false,
-      "source": "name-inference",
-      "reason": "名称不可识别"
+      "source": "no-source",
+      "reason": "provider 为空且无确认厂商，不猜",
+      "basis": "none",
+      "displayName": "FastChat-T5 3B"
     },
     {
       "name": "GLM-5V-Turbo",
-      "providerId": "ai",
-      "providerName": "智谱AI",
+      "providerId": "zai",
+      "providerName": "智谱",
       "isDomestic": true,
       "recognized": true,
       "source": "name-inference",
-      "reason": "名称推断国产"
+      "reason": "国产名称推断：智谱 ChatGLM/GLM",
+      "basis": "name-fallback",
+      "displayName": "GLM-5V-Turbo"
     },
     {
       "name": "GPT4All 13B Snoozy",
-      "providerId": "openai",
-      "providerName": "OpenAI",
+      "providerId": "unknown",
+      "providerName": "未知厂商",
       "isDomestic": false,
-      "recognized": true,
-      "source": "name-inference",
-      "reason": "名称不可识别"
+      "recognized": false,
+      "source": "no-source",
+      "reason": "provider 为空且无确认厂商，不猜",
+      "basis": "none",
+      "displayName": "GPT4All 13B Snoozy"
     },
     {
       "name": "Gemma 2 9B IT SimPO",
-      "providerId": "google",
-      "providerName": "Google",
+      "providerId": "unknown",
+      "providerName": "未知厂商",
       "isDomestic": false,
-      "recognized": true,
-      "source": "name-inference",
-      "reason": "名称不可识别"
+      "recognized": false,
+      "source": "no-source",
+      "reason": "provider 为空且无确认厂商，不猜",
+      "basis": "none",
+      "displayName": "Gemma 2 9B IT SimPO"
     },
     {
       "name": "Guanaco 33B",
@@ -133,8 +161,10 @@
       "providerName": "未知厂商",
       "isDomestic": false,
       "recognized": false,
-      "source": "name-inference",
-      "reason": "名称不可识别"
+      "source": "no-source",
+      "reason": "provider 为空且无确认厂商，不猜",
+      "basis": "none",
+      "displayName": "Guanaco 33B"
     },
     {
       "name": "INTELLECT-3",
@@ -142,17 +172,21 @@
       "providerName": "未知厂商",
       "isDomestic": false,
       "recognized": false,
-      "source": "name-inference",
-      "reason": "名称不可识别"
+      "source": "no-source",
+      "reason": "provider 为空且无确认厂商，不猜",
+      "basis": "none",
+      "displayName": "INTELLECT-3"
     },
     {
       "name": "InternLM2.5 20B Chat",
-      "providerId": "ai",
+      "providerId": "opengvlab",
       "providerName": "上海AI实验室",
       "isDomestic": true,
       "recognized": true,
       "source": "name-inference",
-      "reason": "名称推断国产"
+      "reason": "国产名称推断：上海AI实验室 InternLM",
+      "basis": "name-fallback",
+      "displayName": "InternLM2.5 20B Chat"
     },
     {
       "name": "Jamba 1.5 Large",
@@ -160,8 +194,10 @@
       "providerName": "未知厂商",
       "isDomestic": false,
       "recognized": false,
-      "source": "name-inference",
-      "reason": "名称不可识别"
+      "source": "no-source",
+      "reason": "provider 为空且无确认厂商，不猜",
+      "basis": "none",
+      "displayName": "Jamba 1.5 Large"
     },
     {
       "name": "Jamba 1.5 Mini",
@@ -169,8 +205,10 @@
       "providerName": "未知厂商",
       "isDomestic": false,
       "recognized": false,
-      "source": "name-inference",
-      "reason": "名称不可识别"
+      "source": "no-source",
+      "reason": "provider 为空且无确认厂商，不猜",
+      "basis": "none",
+      "displayName": "Jamba 1.5 Mini"
     },
     {
       "name": "Koala 13B",
@@ -178,8 +216,10 @@
       "providerName": "未知厂商",
       "isDomestic": false,
       "recognized": false,
-      "source": "name-inference",
-      "reason": "名称不可识别"
+      "source": "no-source",
+      "reason": "provider 为空且无确认厂商，不猜",
+      "basis": "none",
+      "displayName": "Koala 13B"
     },
     {
       "name": "MPT 30B Chat",
@@ -187,8 +227,10 @@
       "providerName": "未知厂商",
       "isDomestic": false,
       "recognized": false,
-      "source": "name-inference",
-      "reason": "名称不可识别"
+      "source": "no-source",
+      "reason": "provider 为空且无确认厂商，不猜",
+      "basis": "none",
+      "displayName": "MPT 30B Chat"
     },
     {
       "name": "MPT 7B Chat",
@@ -196,17 +238,21 @@
       "providerName": "未知厂商",
       "isDomestic": false,
       "recognized": false,
-      "source": "name-inference",
-      "reason": "名称不可识别"
+      "source": "no-source",
+      "reason": "provider 为空且无确认厂商，不猜",
+      "basis": "none",
+      "displayName": "MPT 7B Chat"
     },
     {
       "name": "Nous Hermes 2 Mixtral 8x7B DPO",
-      "providerId": "mistral",
-      "providerName": "Mistral",
+      "providerId": "unknown",
+      "providerName": "未知厂商",
       "isDomestic": false,
-      "recognized": true,
-      "source": "name-inference",
-      "reason": "名称不可识别"
+      "recognized": false,
+      "source": "no-source",
+      "reason": "provider 为空且无确认厂商，不猜",
+      "basis": "none",
+      "displayName": "Nous Hermes 2 Mixtral 8x7B DPO"
     },
     {
       "name": "OpenAssistant Pythia 12B",
@@ -214,8 +260,10 @@
       "providerName": "未知厂商",
       "isDomestic": false,
       "recognized": false,
-      "source": "name-inference",
-      "reason": "名称不可识别"
+      "source": "no-source",
+      "reason": "provider 为空且无确认厂商，不猜",
+      "basis": "none",
+      "displayName": "OpenAssistant Pythia 12B"
     },
     {
       "name": "OpenChat 3.5",
@@ -223,8 +271,10 @@
       "providerName": "未知厂商",
       "isDomestic": false,
       "recognized": false,
-      "source": "name-inference",
-      "reason": "名称不可识别"
+      "source": "no-source",
+      "reason": "provider 为空且无确认厂商，不猜",
+      "basis": "none",
+      "displayName": "OpenChat 3.5"
     },
     {
       "name": "OpenChat 3.5 (0106)",
@@ -232,17 +282,21 @@
       "providerName": "未知厂商",
       "isDomestic": false,
       "recognized": false,
-      "source": "name-inference",
-      "reason": "名称不可识别"
+      "source": "no-source",
+      "reason": "provider 为空且无确认厂商，不猜",
+      "basis": "none",
+      "displayName": "OpenChat 3.5 (0106)"
     },
     {
       "name": "OpenHermes 2.5 Mistral 7B",
-      "providerId": "mistral",
-      "providerName": "Mistral",
+      "providerId": "unknown",
+      "providerName": "未知厂商",
       "isDomestic": false,
-      "recognized": true,
-      "source": "name-inference",
-      "reason": "名称不可识别"
+      "recognized": false,
+      "source": "no-source",
+      "reason": "provider 为空且无确认厂商，不猜",
+      "basis": "none",
+      "displayName": "OpenHermes 2.5 Mistral 7B"
     },
     {
       "name": "RWKV-4 Raven 14B",
@@ -250,44 +304,54 @@
       "providerName": "未知厂商",
       "isDomestic": false,
       "recognized": false,
-      "source": "name-inference",
-      "reason": "名称不可识别"
+      "source": "no-source",
+      "reason": "provider 为空且无确认厂商，不猜",
+      "basis": "none",
+      "displayName": "RWKV-4 Raven 14B"
     },
     {
       "name": "Reka Core (20240904)",
-      "providerId": "reka",
-      "providerName": "Reka",
+      "providerId": "unknown",
+      "providerName": "未知厂商",
       "isDomestic": false,
-      "recognized": true,
-      "source": "name-inference",
-      "reason": "名称不可识别"
+      "recognized": false,
+      "source": "no-source",
+      "reason": "provider 为空且无确认厂商，不猜",
+      "basis": "none",
+      "displayName": "Reka Core (20240904)"
     },
     {
       "name": "Reka Flash (20240904)",
-      "providerId": "reka",
-      "providerName": "Reka",
+      "providerId": "unknown",
+      "providerName": "未知厂商",
       "isDomestic": false,
-      "recognized": true,
-      "source": "name-inference",
-      "reason": "名称不可识别"
+      "recognized": false,
+      "source": "no-source",
+      "reason": "provider 为空且无确认厂商，不猜",
+      "basis": "none",
+      "displayName": "Reka Flash (20240904)"
     },
     {
       "name": "Reka Flash 21B (20240226)",
-      "providerId": "reka",
-      "providerName": "Reka",
+      "providerId": "unknown",
+      "providerName": "未知厂商",
       "isDomestic": false,
-      "recognized": true,
-      "source": "name-inference",
-      "reason": "名称不可识别"
+      "recognized": false,
+      "source": "no-source",
+      "reason": "provider 为空且无确认厂商，不猜",
+      "basis": "none",
+      "displayName": "Reka Flash 21B (20240226)"
     },
     {
       "name": "Reka Flash 21B (Online, 20240226)",
-      "providerId": "reka",
-      "providerName": "Reka",
+      "providerId": "unknown",
+      "providerName": "未知厂商",
       "isDomestic": false,
-      "recognized": true,
-      "source": "name-inference",
-      "reason": "名称不可识别"
+      "recognized": false,
+      "source": "no-source",
+      "reason": "provider 为空且无确认厂商，不猜",
+      "basis": "none",
+      "displayName": "Reka Flash 21B (Online, 20240226)"
     },
     {
       "name": "SmolLM2 1.7B Instruct",
@@ -295,8 +359,10 @@
       "providerName": "未知厂商",
       "isDomestic": false,
       "recognized": false,
-      "source": "name-inference",
-      "reason": "名称不可识别"
+      "source": "no-source",
+      "reason": "provider 为空且无确认厂商，不猜",
+      "basis": "none",
+      "displayName": "SmolLM2 1.7B Instruct"
     },
     {
       "name": "Snowflake Arctic Instruct",
@@ -304,8 +370,10 @@
       "providerName": "未知厂商",
       "isDomestic": false,
       "recognized": false,
-      "source": "name-inference",
-      "reason": "名称不可识别"
+      "source": "no-source",
+      "reason": "provider 为空且无确认厂商，不猜",
+      "basis": "none",
+      "displayName": "Snowflake Arctic Instruct"
     },
     {
       "name": "StableLM Tuned Alpha 7B",
@@ -313,8 +381,10 @@
       "providerName": "未知厂商",
       "isDomestic": false,
       "recognized": false,
-      "source": "name-inference",
-      "reason": "名称不可识别"
+      "source": "no-source",
+      "reason": "provider 为空且无确认厂商，不猜",
+      "basis": "none",
+      "displayName": "StableLM Tuned Alpha 7B"
     },
     {
       "name": "Starling LM 7B Alpha",
@@ -322,8 +392,10 @@
       "providerName": "未知厂商",
       "isDomestic": false,
       "recognized": false,
-      "source": "name-inference",
-      "reason": "名称不可识别"
+      "source": "no-source",
+      "reason": "provider 为空且无确认厂商，不猜",
+      "basis": "none",
+      "displayName": "Starling LM 7B Alpha"
     },
     {
       "name": "Starling LM 7B Beta",
@@ -331,8 +403,10 @@
       "providerName": "未知厂商",
       "isDomestic": false,
       "recognized": false,
-      "source": "name-inference",
-      "reason": "名称不可识别"
+      "source": "no-source",
+      "reason": "provider 为空且无确认厂商，不猜",
+      "basis": "none",
+      "displayName": "Starling LM 7B Beta"
     },
     {
       "name": "StripedHyena Nous 7B",
@@ -340,8 +414,10 @@
       "providerName": "未知厂商",
       "isDomestic": false,
       "recognized": false,
-      "source": "name-inference",
-      "reason": "名称不可识别"
+      "source": "no-source",
+      "reason": "provider 为空且无确认厂商，不猜",
+      "basis": "none",
+      "displayName": "StripedHyena Nous 7B"
     },
     {
       "name": "Trinity Large Preview",
@@ -349,8 +425,10 @@
       "providerName": "未知厂商",
       "isDomestic": false,
       "recognized": false,
-      "source": "name-inference",
-      "reason": "名称不可识别"
+      "source": "no-source",
+      "reason": "provider 为空且无确认厂商，不猜",
+      "basis": "none",
+      "displayName": "Trinity Large Preview"
     },
     {
       "name": "Tulu 2 DPO 70B",
@@ -358,8 +436,10 @@
       "providerName": "未知厂商",
       "isDomestic": false,
       "recognized": false,
-      "source": "name-inference",
-      "reason": "名称不可识别"
+      "source": "no-source",
+      "reason": "provider 为空且无确认厂商，不猜",
+      "basis": "none",
+      "displayName": "Tulu 2 DPO 70B"
     },
     {
       "name": "Vicuna 13B",
@@ -367,8 +447,10 @@
       "providerName": "未知厂商",
       "isDomestic": false,
       "recognized": false,
-      "source": "name-inference",
-      "reason": "名称不可识别"
+      "source": "no-source",
+      "reason": "provider 为空且无确认厂商，不猜",
+      "basis": "none",
+      "displayName": "Vicuna 13B"
     },
     {
       "name": "Vicuna 33B",
@@ -376,8 +458,10 @@
       "providerName": "未知厂商",
       "isDomestic": false,
       "recognized": false,
-      "source": "name-inference",
-      "reason": "名称不可识别"
+      "source": "no-source",
+      "reason": "provider 为空且无确认厂商，不猜",
+      "basis": "none",
+      "displayName": "Vicuna 33B"
     },
     {
       "name": "Vicuna 7B",
@@ -385,35 +469,43 @@
       "providerName": "未知厂商",
       "isDomestic": false,
       "recognized": false,
-      "source": "name-inference",
-      "reason": "名称不可识别"
+      "source": "no-source",
+      "reason": "provider 为空且无确认厂商，不猜",
+      "basis": "none",
+      "displayName": "Vicuna 7B"
     },
     {
       "name": "Yi 1.5 34B Chat",
-      "providerId": "unknown",
+      "providerId": "zeroone-ai",
       "providerName": "零一万物",
       "isDomestic": true,
       "recognized": true,
       "source": "name-inference",
-      "reason": "名称推断国产"
+      "reason": "国产名称推断：零一万物 Yi",
+      "basis": "name-fallback",
+      "displayName": "Yi 1.5 34B Chat"
     },
     {
       "name": "Yi 34B Chat",
-      "providerId": "unknown",
+      "providerId": "zeroone-ai",
       "providerName": "零一万物",
       "isDomestic": true,
       "recognized": true,
       "source": "name-inference",
-      "reason": "名称推断国产"
+      "reason": "国产名称推断：零一万物 Yi",
+      "basis": "name-fallback",
+      "displayName": "Yi 34B Chat"
     },
     {
       "name": "Yi Lightning",
-      "providerId": "unknown",
+      "providerId": "zeroone-ai",
       "providerName": "零一万物",
       "isDomestic": true,
       "recognized": true,
       "source": "name-inference",
-      "reason": "名称推断国产"
+      "reason": "国产名称推断：零一万物 Yi",
+      "basis": "name-fallback",
+      "displayName": "Yi Lightning"
     },
     {
       "name": "Zephyr 7B Alpha",
@@ -421,8 +513,10 @@
       "providerName": "未知厂商",
       "isDomestic": false,
       "recognized": false,
-      "source": "name-inference",
-      "reason": "名称不可识别"
+      "source": "no-source",
+      "reason": "provider 为空且无确认厂商，不猜",
+      "basis": "none",
+      "displayName": "Zephyr 7B Alpha"
     },
     {
       "name": "Zephyr 7B Beta",
@@ -430,8 +524,10 @@
       "providerName": "未知厂商",
       "isDomestic": false,
       "recognized": false,
-      "source": "name-inference",
-      "reason": "名称不可识别"
+      "source": "no-source",
+      "reason": "provider 为空且无确认厂商，不猜",
+      "basis": "none",
+      "displayName": "Zephyr 7B Beta"
     },
     {
       "name": "Zephyr ORPO 141B A35B v0.1",
@@ -439,17 +535,21 @@
       "providerName": "未知厂商",
       "isDomestic": false,
       "recognized": false,
-      "source": "name-inference",
-      "reason": "名称不可识别"
+      "source": "no-source",
+      "reason": "provider 为空且无确认厂商，不猜",
+      "basis": "none",
+      "displayName": "Zephyr ORPO 141B A35B v0.1"
     },
     {
       "name": "gemini-3.5-flash",
-      "providerId": "google",
-      "providerName": "Google",
+      "providerId": "unknown",
+      "providerName": "未知厂商",
       "isDomestic": false,
-      "recognized": true,
-      "source": "name-inference",
-      "reason": "名称不可识别"
+      "recognized": false,
+      "source": "no-source",
+      "reason": "provider 为空且无确认厂商，不猜",
+      "basis": "none",
+      "displayName": "gemini-3.5-flash"
     }
   ]
 }
