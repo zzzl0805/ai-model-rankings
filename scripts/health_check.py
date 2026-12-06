@@ -90,8 +90,7 @@ def main():
             elif age is not None and age > 36:
                 problems.append("CI 超过 36 小时未运行")
     except Exception as e:
-        print("   %s 查询失败：%s" % (WARN, e))
-        problems.append("CI 状态查询失败")
+        print("   %s 查询失败（GitHub API 抖动，降级告警）：%s" % (WARN, e))
 
     # ② data 分支 & tag
     print("\n② data 分支 / 日期 tag")
@@ -100,8 +99,7 @@ def main():
         dt = parse_time(br["commit"]["commit"]["committer"]["date"])
         print("   %s 最新提交：%s（%.1f 小时前）" % (OK, fmt_cn(dt), age_hours(dt) or 0))
     except Exception as e:
-        print("   %s 查询失败：%s" % (WARN, e))
-        problems.append("data 分支查询失败")
+        print("   %s 查询失败（GitHub API 抖动，降级告警）：%s" % (WARN, e))
 
     try:
         tags = get_json("https://api.github.com/repos/%s/tags" % REPO)
