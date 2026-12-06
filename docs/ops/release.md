@@ -1,5 +1,38 @@
 # 发布流程
 
+## 唯一上传入口（2026-12-06 起）
+
+**小程序上传只能通过 `scripts/release.sh`。禁止开发者工具右上角「上传」按钮，禁止直接调用 `cli upload`。**
+
+```bash
+scripts/release.sh <版本> "<本次改动说明>"
+# 例：scripts/release.sh 1.15.0 "D0 release gate + data trust"
+```
+
+release.sh 是排他入口，按顺序执行：
+
+1. `cli islogin`（未登录直接失败）
+2. fixture-meta（dataVersion 只取 `pipeline/fixtures/<tag>/fixture-meta.json`，禁止 `pipeline/output/data-version.json`）
+3. admin 路由检查（`app.json` 不得注册 `pages/admin/admin`）
+4. `check_identity` → `check_profiles` → `check_profile_data` → `check_list_price`
+5. `check_fixture` → `check_audit`
+6. `check_pages`（app.json + subpackages 动态生成，硬断言 44 页，0 console error）
+7. `health_check --cloud`
+8. 主包体积（逐文件 `st_size` 求和，排除 subpackage/cloudfunctions/packOptions.ignore，<2MB）
+9. 生成 release manifest（commit/dataVersion/page count/gate 结果/gate hash）
+10. `cli upload --version <版本>`（最后一步）
+
+任一步失败即 `exit 1`，不会调用 upload。manifest 写入 `pipeline/output/release-<版本>.json`（已在 `.gitignore`，避免门禁自锁），记录每个 gate 的结果、gateHash、主包体积估算、`--info-output` 上传信息和 upload 结果。主包 gate 按文件系统 `st_size` 估算；开发者工具显示的实际值可通过 `MAIN_PACKAGE_ACTUAL_BYTES` 环境变量写入 manifest。
+
+### 门禁失败注入（仅测试，不产生上传）
+
+`RELEASE_FAIL_STEP` 用于验证“check 失败 → upload 不执行”，**不要对真实发布使用**；测试时必须用假 CLI，绝不能连真实上传通道：
+
+```bash
+# 用能返回 {"login":true} 的假 CLI；预期 exit 1、manifest status=gates_failed、upload.called=false
+RELEASE_FAIL_STEP=check_identity WECHAT_CLI=/tmp/fake-wechat-cli scripts/release.sh 1.15.0-test
+```
+
 ## 发布前检查清单
 
 - [ ] `miniprogram/app.json` **不含** `pages/admin/admin`
@@ -17,11 +50,11 @@
 
 ## 步骤
 
-### 1. 本地验证
+### 1. 本地验证（预览允许，上传禁止）
 
 ```bash
 # 开发者工具打开项目 → 自动编译
-# 点「预览」→ 手机扫码 → 真机测试
+# 点「预览」→ 手机扫码 → 真机测试（预览不产生上传）
 ```
 
 重点测：
@@ -29,11 +62,15 @@
 - 各 Tab 切换正常
 - 首访提示条可关闭
 
-### 2. 上传版本
+### 2. 上传版本（唯一入口 release.sh）
 
-> 开发者工具右上角 **「上传」**
-> - 版本号：小修 `1.0.1`，新功能 `1.1.0`
-> - 项目备注：写清本次改动
+```bash
+scripts/release.sh 1.15.0 "本次改动说明"
+```
+
+- 门禁失败 → exit 1，upload 不执行；修复后重跑，不要绕过
+- 成功 → 生成 `pipeline/output/release-1.15.0.json`，记录 gate 结果/gate hash/upload 结果
+- 开发者工具「上传」按钮与直接 `cli upload` 一律禁止（流程约束，本版未接服务端校验）
 
 ### 3. 设为体验版（推荐）
 
@@ -137,6 +174,7 @@ cli cloud functions deploy --env cloud1-d7g5tmh916383e8b5 \
 | v1.13.0 | 2026-12-05 上传（体验版） | 搜索 token 化/场景结果、推荐写代码→text/coding、价格原生币种/视觉单位、导出清理、CI 抓取失败门禁 + Pages 条件重试；1.2 MB；Post-review pass；预览码 CLI 路径报错待补 |
 | v1.13.1 | 2026-12-06 上传（体验版） | 全部/仅国产切换（厂商归属，含 USD/缺价国产；Yi/InternLM/ChatGLM 已补）；44 页 sweep 0 error；1.2 MB；预览码 CLI 路径报错待补 |
 | v1.13.2 | 2026-12-06 上传（体验版） | MiniMax 显示名从 `-M3` 修正为 `MiniMax M3`；其余不变；1.2 MB |
+| v1.15.0 | 2026-12-06 未上传 | D0 发布门禁：release.sh 唯一入口、check_pages 44 页、release manifest、主包 <2MB；待独立 Post-review 后由管理员执行 release.sh |
 
 
 ## 数据更新兜底（2026-12-01）
