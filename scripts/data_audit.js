@@ -82,6 +82,7 @@ var out = {
   catalogModels: Object.keys(catalog.models || {}).length, catalogAliases: Object.keys(aliases).length,
   profileHits: models.filter(function (m) { return m.hasProfile; }).length, noProfile: noProfile.length,
   emptyProviderRows: 0, emptyProviderNames: 0, allEmptyProviderNames: 0,
+  providerRecognized: models.filter(function (m) { return m.providerRecognized; }).length,
   identity: { resolved: models.filter(function (m) { return m.identity === 'resolved'; }).length, fallback: fallback.length, unknown: unknown.length },
   unknownModels: unknown.map(function (m) { return m.name; }), fallbackModels: fallback.map(function (m) { return m.name; }),
   noProfileModels: noProfile.map(function (m) { return m.name; }),

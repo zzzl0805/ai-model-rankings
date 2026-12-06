@@ -27,6 +27,7 @@
   "emptyProviderRows": 428,
   "emptyProviderNames": 113,
   "allEmptyProviderNames": 50,
+  "providerRecognized": 663,
   "identity": {
     "resolved": 126,
     "fallback": 537,
