@@ -4,6 +4,7 @@
 > 级别：L1 / L2 / L3
 > 方案：`docs/features/v<版本>-<主题>.md`
 > 评审方式：独立 agent / 红队
+> 轮次：round N（no_go 后必须 round+1 重审，直到 go）
 
 ## 1. Reviewer manifest
 

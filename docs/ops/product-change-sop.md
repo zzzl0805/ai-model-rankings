@@ -83,15 +83,16 @@ L0 也不得绕过数据安全阀、隐私、平台合规和基础回归。每�
 - 收敛 agent 不得由实现者担任；L2/L3 的产品负责人=用户，收敛必须输出 `go/no_go`、冲突裁决、合并 must_change。
 - 任一红队 blocker 未解决即 No-Go，不得被平均掉；L3 或范围/数据模型变更需用户显式批准。
 - 工具与模板：`references/review-workflow.md`（manifest/N/N）、`references/review-output.schema.json`（评审输出）、`references/reviewer-prompts.md`（独立评审/红队 prompt）、`references/gate-checklists.md`（Gate 0/4/5/6 清单）。
-- `reject`：停止，记录原因，不实现。
+- `reject`/`no_go`：**进入 REVISE 循环**，不是终点。按 must_change 修改方案，登记下一轮（round+1），同一评审面板重新评审；在拿到 `go`/`approve` 前不得实现、不得上传。
 - `approve_with_changes`：按**评审后的方案范围**实现，覆盖全部 must_change；不做范围外改动；偏离必须说明并重新评审。
+- **no_go 循环**：每轮记录 round/verdict/must_change/方案变更；改完重新评审，直到 go；禁止把 no_go 当“本轮结束”或“等用户决定”。详见 `docs/ops/review-loop.md`。
 - `approve` 且 must_change 为空：按评审通过的方案范围实现，不是“什么都不做”。
 
 ### Gate 2.5：用户确认（按授权）
 
 - 用户没有明确说“按这个做/闭环”时：先汇报评审结论、must_change、风险，得到确认再开工。
 - 用户已经明确授权闭环时：记录评审结论后直接进入实现；不得跳过评审。
-- `reject` 不进入确认，直接停止。
+- `reject`/`no_go` 不进入确认，进入 REVISE 循环；不得直接停止。
 
 ### Gate 3：实现
 
@@ -152,7 +153,8 @@ L0 也不得绕过数据安全阀、隐私、平台合规和基础回归。每�
 
 ## 6. 停止条件
 
-- 评审 `reject`
+- 外部硬阻塞：开发者工具登录/上传能力、上游数据源不可用、平台合规一票否决、必须由用户拍板的数据口径
+- 评审 `no_go` **不再是停止条件**；它只触发 REVISE 循环（见 `docs/ops/review-loop.md`）
 - 平台合规一票否决
 - 数据口径不成立/无法验证
 - 测试失败且无法在范围内修复

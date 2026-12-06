@@ -29,7 +29,7 @@ L0 也要做基础回归、数据安全阀、隐私/平台合规检查。级别�
    - L2：2–3 个相关角色 + 1 个红队
    - L3：8 个研究角色 + 2 个红队 + 收敛
    - 使用 `references/review-workflow.md`、`references/reviewer-prompts.md`、`references/review-output.schema.json`
-4. **N/N 屏障：所有已登记评审 + convergence 返回，且无 reject，才能实现。失败/超时重试一次后停止。**
+4. **N/N 屏障：所有已登记评审 + convergence 返回，且无 reject，才能实现。失败/超时重试一次；no_go/reject 进入 REVISE 循环，改方案、登记 round+1、重新评审，直到 go。**
 5. 首条回复写明级别与依据；用户未明确授权闭环时，评审后先汇报再开工；已授权闭环则直接执行，但不得跳过评审。
 6. 按**评审后的方案范围**实现，覆盖全部 must_change；不做范围外改动；偏离必须重新评审。
 7. 测试按 `references/gate-checklists.md`：L1 改动页+入口+空数据/云端晚到+目标 fixture；L2/L3 app.json 全页面+0 console error；`health_check.py`（登录加 --cloud）；node --check/包体；截图不提交。
@@ -41,6 +41,7 @@ L0 也要做基础回归、数据安全阀、隐私/平台合规检查。级别�
 ## 禁止
 
 - 评审未 N/N 就开工
+- 把 no_go/reject 当成本轮终点（必须进入 REVISE 循环）
 - 实现者自评/自收敛
 - 把未返回的评审当通过
 - 因工具不可用降级为 L0；应停止上报
