@@ -15,7 +15,7 @@ release.sh 是排他入口，按顺序执行：
 2. fixture-meta（dataVersion 只取 `pipeline/fixtures/<tag>/fixture-meta.json`，禁止 `pipeline/output/data-version.json`）
 3. admin 路由检查（`app.json` 不得注册 `pages/admin/admin`）
 4. `check_identity` → `check_profiles` → `check_profile_data` → `check_list_price`
-5. `check_fixture` → `check_audit`
+5. `check_fixture` → `check_audit` → `check_cost_value`
 6. `check_pages`（app.json + subpackages 动态生成，硬断言 44 页，0 console error）
 7. `health_check --cloud`
 8. 主包体积（逐文件 `st_size` 求和，排除 subpackage/cloudfunctions/packOptions.ignore，<2MB）
@@ -174,6 +174,7 @@ cli cloud functions deploy --env cloud1-d7g5tmh916383e8b5 \
 | v1.13.0 | 2026-12-05 上传（体验版） | 搜索 token 化/场景结果、推荐写代码→text/coding、价格原生币种/视觉单位、导出清理、CI 抓取失败门禁 + Pages 条件重试；1.2 MB；Post-review pass；预览码 CLI 路径报错待补 |
 | v1.13.1 | 2026-12-06 上传（体验版） | 全部/仅国产切换（厂商归属，含 USD/缺价国产；Yi/InternLM/ChatGLM 已补）；44 页 sweep 0 error；1.2 MB；预览码 CLI 路径报错待补 |
 | v1.13.2 | 2026-12-06 上传（体验版） | MiniMax 显示名从 `-M3` 修正为 `MiniMax M3`；其余不变；1.2 MB |
+| v1.16.0 | 2026-12-07 上传（体验版） | budget「同档最省」：coding + 国内人民币渠道；anchor/Top3/胜率/未纳入 377；0 结果隐藏分享；44页 |
 | v1.15.1 | 2026-12-06 上传（体验版） | 身份接入 UI：identity accessor、7 provider 映射、国产 229/0 未知厂商；44 页；1.5MB |
 | v1.15.0 | 2026-12-06 上传（体验版） | 数据审计/身份/price-view/结构化档案/detail basic/release gate；1.5MB；44页；预览码 CLI 路径报错待补 |
 

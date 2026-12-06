@@ -1,6 +1,3 @@
 {
-  "navigationBarTitleText": "100元预算 AI模型推荐",
-  "usingComponents": {
-    "region-toggle": "/components/region-toggle/region-toggle"
-  }
+  "navigationBarTitleText": "同档最省 / AI 月账单"
 }
