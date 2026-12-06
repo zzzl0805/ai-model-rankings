@@ -1,0 +1,605 @@
+{
+  "tag": "v2026-12-06",
+  "providers": [
+    {
+      "raw": "Alibaba",
+      "providerId": "alibaba",
+      "providerName": "阿里",
+      "country": "中国",
+      "isDomestic": true,
+      "recognized": true,
+      "source": "model-meta",
+      "reason": "model-meta CN_PROVIDERS"
+    },
+    {
+      "raw": "Allenai",
+      "providerId": "allenai",
+      "providerName": "AllenAI",
+      "country": "unknown",
+      "isDomestic": false,
+      "recognized": true,
+      "source": "unknown",
+      "reason": "provider 未识别，不猜"
+    },
+    {
+      "raw": "Amazon",
+      "providerId": "amazon",
+      "providerName": "Amazon",
+      "country": "unknown",
+      "isDomestic": false,
+      "recognized": true,
+      "source": "unknown",
+      "reason": "provider 未识别，不猜"
+    },
+    {
+      "raw": "Ant-group",
+      "providerId": "ant-group",
+      "providerName": "蚂蚁",
+      "country": "中国",
+      "isDomestic": true,
+      "recognized": true,
+      "source": "model-meta",
+      "reason": "model-meta CN_PROVIDERS"
+    },
+    {
+      "raw": "Anthropic",
+      "providerId": "anthropic",
+      "providerName": "Anthropic",
+      "country": "unknown",
+      "isDomestic": false,
+      "recognized": true,
+      "source": "unknown",
+      "reason": "provider 未识别，不猜"
+    },
+    {
+      "raw": "Aorizon",
+      "providerId": "aorizon",
+      "providerName": "阿里",
+      "country": "中国",
+      "isDomestic": true,
+      "recognized": true,
+      "source": "model-meta",
+      "reason": "model-meta CN_PROVIDERS"
+    },
+    {
+      "raw": "Arcee-ai",
+      "providerId": "arcee-ai",
+      "providerName": "Arcee-ai",
+      "country": "unknown",
+      "isDomestic": false,
+      "recognized": false,
+      "source": "unknown",
+      "reason": "provider 未识别，不猜"
+    },
+    {
+      "raw": "Baidu",
+      "providerId": "baidu",
+      "providerName": "百度",
+      "country": "中国",
+      "isDomestic": true,
+      "recognized": true,
+      "source": "model-meta",
+      "reason": "model-meta CN_PROVIDERS"
+    },
+    {
+      "raw": "Bfl",
+      "providerId": "bfl",
+      "providerName": "Black Forest",
+      "country": "unknown",
+      "isDomestic": false,
+      "recognized": true,
+      "source": "unknown",
+      "reason": "provider 未识别，不猜"
+    },
+    {
+      "raw": "Bytedance",
+      "providerId": "bytedance",
+      "providerName": "字节",
+      "country": "中国",
+      "isDomestic": true,
+      "recognized": true,
+      "source": "model-meta",
+      "reason": "model-meta CN_PROVIDERS"
+    },
+    {
+      "raw": "Cohere",
+      "providerId": "cohere",
+      "providerName": "Cohere",
+      "country": "unknown",
+      "isDomestic": false,
+      "recognized": true,
+      "source": "unknown",
+      "reason": "provider 未识别，不猜"
+    },
+    {
+      "raw": "Deepseek",
+      "providerId": "deepseek",
+      "providerName": "DeepSeek",
+      "country": "中国",
+      "isDomestic": true,
+      "recognized": true,
+      "source": "model-meta",
+      "reason": "model-meta CN_PROVIDERS"
+    },
+    {
+      "raw": "Diffbot",
+      "providerId": "diffbot",
+      "providerName": "Diffbot",
+      "country": "unknown",
+      "isDomestic": false,
+      "recognized": true,
+      "source": "unknown",
+      "reason": "provider 未识别，不猜"
+    },
+    {
+      "raw": "Genmo",
+      "providerId": "genmo",
+      "providerName": "Genmo",
+      "country": "unknown",
+      "isDomestic": false,
+      "recognized": true,
+      "source": "unknown",
+      "reason": "provider 未识别，不猜"
+    },
+    {
+      "raw": "Google",
+      "providerId": "google",
+      "providerName": "Google",
+      "country": "unknown",
+      "isDomestic": false,
+      "recognized": true,
+      "source": "unknown",
+      "reason": "provider 未识别，不猜"
+    },
+    {
+      "raw": "Hidream",
+      "providerId": "hidream",
+      "providerName": "HiDream",
+      "country": "中国",
+      "isDomestic": true,
+      "recognized": true,
+      "source": "model-meta",
+      "reason": "model-meta CN_PROVIDERS"
+    },
+    {
+      "raw": "Ibm",
+      "providerId": "ibm",
+      "providerName": "IBM",
+      "country": "unknown",
+      "isDomestic": false,
+      "recognized": true,
+      "source": "unknown",
+      "reason": "provider 未识别，不猜"
+    },
+    {
+      "raw": "Ideogram",
+      "providerId": "ideogram",
+      "providerName": "Ideogram",
+      "country": "unknown",
+      "isDomestic": false,
+      "recognized": true,
+      "source": "unknown",
+      "reason": "provider 未识别，不猜"
+    },
+    {
+      "raw": "Inception-ai",
+      "providerId": "inception-ai",
+      "providerName": "Inception",
+      "country": "unknown",
+      "isDomestic": false,
+      "recognized": true,
+      "source": "unknown",
+      "reason": "provider 未识别，不猜"
+    },
+    {
+      "raw": "Kandinsky",
+      "providerId": "kandinsky",
+      "providerName": "Kandinsky",
+      "country": "unknown",
+      "isDomestic": false,
+      "recognized": true,
+      "source": "unknown",
+      "reason": "provider 未识别，不猜"
+    },
+    {
+      "raw": "Kling",
+      "providerId": "kling",
+      "providerName": "快手",
+      "country": "中国",
+      "isDomestic": true,
+      "recognized": true,
+      "source": "model-meta",
+      "reason": "model-meta CN_PROVIDERS"
+    },
+    {
+      "raw": "Krea",
+      "providerId": "krea",
+      "providerName": "Krea",
+      "country": "unknown",
+      "isDomestic": false,
+      "recognized": true,
+      "source": "unknown",
+      "reason": "provider 未识别，不猜"
+    },
+    {
+      "raw": "Kwaikat",
+      "providerId": "kwaikat",
+      "providerName": "Kwaikat",
+      "country": "中国",
+      "isDomestic": true,
+      "recognized": true,
+      "source": "user-confirmed",
+      "reason": "用户确认算国产"
+    },
+    {
+      "raw": "Leonardo-ai",
+      "providerId": "leonardo-ai",
+      "providerName": "Leonardo",
+      "country": "unknown",
+      "isDomestic": false,
+      "recognized": true,
+      "source": "unknown",
+      "reason": "provider 未识别，不猜"
+    },
+    {
+      "raw": "Lightricks",
+      "providerId": "lightricks",
+      "providerName": "Lightricks",
+      "country": "unknown",
+      "isDomestic": false,
+      "recognized": false,
+      "source": "unknown",
+      "reason": "provider 未识别，不猜"
+    },
+    {
+      "raw": "Llava",
+      "providerId": "llava",
+      "providerName": "Llava",
+      "country": "unknown",
+      "isDomestic": false,
+      "recognized": false,
+      "source": "unknown",
+      "reason": "provider 未识别，不猜"
+    },
+    {
+      "raw": "Luma-ai",
+      "providerId": "luma-ai",
+      "providerName": "Luma",
+      "country": "unknown",
+      "isDomestic": false,
+      "recognized": true,
+      "source": "unknown",
+      "reason": "provider 未识别，不猜"
+    },
+    {
+      "raw": "Meituan",
+      "providerId": "meituan",
+      "providerName": "美团",
+      "country": "中国",
+      "isDomestic": true,
+      "recognized": true,
+      "source": "model-meta",
+      "reason": "model-meta CN_PROVIDERS"
+    },
+    {
+      "raw": "Meta",
+      "providerId": "meta",
+      "providerName": "Meta",
+      "country": "unknown",
+      "isDomestic": false,
+      "recognized": true,
+      "source": "unknown",
+      "reason": "provider 未识别，不猜"
+    },
+    {
+      "raw": "Microsoft",
+      "providerId": "microsoft",
+      "providerName": "Microsoft",
+      "country": "unknown",
+      "isDomestic": false,
+      "recognized": true,
+      "source": "unknown",
+      "reason": "provider 未识别，不猜"
+    },
+    {
+      "raw": "Microsoft-ai",
+      "providerId": "microsoft-ai",
+      "providerName": "Microsoft",
+      "country": "unknown",
+      "isDomestic": false,
+      "recognized": true,
+      "source": "unknown",
+      "reason": "provider 未识别，不猜"
+    },
+    {
+      "raw": "Minimax",
+      "providerId": "minimax",
+      "providerName": "MiniMax",
+      "country": "中国",
+      "isDomestic": true,
+      "recognized": true,
+      "source": "model-meta",
+      "reason": "model-meta CN_PROVIDERS"
+    },
+    {
+      "raw": "Mistral",
+      "providerId": "mistral",
+      "providerName": "Mistral",
+      "country": "unknown",
+      "isDomestic": false,
+      "recognized": true,
+      "source": "unknown",
+      "reason": "provider 未识别，不猜"
+    },
+    {
+      "raw": "Moonshot",
+      "providerId": "moonshot",
+      "providerName": "月之暗面",
+      "country": "中国",
+      "isDomestic": true,
+      "recognized": true,
+      "source": "model-meta",
+      "reason": "model-meta CN_PROVIDERS"
+    },
+    {
+      "raw": "Nvidia",
+      "providerId": "nvidia",
+      "providerName": "NVIDIA",
+      "country": "unknown",
+      "isDomestic": false,
+      "recognized": true,
+      "source": "unknown",
+      "reason": "provider 未识别，不猜"
+    },
+    {
+      "raw": "Openai",
+      "providerId": "openai",
+      "providerName": "OpenAI",
+      "country": "unknown",
+      "isDomestic": false,
+      "recognized": true,
+      "source": "unknown",
+      "reason": "provider 未识别，不猜"
+    },
+    {
+      "raw": "Openbmb",
+      "providerId": "openbmb",
+      "providerName": "Openbmb",
+      "country": "中国",
+      "isDomestic": true,
+      "recognized": true,
+      "source": "user-confirmed",
+      "reason": "用户确认算国产"
+    },
+    {
+      "raw": "Opengvlab",
+      "providerId": "opengvlab",
+      "providerName": "Opengvlab",
+      "country": "中国",
+      "isDomestic": true,
+      "recognized": true,
+      "source": "user-confirmed",
+      "reason": "用户确认算国产"
+    },
+    {
+      "raw": "Perplexity",
+      "providerId": "perplexity",
+      "providerName": "Perplexity",
+      "country": "unknown",
+      "isDomestic": false,
+      "recognized": true,
+      "source": "unknown",
+      "reason": "provider 未识别，不猜"
+    },
+    {
+      "raw": "Pika",
+      "providerId": "pika",
+      "providerName": "Pika",
+      "country": "unknown",
+      "isDomestic": false,
+      "recognized": true,
+      "source": "unknown",
+      "reason": "provider 未识别，不猜"
+    },
+    {
+      "raw": "Pixverse",
+      "providerId": "pixverse",
+      "providerName": "Pixverse",
+      "country": "中国",
+      "isDomestic": true,
+      "recognized": true,
+      "source": "user-confirmed",
+      "reason": "用户确认算国产"
+    },
+    {
+      "raw": "Poolside",
+      "providerId": "poolside",
+      "providerName": "Poolside",
+      "country": "unknown",
+      "isDomestic": false,
+      "recognized": true,
+      "source": "unknown",
+      "reason": "provider 未识别，不猜"
+    },
+    {
+      "raw": "Pruna",
+      "providerId": "pruna",
+      "providerName": "Pruna",
+      "country": "unknown",
+      "isDomestic": false,
+      "recognized": false,
+      "source": "unknown",
+      "reason": "provider 未识别，不猜"
+    },
+    {
+      "raw": "Recraft",
+      "providerId": "recraft",
+      "providerName": "Recraft",
+      "country": "unknown",
+      "isDomestic": false,
+      "recognized": true,
+      "source": "unknown",
+      "reason": "provider 未识别，不猜"
+    },
+    {
+      "raw": "Reflection",
+      "providerId": "reflection",
+      "providerName": "Reflection",
+      "country": "unknown",
+      "isDomestic": false,
+      "recognized": true,
+      "source": "unknown",
+      "reason": "provider 未识别，不猜"
+    },
+    {
+      "raw": "Reve",
+      "providerId": "reve",
+      "providerName": "Reve",
+      "country": "unknown",
+      "isDomestic": false,
+      "recognized": true,
+      "source": "unknown",
+      "reason": "provider 未识别，不猜"
+    },
+    {
+      "raw": "Runway",
+      "providerId": "runway",
+      "providerName": "Runway",
+      "country": "unknown",
+      "isDomestic": false,
+      "recognized": true,
+      "source": "unknown",
+      "reason": "provider 未识别，不猜"
+    },
+    {
+      "raw": "Shengshu",
+      "providerId": "shengshu",
+      "providerName": "生数",
+      "country": "中国",
+      "isDomestic": true,
+      "recognized": true,
+      "source": "model-meta",
+      "reason": "model-meta CN_PROVIDERS"
+    },
+    {
+      "raw": "Skyreel",
+      "providerId": "skyreel",
+      "providerName": "昆仑万维",
+      "country": "中国",
+      "isDomestic": true,
+      "recognized": true,
+      "source": "model-meta",
+      "reason": "model-meta CN_PROVIDERS"
+    },
+    {
+      "raw": "Stability-ai",
+      "providerId": "stability-ai",
+      "providerName": "Stability-ai",
+      "country": "unknown",
+      "isDomestic": false,
+      "recognized": false,
+      "source": "unknown",
+      "reason": "provider 未识别，不猜"
+    },
+    {
+      "raw": "Stepfun",
+      "providerId": "stepfun",
+      "providerName": "阶跃星辰",
+      "country": "中国",
+      "isDomestic": true,
+      "recognized": true,
+      "source": "model-meta",
+      "reason": "model-meta CN_PROVIDERS"
+    },
+    {
+      "raw": "Synlan",
+      "providerId": "synlan",
+      "providerName": "Synlan",
+      "country": "中国",
+      "isDomestic": true,
+      "recognized": true,
+      "source": "user-confirmed",
+      "reason": "用户确认算国产"
+    },
+    {
+      "raw": "Tencent",
+      "providerId": "tencent",
+      "providerName": "腾讯",
+      "country": "中国",
+      "isDomestic": true,
+      "recognized": true,
+      "source": "model-meta",
+      "reason": "model-meta CN_PROVIDERS"
+    },
+    {
+      "raw": "Thinky",
+      "providerId": "thinky",
+      "providerName": "Thinky",
+      "country": "unknown",
+      "isDomestic": false,
+      "recognized": false,
+      "source": "unknown",
+      "reason": "provider 未识别，不猜"
+    },
+    {
+      "raw": "Unisound",
+      "providerId": "unisound",
+      "providerName": "云知声",
+      "country": "中国",
+      "isDomestic": true,
+      "recognized": true,
+      "source": "model-meta",
+      "reason": "model-meta CN_PROVIDERS"
+    },
+    {
+      "raw": "Upstage",
+      "providerId": "upstage",
+      "providerName": "Upstage",
+      "country": "unknown",
+      "isDomestic": false,
+      "recognized": true,
+      "source": "unknown",
+      "reason": "provider 未识别，不猜"
+    },
+    {
+      "raw": "Xai",
+      "providerId": "xai",
+      "providerName": "xAI",
+      "country": "unknown",
+      "isDomestic": false,
+      "recognized": true,
+      "source": "unknown",
+      "reason": "provider 未识别，不猜"
+    },
+    {
+      "raw": "Xiaomi",
+      "providerId": "xiaomi",
+      "providerName": "小米",
+      "country": "中国",
+      "isDomestic": true,
+      "recognized": true,
+      "source": "model-meta",
+      "reason": "model-meta CN_PROVIDERS"
+    },
+    {
+      "raw": "Zai",
+      "providerId": "zai",
+      "providerName": "智谱",
+      "country": "中国",
+      "isDomestic": true,
+      "recognized": true,
+      "source": "model-meta",
+      "reason": "model-meta CN_PROVIDERS"
+    },
+    {
+      "raw": "Zeroone-ai",
+      "providerId": "zeroone-ai",
+      "providerName": "Zeroone-ai",
+      "country": "中国",
+      "isDomestic": true,
+      "recognized": true,
+      "source": "user-confirmed",
+      "reason": "用户确认算国产"
+    }
+  ]
+}

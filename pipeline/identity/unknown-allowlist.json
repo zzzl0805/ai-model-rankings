@@ -1,0 +1,200 @@
+{
+  "tag": "2026-12-06",
+  "names": [
+    {
+      "name": "Trinity Large Preview",
+      "providerRaw": "",
+      "reason": "provider 为空且名称不可识别"
+    },
+    {
+      "name": "Trinity Large Thinking",
+      "providerRaw": "Arcee-ai",
+      "reason": "provider 未识别"
+    },
+    {
+      "name": "INTELLECT-3",
+      "providerRaw": "",
+      "reason": "provider 为空且名称不可识别"
+    },
+    {
+      "name": "Athene V2 Chat",
+      "providerRaw": "",
+      "reason": "provider 为空且名称不可识别"
+    },
+    {
+      "name": "Athene 70B (0725)",
+      "providerRaw": "",
+      "reason": "provider 为空且名称不可识别"
+    },
+    {
+      "name": "Jamba 1.5 Large",
+      "providerRaw": "",
+      "reason": "provider 为空且名称不可识别"
+    },
+    {
+      "name": "Jamba 1.5 Mini",
+      "providerRaw": "",
+      "reason": "provider 为空且名称不可识别"
+    },
+    {
+      "name": "Zephyr ORPO 141B A35B v0.1",
+      "providerRaw": "",
+      "reason": "provider 为空且名称不可识别"
+    },
+    {
+      "name": "DBRX Instruct Preview",
+      "providerRaw": "",
+      "reason": "provider 为空且名称不可识别"
+    },
+    {
+      "name": "OpenChat 3.5",
+      "providerRaw": "",
+      "reason": "provider 为空且名称不可识别"
+    },
+    {
+      "name": "OpenChat 3.5 (0106)",
+      "providerRaw": "",
+      "reason": "provider 为空且名称不可识别"
+    },
+    {
+      "name": "Snowflake Arctic Instruct",
+      "providerRaw": "",
+      "reason": "provider 为空且名称不可识别"
+    },
+    {
+      "name": "Tulu 2 DPO 70B",
+      "providerRaw": "",
+      "reason": "provider 为空且名称不可识别"
+    },
+    {
+      "name": "Vicuna 33B",
+      "providerRaw": "",
+      "reason": "provider 为空且名称不可识别"
+    },
+    {
+      "name": "Starling LM 7B Beta",
+      "providerRaw": "",
+      "reason": "provider 为空且名称不可识别"
+    },
+    {
+      "name": "Starling LM 7B Alpha",
+      "providerRaw": "",
+      "reason": "provider 为空且名称不可识别"
+    },
+    {
+      "name": "MPT 30B Chat",
+      "providerRaw": "",
+      "reason": "provider 为空且名称不可识别"
+    },
+    {
+      "name": "Falcon 180B Chat",
+      "providerRaw": "",
+      "reason": "provider 为空且名称不可识别"
+    },
+    {
+      "name": "Vicuna 13B",
+      "providerRaw": "",
+      "reason": "provider 为空且名称不可识别"
+    },
+    {
+      "name": "Zephyr 7B Beta",
+      "providerRaw": "",
+      "reason": "provider 为空且名称不可识别"
+    },
+    {
+      "name": "Guanaco 33B",
+      "providerRaw": "",
+      "reason": "provider 为空且名称不可识别"
+    },
+    {
+      "name": "Zephyr 7B Alpha",
+      "providerRaw": "",
+      "reason": "provider 为空且名称不可识别"
+    },
+    {
+      "name": "StripedHyena Nous 7B",
+      "providerRaw": "",
+      "reason": "provider 为空且名称不可识别"
+    },
+    {
+      "name": "Vicuna 7B",
+      "providerRaw": "",
+      "reason": "provider 为空且名称不可识别"
+    },
+    {
+      "name": "SmolLM2 1.7B Instruct",
+      "providerRaw": "",
+      "reason": "provider 为空且名称不可识别"
+    },
+    {
+      "name": "Koala 13B",
+      "providerRaw": "",
+      "reason": "provider 为空且名称不可识别"
+    },
+    {
+      "name": "Alpaca 13B",
+      "providerRaw": "",
+      "reason": "provider 为空且名称不可识别"
+    },
+    {
+      "name": "MPT 7B Chat",
+      "providerRaw": "",
+      "reason": "provider 为空且名称不可识别"
+    },
+    {
+      "name": "RWKV-4 Raven 14B",
+      "providerRaw": "",
+      "reason": "provider 为空且名称不可识别"
+    },
+    {
+      "name": "OpenAssistant Pythia 12B",
+      "providerRaw": "",
+      "reason": "provider 为空且名称不可识别"
+    },
+    {
+      "name": "FastChat-T5 3B",
+      "providerRaw": "",
+      "reason": "provider 为空且名称不可识别"
+    },
+    {
+      "name": "Dolly 2.0 12B",
+      "providerRaw": "",
+      "reason": "provider 为空且名称不可识别"
+    },
+    {
+      "name": "StableLM Tuned Alpha 7B",
+      "providerRaw": "",
+      "reason": "provider 为空且名称不可识别"
+    },
+    {
+      "name": "LLaVA 1.6 34B",
+      "providerRaw": "Llava",
+      "reason": "provider 未识别"
+    },
+    {
+      "name": "P-Image",
+      "providerRaw": "Pruna",
+      "reason": "provider 未识别"
+    },
+    {
+      "name": "Stable Diffusion 3.5 Large",
+      "providerRaw": "Stability-ai",
+      "reason": "provider 未识别"
+    },
+    {
+      "name": "P-Image-Edit",
+      "providerRaw": "Pruna",
+      "reason": "provider 未识别"
+    },
+    {
+      "name": "P-Video",
+      "providerRaw": "Pruna",
+      "reason": "provider 未识别"
+    },
+    {
+      "name": "LTX-2 19B",
+      "providerRaw": "Lightricks",
+      "reason": "provider 未识别"
+    }
+  ]
+}

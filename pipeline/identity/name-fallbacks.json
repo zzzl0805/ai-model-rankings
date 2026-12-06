@@ -1,0 +1,455 @@
+{
+  "tag": "v2026-12-06",
+  "names": [
+    {
+      "name": "Alpaca 13B",
+      "providerId": "unknown",
+      "providerName": "未知厂商",
+      "isDomestic": false,
+      "recognized": false,
+      "source": "name-inference",
+      "reason": "名称不可识别"
+    },
+    {
+      "name": "Athene 70B (0725)",
+      "providerId": "unknown",
+      "providerName": "未知厂商",
+      "isDomestic": false,
+      "recognized": false,
+      "source": "name-inference",
+      "reason": "名称不可识别"
+    },
+    {
+      "name": "Athene V2 Chat",
+      "providerId": "unknown",
+      "providerName": "未知厂商",
+      "isDomestic": false,
+      "recognized": false,
+      "source": "name-inference",
+      "reason": "名称不可识别"
+    },
+    {
+      "name": "ChatGLM 6B",
+      "providerId": "ai",
+      "providerName": "智谱AI",
+      "isDomestic": true,
+      "recognized": true,
+      "source": "name-inference",
+      "reason": "名称推断国产"
+    },
+    {
+      "name": "ChatGLM2 6B",
+      "providerId": "ai",
+      "providerName": "智谱AI",
+      "isDomestic": true,
+      "recognized": true,
+      "source": "name-inference",
+      "reason": "名称推断国产"
+    },
+    {
+      "name": "ChatGLM3 6B",
+      "providerId": "ai",
+      "providerName": "智谱AI",
+      "isDomestic": true,
+      "recognized": true,
+      "source": "name-inference",
+      "reason": "名称推断国产"
+    },
+    {
+      "name": "DBRX Instruct Preview",
+      "providerId": "unknown",
+      "providerName": "未知厂商",
+      "isDomestic": false,
+      "recognized": false,
+      "source": "name-inference",
+      "reason": "名称不可识别"
+    },
+    {
+      "name": "Dolly 2.0 12B",
+      "providerId": "unknown",
+      "providerName": "未知厂商",
+      "isDomestic": false,
+      "recognized": false,
+      "source": "name-inference",
+      "reason": "名称不可识别"
+    },
+    {
+      "name": "Dolphin 2.2.1 Mistral 7B",
+      "providerId": "mistral",
+      "providerName": "Mistral",
+      "isDomestic": false,
+      "recognized": true,
+      "source": "name-inference",
+      "reason": "名称不可识别"
+    },
+    {
+      "name": "Falcon 180B Chat",
+      "providerId": "unknown",
+      "providerName": "未知厂商",
+      "isDomestic": false,
+      "recognized": false,
+      "source": "name-inference",
+      "reason": "名称不可识别"
+    },
+    {
+      "name": "FastChat-T5 3B",
+      "providerId": "unknown",
+      "providerName": "未知厂商",
+      "isDomestic": false,
+      "recognized": false,
+      "source": "name-inference",
+      "reason": "名称不可识别"
+    },
+    {
+      "name": "GLM-5V-Turbo",
+      "providerId": "ai",
+      "providerName": "智谱AI",
+      "isDomestic": true,
+      "recognized": true,
+      "source": "name-inference",
+      "reason": "名称推断国产"
+    },
+    {
+      "name": "GPT4All 13B Snoozy",
+      "providerId": "openai",
+      "providerName": "OpenAI",
+      "isDomestic": false,
+      "recognized": true,
+      "source": "name-inference",
+      "reason": "名称不可识别"
+    },
+    {
+      "name": "Gemma 2 9B IT SimPO",
+      "providerId": "google",
+      "providerName": "Google",
+      "isDomestic": false,
+      "recognized": true,
+      "source": "name-inference",
+      "reason": "名称不可识别"
+    },
+    {
+      "name": "Guanaco 33B",
+      "providerId": "unknown",
+      "providerName": "未知厂商",
+      "isDomestic": false,
+      "recognized": false,
+      "source": "name-inference",
+      "reason": "名称不可识别"
+    },
+    {
+      "name": "INTELLECT-3",
+      "providerId": "unknown",
+      "providerName": "未知厂商",
+      "isDomestic": false,
+      "recognized": false,
+      "source": "name-inference",
+      "reason": "名称不可识别"
+    },
+    {
+      "name": "InternLM2.5 20B Chat",
+      "providerId": "ai",
+      "providerName": "上海AI实验室",
+      "isDomestic": true,
+      "recognized": true,
+      "source": "name-inference",
+      "reason": "名称推断国产"
+    },
+    {
+      "name": "Jamba 1.5 Large",
+      "providerId": "unknown",
+      "providerName": "未知厂商",
+      "isDomestic": false,
+      "recognized": false,
+      "source": "name-inference",
+      "reason": "名称不可识别"
+    },
+    {
+      "name": "Jamba 1.5 Mini",
+      "providerId": "unknown",
+      "providerName": "未知厂商",
+      "isDomestic": false,
+      "recognized": false,
+      "source": "name-inference",
+      "reason": "名称不可识别"
+    },
+    {
+      "name": "Koala 13B",
+      "providerId": "unknown",
+      "providerName": "未知厂商",
+      "isDomestic": false,
+      "recognized": false,
+      "source": "name-inference",
+      "reason": "名称不可识别"
+    },
+    {
+      "name": "MPT 30B Chat",
+      "providerId": "unknown",
+      "providerName": "未知厂商",
+      "isDomestic": false,
+      "recognized": false,
+      "source": "name-inference",
+      "reason": "名称不可识别"
+    },
+    {
+      "name": "MPT 7B Chat",
+      "providerId": "unknown",
+      "providerName": "未知厂商",
+      "isDomestic": false,
+      "recognized": false,
+      "source": "name-inference",
+      "reason": "名称不可识别"
+    },
+    {
+      "name": "Nous Hermes 2 Mixtral 8x7B DPO",
+      "providerId": "mistral",
+      "providerName": "Mistral",
+      "isDomestic": false,
+      "recognized": true,
+      "source": "name-inference",
+      "reason": "名称不可识别"
+    },
+    {
+      "name": "OpenAssistant Pythia 12B",
+      "providerId": "unknown",
+      "providerName": "未知厂商",
+      "isDomestic": false,
+      "recognized": false,
+      "source": "name-inference",
+      "reason": "名称不可识别"
+    },
+    {
+      "name": "OpenChat 3.5",
+      "providerId": "unknown",
+      "providerName": "未知厂商",
+      "isDomestic": false,
+      "recognized": false,
+      "source": "name-inference",
+      "reason": "名称不可识别"
+    },
+    {
+      "name": "OpenChat 3.5 (0106)",
+      "providerId": "unknown",
+      "providerName": "未知厂商",
+      "isDomestic": false,
+      "recognized": false,
+      "source": "name-inference",
+      "reason": "名称不可识别"
+    },
+    {
+      "name": "OpenHermes 2.5 Mistral 7B",
+      "providerId": "mistral",
+      "providerName": "Mistral",
+      "isDomestic": false,
+      "recognized": true,
+      "source": "name-inference",
+      "reason": "名称不可识别"
+    },
+    {
+      "name": "RWKV-4 Raven 14B",
+      "providerId": "unknown",
+      "providerName": "未知厂商",
+      "isDomestic": false,
+      "recognized": false,
+      "source": "name-inference",
+      "reason": "名称不可识别"
+    },
+    {
+      "name": "Reka Core (20240904)",
+      "providerId": "reka",
+      "providerName": "Reka",
+      "isDomestic": false,
+      "recognized": true,
+      "source": "name-inference",
+      "reason": "名称不可识别"
+    },
+    {
+      "name": "Reka Flash (20240904)",
+      "providerId": "reka",
+      "providerName": "Reka",
+      "isDomestic": false,
+      "recognized": true,
+      "source": "name-inference",
+      "reason": "名称不可识别"
+    },
+    {
+      "name": "Reka Flash 21B (20240226)",
+      "providerId": "reka",
+      "providerName": "Reka",
+      "isDomestic": false,
+      "recognized": true,
+      "source": "name-inference",
+      "reason": "名称不可识别"
+    },
+    {
+      "name": "Reka Flash 21B (Online, 20240226)",
+      "providerId": "reka",
+      "providerName": "Reka",
+      "isDomestic": false,
+      "recognized": true,
+      "source": "name-inference",
+      "reason": "名称不可识别"
+    },
+    {
+      "name": "SmolLM2 1.7B Instruct",
+      "providerId": "unknown",
+      "providerName": "未知厂商",
+      "isDomestic": false,
+      "recognized": false,
+      "source": "name-inference",
+      "reason": "名称不可识别"
+    },
+    {
+      "name": "Snowflake Arctic Instruct",
+      "providerId": "unknown",
+      "providerName": "未知厂商",
+      "isDomestic": false,
+      "recognized": false,
+      "source": "name-inference",
+      "reason": "名称不可识别"
+    },
+    {
+      "name": "StableLM Tuned Alpha 7B",
+      "providerId": "unknown",
+      "providerName": "未知厂商",
+      "isDomestic": false,
+      "recognized": false,
+      "source": "name-inference",
+      "reason": "名称不可识别"
+    },
+    {
+      "name": "Starling LM 7B Alpha",
+      "providerId": "unknown",
+      "providerName": "未知厂商",
+      "isDomestic": false,
+      "recognized": false,
+      "source": "name-inference",
+      "reason": "名称不可识别"
+    },
+    {
+      "name": "Starling LM 7B Beta",
+      "providerId": "unknown",
+      "providerName": "未知厂商",
+      "isDomestic": false,
+      "recognized": false,
+      "source": "name-inference",
+      "reason": "名称不可识别"
+    },
+    {
+      "name": "StripedHyena Nous 7B",
+      "providerId": "unknown",
+      "providerName": "未知厂商",
+      "isDomestic": false,
+      "recognized": false,
+      "source": "name-inference",
+      "reason": "名称不可识别"
+    },
+    {
+      "name": "Trinity Large Preview",
+      "providerId": "unknown",
+      "providerName": "未知厂商",
+      "isDomestic": false,
+      "recognized": false,
+      "source": "name-inference",
+      "reason": "名称不可识别"
+    },
+    {
+      "name": "Tulu 2 DPO 70B",
+      "providerId": "unknown",
+      "providerName": "未知厂商",
+      "isDomestic": false,
+      "recognized": false,
+      "source": "name-inference",
+      "reason": "名称不可识别"
+    },
+    {
+      "name": "Vicuna 13B",
+      "providerId": "unknown",
+      "providerName": "未知厂商",
+      "isDomestic": false,
+      "recognized": false,
+      "source": "name-inference",
+      "reason": "名称不可识别"
+    },
+    {
+      "name": "Vicuna 33B",
+      "providerId": "unknown",
+      "providerName": "未知厂商",
+      "isDomestic": false,
+      "recognized": false,
+      "source": "name-inference",
+      "reason": "名称不可识别"
+    },
+    {
+      "name": "Vicuna 7B",
+      "providerId": "unknown",
+      "providerName": "未知厂商",
+      "isDomestic": false,
+      "recognized": false,
+      "source": "name-inference",
+      "reason": "名称不可识别"
+    },
+    {
+      "name": "Yi 1.5 34B Chat",
+      "providerId": "unknown",
+      "providerName": "零一万物",
+      "isDomestic": true,
+      "recognized": true,
+      "source": "name-inference",
+      "reason": "名称推断国产"
+    },
+    {
+      "name": "Yi 34B Chat",
+      "providerId": "unknown",
+      "providerName": "零一万物",
+      "isDomestic": true,
+      "recognized": true,
+      "source": "name-inference",
+      "reason": "名称推断国产"
+    },
+    {
+      "name": "Yi Lightning",
+      "providerId": "unknown",
+      "providerName": "零一万物",
+      "isDomestic": true,
+      "recognized": true,
+      "source": "name-inference",
+      "reason": "名称推断国产"
+    },
+    {
+      "name": "Zephyr 7B Alpha",
+      "providerId": "unknown",
+      "providerName": "未知厂商",
+      "isDomestic": false,
+      "recognized": false,
+      "source": "name-inference",
+      "reason": "名称不可识别"
+    },
+    {
+      "name": "Zephyr 7B Beta",
+      "providerId": "unknown",
+      "providerName": "未知厂商",
+      "isDomestic": false,
+      "recognized": false,
+      "source": "name-inference",
+      "reason": "名称不可识别"
+    },
+    {
+      "name": "Zephyr ORPO 141B A35B v0.1",
+      "providerId": "unknown",
+      "providerName": "未知厂商",
+      "isDomestic": false,
+      "recognized": false,
+      "source": "name-inference",
+      "reason": "名称不可识别"
+    },
+    {
+      "name": "gemini-3.5-flash",
+      "providerId": "google",
+      "providerName": "Google",
+      "isDomestic": false,
+      "recognized": true,
+      "source": "name-inference",
+      "reason": "名称不可识别"
+    }
+  ]
+}
