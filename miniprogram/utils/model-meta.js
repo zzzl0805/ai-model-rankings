@@ -3,6 +3,8 @@
 
 // 模型名 → 友好显示名
 var NAME_MAP = {
+  'MiniMax-M3': 'MiniMax M3', 'MiniMax-M2.7': 'MiniMax M2.7', 'MiniMax-M2.5': 'MiniMax M2.5',
+  'MiniMax-M2.1': 'MiniMax M2.1', 'MiniMax-M2': 'MiniMax M2', 'MiniMax-M1': 'MiniMax M1',
   'Hy4 preview': '混元4 Preview', 'Hy4': '混元4',
   'Hy3 preview': '混元3 Preview', 'Hy3': '混元3',
   'HunyuanImage 3.0 Instruct': '混元图像 3.0 Instruct', 'HunyuanImage 3.0': '混元图像 3.0',
@@ -38,7 +40,8 @@ function getDisplayName(name) {
     }
   }
   // 清理残留 provider
-  return name.replace(/Anthropic|Google|OpenAI|Meta|Moonshot|Z\.ai|Xiaomi|MiniMax|Tencent|Baidu|Bytedance/g, '').trim() || name;
+  var cleaned = name.replace(/Anthropic|Google|OpenAI|Meta|Moonshot|Z\.ai|Xiaomi|MiniMax|Tencent|Baidu|Bytedance/g, '').trim();
+  return (!cleaned || cleaned.charAt(0) === '-') ? name : cleaned;
 }
 
 function getProviderCN(name) {
