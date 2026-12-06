@@ -19,6 +19,15 @@ function arg(name) { var i = process.argv.indexOf(name); return i >= 0 ? process
 function sha(buf) { return crypto.createHash('sha256').update(buf).digest('hex'); }
 function gitBlobSha(buf) { return crypto.createHash('sha1').update('blob ' + buf.length + '\0').update(buf).digest('hex'); }
 function run(cmd) { return cp.execSync(cmd, { cwd: ROOT, encoding: 'utf8' }).trim(); }
+function httpsGet(url) {
+  return new Promise(function (resolve, reject) {
+    https.get(url, { headers: { 'User-Agent': 'freeze-fixture/1.0' } }, function (res) {
+      if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) return resolve(httpsGet(res.headers.location));
+      if (res.statusCode !== 200) return reject(new Error('HTTP ' + res.statusCode));
+      var chunks = []; res.on('data', function (c) { chunks.push(c); }); res.on('end', function () { var age = parseInt(res.headers.age, 10); resolve({ body: Buffer.concat(chunks), age: isNaN(age) ? null : age }); });
+    }).on('error', reject);
+  });
+}
 function fetch(url) {
   return new Promise(function (resolve, reject) {
     https.get(url, { headers: { 'User-Agent': 'freeze-fixture/1.0' } }, function (res) {
@@ -42,7 +51,7 @@ function fetch(url) {
     raw = fs.readFileSync(path.resolve(input));
   } else {
     if (!COMMIT) { console.error('no commit'); process.exit(1); }
-    raw = await fetch('https://raw.githubusercontent.com/zzzl0805/ai-model-rankings/' + COMMIT + '/rankings.json');
+    raw = (await httpsGet('https://raw.githubusercontent.com/zzzl0805/ai-model-rankings/' + COMMIT + '/rankings.json')).body;
   }
   var data;
   try { data = JSON.parse(raw.toString('utf8')); } catch (e) { console.error('invalid JSON', e.message); process.exit(1); }
@@ -51,9 +60,15 @@ function fetch(url) {
   var catSrc = path.join(ROOT, 'pipeline/output/model-catalog.json');
   var catBuf = fs.readFileSync(catSrc);
   fs.writeFileSync(path.join(DIR, 'catalog/model-catalog.json'), catBuf);
+  var cdnSha = '', cdnAge = null, cdnSkew = false, cdnFetchedAt = '';
+  try {
+    var cdnUrl = 'https://cdn.jsdelivr.net/gh/zzzl0805/ai-model-rankings@' + TAG + '/rankings.json';
+    var cdnRes = await httpsGet(cdnUrl);
+    cdnSha = sha(cdnRes.body); cdnAge = cdnRes.age; cdnSkew = cdnSha !== sha(raw); cdnFetchedAt = new Date().toISOString();
+  } catch (e) { console.error('cdn unavailable:', e.message); }
   var meta = {
     sourceTag: TAG, sourceCommit: COMMIT, source: SOURCE,
-    rawSha256: sha(raw), gitBlobSha: gitBlobSha(raw), cdnSha256: sha(raw), cdnAgeSeconds: null, dataVersion: sha(raw),
+    rawSha256: sha(raw), gitBlobSha: gitBlobSha(raw), cdnSha256: cdnSha, cdnAgeSeconds: cdnAge, cdnSkew: cdnSkew, cdnSource: 'jsdelivr@' + TAG, cdnFetchedAt: cdnFetchedAt, dataVersion: sha(raw),
     lastUpdated: data.lastUpdated || '', fetchedAt: new Date().toISOString(),
     rows: rows, uniqueNames: Object.keys(uniq).length, catalogGeneratedAt: JSON.parse(catBuf.toString()).generatedAt || '',
     catalogSha256: sha(catBuf),
