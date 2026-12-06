@@ -1,0 +1,34 @@
+name: Data Audit
+on:
+  pull_request:
+    paths:
+      - 'pipeline/fixtures/**'
+      - 'pipeline/output/model-catalog.json'
+      - 'miniprogram/utils/model-meta.js'
+      - 'miniprogram/utils/price-display.js'
+      - 'scripts/data_audit.js'
+      - 'scripts/check_fixture.js'
+      - 'scripts/check_audit.js'
+  workflow_dispatch:
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: Freeze fixture check
+        run: node scripts/check_fixture.js --tag v2026-12-06
+      - name: Data audit
+        run: node scripts/data_audit.js --fixture pipeline/fixtures/v2026-12-06 --prev pipeline/fixtures/v2026-12-05
+      - name: Audit checks
+        run: node scripts/check_audit.js --tag 2026-12-06
+      - name: Upload audit artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: data-audit-${{ github.run_id }}
+          path: |
+            pipeline/output/data-audit-*.json
+            docs/data/audit-*.md
+          retention-days: 14

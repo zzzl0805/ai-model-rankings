@@ -1,0 +1,15 @@
+{
+  "sourceTag": "v2026-12-05",
+  "sourceCommit": "d1fe3652eedc43ca6ffb6d2dbc193c5237d7e0e5",
+  "source": "path",
+  "rawSha256": "f6ec4a33d222479edcccacc4433f65e6d267c443f818357659d609b4056278de",
+  "dataVersion": "f6ec4a33d222479edcccacc4433f65e6d267c443f818357659d609b4056278de",
+  "lastUpdated": "2026-12-05",
+  "fetchedAt": "2026-12-06T03:09:58.388Z",
+  "rows": 4282,
+  "catalogGeneratedAt": "2026-11-21",
+  "catalogSha256": "eabd54b6f84e1bd2d251f5098799dac8d09b296f06aa36536495d07c832daa7b",
+  "codeCommit": "2235ddb43b444f0de142754b4ea79ff7bfd79581",
+  "modelMetaSha": "cdcc6aa25e5908e171a79052ff737c7d9bf6557019e3bbf2f67edf97153b2122",
+  "priceDisplaySha": "23a466ce61b6965674d692d1e6a8e3ec708f9367c2649dcfda06f05b7c806e61"
+}
