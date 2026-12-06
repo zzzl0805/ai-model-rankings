@@ -42,7 +42,7 @@
     </view>
     <text wx:if="{{priceView.has}}" class="price-note">{{priceView.text}}{{priceView.displayUnit}}</text>
     <text wx:elif="{{priceView.text}}" class="price-note">{{priceView.text}}</text>
-    <text wx:if="{{priceView.has}}" class="price-note">来源：{{priceView.source}}{{priceView.isProxy ? '（代理）' : ''}} · {{priceView.asOf}}</text>
+    <text wx:if="{{priceView.source}}" class="price-note">来源：{{priceView.source}}{{priceView.isProxy ? '（代理）' : ''}}<text wx:if="{{priceView.asOf}}"> · {{priceView.asOf}}</text></text>
     <text wx:if="{{priceView.alt}}" class="price-note">OpenRouter 参考价 {{priceView.alt.inputText}} / {{priceView.alt.outputText}}</text>
 
     <!-- 定位 -->
@@ -128,7 +128,7 @@
         <text class="more-caret">{{showMore ? '收起' : '展开'}}</text>
       </view>
       <block wx:if="{{showMore}}">
-        <view wx:if="{{companyName}}" class="more-block">
+        <view wx:if="{{showCompany}}" class="more-block">
           <text class="more-title">{{companyName}}</text>
           <text class="body">{{companySummary}}</text>
           <text class="section-note">{{companyMeta}}</text>

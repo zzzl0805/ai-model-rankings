@@ -5,11 +5,35 @@ var meta = require('../../utils/model-meta.js');
 var store = require('../../utils/store.js');
 var presentImage = require('../../utils/share-image.js');
 var catalogUtil = require('../../utils/catalog.js');
+var profilesUtil = require('../../utils/profiles.js');
 var priceDisplay = require('../../utils/price-display.js');
 var landingData = require('../../utils/landing-data.js');
 
 var DIM_NAMES = { overall: '综合', coding: '编程', math: '数学', writing: '写作', hardprompts: '难题', instruction: '指令', expert: '专家', multiturn: '长对话' };
 var VISUAL_CATS = { 'text-to-image': 1, 'image-edit': 1, 'text-to-video': 1, 'image-to-video': 1, 'video-edit': 1 };
+
+// C1: rich 富内容只认精准名/alias 命中的 catalog 模型，不做 baseName 回退。
+function findCatalogExact(name) {
+  var catalog = catalogUtil.catalog || {};
+  var id = name ? ((catalog.aliases || {})[name] || '') : '';
+  return id ? ((catalog.models || {})[id] || null) : null;
+}
+
+// 许可证：catalog 里 “未公开” 不直接上屏（C1 禁止“许可证 未公开”），按缺失显示“未核验”。
+function licenseLabel(license) {
+  var text = String(license || '').trim();
+  if (!text || text === '未公开') return '未核验';
+  return text.replace(/\s*license$/i, ' 许可');
+}
+
+// live context 仅在整体形如 “204K / 1M” 时可信；价格阶梯文本（0<Token≤32K 等）不当作上下文。
+function validLiveContext(value) {
+  if (typeof value !== 'string') return '';
+  var text = value.trim();
+  var m = text.match(/^([0-9]+(?:\.[0-9]+)?)\s*([KMkm])$/);
+  if (!m || !(parseFloat(m[1]) > 0)) return '';
+  return text;
+}
 
 function round1(v) { return Math.round((Number(v) || 0) * 10) / 10; }
 function fmtPrice(v) {
@@ -55,6 +79,7 @@ Page({
     showMore: false,
     primaryIsAgent: false,
     scoreLabel: '综合 Elo',
+    showCompany: false,
     companyName: '',
     companySummary: '',
     companyMeta: '',
@@ -91,10 +116,8 @@ Page({
   },
 
   onLoad: function (options) {
-    var app = getApp();
-    if (app.globalData && app.globalData.rankingsData) {
-      rankings = app.globalData.rankingsData;
-    }
+    // Round 3: 只读 globalData.cloudRankings（getRankings 内）或随包 rankings；
+    // globalData.rankingsData 已废弃，不能再参与详情页数据源。
     var name = options.name ? decodeURIComponent(options.name) : '';
     // 小程序码：scene='m=<模型名，空格用 + 代替>'
     if (!name && options.scene) {
@@ -143,7 +166,7 @@ Page({
               catScores[catId][dimId] = arr[i];
               if (!price && arr[i].price) { var pp = arr[i].price; if (pp.input > 0 || pp.output > 0 || pp.inputCNY > 0 || pp.outputCNY > 0 || pp.source) price = pp; }
               if (!votes && arr[i].votes) votes = arr[i].votes;
-              if (!context && arr[i].context) context = arr[i].context;
+              if (!context) context = validLiveContext(arr[i].context);
               if (!rawProvider) rawProvider = arr[i].provider || '';
               break;
             }
@@ -182,19 +205,7 @@ Page({
       }
     });
 
-    // 用基础名打开时（如从系列列表/旧分享），回退到榜单里同基础名的变体
-    if (!categoryRanks.length) {
-      var base = catalogUtil.baseName(name);
-      var alt = '';
-      Object.keys(data).forEach(function (catId) {
-        if (alt) return;
-        var rows = ((data[catId] || {}).overall) || [];
-        for (var i = 0; i < rows.length; i++) {
-          if (rows[i] && catalogUtil.baseName(rows[i].name) === base) { alt = rows[i].name; break; }
-        }
-      });
-      if (alt && alt !== name) { that.loadModel(alt); return; }
-    }
+    // C1: 不再用 baseName 在榜单里猜测变体；profile/榜单均按精确名处理。
 
     // 主类目：优先文本，其次第一个上榜类目；只出现在子维度时兜底 catScores
     var primary = null;
@@ -226,82 +237,146 @@ Page({
     var primaryIsAgent = primaryCatId === 'agent';
     var scoreLabel = primaryIsAgent ? '净提升率' : (primaryCatId === 'text' || !primaryCatId ? '综合 Elo' : (primaryCatName + ' Elo'));
 
-    // 档案（Top 70 有；长尾为空）
-    var cm = catalogUtil.findModel(name);
-    var company = catalogUtil.companyOf(cm);
-    var family = catalogUtil.familyOf(cm);
-    var displayName = cm ? cm.displayName : meta.getDisplayName(name);
+    // 档案：随包 profiles（exact name，不做 baseName/alias 回退）；
+    // rich 富内容还要求精确 name/alias 命中 catalog，否则按 basic 处理。
+    var profile = profilesUtil.get(name);
+    var richModel = null;
+    if (profile && profile.level === 'rich') {
+      richModel = findCatalogExact(name);
+      if (richModel && profile.profileId && richModel.id !== profile.profileId) richModel = null;
+    }
+    var hasRichContent = !!richModel;
+
+    var displayName = (profile && profile.displayName) || meta.getDisplayName(name);
     var vm = String(name || '').match(/\(([^)]+)\)\s*$/);
     var variantLabel = vm ? vm[1] : '';
-    var providerName = company ? (company.nameZh || company.name) : meta.getProviderDisplay(rawProvider, name);
+    var providerName = (profile && profile.providerName) || meta.getProviderDisplay(rawProvider, name);
 
-    // 价格口径
-    var sourcePrice = price || (cm && cm.price) || null;
-    var currency = (sourcePrice && sourcePrice.currency) || 'USD';
+    // profile 只提供 company/family 身份；company 必须 companyId 命中 catalog。
+    var companyId = profile && profile.companyId;
+    var company = companyId ? ((catalogUtil.catalog.companies || {})[companyId] || null) : null;
+    var companyName = company ? (company.nameZh || company.name) : '';
+    var showCompany = !!companyName && companyName !== providerName;
+    var familyId = profile && profile.familyId;
+    var family = familyId ? ((catalogUtil.catalog.families || {})[familyId] || null) : null;
+    var familyName = family ? (family.nameZh || family.name) : ((profile && profile.familyName) || '');
+
+    // 价格口径：live rankings 优先；仅 live 无价时用 profile.price 兜底。
+    // profile.price 是展示用 view-model（无 input/inputCNY/output/outputCNY），
+    // 只用于渲染，绝不赋给 this.data.price，避免破坏收藏/竞品/altPrice。
+    var livePrice = price;
+    var selectedPrice = livePrice;
+    var priceOrigin = livePrice ? 'live' : '';
+    if (!selectedPrice && profile && profile.price) {
+      selectedPrice = profile.price;
+      priceOrigin = 'profile';
+    }
+
+    var currency = (selectedPrice && selectedPrice.currency) || 'USD';
     var isCNY = currency === 'CNY';
-    var hasPrice = !!(sourcePrice && (sourcePrice.input > 0 || sourcePrice.output > 0 || sourcePrice.inputCNY > 0 || sourcePrice.outputCNY > 0));
-    var pd = priceDisplay.formatPrice(sourcePrice || {}, primaryCatId);
-    var pin = sourcePrice ? (isCNY ? sourcePrice.inputCNY : sourcePrice.input) : 0;
-    var pout = sourcePrice ? (isCNY ? sourcePrice.outputCNY : sourcePrice.output) : 0;
     var sym = isCNY ? '¥' : '$';
     var isVisual = !!VISUAL_CATS[primaryCatId];
-    var priceSource = (sourcePrice && sourcePrice.source) || '';
+    var hasPrice = false;
+    var nativePrice = false;
+    var priceText = '';
+    var priceUnit = '';
+    var priceStatus = '';
+    var priceSource = '';
+    var priceAsOf = '';
+    var pin = 0;
+    var pout = 0;
+
+    if (priceOrigin === 'live') {
+      var pd = priceDisplay.formatPrice(livePrice, primaryCatId);
+      priceText = pd.text;
+      priceUnit = pd.unit;
+      priceStatus = pd.status;
+      priceSource = livePrice.source || '';
+      priceAsOf = r.priceUpdated || r.lastUpdated || '';
+      hasPrice = priceStatus === 'numeric' || priceStatus === 'free';
+      nativePrice = !!(livePrice.input > 0 || livePrice.output > 0 || livePrice.inputCNY > 0 || livePrice.outputCNY > 0);
+      pin = isCNY ? livePrice.inputCNY : livePrice.input;
+      pout = isCNY ? livePrice.outputCNY : livePrice.output;
+    } else if (priceOrigin === 'profile') {
+      priceStatus = selectedPrice.status || '';
+      priceText = selectedPrice.text || '';
+      priceUnit = selectedPrice.unit || '';
+      priceSource = selectedPrice.source || '';
+      priceAsOf = selectedPrice.asOf || '';
+      hasPrice = priceStatus === 'numeric' || priceStatus === 'free';
+      isVisual = !!(selectedPrice.visual || isVisual);
+    } else {
+      var pdNone = priceDisplay.formatPrice({}, primaryCatId);
+      priceText = pdNone.text;
+      priceStatus = pdNone.status;
+    }
 
     var altPrice = null;
-    if (price && cm && cm.price && (cm.price.input > 0 || cm.price.output > 0 || cm.price.inputCNY > 0 || cm.price.outputCNY > 0)) {
-      if (Math.abs((cm.price.input || 0) - (price.input || 0)) > 0.01 ||
-          Math.abs((cm.price.output || 0) - (price.output || 0)) > 0.01) {
+    if (livePrice && richModel && richModel.price && (richModel.price.input > 0 || richModel.price.output > 0 || richModel.price.inputCNY > 0 || richModel.price.outputCNY > 0)) {
+      if (Math.abs((richModel.price.input || 0) - (livePrice.input || 0)) > 0.01 ||
+          Math.abs((richModel.price.output || 0) - (livePrice.output || 0)) > 0.01) {
         altPrice = {
-          inputText: '$' + fmtPrice(cm.price.input),
-          outputText: '$' + fmtPrice(cm.price.output),
-          asOf: cm.price.asOf || '',
+          inputText: '$' + fmtPrice(richModel.price.input),
+          outputText: '$' + fmtPrice(richModel.price.output),
+          asOf: richModel.price.asOf || '',
         };
       }
     }
     var priceView = {
       has: hasPrice,
-      text: pd.text,
-      displayUnit: pd.unit,
-      status: pd.status,
-      inputText: hasPrice ? sym + fmtPrice(pin) : '',
-      outputText: hasPrice ? sym + fmtPrice(pout) : '',
+      native: nativePrice,
+      text: priceText,
+      displayUnit: priceUnit,
+      status: priceStatus,
+      inputText: nativePrice ? sym + fmtPrice(pin) : '',
+      outputText: nativePrice ? sym + fmtPrice(pout) : '',
       currency: currency,
       unitLabel: isVisual ? '计价单位见来源' : '每百万 tokens',
-      unitSuffix: isVisual ? '' : '/M',
+      unitSuffix: isVisual ? '' : priceUnit,
       source: priceSource,
       isProxy: /openrouter/i.test(priceSource),
-      asOf: price ? (r.priceUpdated || r.lastUpdated || '') : ((cm && cm.price && cm.price.asOf) || r.lastUpdated || ''),
+      asOf: priceAsOf,
       alt: altPrice,
     };
 
-    // 规格
-    var contextTokens = (cm && cm.contextTokens) || catalogUtil.parseContext(context);
-    var contextText = catalogUtil.formatTokens(contextTokens) || context || '—';
-    var maxOutputText = cm && cm.maxOutputTokens ? catalogUtil.formatTokens(cm.maxOutputTokens) : '—';
-    var inputModsText = cm && cm.modalities && cm.modalities.input && cm.modalities.input.length
-      ? catalogUtil.modalityText(cm.modalities.input) : '—';
-    var outputModsText = cm && cm.modalities && cm.modalities.output && cm.modalities.output.length
-      ? catalogUtil.modalityText(cm.modalities.output) : '—';
-    var hasSpecs = !!(
-      (contextText && contextText !== '—') ||
-      (maxOutputText && maxOutputText !== '—') ||
-      (inputModsText && inputModsText !== '—') ||
-      (outputModsText && outputModsText !== '—') ||
-      (cm && cm.releaseDate) ||
-      (cm && cm.knowledgeCutoff) ||
-      (cm && cm.apiModelIds && cm.apiModelIds[0])
-    );
-
-    // 定位 / 优势
-    var summary = (cm && cm.summary) || '';
-    if (!summary) {
-      summary = providerName + '的 ' + (cm ? cm.displayName : catalogUtil.baseName(name));
-      if (primaryRank) summary += '，当前在' + primaryCatName + '榜第 ' + primaryRank + ' / ' + primaryTotal;
-      summary += '。';
+    // 规格：live context（有效 token 文本）> rich exact profile/catalog 兜底；
+    // basic/无 profile 不渲染 license/maxOutput/releaseDate 占位。
+    var contextTokens = 0;
+    var contextText = '—';
+    if (context) {
+      contextTokens = catalogUtil.parseContext(context);
+      contextText = catalogUtil.formatTokens(contextTokens) || context;
+    } else if (hasRichContent) {
+      contextTokens = (profile && profile.contextTokens) || richModel.contextTokens || 0;
+      contextText = catalogUtil.formatTokens(contextTokens) || (profile && profile.context) || '—';
     }
-    var strengths = (cm && cm.strengths) || [];
-    var bestFor = (cm && cm.bestFor) || [];
-    var limitations = (cm && cm.limitations) || [];
+    var maxOutputText = '';
+    var inputModsText = '';
+    var outputModsText = '';
+    var hasSpecs = false;
+    if (hasRichContent) {
+      maxOutputText = richModel.maxOutputTokens ? catalogUtil.formatTokens(richModel.maxOutputTokens) : '未核验';
+      inputModsText = richModel.modalities && richModel.modalities.input && richModel.modalities.input.length
+        ? catalogUtil.modalityText(richModel.modalities.input) : '未核验';
+      outputModsText = richModel.modalities && richModel.modalities.output && richModel.modalities.output.length
+        ? catalogUtil.modalityText(richModel.modalities.output) : '未核验';
+      hasSpecs = true; // rich 至少展示许可证；缺失规格值显示“未核验”
+    }
+
+    // 定位：仅 rich exact 命中 catalog 才用原文案；basic 固定“暂无详细介绍”；无 profile“档案建设中”。
+    // 禁止用 provider/rank 合成 summary。
+    var summary = '';
+    var strengths = [];
+    var bestFor = [];
+    var limitations = [];
+    if (hasRichContent) {
+      summary = richModel.summary || (profile && profile.summary) || '暂无详细介绍';
+      strengths = richModel.strengths || [];
+      bestFor = richModel.bestFor || [];
+      limitations = richModel.limitations || [];
+    } else {
+      summary = profile ? '暂无详细介绍' : '档案建设中';
+    }
 
     // 分维度（主类目）
     var dimensions = [];
@@ -343,11 +418,11 @@ Page({
       });
     });
 
-    // 同系列其他版本
+    // 同系列其他版本（rich exact 才展开 catalog 系列内容）
     var familyVariants = [];
-    if (family) {
+    if (hasRichContent && family) {
       catalogUtil.familyModels(family.id).forEach(function (m) {
-        if (m.id === cm.id) return;
+        if (m.id === richModel.id) return;
         var live = rankLookup[m.rankingName || m.displayName];
         familyVariants.push({
           id: m.id,
@@ -387,10 +462,10 @@ Page({
       }
     } catch (e) {}
 
-    // 公开上线时间线
-    var timeline = catalogUtil.eventsForModel(cm).map(function (e) {
+    // 公开上线时间线（rich exact 才有 catalog 事件）
+    var timeline = hasRichContent ? catalogUtil.eventsForModel(richModel).map(function (e) {
       return { date: e.date, title: e.title, sourceUrl: e.sourceUrl || '' };
-    });
+    }) : [];
 
     // 兼容海报：按类目聚合的维度
     var catList = [];
@@ -429,37 +504,42 @@ Page({
       strengths: strengths,
       bestFor: bestFor,
       limitations: limitations,
-      price: price,
+      // this.data.price 只保存 live rankings 原始价（含 input/inputCNY/output/outputCNY），
+      // profile.price 仅用于 priceView 渲染，不能替换这里。
+      price: livePrice,
       priceView: priceView,
       context: context,
       contextText: contextText,
       maxOutputText: maxOutputText,
       inputModsText: inputModsText,
       outputModsText: outputModsText,
-      releaseDateText: (cm && cm.releaseDate) || '—',
-      statusText: cm ? ({ ga: '正式', preview: '预览', deprecated: '已下线' }[cm.status] || '') : '',
-      licenseText: cm && cm.license ? cm.license.replace(/\s*license$/i, ' 许可') : '未公开',
-      openWeightsText: cm ? (cm.openWeights ? '开源权重' : '闭源') : '',
-      knowledgeCutoff: (cm && cm.knowledgeCutoff) || '—',
-      apiModelId: (cm && cm.apiModelIds && cm.apiModelIds[0]) || '',
-      docsUrl: (cm && cm.docsUrl) || '',
-      companyName: company ? (company.nameZh || company.name) : '',
-      companySummary: company ? company.summary : '',
-      companyMeta: company ? [company.country, company.founded ? ('成立 ' + company.founded) : '', company.hq].filter(Boolean).join(' · ') : '',
-      companyWebsite: company ? company.website : '',
-      familyName: family ? (family.nameZh || family.name) : '',
-      familyDescription: family ? family.description : '',
+      releaseDateText: hasRichContent ? (richModel.releaseDate || '未核验') : '',
+      statusText: hasRichContent ? ({ ga: '正式', preview: '预览', deprecated: '已下线' }[richModel.status] || '') : '',
+      licenseText: hasRichContent ? licenseLabel(richModel.license) : '',
+      openWeightsText: hasRichContent ? (richModel.openWeights ? '开源权重' : '闭源') : '',
+      knowledgeCutoff: hasRichContent ? (richModel.knowledgeCutoff || '未核验') : '',
+      apiModelId: hasRichContent ? ((richModel.apiModelIds && richModel.apiModelIds[0]) || '') : '',
+      docsUrl: hasRichContent ? (richModel.docsUrl || '') : '',
+      showCompany: showCompany,
+      companyName: showCompany ? companyName : '',
+      companySummary: showCompany ? (company.summary || '') : '',
+      companyMeta: showCompany ? [company.country, company.founded ? ('成立 ' + company.founded) : '', company.hq].filter(Boolean).join(' · ') : '',
+      companyWebsite: showCompany ? (company.website || '') : '',
+      familyName: familyName,
+      familyDescription: family ? (family.description || '') : '',
       familyPath: family ? (landingData.FAMILY_PAGE[family.id] || '') : '',
       categoryRanks: categoryRanks,
       dimensions: dimensions,
       familyVariants: familyVariants,
       peers: peers,
       timeline: timeline,
-      archivePending: !cm || !hasSpecs,
+      archivePending: !profile,
       hasSpecs: hasSpecs,
-      specNote: (cm && cm.specNote) || '',
-      catalogSources: (cm && cm.sources) || [],
-      verifiedAt: (cm && cm.verifiedAt) || '',
+      specNote: hasRichContent ? (richModel.specNote || '') : '',
+      catalogSources: hasRichContent
+        ? ((richModel.sources && richModel.sources.length) ? richModel.sources : ((profile.sourceUrl && [profile.sourceUrl]) || []))
+        : [],
+      verifiedAt: hasRichContent ? (richModel.verifiedAt || profile.asOf || '') : '',
       categoryList: catList,
       rankInOverall: rankInOverall,
       overallElo: overallElo,
@@ -617,6 +697,8 @@ Page({
     var eloText = this.data.primaryIsAgent
       ? (this.data.primaryElo + '%')
       : this.data.primaryElo;
+    // profile.price 兜底没有 input/output 数值，不能在海报上拼 “/M” 空价。
+    var posterHasPrice = !!(pv.status === 'numeric' && pv.native && !priceDisplay.isVisual(primaryCatId));
 
     this.setData({ generatingPoster: true });
     poster.generate({
@@ -629,9 +711,9 @@ Page({
       votesText: this.data.votes ? this.data.votes + ' 票' : '',
       contextText: this.data.contextText ? ('上下文 ' + this.data.contextText) : '',
       confidenceText: (this.data.confidence && this.data.confidence.label) || '',
-      hasPrice: !!(pv.status === 'numeric' && !priceDisplay.isVisual(primaryCatId)),
-      priceIn: (pv.status === 'numeric' && !priceDisplay.isVisual(primaryCatId)) ? (pv.inputText + (pv.unitSuffix || '')) : '',
-      priceOut: (pv.status === 'numeric' && !priceDisplay.isVisual(primaryCatId)) ? (pv.outputText + (pv.unitSuffix || '')) : '',
+      hasPrice: posterHasPrice,
+      priceIn: posterHasPrice ? (pv.inputText + (pv.unitSuffix || '')) : '',
+      priceOut: posterHasPrice ? (pv.outputText + (pv.unitSuffix || '')) : '',
       priceText: pv.text || '',
       priceProxy: !!pv.isProxy,
       review: this.data.summary || this.data.review || '',
