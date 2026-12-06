@@ -16,7 +16,10 @@ var cat = fs.readFileSync(path.join(dir, 'catalog/model-catalog.json'));
 var checks = [
   ['rawSha256', meta.rawSha256 === sha(raw)],
   ['dataVersion', meta.dataVersion === sha(raw)],
-  ['rows', meta.rows === rows],
+  ['rows', meta.rows === rows && rows > 0],
+  ['modelMetaSha', meta.modelMetaSha === sha(fs.readFileSync(path.join(ROOT, 'miniprogram/utils/model-meta.js')))],
+  ['priceDisplaySha', meta.priceDisplaySha === sha(fs.readFileSync(path.join(ROOT, 'miniprogram/utils/price-display.js')))],
+  ['catalogGeneratedAt', !!meta.catalogGeneratedAt],
   ['lastUpdated', !!data.lastUpdated],
   ['catalogSha256', meta.catalogSha256 === sha(cat)],
   ['sourceTag', meta.sourceTag === tag],
