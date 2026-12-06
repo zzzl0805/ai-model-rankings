@@ -3,7 +3,7 @@
 // 只取一个类目 × 一个维度，输出可直接渲染的行数据。
 
 var localRankings = require('../data/rankings.js');
-var meta = require('./model-meta.js');
+var identity = require('./identity.js');
 var listPrice = require('./list-price.js');
 
 function getRankings() {
@@ -27,14 +27,16 @@ function buildBoard(category, dim, region, limit) {
 
   var view = region === 'cn' ? 'cn' : 'all';
   var rows = list.map(function (m) {
-    var full = meta.getDisplayName(m.name);
+    var v = identity.apply(m);
     var lp = listPrice.formatListPrice(m.price, category, view);
     return {
       rank: m.rank || 0,
       name: m.name,
-      displayName: full,
-      provider: meta.getProviderDisplay(m.provider, m.name),
-      isCN: meta.isDomestic(m.provider, m.name),
+      displayName: v.displayName,
+      provider: v.provider,
+      providerId: v.providerId,
+      providerRaw: v.providerRaw,
+      isCN: v.isCN,
       elo: m.elo ? (Math.round(m.elo * 10) / 10).toFixed(1) : '-',
       votes: m.votes || 0,
       priceText: lp.text,

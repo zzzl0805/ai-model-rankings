@@ -1,8 +1,8 @@
 // pages/mine/mine.js — 我的：收藏 / 对比组 / 计算记录
 var localRankings = require('../../data/rankings.js');
 var rankings = localRankings;
-var meta = require('../../utils/model-meta.js');
 var priceDisplay = require('../../utils/price-display.js');
+var identity = require('../../utils/identity.js');
 var store = require('../../utils/store.js');
 
 var DIM_NAMES = { overall: '综合', coding: '编程', math: '数学', writing: '写作', hardprompts: '难题', instruction: '指令', expert: '专家', multiturn: '长对话' };
@@ -111,6 +111,7 @@ Page({
     var favorites = store.getFavorites().map(function (name) {
       var cur = lookup[name] || {};
       var snap = snaps[name] || {};
+      var idRow = { name: name, providerRaw: cur.providerRaw || '' };
       var rankDelta = (snap.rank && cur.rank) ? (snap.rank - cur.rank) : 0; // 正数=上升
 
       var curPrice = cur.price || null;
@@ -136,8 +137,10 @@ Page({
 
       return {
         name: name,
-        displayName: meta.getDisplayName(name),
-        provider: meta.getProviderDisplay(cur.providerRaw || '', name),
+        displayName: identity.displayName(idRow),
+        provider: identity.provider(idRow),
+        providerId: identity.providerId(idRow),
+        providerRaw: identity.rawProvider(idRow),
         rank: cur.rank || 0,
         rankDelta: rankDelta,
         eloText: cur.elo ? String(Math.round(cur.elo)) : '—',
@@ -155,7 +158,7 @@ Page({
         id: g.id,
         name: g.name,
         models: g.models,
-        modelNames: g.models.map(function (n) { return meta.getDisplayName(n); }).join(' vs '),
+        modelNames: g.models.map(function (n) { return identity.displayName({ name: n }); }).join(' vs '),
         timeText: formatTime(g.savedAt),
       };
     });
@@ -165,7 +168,7 @@ Page({
       return {
         key: r.model + '@' + r.at,
         model: r.model,
-        displayName: r.displayName || meta.getDisplayName(r.model),
+        displayName: r.displayName || identity.displayName({ name: r.model }),
         inputText: fmtTokens(r.inputTokens),
         outputText: fmtTokens(r.outputTokens),
         costCNY: fmtMoney(r.costCNY),
@@ -191,7 +194,7 @@ Page({
     var that = this;
     wx.showModal({
       title: '取消收藏',
-      content: '把「' + meta.getDisplayName(name) + '」从收藏中移除？',
+      content: '把「' + identity.displayName({ name: name }) + '」从收藏中移除？',
       success: function (res) {
         if (!res.confirm) return;
         store.removeFavorite(name);

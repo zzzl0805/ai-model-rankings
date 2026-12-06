@@ -7,10 +7,8 @@ var searchUtil = require('../../utils/search.js');
 var priceDisplay = require('../../utils/price-display.js');
 var listPrice = require('../../utils/list-price.js');
 var regionUtil = require('../../utils/region.js');
+var identity = require('../../utils/identity.js');
 var rankings = localRankings;
-
-// 国产厂商判断统一走 model-meta（落地页共用同一份白名单）
-var isDomestic = meta.isDomestic;
 
 // 原始 provider 值 → 展示名（结论卡里用）
 var PROVIDER_CN = {
@@ -413,16 +411,18 @@ Page({
       arr.forEach(function (m) {
         if (seen[m.name]) return;
         seen[m.name] = 1;
-        var full = meta.getDisplayName(m.name);
+        var v = identity.apply(m);
+        var full = v.displayName;
         var vm = full.match(/^(.*?)\s*\(([^)]+)\)\s*$/);
         out.push({
           name: m.name,
           displayName: full,
           baseName: vm ? vm[1] : full,
           variant: vm ? vm[2] : '',
-          provider: meta.getProviderDisplay(m.provider, m.name),
-          providerRaw: m.provider || '',
-          isCN: isDomestic(m.provider, m.name),
+          provider: v.provider,
+          providerRaw: v.providerRaw,
+          providerId: v.providerId,
+          isCN: v.isCN,
           elo: m.elo,
           eloText: (Math.round(m.elo * 10) / 10).toFixed(1),
           votes: m.votes,
@@ -480,7 +480,8 @@ Page({
         allDisplayModels: models.map(function(m) {
           // 把名称末尾的变体（如 "(High)"、"(Max)"）拆出来单独展示，
           // 否则模型名过长会被截断成 "Gemini 4 Carbon (…"
-          var full = meta.getDisplayName(m.name);
+          var v = identity.apply(m);
+          var full = v.displayName;
           var vm = full.match(/^(.*?)\s*\(([^)]+)\)\s*$/);
           return {
             rank: m.rank,
@@ -488,10 +489,11 @@ Page({
             displayName: full,
             baseName: vm ? vm[1] : full,
             variant: vm ? vm[2] : '',
-            provider: meta.getProviderDisplay(m.provider, m.name),
-            providerRaw: m.provider || '',
+            provider: v.provider,
+            providerRaw: v.providerRaw,
+            providerId: v.providerId,
             overallRank: overallRank[m.name] || 0,
-            isCN: isDomestic(m.provider, m.name),
+            isCN: v.isCN,
             delta: typeof m.delta === 'number' ? m.delta : 0,
             isNew: !!m.isNew,
             elo: m.elo,

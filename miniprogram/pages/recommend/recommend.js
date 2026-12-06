@@ -4,6 +4,7 @@ var rankings = localRankings;
 var meta = require('../../utils/model-meta.js');
 var priceDisplay = require('../../utils/price-display.js');
 var regionUtil = require('../../utils/region.js');
+var identity = require('../../utils/identity.js');
 
 var SCENES = [
   { id: 'chat', name: '日常对话', category: 'text', dimension: 'overall', desc: '通用聊天问答', reason: '综合文本排名最高' },
@@ -17,18 +18,25 @@ var SCENES = [
 ];
 
 
-function buildRows(scene, count, region) {
-  var resolved = resolveRows(scene);
-  var all = resolved.rows;
-  var filtered = regionUtil.filter(all, region);
+// identity enrich：生成新数组，不原地改 globalData / rankings 行
+function enrichRows(rows) {
+  return (rows || []).map(function (m) { return identity.apply(m); });
+}
+
+function buildRows(scene, count, region, resolved) {
+  resolved = resolved || resolveRows(scene);
+  var filtered = regionUtil.filter(resolved.rows, region);
   var rows = filtered.slice(0, count);
   return rows.map(function (m) {
     var pd = priceDisplay.formatPrice(m.price, resolved.category);
     return {
       rank: m.rank,
       name: m.name,
-      displayName: meta.getDisplayName(m.name),
-      provider: meta.getProviderDisplay(m.provider, m.name),
+      displayName: m.displayName,
+      provider: m.provider,
+      providerId: m.providerId,
+      providerRaw: m.providerRaw,
+      isCN: m.isCN,
       confidence: meta.getConfidence(m.votes),
       elo: m.elo,
       margin: m.margin,
@@ -54,7 +62,8 @@ function resolveRows(scene) {
     reason = '该维度暂无数据，显示同类目综合榜';
   }
   if (!rows.length) reason = '该场景暂无数据';
-  return { rows: rows, category: scene.category, dimension: dim, reason: reason };
+  // 先 enrich（isCN/display/provider），再 filter/slice/count，全流程共用同一份行
+  return { rows: enrichRows(rows), category: scene.category, dimension: dim, reason: reason };
 }
 
 Page({
@@ -87,7 +96,7 @@ Page({
   renderScene: function (scene, count) {
     var resolved = resolveRows(scene);
     var counts = regionUtil.counts(resolved.rows);
-    var rows = buildRows(scene, count, this.data.region);
+    var rows = buildRows(scene, count, this.data.region, resolved);
     var reason = resolved.reason;
     if (this.data.region === 'cn' && !rows.length) reason = '暂无国产模型';
     this.setData({
