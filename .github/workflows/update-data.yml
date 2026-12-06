@@ -174,4 +174,7 @@ jobs:
 
       - name: 重试部署 GitHub Pages
         if: steps.deployment.outcome == 'failure'
+        continue-on-error: true
         uses: actions/deploy-pages@v4
+        # Pages 是附带产物；data 分支/tag/CDN/云端才是 app 数据源。
+        # 两次 Pages 失败只告警，不让 CI 变红阻断 app 发布。

@@ -128,8 +128,21 @@ def main():
         if cdn_date != today_cn:
             problems.append("CDN 数据不是今天（%s）" % cdn_date)
     except Exception as e:
-        print("   %s 拉取失败：%s" % (WARN, e))
-        problems.append("CDN 拉取失败")
+        # jsDelivr 抖动时用同 tag 的 GitHub raw 校验；不伪造数据日期
+        try:
+            raw_url = "https://raw.githubusercontent.com/%s/%s/rankings.json" % (REPO, want)
+            d = get_json(raw_url, timeout=60)
+            raw_date = d.get("lastUpdated")
+            raw_total = sum(len(v) for c in d.get("data", {}).values() for v in c.values())
+            if raw_date == today_cn:
+                cdn_date = raw_date
+                print("   %s jsDelivr 暂不可用（%s）；GitHub raw %s 校验通过，条目 %d" % (WARN, e, want, raw_total))
+            else:
+                print("   %s CDN 失败，raw tag 日期也不对：%s" % (BAD, raw_date))
+                problems.append("CDN/raw 数据不是今天（%s）" % raw_date)
+        except Exception as e2:
+            print("   %s 拉取失败：%s；raw 回退也失败：%s" % (WARN, e, e2))
+            problems.append("CDN 拉取失败")
 
     # ④ 云端指针（可选）
     cloud_date = None
