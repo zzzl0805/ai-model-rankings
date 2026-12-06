@@ -4,7 +4,7 @@
 
 var localRankings = require('../data/rankings.js');
 var meta = require('./model-meta.js');
-var priceDisplay = require('./price-display.js');
+var listPrice = require('./list-price.js');
 
 function getRankings() {
   try {
@@ -12,13 +12,6 @@ function getRankings() {
     if (app && app.globalData && app.globalData.cloudRankings) return app.globalData.cloudRankings;
   } catch (e) {}
   return localRankings;
-}
-
-function fmtPrice(v) {
-  v = Number(v) || 0;
-  // 人民币模型折算成美元后可能小于 0.01，保留 3 位避免显示成 0.00
-  if (v > 0 && v < 0.01) return v.toFixed(3);
-  return v.toFixed(2);
 }
 
 // category: 类目 id；dim: 维度 id；region: all | cn；limit: 最多行数
@@ -32,9 +25,10 @@ function buildBoard(category, dim, region, limit) {
     list = catData.overall || [];
   }
 
+  var view = region === 'cn' ? 'cn' : 'all';
   var rows = list.map(function (m) {
     var full = meta.getDisplayName(m.name);
-    var pd = priceDisplay.formatPrice(m.price, category);
+    var lp = listPrice.formatListPrice(m.price, category, view);
     return {
       rank: m.rank || 0,
       name: m.name,
@@ -43,10 +37,12 @@ function buildBoard(category, dim, region, limit) {
       isCN: meta.isDomestic(m.provider, m.name),
       elo: m.elo ? (Math.round(m.elo * 10) / 10).toFixed(1) : '-',
       votes: m.votes || 0,
-      priceText: pd.text,
-      priceUnit: pd.unit,
-      priceStatus: pd.status,
-      priceProxy: /openrouter/i.test((m.price && m.price.source) || ''),
+      priceText: lp.text,
+      priceUnit: lp.unit,
+      priceStatus: lp.status,
+      priceSource: lp.source,
+      priceSourceKind: lp.sourceKind,
+      priceProxy: /openrouter/i.test(lp.source || ''),
     };
   });
 

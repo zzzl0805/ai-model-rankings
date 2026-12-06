@@ -163,7 +163,7 @@
         <text class="sheet-label">数据说明</text>
         <text class="more-note">{{ctxNote}}</text>
         <text class="more-note">统计：名次按 Elo 点估计，CI 重叠不代表差异显著；样本 &lt;1000 仅在详情标注。</text>
-        <text class="more-note">价格：≈ 为汇率折算，「代理」为 OpenRouter 渠道价；以厂商官网为准。</text>
+        <text class="more-note">价格：列表统一按 $（全部）或 ¥（仅国产）展示，≈ 为折算；「代理」为 OpenRouter 渠道价；以厂商官网为准。</text>
         <text class="more-note">计分：各榜独立计分，Elo 不可跨榜比较；筛选后名次按当前榜单重排。</text>
       </scroll-view>
     </view>

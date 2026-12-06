@@ -5,6 +5,7 @@ var presentImage = require('../../utils/share-image.js');
 var landingConfig = require('../../utils/landing-config.js');
 var searchUtil = require('../../utils/search.js');
 var priceDisplay = require('../../utils/price-display.js');
+var listPrice = require('../../utils/list-price.js');
 var regionUtil = require('../../utils/region.js');
 var rankings = localRankings;
 
@@ -30,11 +31,6 @@ var PROVIDER_CN = {
 function vendorName(raw) {
   var k = String(raw || '').toLowerCase();
   return PROVIDER_CN[k] || raw || '其他';
-}
-
-// 价格格式化：去掉多余的小数位（2.00 → 2，0.43 → 0.43）
-function fmtNum(v) {
-  return (Number(v) || 0).toFixed(2);  // 全列统一两位，避免 2.87 / 20 / 8.00 混排
 }
 
 // 说明：场景快捷入口已移除（与分类/维度功能重叠，且增加视觉层级）。
@@ -712,25 +708,13 @@ Page({
       copy.origRank = renumber ? i + 1 : m.rank;
       copy.eloText = (Math.round(m.elo * 10) / 10).toFixed(1);
       copy.votesText = m.votes >= 1000 ? (m.votes / 1000).toFixed(1) + 'k' : String(m.votes || '');
-      // 整列统一币种，保证可比：国产视图用 ¥，其余用 $
-      copy.priceProxy = /openrouter/i.test((m.price && m.price.source) || '');
-      var pd = priceDisplay.formatPrice(m.price, m.categoryId || activeCat);
-      if (region === 'cn') {
-        copy.priceText = pd.text || '暂无公开价';
-        copy.priceUnit = pd.unit || '';
-        copy.priceProxy = /openrouter/i.test((m.price && m.price.source) || '');
-      } else if (!priceDisplay.isVisual(m.categoryId || activeCat) && pd.status === 'numeric' && m.price && (m.price.input > 0 || m.price.output > 0 || m.price.inputCNY > 0 || m.price.outputCNY > 0)) {
-        var nativeCny = m.price.currency === 'CNY';
-        var pre = nativeCny ? '≈' : '';
-        copy.priceText = pre + '$' + fmtNum(m.price.input) + ' / ' + pre + '$' + fmtNum(m.price.output);
-        copy.priceProxy = /openrouter/i.test((m.price && m.price.source) || '');
-        copy.priceUnit = pd.unit || '';
-      } else {
-        copy.priceText = pd.text || '';
-        copy.priceProxy = false;
-        copy.priceUnit = pd.unit || '';
-      }
-      copy.priceSource = (m.price && m.price.source) ? m.price.source : '';
+      // 整列统一币种，保证可比：国产视图用 ¥（≈ 为折算），其余用 $
+      var lp = listPrice.formatListPrice(m.price, m.categoryId || activeCat, region === 'cn' ? 'cn' : 'all');
+      copy.priceText = lp.text || '';
+      copy.priceUnit = lp.unit || '';
+      copy.priceProxy = (region === 'cn' || (lp.status === 'numeric' && !lp.visual)) &&
+        /openrouter/i.test(lp.source || '');
+      copy.priceSource = lp.source || '';
       copy.tie = false;
       copy.lowSample = (m.votes > 0 && m.votes < 1000);
       copy.rank = copy.origRank;

@@ -9,5 +9,5 @@
   <board id="board" category="text" dim="overall" region="cn" limit="{{20}}" />
 
   <view class="more-link" bindtap="goAll"><text>查看完整榜单（全部类目与维度）→</text></view>
-  <view class="page-foot"><text>数据按构建日更新 · 价格按模型原生币种（¥/美元），不再折算</text></view>
+  <view class="page-foot"><text>数据按构建日更新 · 价格统一 ¥/百万 tokens，≈ 为折算 · 以来源为准</text></view>
 </view>
