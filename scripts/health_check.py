@@ -63,6 +63,7 @@ def main():
 
     problems = []
     today_cn = datetime.now(TZ_CN).strftime("%Y-%m-%d")
+    want = "v" + today_cn  # raw fallback 在 tag 查询失败时也要可用
 
     print("=" * 58)
     print("  AI模型排行 · 自动更新健康检查")
