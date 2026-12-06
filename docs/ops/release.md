@@ -136,6 +136,7 @@ cli cloud functions deploy --env cloud1-d7g5tmh916383e8b5 \
 | v1.12.2 | 2026-12-02 上传 | 场景收缩为编程/写作/视觉；编程复用 board-coding 场景页 |
 | v1.13.0 | 2026-12-05 上传（体验版） | 搜索 token 化/场景结果、推荐写代码→text/coding、价格原生币种/视觉单位、导出清理、CI 抓取失败门禁 + Pages 条件重试；1.2 MB；Post-review pass；预览码 CLI 路径报错待补 |
 | v1.13.1 | 2026-12-06 上传（体验版） | 全部/仅国产切换（厂商归属，含 USD/缺价国产；Yi/InternLM/ChatGLM 已补）；44 页 sweep 0 error；1.2 MB；预览码 CLI 路径报错待补 |
+| v1.13.2 | 2026-12-06 上传（体验版） | MiniMax 显示名从 `-M3` 修正为 `MiniMax M3`；其余不变；1.2 MB |
 
 
 ## 数据更新兜底（2026-12-01）
