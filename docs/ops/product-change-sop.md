@@ -96,6 +96,8 @@ L0 也不得绕过数据安全阀、隐私、平台合规和基础回归。每�
 
 ### Gate 3：实现
 
+- 长任务（Workflow/subagent/automator/构建 >5 分钟）启动前执行 `scripts/keep-awake.sh`；休眠中断按失败重试/恢复，不算 no_go、不算本轮结束。详见 `docs/ops/long-running-tasks.md`。
+
 - 按评审后的方案范围实现，覆盖全部 must_change
 - 不做范围外改动，不“顺手加”功能
 - Gate 2 后冻结方案版本/日期；页面/路由/数据字段/指标/SEO 标题/验收标准任一变化，先做 delta review 再实现
