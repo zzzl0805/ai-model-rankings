@@ -167,6 +167,9 @@ def main():
             if not URL_RE.match(url):
                 die("非仓库主页 URL: %s (%s)" % (url, it["repo"]))
             lic = gh.get("license") or {}
+            license_id = lic.get("spdx_id") or "未标注"
+            if license_id == "NOASSERTION":
+                license_id = "未标注"
             found[key] = {
                 "id": gh.get("id"),
                 "fullName": gh.get("full_name") or it["repo"],
@@ -176,7 +179,7 @@ def main():
                 "stars": int(gh.get("stargazers_count") or 0),
                 "forks": int(gh.get("forks_count") or 0),
                 "language": gh.get("language") or "未知",
-                "license": lic.get("spdx_id") or "未标注",
+                "license": license_id,
                 "pushedAt": gh.get("pushed_at") or "",
                 "createdAt": gh.get("created_at") or "",
                 "category": it["category"],
