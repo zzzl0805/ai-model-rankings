@@ -9,6 +9,18 @@
     <text class="masthead-sub" style="padding-right:{{menuRight}}px;">LMArena 人类盲测</text>
   </view>
 
+  <!-- v1.17 开源雷达入口（首屏） -->
+  <view class="radar-entry" bindtap="goRadar">
+    <view class="radar-entry-left">
+      <text class="radar-entry-star">★</text>
+      <view class="radar-entry-text">
+        <text class="radar-entry-title">开源雷达</text>
+        <text class="radar-entry-sub">GitHub AI 开源项目 · 按 Star 筛选与排序</text>
+      </view>
+    </view>
+    <text class="radar-entry-arrow">›</text>
+  </view>
+
   <!-- 一行筛选：榜单 / 搜索 / 视角 -->
   <view class="filter-bar">
     <view class="filter-btn" bindtap="openFilter">

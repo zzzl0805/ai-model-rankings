@@ -3,7 +3,7 @@
 
     <view class="page-header">
       <text class="page-title">隐私政策</text>
-      <text class="page-date">更新日期：2026年11月24日</text>
+      <text class="page-date">更新日期：2026年12月08日</text>
     </view>
 
     <!-- 我们收集的信息 -->
@@ -17,6 +17,12 @@
       </text>
       <text class="section-body">
         保存榜单/对比图片到相册时，小程序会申请「相册（仅写入）」权限；只写入你主动生成的图片，不读取相册中的其他内容。
+      </text>
+      <text class="section-body">
+        在开源雷达点击「复制仓库地址」时，小程序只把你主动选择的仓库地址写入剪贴板，不读取剪贴板中的其他内容。
+      </text>
+      <text class="section-body">
+        开源雷达的搜索词仅在你的设备本地用于过滤，不会上传到服务器。
       </text>
     </view>
 
@@ -53,6 +59,9 @@
       </text>
       <text class="section-body">
         · OpenRouter、各厂商官网：提供模型描述、上下文、许可证与 API 价格等公开信息。
+      </text>
+      <text class="section-body">
+        · GitHub 公开 API：提供开源项目的 Star、Forks、语言、许可证与最近推送时间；开源雷达使用发布版本内置的快照，客户端不直接连接 GitHub。
       </text>
       <text class="section-body">
         本小程序当前未接入第三方广告组件；如未来接入，会在本页面更新说明。

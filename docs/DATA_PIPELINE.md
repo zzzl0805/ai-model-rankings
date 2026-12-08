@@ -125,3 +125,26 @@ python3 pipeline/build_catalog.py --rankings /tmp/rankings_cloud.json
 - 每个模型带 `sources` 与 `verifiedAt`，详情页展示来源核对日期。
 - 新增模型档案：在 `model_content.json` 增加 entry（`rankingName` 用榜单原name），再运行构建脚本。
 - 许可证从上游 `rawName` 的 `· License` 尾巴解析；OpenRouter 提供上下文/模态/发布/API ID。
+
+## 开源雷达静态快照（v1.17，non-cloud）
+
+v1.17 的「开源雷达」**不接每日云链路**；数据随小程序版本发布，原因是：合规未确认前不做每日第三方内容分发，且 L2 lean 需要把改动控制在单页 + 静态数据。
+
+```
+pipeline/radar_seed.json              人工维护 60 个仓库（5 类 × 12）
+        ↓ python3 pipeline/fetch_github_radar.py
+pipeline/radar.json                   {updated, source, categories, items}
+miniprogram/package-radar/data/radar.js   分包内快照（module.exports）
+        ↓ 随版本上传
+package-radar 页面读取本地快照；不请求 GitHub、不经过云函数
+```
+
+规则：
+
+- 只取 GitHub REST `search/repositories` 的数字/事实字段：`id/full_name/html_url/stargazers_count/forks_count/language/license/pushed_at/created_at`。
+- **不抓取、不存储、不展示 `description`/`topics`**；`noteZh` 由本站编写，只描述项目类型，不含评价/推荐/下载/安装/客户端/应用商店等词。
+- seed 5 类：`agent`、`devtool`、`inference`、`training`、`multimodal`，每类 ≥8；当前 60 个。
+- 本地未认证时 search API 限 10 次/分钟；脚本按 6 个仓库一组、最多 10 组、7 秒间隔，正好 60 个。有 `GITHUB_TOKEN`/`GH_TOKEN` 时自动认证并缩短间隔。
+- 失败不覆盖：有效仓库 <60、任一分类 <8、URL 非仓库主页、noteZh 含禁词 → exit 1，保留上一份文件。
+- 发版前运行脚本，提交 `pipeline/radar.json` + `miniprogram/package-radar/data/radar.js`，再跑 `node scripts/check_radar.js`。
+- 更新频率：随版本（不是每日）。页面显示快照日期；每日自动刷新放 v1.17.1，且需合规确认后再做云链路。

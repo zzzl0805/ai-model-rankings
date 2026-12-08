@@ -788,6 +788,10 @@ Page({
 
   noop: function () {},
 
+  goRadar: function () {
+    wx.navigateTo({ url: '/package-radar/pages/radar/radar' });
+  },
+
   onRegionToggle: function (e) {
     var v = regionUtil.normalize(e.detail.value);
     regionUtil.save(v);

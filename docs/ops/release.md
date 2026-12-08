@@ -16,7 +16,7 @@ release.sh 是排他入口，按顺序执行：
 3. admin 路由检查（`app.json` 不得注册 `pages/admin/admin`）
 4. `check_identity` → `check_profiles` → `check_profile_data` → `check_list_price`
 5. `check_fixture` → `check_audit` → `check_cost_value`
-6. `check_pages`（app.json + subpackages 动态生成，硬断言 44 页，0 console error）
+6. `check_pages`（app.json + subpackages 动态生成，硬断言 45 页，0 console error）
 7. `health_check --cloud`
 8. 主包体积（逐文件 `st_size` 求和，排除 subpackage/cloudfunctions/packOptions.ignore，<2MB）
 9. 生成 release manifest（commit/dataVersion/page count/gate 结果/gate hash）
@@ -174,7 +174,8 @@ cli cloud functions deploy --env cloud1-d7g5tmh916383e8b5 \
 | v1.13.0 | 2026-12-05 上传（体验版） | 搜索 token 化/场景结果、推荐写代码→text/coding、价格原生币种/视觉单位、导出清理、CI 抓取失败门禁 + Pages 条件重试；1.2 MB；Post-review pass；预览码 CLI 路径报错待补 |
 | v1.13.1 | 2026-12-06 上传（体验版） | 全部/仅国产切换（厂商归属，含 USD/缺价国产；Yi/InternLM/ChatGLM 已补）；44 页 sweep 0 error；1.2 MB；预览码 CLI 路径报错待补 |
 | v1.13.2 | 2026-12-06 上传（体验版） | MiniMax 显示名从 `-M3` 修正为 `MiniMax M3`；其余不变；1.2 MB |
-| v1.16.0 | 2026-12-07 上传（体验版） | budget「同档最省」：coding + 国内人民币渠道；anchor/Top3/胜率/未纳入 377；0 结果隐藏分享；44页 |
+| v1.16.0 | 2026-12-07 上传（体验版）/ 2026-12-08 已发布 | budget「同档最省」：coding + 国内人民币渠道；anchor/Top3/胜率/未纳入 377；0 结果隐藏分享；44页 |
+| v1.17.0 | 2026-12-08 开发完成/待上传（体验版，不提审） | 开源雷达：首页入口 + 单页静态快照 60 个 GitHub 开源项目；Star/分类/搜索/排序；45 页；check_radar |
 | v1.15.1 | 2026-12-06 上传（体验版） | 身份接入 UI：identity accessor、7 provider 映射、国产 229/0 未知厂商；44 页；1.5MB |
 | v1.15.0 | 2026-12-06 上传（体验版） | 数据审计/身份/price-view/结构化档案/detail basic/release gate；1.5MB；44页；预览码 CLI 路径报错待补 |
 
@@ -190,3 +191,10 @@ Workflow 已改为同一天 3 个 cron：18:00 / 21:00 / 00:00 UTC（北京 02:0
 2. 等 `vYYYY-MM-DD` tag 生成
 3. 手动调用 `syncRankings`（或等每小时触发器）更新云端指针
 4. `python3 scripts/health_check.py --cloud` 验证
+
+### v1.17 特别限制
+
+- **只上传体验版，不提审**。平台预审结论出来前不提交审核；预审否决或平台驳回 → 删除 Orca/相关项目并回滚。
+- 页面只展示仓库名、Star、Forks、语言、许可证、最近推送、本站 `noteZh`；**不转载 GitHub description/topics**，不提供下载/安装/外链/web-view。
+- 45 页；`check_radar` 门禁；主包不夹带雷达数据。
+- 数据静态快照：发版前运行 `python3 pipeline/fetch_github_radar.py`，提交 `pipeline/radar.json` + `miniprogram/package-radar/data/radar.js`。

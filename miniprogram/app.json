@@ -50,8 +50,20 @@
         "pages/about/about",
         "pages/privacy/privacy"
       ]
+    },
+    {
+      "root": "package-radar",
+      "pages": [
+        "pages/radar/radar"
+      ]
     }
   ],
+  "preloadRule": {
+    "pages/index/index": {
+      "network": "all",
+      "packages": ["package-radar"]
+    }
+  },
   "window": {
     "navigationBarBackgroundColor": "#0F172A",
     "navigationBarTitleText": "AI模型排行",

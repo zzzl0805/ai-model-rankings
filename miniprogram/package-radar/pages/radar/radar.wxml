@@ -1,0 +1,118 @@
+<!-- package-radar/pages/radar/radar.wxml — 开源雷达（静态快照，v1.17 lean） -->
+<view class="radar-page">
+  <view class="hero">
+    <view class="hero-head">
+      <text class="hero-title">开源雷达</text>
+      <text class="hero-updated">快照 {{updated}}</text>
+    </view>
+    <text class="hero-sub">GitHub AI 开源项目 · 按 Star 筛选与排序</text>
+    <text class="hero-notice">Star 为 GitHub 公开计数，不代表质量或背书；项目备注由本站编写。</text>
+  </view>
+
+  <view wx:if="{{dataError}}" class="error">{{dataError}}</view>
+
+  <view class="search-box">
+    <icon class="search-icon" type="search" size="14" color="#7A8494" />
+    <input
+      class="search-input"
+      placeholder="搜索项目名 / 作者 / 备注"
+      value="{{query}}"
+      confirm-type="search"
+      bindinput="onSearchInput"
+    />
+    <text wx:if="{{query}}" class="search-clear" bindtap="onSearchClear">✕</text>
+  </view>
+
+  <scroll-view scroll-x class="chip-scroll" enhanced show-scrollbar="{{false}}">
+    <view class="chip {{category === 'all' ? 'active' : ''}}" data-id="all" bindtap="onCategory">全部</view>
+    <view
+      wx:for="{{categories}}"
+      wx:key="id"
+      class="chip {{category === item.id ? 'active' : ''}}"
+      data-id="{{item.id}}"
+      bindtap="onCategory"
+    >{{item.name}}</view>
+  </scroll-view>
+
+  <view class="filter-row">
+    <text class="filter-label">Star</text>
+    <scroll-view scroll-x class="chip-scroll chip-scroll-inline" enhanced show-scrollbar="{{false}}">
+      <view
+        wx:for="{{starOptions}}"
+        wx:key="value"
+        class="chip chip-small {{minStars === item.value ? 'active' : ''}}"
+        data-value="{{item.value}}"
+        bindtap="onStar"
+      >{{item.label}}</view>
+    </scroll-view>
+  </view>
+
+  <view class="sort-row">
+    <text class="filter-label">排序</text>
+    <view class="sort-chip {{sortKey === 'stars' ? 'active' : ''}}" data-key="stars" bindtap="onSort">Star 高→低</view>
+    <view class="sort-chip {{sortKey === 'created' ? 'active' : ''}}" data-key="created" bindtap="onSort">建仓时间</view>
+    <view class="sort-chip {{sortKey === 'pushed' ? 'active' : ''}}" data-key="pushed" bindtap="onSort">最近推送</view>
+  </view>
+
+  <view class="result-line">
+    <text>筛选后 {{count}} / 共 {{total}} 个</text>
+    <text wx:if="{{category !== 'all' || minStars > 0 || query}}" class="reset" bindtap="onReset">重置</text>
+  </view>
+
+  <view wx:if="{{count === 0}}" class="empty">
+    <text class="empty-text">没有符合筛选的项目</text>
+    <text class="empty-reset" bindtap="onReset">重置筛选</text>
+  </view>
+
+  <view wx:else class="list">
+    <view
+      wx:for="{{filtered}}"
+      wx:key="fullName"
+      class="row"
+      data-key="{{item.fullName}}"
+      bindtap="onRowTap"
+    >
+      <view class="row-main">
+        <view class="row-title">
+          <text class="repo">{{item.fullName}}</text>
+          <text class="stars">★ {{item.starText}}</text>
+        </view>
+        <text class="note">{{item.noteZh}}</text>
+        <text class="meta">{{item.languageText}} · {{item.licenseText}} · {{item.pushedText}}</text>
+      </view>
+      <text class="chevron">›</text>
+    </view>
+  </view>
+
+  <view class="foot">
+    <text>人工收录 {{total}} 个公开仓库，非 GitHub 全站。数据来自 GitHub 公开 API，快照 {{updated}}；仅展示公开仓库信息，不提供外部跳转。</text>
+    <text>非 GitHub 官方，与 GitHub 无隶属或背书关系。项目备注由本站编写，仅描述项目类型。</text>
+  </view>
+</view>
+
+<!-- 行内详情 sheet -->
+<view wx:if="{{sheetItem}}" class="sheet-mask" bindtap="closeSheet">
+  <view class="sheet" catchtap="noop">
+    <scroll-view scroll-y class="sheet-scroll">
+      <view class="sheet-head">
+        <text class="sheet-title">{{sheetItem.fullName}}</text>
+        <text class="sheet-close" bindtap="closeSheet">关闭</text>
+      </view>
+      <text class="sheet-note">{{sheetItem.noteZh}}</text>
+      <view class="sheet-grid">
+        <view class="sheet-kv"><text class="k">分类</text><text class="v">{{sheetItem.categoryName}}</text></view>
+        <view class="sheet-kv"><text class="k">Star</text><text class="v">{{sheetItem.starText}}</text></view>
+        <view class="sheet-kv"><text class="k">Fork</text><text class="v">{{sheetItem.forkText}}</text></view>
+        <view class="sheet-kv"><text class="k">语言</text><text class="v">{{sheetItem.languageText}}</text></view>
+        <view class="sheet-kv"><text class="k">许可证</text><text class="v">{{sheetItem.licenseText}}</text></view>
+        <view class="sheet-kv"><text class="k">最近推送</text><text class="v">{{sheetItem.pushedText}}</text></view>
+        <view class="sheet-kv"><text class="k">建仓时间</text><text class="v">{{sheetItem.createdText}}</text></view>
+        <view class="sheet-kv"><text class="k">快照</text><text class="v">{{updated}}</text></view>
+      </view>
+      <text class="sheet-url" selectable>{{sheetItem.url}}</text>
+      <view class="sheet-btn" bindtap="onCopy">复制仓库地址</view>
+      <text wx:if="{{copyFallback}}" class="fallback" selectable>{{copyFallback}}</text>
+      <text class="sheet-disclaimer">项目备注由本站编写，仅描述项目类型；Star 不代表质量或背书。非 GitHub 官方，与 GitHub 无隶属或背书关系。</text>
+    </scroll-view>
+  </view>
+</view>

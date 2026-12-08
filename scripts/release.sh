@@ -16,7 +16,7 @@
 # Gates (all must pass; upload is the last step):
 #   islogin, fixture_meta, admin_route,
 #   check_identity, check_profiles, check_profile_data, check_list_price,
-#   check_fixture, check_audit, check_cost_value, check_pages, page_count,
+#   check_fixture, check_audit, check_cost_value, check_radar, check_pages, page_count,
 #   health_check, package_size, manifest, upload
 #
 # Manifest: pipeline/output/release-<version>.json (git-ignored).
@@ -484,6 +484,7 @@ run_step check_list_price node "$ROOT/scripts/check_list_price.js"
 run_step check_fixture node "$ROOT/scripts/check_fixture.js"
 run_step check_audit node "$ROOT/scripts/check_audit.js"
 run_step check_cost_value node "$ROOT/scripts/check_cost_value.js"
+run_step check_radar node "$ROOT/scripts/check_radar.js"
 
 CURRENT_STEP="check_pages"
 export CHECK_PAGES_COUNT_FILE="$PAGE_COUNT_FILE"
@@ -499,7 +500,7 @@ else
   PAGE_ERRORS=""
   PAGE_OK=""
 fi
-if [ "$PAGE_COUNT" = "44" ] && [ "$PAGE_ERRORS" = "0" ] && [ "$PAGE_OK" = "true" ]; then
+if [ "$PAGE_COUNT" = "45" ] && [ "$PAGE_ERRORS" = "0" ] && [ "$PAGE_OK" = "true" ]; then
   record_gate page_count pass 0 "$PAGE_COUNT"
 else
   record_gate page_count fail 0 "count/errors/ok invalid: ${PAGE_COUNT:-?}/${PAGE_ERRORS:-?}/${PAGE_OK:-?}"

@@ -1,0 +1,333 @@
+{
+  "version": 1,
+  "updated": "2026-12-08",
+  "categories": [
+    {
+      "id": "agent",
+      "name": "Agent 与编排",
+      "desc": "多 Agent 协作、任务编排、RAG 与工具调用框架"
+    },
+    {
+      "id": "devtool",
+      "name": "开发工具",
+      "desc": "代码助手、对话界面、网关、评测与可观测工具"
+    },
+    {
+      "id": "inference",
+      "name": "模型与推理",
+      "desc": "模型权重、推理引擎、本地运行与部署工具"
+    },
+    {
+      "id": "training",
+      "name": "训练与微调",
+      "desc": "预训练、微调、分布式训练与对齐工具"
+    },
+    {
+      "id": "multimodal",
+      "name": "多模态与生成",
+      "desc": "图像、视频、语音与视觉语言模型项目"
+    }
+  ],
+  "items": [
+    {
+      "repo": "stablyai/orca",
+      "category": "agent",
+      "noteZh": "开源 AI Agent 编排项目（MIT）"
+    },
+    {
+      "repo": "langchain-ai/langchain",
+      "category": "agent",
+      "noteZh": "开源大模型应用开发框架"
+    },
+    {
+      "repo": "microsoft/autogen",
+      "category": "agent",
+      "noteZh": "开源多 Agent 对话框架"
+    },
+    {
+      "repo": "crewAIInc/crewAI",
+      "category": "agent",
+      "noteZh": "开源多 Agent 协作框架"
+    },
+    {
+      "repo": "langgenius/dify",
+      "category": "agent",
+      "noteZh": "开源 LLM 应用开发平台"
+    },
+    {
+      "repo": "n8n-io/n8n",
+      "category": "agent",
+      "noteZh": "开源工作流自动化平台（含 AI 节点）"
+    },
+    {
+      "repo": "Significant-Gravitas/AutoGPT",
+      "category": "agent",
+      "noteZh": "开源自主 Agent 实验项目"
+    },
+    {
+      "repo": "browser-use/browser-use",
+      "category": "agent",
+      "noteZh": "开源浏览器 Agent 框架"
+    },
+    {
+      "repo": "OpenHands/OpenHands",
+      "category": "agent",
+      "noteZh": "开源 AI 软件开发 Agent 平台"
+    },
+    {
+      "repo": "run-llama/llama_index",
+      "category": "agent",
+      "noteZh": "开源文档索引与 RAG 框架"
+    },
+    {
+      "repo": "FoundationAgents/MetaGPT",
+      "category": "agent",
+      "noteZh": "开源多 Agent 软件开发框架"
+    },
+    {
+      "repo": "mem0ai/mem0",
+      "category": "agent",
+      "noteZh": "开源 Agent 记忆层"
+    },
+    {
+      "repo": "cline/cline",
+      "category": "devtool",
+      "noteZh": "开源 IDE Agent 扩展"
+    },
+    {
+      "repo": "RooCodeInc/Roo-Code",
+      "category": "devtool",
+      "noteZh": "开源 IDE Agent 扩展"
+    },
+    {
+      "repo": "continuedev/continue",
+      "category": "devtool",
+      "noteZh": "开源 IDE 代码助手"
+    },
+    {
+      "repo": "Aider-AI/aider",
+      "category": "devtool",
+      "noteZh": "开源终端代码助手"
+    },
+    {
+      "repo": "open-webui/open-webui",
+      "category": "devtool",
+      "noteZh": "开源 LLM 对话界面"
+    },
+    {
+      "repo": "firecrawl/firecrawl",
+      "category": "devtool",
+      "noteZh": "开源网页抓取与结构化工具"
+    },
+    {
+      "repo": "LibreChat-AI/LibreChat",
+      "category": "devtool",
+      "noteZh": "开源多模型对话界面"
+    },
+    {
+      "repo": "FlowiseAI/Flowise",
+      "category": "devtool",
+      "noteZh": "开源 LLM 可视化编排工具"
+    },
+    {
+      "repo": "labring/FastGPT",
+      "category": "devtool",
+      "noteZh": "开源知识库问答平台"
+    },
+    {
+      "repo": "Mintplex-Labs/anything-llm",
+      "category": "devtool",
+      "noteZh": "开源文档对话工作台"
+    },
+    {
+      "repo": "langfuse/langfuse",
+      "category": "devtool",
+      "noteZh": "开源 LLM 可观测与评测平台"
+    },
+    {
+      "repo": "BerriAI/litellm",
+      "category": "devtool",
+      "noteZh": "开源 LLM API 网关"
+    },
+    {
+      "repo": "ollama/ollama",
+      "category": "inference",
+      "noteZh": "开源本地大模型运行时"
+    },
+    {
+      "repo": "ggml-org/llama.cpp",
+      "category": "inference",
+      "noteZh": "开源 LLM 推理引擎（C/C++）"
+    },
+    {
+      "repo": "vllm-project/vllm",
+      "category": "inference",
+      "noteZh": "开源高吞吐 LLM 推理引擎"
+    },
+    {
+      "repo": "sgl-project/sglang",
+      "category": "inference",
+      "noteZh": "开源结构化生成推理框架"
+    },
+    {
+      "repo": "huggingface/transformers",
+      "category": "inference",
+      "noteZh": "开源模型与推理库"
+    },
+    {
+      "repo": "nomic-ai/gpt4all",
+      "category": "inference",
+      "noteZh": "开源本地模型运行项目"
+    },
+    {
+      "repo": "openvinotoolkit/openvino",
+      "category": "inference",
+      "noteZh": "开源推理优化工具链"
+    },
+    {
+      "repo": "ray-project/ray",
+      "category": "inference",
+      "noteZh": "开源分布式 AI 计算引擎"
+    },
+    {
+      "repo": "NVIDIA/TensorRT-LLM",
+      "category": "inference",
+      "noteZh": "开源 LLM 推理优化库"
+    },
+    {
+      "repo": "InternLM/lmdeploy",
+      "category": "inference",
+      "noteZh": "开源 LLM 部署工具链"
+    },
+    {
+      "repo": "QwenLM/Qwen3",
+      "category": "inference",
+      "noteZh": "开源大模型系列"
+    },
+    {
+      "repo": "deepseek-ai/DeepSeek-V3",
+      "category": "inference",
+      "noteZh": "开源大模型权重与推理代码"
+    },
+    {
+      "repo": "unslothai/unsloth",
+      "category": "training",
+      "noteZh": "开源 LLM 微调加速库"
+    },
+    {
+      "repo": "hiyouga/LlamaFactory",
+      "category": "training",
+      "noteZh": "开源 LLM 微调框架"
+    },
+    {
+      "repo": "deepspeedai/DeepSpeed",
+      "category": "training",
+      "noteZh": "开源分布式训练库"
+    },
+    {
+      "repo": "verl-project/verl",
+      "category": "training",
+      "noteZh": "开源强化学习训练框架"
+    },
+    {
+      "repo": "OpenRLHF/OpenRLHF",
+      "category": "training",
+      "noteZh": "开源 RLHF 训练框架"
+    },
+    {
+      "repo": "axolotl-ai-cloud/axolotl",
+      "category": "training",
+      "noteZh": "开源微调配置工具"
+    },
+    {
+      "repo": "NVIDIA/Megatron-LM",
+      "category": "training",
+      "noteZh": "开源大规模模型训练框架"
+    },
+    {
+      "repo": "karpathy/nanoGPT",
+      "category": "training",
+      "noteZh": "开源 GPT 训练教学项目"
+    },
+    {
+      "repo": "pytorch/pytorch",
+      "category": "training",
+      "noteZh": "开源深度学习框架"
+    },
+    {
+      "repo": "huggingface/peft",
+      "category": "training",
+      "noteZh": "开源参数高效微调库"
+    },
+    {
+      "repo": "meta-pytorch/torchtune",
+      "category": "training",
+      "noteZh": "开源 LLM 微调库"
+    },
+    {
+      "repo": "huggingface/trl",
+      "category": "training",
+      "noteZh": "开源强化学习训练库"
+    },
+    {
+      "repo": "AUTOMATIC1111/stable-diffusion-webui",
+      "category": "multimodal",
+      "noteZh": "开源图像生成界面"
+    },
+    {
+      "repo": "Comfy-Org/ComfyUI",
+      "category": "multimodal",
+      "noteZh": "开源图像生成工作流工具"
+    },
+    {
+      "repo": "huggingface/diffusers",
+      "category": "multimodal",
+      "noteZh": "开源扩散模型库"
+    },
+    {
+      "repo": "openai/whisper",
+      "category": "multimodal",
+      "noteZh": "开源语音识别模型"
+    },
+    {
+      "repo": "coqui-ai/TTS",
+      "category": "multimodal",
+      "noteZh": "开源语音合成库"
+    },
+    {
+      "repo": "Tencent-Hunyuan/HunyuanVideo",
+      "category": "multimodal",
+      "noteZh": "开源视频生成模型"
+    },
+    {
+      "repo": "Wan-Video/Wan2.1",
+      "category": "multimodal",
+      "noteZh": "开源视频生成模型"
+    },
+    {
+      "repo": "QwenLM/Qwen3-VL",
+      "category": "multimodal",
+      "noteZh": "开源多模态视觉语言模型"
+    },
+    {
+      "repo": "lucidrains/DALLE2-pytorch",
+      "category": "multimodal",
+      "noteZh": "开源 DALL·E 2 实现"
+    },
+    {
+      "repo": "ggml-org/whisper.cpp",
+      "category": "multimodal",
+      "noteZh": "开源语音识别推理引擎"
+    },
+    {
+      "repo": "SYSTRAN/faster-whisper",
+      "category": "multimodal",
+      "noteZh": "开源语音识别推理实现"
+    },
+    {
+      "repo": "hpcaitech/Open-Sora",
+      "category": "multimodal",
+      "noteZh": "开源视频生成项目"
+    }
+  ]
+}

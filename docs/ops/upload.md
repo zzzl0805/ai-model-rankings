@@ -12,7 +12,7 @@ scripts/release.sh <版本> "<本次改动说明>"
 # 例：scripts/release.sh 1.15.0 "D0 release gate + data trust"
 ```
 
-release.sh 先做 `cli islogin`，然后跑完 fixture/identity/profiles/price/audit/44 页/health/主包体积等门禁，最后一步才调用 `cli upload`。任一 gate 失败 exit 1，upload 不执行。
+release.sh 先做 `cli islogin`，然后跑完 fixture/identity/profiles/price/audit/45 页/health/主包体积等门禁，最后一步才调用 `cli upload`。任一 gate 失败 exit 1，upload 不执行。
 
 - manifest：`pipeline/output/release-<版本>.json`（git 忽略）
 - 记录：每个 gate 结果、gateHash、commit、dataVersion（来自 fixture-meta.json）、page count、主包体积估算、upload 结果
