@@ -177,6 +177,7 @@ cli cloud functions deploy --env cloud1-d7g5tmh916383e8b5 \
 | v1.13.2 | 2026-12-06 上传（体验版） | MiniMax 显示名从 `-M3` 修正为 `MiniMax M3`；其余不变；1.2 MB |
 | v1.16.0 | 2026-12-07 上传（体验版）/ 2026-12-08 已发布 | budget「同档最省」：coding + 国内人民币渠道；anchor/Top3/胜率/未纳入 377；0 结果隐藏分享；44页 |
 | v1.17.0 | 2026-12-08 上传（体验版，不提审） | 开源雷达：首页入口 + 单页静态快照 60 个 GitHub 开源项目；Star/分类/搜索/排序；45 页；主包 1.5MB / 分包 32.5KB |
+| v1.17.1 | 2026-12-08 上传（体验版，不提审） | 修复：按分类重算 Star 档位、复制 fallback 清空、check_radar 禁词/seed/preload 加固、release 页数从 app.json 推导、noteZh“应用”→“开发”；45 页；主包 1.5MB / 分包 32.7KB |
 | v1.15.1 | 2026-12-06 上传（体验版） | 身份接入 UI：identity accessor、7 provider 映射、国产 229/0 未知厂商；44 页；1.5MB |
 | v1.15.0 | 2026-12-06 上传（体验版） | 数据审计/身份/price-view/结构化档案/detail basic/release gate；1.5MB；44页；预览码 CLI 路径报错待补 |
 
