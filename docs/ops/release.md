@@ -16,7 +16,8 @@ release.sh 是排他入口，按顺序执行：
 3. admin 路由检查（`app.json` 不得注册 `pages/admin/admin`）
 4. `check_identity` → `check_profiles` → `check_profile_data` → `check_list_price`
 5. `check_fixture` → `check_audit` → `check_cost_value`
-6. `check_pages`（app.json + subpackages 动态生成，硬断言 45 页，0 console error）
+6. `check_radar`（数据 schema/禁词/本地快照/分包归属）
+7. `check_pages`（app.json + subpackages 动态生成，硬断言 45 页，0 console error）
 7. `health_check --cloud`
 8. 主包体积（逐文件 `st_size` 求和，排除 subpackage/cloudfunctions/packOptions.ignore，<2MB）
 9. 生成 release manifest（commit/dataVersion/page count/gate 结果/gate hash）

@@ -37,7 +37,7 @@
     {
       "repo": "langchain-ai/langchain",
       "category": "agent",
-      "noteZh": "开源大模型应用开发框架"
+      "noteZh": "开源大模型开发框架"
     },
     {
       "repo": "microsoft/autogen",
@@ -52,7 +52,7 @@
     {
       "repo": "langgenius/dify",
       "category": "agent",
-      "noteZh": "开源 LLM 应用开发平台"
+      "noteZh": "开源 LLM 开发平台"
     },
     {
       "repo": "n8n-io/n8n",

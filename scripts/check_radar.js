@@ -43,6 +43,11 @@ const FORBIDDEN = [
   ['榜首', /榜首/],
   ['排行', /排行/],
   ['排名', /排名/],
+  ['榜', /榜/],
+  ['微信', /微信/],
+  ['小程序', /小程序/],
+  ['公众号', /公众号/],
+  ['二维码', /二维码/],
   ['精选', /精选/],
   ['值得看', /值得看/],
   ['高星', /高星/],
@@ -113,6 +118,11 @@ function main() {
     else perCat[it.category]++;
   });
   assert(names.size === radar.items.length, 'fullName 全部唯一');
+  var seedNames = new Set((seed.items || []).map(function (x) { return String(x.repo || '').toLowerCase(); }));
+  var nameLower = new Set(Array.from(names).map(function (x) { return x.toLowerCase(); }));
+  var setOk = seedNames.size === nameLower.size;
+  seedNames.forEach(function (r) { if (!nameLower.has(r)) setOk = false; });
+  assert(setOk, 'seed repo 集合 = radar fullName 集合');
   ROOT_CATS.forEach(function (c) {
     assert(perCat[c] >= 8, '分类 ' + c + ' ≥ 8（' + perCat[c] + '）');
   });
@@ -164,6 +174,8 @@ function main() {
   assert(radarSub && radarSub.pages.indexOf('pages/radar/radar') >= 0, '分包含 pages/radar/radar');
   assert((app.pages || []).indexOf('package-radar/pages/radar/radar') < 0, '雷达页不在主包 pages');
   assert(app.preloadRule && app.preloadRule['pages/index/index'], 'app.json 有 preloadRule');
+  var pre = app.preloadRule && app.preloadRule['pages/index/index'];
+  assert(pre && Array.isArray(pre.packages) && pre.packages.indexOf('package-radar') >= 0, 'preloadRule 包含 package-radar');
   assert(!fs.existsSync(path.join(MP, 'data', 'radar.js')), '主包 data 不含 radar.js');
 
   // 纯函数 fixture

@@ -66,13 +66,27 @@ Page({
   },
 
   apply: function () {
+    // Star 档位跟随当前分类重算，避免“该分类下所有档位都等于全集”的死选项
+    var catItems = util.filterItems(this.data.items, { category: this.data.category });
+    var starOptions = util.starThresholds(catItems);
+    var minStars = this.data.minStars;
+    var exists = false;
+    for (var i = 0; i < starOptions.length; i++) {
+      if (starOptions[i].value === minStars) exists = true;
+    }
+    if (!exists) minStars = 0;
     var filtered = util.apply(this.data.items, {
       category: this.data.category,
-      minStars: this.data.minStars,
+      minStars: minStars,
       sortKey: this.data.sortKey,
       query: this.data.query,
     });
-    this.setData({ filtered: filtered, count: filtered.length });
+    this.setData({
+      filtered: filtered,
+      count: filtered.length,
+      starOptions: starOptions,
+      minStars: minStars,
+    });
   },
 
   onCategory: function (e) {
@@ -136,6 +150,7 @@ Page({
     wx.setClipboardData({
       data: item.url,
       success: function () {
+        that.setData({ copyFallback: '' });
         wx.showToast({ title: '已复制仓库地址', icon: 'none' });
       },
       fail: function () {

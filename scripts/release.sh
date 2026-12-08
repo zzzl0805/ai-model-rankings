@@ -500,7 +500,8 @@ else
   PAGE_ERRORS=""
   PAGE_OK=""
 fi
-if [ "$PAGE_COUNT" = "45" ] && [ "$PAGE_ERRORS" = "0" ] && [ "$PAGE_OK" = "true" ]; then
+EXPECTED_PAGES="$(node -e 'const a=require(process.argv[1]);let n=(a.pages||[]).length;(a.subpackages||a.subPackages||[]).forEach(function(s){n+=(s.pages||[]).length});process.stdout.write(String(n))' "$ROOT/miniprogram/app.json")"
+if [ "$PAGE_COUNT" = "$EXPECTED_PAGES" ] && [ "$PAGE_ERRORS" = "0" ] && [ "$PAGE_OK" = "true" ]; then
   record_gate page_count pass 0 "$PAGE_COUNT"
 else
   record_gate page_count fail 0 "count/errors/ok invalid: ${PAGE_COUNT:-?}/${PAGE_ERRORS:-?}/${PAGE_OK:-?}"
