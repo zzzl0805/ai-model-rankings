@@ -1,4 +1,4 @@
-// package-radar/pages/radar/radar.js — 开源雷达（静态快照，v1.17 lean）
+// package-radar/pages/radar/radar.js — 开源雷达（v1.18 每日更新）
 'use strict';
 
 var util = require('../../utils/radar.js');
@@ -20,6 +20,7 @@ function decorate(items, categories) {
       category: it.category,
       categoryName: util.categoryName(categories, it.category),
       noteZh: it.noteZh,
+      introText: it.introZh || it.noteZh || '',
       starText: util.formatStars(it.stars),
       forkText: util.formatStars(it.forks),
     };
@@ -30,6 +31,11 @@ Page({
   data: {
     updated: '',
     sourceLabel: '本地快照',
+    stale: false,
+    staleText: '',
+    contentMismatch: false,
+    disabled: false,
+    contentReviewedAt: '',
     categories: [],
     items: [],
     filtered: [],
@@ -53,20 +59,75 @@ Page({
       this.setData({ dataError: '本地快照缺失，请重新发布版本。' });
       return;
     }
-    var categories = raw.categories || [];
-    var items = decorate(raw.items || [], categories);
+    this.localRadar = raw;
+    this.localHash = raw.contentHash || '';
+    this.applySource('local', raw);
+    this.tryCloud();
+  },
+
+  onShow: function () {
+    if (this.localRadar) this.tryCloud();
+  },
+
+  onCloudDataReady: function () {
+    this.tryCloud();
+  },
+
+  tryCloud: function () {
+    var app = getApp();
+    var cloud = app && app.globalData && app.globalData.cloudRankings
+      ? app.globalData.cloudRankings.radar
+      : null;
+    if (!cloud) return;
+    var key = [cloud.revision || '', cloud.updated || '', cloud.contentHash || '', cloud.enabled === false ? '0' : '1'].join('|');
+    if (key === this._cloudKey) return;
+    this._cloudKey = key;
+
+    if (cloud.enabled === false) {
+      this.setData({ disabled: true, contentMismatch: false });
+      this.applySource('disabled', this.localRadar);
+      return;
+    }
+    if (this.localHash && String(cloud.contentHash || '') !== String(this.localHash)) {
+      this.setData({ disabled: false, contentMismatch: true });
+      this.applySource('local', this.localRadar);
+      return;
+    }
+    var pick = util.pickSource(this.localRadar, cloud);
+    this.setData({ disabled: false, contentMismatch: false });
+    this.applySource(pick.source, pick.radar);
+  },
+
+  applySource: function (source, radar) {
+    if (!radar || !Array.isArray(radar.items)) return;
+    var categories = radar.categories || this.data.categories || [];
+    var items = decorate(radar.items, categories);
+    var stale = util.isRadarStale(radar);
+    var updated = radar.updated || '';
+    var sourceLabel = source === 'disabled' ? '云端雷达已停用'
+      : source === 'cloud' ? '在线数据' : '本地快照';
+    var staleText = '';
+    if (source === 'disabled') {
+      staleText = '云端雷达已停用，使用本地快照 · ' + updated;
+    } else if (stale) {
+      staleText = source === 'local'
+        ? '本地快照可能落后：' + updated
+        : '数据延迟：当前为 ' + updated + ' 缓存，最新同步未完成';
+    }
     this.setData({
-      updated: raw.updated || '',
+      updated: updated,
+      sourceLabel: sourceLabel,
+      stale: stale,
+      staleText: staleText,
+      contentReviewedAt: radar.contentReviewedAt || this.data.contentReviewedAt || '',
       categories: categories,
       items: items,
       total: items.length,
-      starOptions: util.starThresholds(items),
     });
     this.apply();
   },
 
   apply: function () {
-    // Star 档位跟随当前分类重算，避免“该分类下所有档位都等于全集”的死选项
     var catItems = util.filterItems(this.data.items, { category: this.data.category });
     var starOptions = util.starThresholds(catItems);
     var minStars = this.data.minStars;

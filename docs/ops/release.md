@@ -17,6 +17,7 @@ release.sh 是排他入口，按顺序执行：
 4. `check_identity` → `check_profiles` → `check_profile_data` → `check_list_price`
 5. `check_fixture` → `check_audit` → `check_cost_value`
 6. `check_radar`（数据 schema/禁词/本地快照/分包归属）
+6.1 `check_radar_sync`（merge/stale/幂等/内容真值/CI 契约）
 7. `check_pages`（app.json + subpackages 动态生成，硬断言 45 页，0 console error）
 7. `health_check --cloud`
 8. 主包体积（逐文件 `st_size` 求和，排除 subpackage/cloudfunctions/packOptions.ignore，<2MB）
@@ -201,3 +202,13 @@ Workflow 已改为同一天 3 个 cron：18:00 / 21:00 / 00:00 UTC（北京 02:0
 - 页面只展示仓库名、Star、Forks、语言、许可证、最近推送、本站 `noteZh`；**不转载 GitHub description/topics**，不提供下载/安装/外链/web-view。
 - 45 页；`check_radar` 门禁；主包不夹带雷达数据。
 - 数据静态快照：发版前运行 `python3 pipeline/fetch_github_radar.py`，提交 `pipeline/radar.json` + `miniprogram/package-radar/data/radar.js`。
+
+### v1.18 每日雷达发布步骤
+
+1. 内容变更时：先更新 `pipeline/radar_seed.json`（noteZh/introZh/reviewedAt），人工复核后运行
+   `python3 pipeline/fetch_github_radar.py --approve` 生成 `pipeline/radar.approved.json` + 分包快照，并提交。
+2. 运行 `node scripts/check_radar.js`、`node scripts/check_radar_sync.js`。
+3. `scripts/release.sh 1.18.0 "..."`（会跑 check_radar/check_radar_sync/45 页/体积）。
+4. 部署云函数：`syncRankings`（双键幂等/停用开关）、`getRankings`（返回 radarUpdated/radarDisabled）、`uploadRankings`（radar 指针/admin 停用）。
+5. 只上传体验版，不提审；平台预审结论前不公开。
+6. 每日 CI 只刷新 stars/forks/language/license/pushedAt；内容字段来自 approved，不允许随 seed/push 漂移。

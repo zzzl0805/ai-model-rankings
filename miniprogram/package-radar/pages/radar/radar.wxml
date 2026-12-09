@@ -1,13 +1,16 @@
-<!-- package-radar/pages/radar/radar.wxml — 开源雷达（静态快照，v1.17 lean） -->
+<!-- package-radar/pages/radar/radar.wxml — 开源雷达（v1.18 每日更新） -->
 <view class="radar-page">
   <view class="hero">
     <view class="hero-head">
       <text class="hero-title">开源雷达</text>
-      <text class="hero-updated">快照 {{updated}}</text>
+      <text class="hero-updated">{{sourceLabel}} · {{updated}}</text>
     </view>
     <text class="hero-sub">GitHub AI 开源项目 · 按 Star 筛选与排序</text>
-    <text class="hero-notice">Star 为 GitHub 公开计数，不代表质量或背书；项目备注由本站编写。</text>
+    <text class="hero-notice">Star 为 GitHub 公开计数，不代表质量或背书；数据由本站抓取，非实时。</text>
   </view>
+
+  <view wx:if="{{staleText}}" class="status-warn">{{staleText}}</view>
+  <view wx:if="{{contentMismatch}}" class="status-warn">云端内容与本地版本不一致，使用本地快照。</view>
 
   <view wx:if="{{dataError}}" class="error">{{dataError}}</view>
 
@@ -85,8 +88,9 @@
   </view>
 
   <view class="foot">
-    <text>人工收录 {{total}} 个公开仓库，非 GitHub 全站。数据来自 GitHub 公开 API，快照 {{updated}}；仅展示公开仓库信息，不提供外部跳转。</text>
-    <text>非 GitHub 官方，与 GitHub 无隶属或背书关系。项目备注由本站编写，仅描述项目类型。</text>
+    <text>人工收录 {{total}} 个公开仓库，非 GitHub 全站。数据来自 GitHub 公开 API，由本站抓取，非实时；页面标注抓取日期。</text>
+    <text>详情展示仓库主页地址，可复制，不跳转；不提供下载、安装、应用商店或 release 入口。非 GitHub 官方，与 GitHub 无隶属或背书关系。Star 不代表质量或背书。</text>
+    <text wx:if="{{contentReviewedAt}}">内容复核：{{contentReviewedAt}}。</text>
   </view>
 </view>
 
@@ -98,7 +102,7 @@
         <text class="sheet-title">{{sheetItem.fullName}}</text>
         <text class="sheet-close" bindtap="closeSheet">关闭</text>
       </view>
-      <text class="sheet-note">{{sheetItem.noteZh}}</text>
+      <text class="sheet-intro">{{sheetItem.introText}}</text>
       <view class="sheet-grid">
         <view class="sheet-kv"><text class="k">分类</text><text class="v">{{sheetItem.categoryName}}</text></view>
         <view class="sheet-kv"><text class="k">Star</text><text class="v">{{sheetItem.starText}}</text></view>
@@ -107,12 +111,12 @@
         <view class="sheet-kv"><text class="k">许可证</text><text class="v">{{sheetItem.licenseText}}</text></view>
         <view class="sheet-kv"><text class="k">最近推送</text><text class="v">{{sheetItem.pushedText}}</text></view>
         <view class="sheet-kv"><text class="k">建仓时间</text><text class="v">{{sheetItem.createdText}}</text></view>
-        <view class="sheet-kv"><text class="k">快照</text><text class="v">{{updated}}</text></view>
+        <view class="sheet-kv"><text class="k">数据日期</text><text class="v">{{updated}}</text></view>
       </view>
       <text class="sheet-url" selectable>{{sheetItem.url}}</text>
       <view class="sheet-btn" bindtap="onCopy">复制仓库地址</view>
       <text wx:if="{{copyFallback}}" class="fallback" selectable>{{copyFallback}}</text>
-      <text class="sheet-disclaimer">项目备注由本站编写，仅描述项目类型；Star 不代表质量或背书。非 GitHub 官方，与 GitHub 无隶属或背书关系。</text>
+      <text class="sheet-disclaimer">许可证以仓库为准；未标注不代表开源授权。项目备注由本站编写，仅描述项目类型；Star 不代表质量或背书。非 GitHub 官方，与 GitHub 无隶属或背书关系。</text>
     </scroll-view>
   </view>
 </view>

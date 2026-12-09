@@ -56,12 +56,30 @@ def age_hours(dt):
     return (datetime.now(timezone.utc) - dt).total_seconds() / 3600
 
 
+def radar_warning(d):
+    r = d.get("radar") if isinstance(d, dict) else None
+    if not r:
+        return "CDN 数据无 radar"
+    if r.get("stale"):
+        return "雷达 stale=true（%s）" % (r.get("updated") or "")
+    u = r.get("updated") or ""
+    try:
+        dt = datetime.strptime(u, "%Y-%m-%d").replace(tzinfo=TZ_CN)
+    except Exception:
+        return "雷达 updated 非法（%s）" % u
+    age = (datetime.now(TZ_CN) - dt).days
+    if age > 2:
+        return "雷达快照 %d 天前（%s）" % (age, u)
+    return ""
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--cloud", action="store_true", help="额外检查云端指针（需开发者工具已登录）")
     args = ap.parse_args()
 
     problems = []
+    warnings = []
     today_cn = datetime.now(TZ_CN).strftime("%Y-%m-%d")
     want = "v" + today_cn  # raw fallback 在 tag 查询失败时也要可用
 
@@ -126,6 +144,10 @@ def main():
               % (icon, cdn_date, total, d.get("exchangeRate"), d.get("exchangeRateDate")))
         if cdn_date != today_cn:
             problems.append("CDN 数据不是今天（%s）" % cdn_date)
+        rw = radar_warning(d)
+        if rw:
+            warnings.append(rw)
+            print("   ⚠️  " + rw)
     except Exception as e:
         # jsDelivr 抖动时用同 tag 的 GitHub raw 校验；不伪造数据日期
         try:
@@ -136,6 +158,10 @@ def main():
             if raw_date == today_cn:
                 cdn_date = raw_date
                 print("   %s jsDelivr 暂不可用（%s）；GitHub raw %s 校验通过，条目 %d" % (WARN, e, want, raw_total))
+                rw = radar_warning(d)
+                if rw:
+                    warnings.append(rw)
+                    print("   ⚠️  " + rw)
             else:
                 print("   %s CDN 失败，raw tag 日期也不对：%s" % (BAD, raw_date))
                 problems.append("CDN/raw 数据不是今天（%s）" % raw_date)
@@ -177,7 +203,11 @@ def main():
 
     # 结论
     print("\n" + "=" * 58)
-    if not problems:
+    if warnings and not problems:
+        print("  %s 全链路正常（%d 个雷达告警）" % (OK, len(warnings)))
+        for w in warnings:
+            print("     · " + w)
+    elif not problems:
         print("  %s 全链路正常" % OK)
     else:
         print("  %s 发现 %d 个问题：" % (BAD, len(problems)))

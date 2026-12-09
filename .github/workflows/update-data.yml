@@ -67,6 +67,15 @@ jobs:
           sudo apt-get install -y --no-install-recommends google-chrome-stable
           google-chrome --version
 
+      - name: 取上一份云端数据（雷达 fallback）
+        continue-on-error: true
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd "$RUNNER_TEMP"
+          git clone --quiet --depth 1 --branch data "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" datarepo_prev || true
+          cp datarepo_prev/rankings.json /tmp/prev-rankings.json 2>/dev/null || true
+
       - name: 抓取并构建数据（update.sh）
         # 抓取失败则终止：不发布旧数据，保留上一日 tag 作为 last-good
         # 日志同时写到 pipeline/update.log，便于排查（会随数据一起推到 data 分支）
@@ -80,6 +89,15 @@ jobs:
             echo "::warning::update.sh 退出码 $rc，本次将终止发布"
           fi
           exit 0
+
+      - name: 抓取开源雷达（每日数字字段）
+        # 内容真值来自 pipeline/radar.approved.json；失败只写 stale，不阻断模型数据
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd pipeline
+          python3 fetch_github_radar.py --ci --approved radar.approved.json --fallback /tmp/prev-rankings.json || true
 
       - name: 提示抓取失败（可选）
         if: env.SCRAPE_FAILED == 'true'
@@ -103,11 +121,17 @@ jobs:
           if(!cats.length || total < 500 || missing.length){ console.error('❌ 数据不完整，拒绝发布；空类目: '+missing.join(',')); process.exit(1); }
           "
 
-      - name: 生成云端发布文件（与 admin 上传格式一致）
+      - name: 生成云端发布文件（含 radar，失败强制 stale / 不合并）
         run: |
           mkdir -p dist
-          node -e "const fs=require('fs');const d=require('./miniprogram/data/rankings.js');fs.writeFileSync('dist/rankings.json',JSON.stringify(d));"
+          node scripts/lib/merge-radar.js \
+            miniprogram/data/rankings.js \
+            pipeline/radar.json \
+            pipeline/radar.run.json \
+            dist/rankings.json \
+            miniprogram/package-radar/data/radar.js
           ls -la dist/rankings.json
+          node -e "const r=require('./pipeline/radar.run.json'); if(!r.ok) console.log('::warning::radar '+r.source+' stale='+r.stale+' missing='+r.missing+' reason='+r.reason);" || true
 
       # 微信云函数在境内，访问 GitHub Pages 会超时；改走 jsDelivr 镜像仓库文件。
       # 用独立的 data 分支（每次强推单个提交），避免主分支历史被 900KB/天 撑爆。

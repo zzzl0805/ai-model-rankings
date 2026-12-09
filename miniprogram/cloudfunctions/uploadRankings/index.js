@@ -5,15 +5,27 @@ cloud.init({ env: cloud.DYNAMIC_CURRENT_ENV });
 const db = cloud.database();
 
 exports.main = async (event, context) => {
-  const { fileID, lastUpdated } = event;
+  const { fileID, lastUpdated, radarRevision, radarUpdated, radarEnabled } = event;
   if (!fileID) {
     return { code: -1, msg: '缺少 fileID 参数' };
   }
 
+  let cur = null;
+  try {
+    const r = await db.collection('rankings').doc('current').get();
+    cur = r && r.data ? r.data : null;
+  } catch (e) {}
+
+  const disabled = radarEnabled === false ? true
+    : radarEnabled === true ? false
+    : !!(cur && cur.radarDisabled === true);
   const meta = {
     fileID: fileID,
     lastUpdated: lastUpdated || '',
     updateTime: new Date(),
+    radarRevision: disabled ? '' : (radarRevision !== undefined ? radarRevision : ((cur && cur.radarRevision) || '')),
+    radarUpdated: disabled ? '' : (radarUpdated !== undefined ? radarUpdated : ((cur && cur.radarUpdated) || '')),
+    radarDisabled: disabled,
   };
 
   try {

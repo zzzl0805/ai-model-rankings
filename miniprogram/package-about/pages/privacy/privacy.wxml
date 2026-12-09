@@ -61,7 +61,7 @@
         · OpenRouter、各厂商官网：提供模型描述、上下文、许可证与 API 价格等公开信息。
       </text>
       <text class="section-body">
-        · GitHub 公开 API：提供开源项目的 Star、Forks、语言、许可证与最近推送时间；开源雷达使用发布版本内置的快照，客户端不直接连接 GitHub。
+        · GitHub 公开 API：提供开源项目的 Star、Forks、语言、许可证与最近推送时间；开源雷达由本站每日抓取公开数字字段，经微信云开发缓存下发，页面标注抓取日期，客户端不直接连接 GitHub；开源项目介绍由本站编写。
       </text>
       <text class="section-body">
         本小程序当前未接入第三方广告组件；如未来接入，会在本页面更新说明。

@@ -148,3 +148,29 @@ package-radar 页面读取本地快照；不请求 GitHub、不经过云函数
 - 失败不覆盖：有效仓库 <60、任一分类 <8、URL 非仓库主页、noteZh 含禁词 → exit 1，保留上一份文件。
 - 发版前运行脚本，提交 `pipeline/radar.json` + `miniprogram/package-radar/data/radar.js`，再跑 `node scripts/check_radar.js`。
 - 更新频率：随版本（不是每日）。页面显示快照日期；每日自动刷新放 v1.17.1，且需合规确认后再做云链路。
+
+## v1.18 开源雷达每日更新（approved 内容真值）
+
+> v1.17 的“静态快照”段落是历史；v1.18 起改为每日数字字段云端分发。
+
+```
+pipeline/radar_seed.json            人工编辑（noteZh/introZh/reviewedAt）
+        ↓ python3 pipeline/fetch_github_radar.py --approve   （发版时，人工复核后）
+pipeline/radar.approved.json        内容真值（随版本提交）
+miniprogram/package-radar/data/radar.js  分包快照（同一 approved）
+        ↓ 每日 CI（--ci，只刷数值）
+pipeline/radar.json + pipeline/radar.run.json
+        ↓ scripts/lib/merge-radar.js
+dist/rankings.json.radar            {contentHash, revision, stale, enabled, items}
+        ↓ data tag → jsDelivr → syncRankings → 云存储
+客户端 app.js 下载 → radar 页 contentHash 匹配才用云端，否则本地快照
+```
+
+规则：
+
+- `--ci` 只从 GitHub 刷新 `stars/forks/language/license/pushedAt`；内容字段来自 approved；seed 与 approved 不一致 → 失败/stale，不发布新内容。
+- `--approve` 只在发版时由人运行，生成 approved + 分包快照；CI 永不调用。
+- `radar.run.json` 记录 `ok/source/revision/updated/stale/missing`；merge helper 在 run 缺失/失败时强制 stale 或丢弃 radar。
+- `radar.disabled` 文件或 `RADAR_DISABLED=1`：merge 不挂 radar；云端 `radarDisabled` 由 admin 设置，`syncRankings` 剔除 radar。
+- 同日 tag 缓存：只保证每天第一份快照可见。
+- 发布：先 `--approve` + 提交 approved/快照，再 `release.sh`；云函数 `syncRankings`/`getRankings`/`uploadRankings` 需重新部署。

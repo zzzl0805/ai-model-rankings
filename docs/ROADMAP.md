@@ -163,6 +163,16 @@
 | 2 | 单页雷达：分类/最低 Star/搜索/排序 + 行内 sheet + 复制仓库地址 | ✅ 体验版 |
 | 3 | 60 个仓库静态快照（5 类 × 12），`noteZh` 由本站编写 | ✅ 数据已生成 |
 | 4 | `check_radar` + 45 页门禁 | ✅ |
-| 5 | 每日云刷新 | ⏸ v1.17.1，需合规确认 |
+| 5 | 每日云刷新 | ✅ v1.18.0（只刷数字字段；内容随 approved 冻结） |
 
 **合规限制**：只展示仓库名/Star/语言/许可证/最近推送/本站中性备注；不转载 GitHub 描述/话题；不提供下载/安装/外链；只上传体验版，不提审，等平台预审结论。
+
+---
+
+## 🚧 v1.18.0 开源雷达每日更新 + 核心介绍（2026-12-09）
+
+- 每日 CI 只刷新 Star/Forks/语言/许可证/最近推送；内容来自 `pipeline/radar.approved.json`。
+- 60 个项目补 `introZh`（2 分句、40–160 字、中性表述），详情 sheet 展示。
+- `merge-radar` / `radar.run.json` / `radar.approved.json` / `radar.disabled` / 客户端 contentHash 校验。
+- 只上传体验版，不提审；平台预审结论前不公开。
+- 首页视觉精修拆到 v1.18.1（见 `docs/features/v1.18.1-home-visual.md`）。

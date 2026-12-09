@@ -5,7 +5,7 @@
     <view class="hero">
       <view class="hero-mark">AI</view>
       <text class="hero-name">AI模型排行</text>
-      <text class="hero-version">v1.17.0</text>
+      <text class="hero-version">v1.18.0</text>
     </view>
 
     <!-- Description -->
@@ -84,7 +84,7 @@
         · 榜单数据按构建日更新；模型档案来自 OpenRouter 与官方公开信息，页面标注核对日期。
       </text>
       <text class="section-body">
-        · 开源雷达数据来自 GitHub 公开 API（Star、Forks、语言、许可证、最近推送），按发布版本生成快照；项目备注由本站编写，不转载仓库描述。
+        · 开源雷达数据来自 GitHub 公开 API（Star、Forks、语言、许可证、最近推送），由本站每日抓取、云端缓存，页面标注抓取日期；项目介绍由本站编写，不转载仓库描述。
       </text>
       <text class="section-body">
         · GitHub 是 GitHub, Inc. 的商标；本小程序非 GitHub 官方，与 GitHub 无隶属或背书关系。

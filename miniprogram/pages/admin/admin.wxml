@@ -19,6 +19,10 @@
       <text>{{uploading?'上传中...':'一键上传到云端'}}</text>
     </view>
     <text wx:if="{{result}}" class="result">{{result}}</text>
+    <view class="upload-btn" bindtap="disableRadar" style="margin-top:16rpx;background:#B42318;">
+      <text>停用云端雷达（紧急）</text>
+    </view>
+    <text class="desc">停用后云端不再分发 radar；已安装客户端回退本地快照。重新上传带 radar 的数据可恢复。</text>
   </view>
 
   <view class="tips">

@@ -29,3 +29,6 @@ pipeline/.cache_hf/
 
 # 运维脚本依赖
 scripts/node_modules/
+
+# v1.18 radar run marker (CI artifact)
+pipeline/radar.run.json

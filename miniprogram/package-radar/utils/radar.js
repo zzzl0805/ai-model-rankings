@@ -48,6 +48,7 @@ function matchQuery(item, q) {
     item.owner,
     item.name,
     item.noteZh,
+    item.introZh,
   ].join(' ').toLowerCase();
   return hay.indexOf(q) >= 0;
 }
@@ -103,6 +104,43 @@ function categoryName(categories, id) {
   return id || '';
 }
 
+function radarTime(r) {
+  if (!r) return 0;
+  var u = r.updated ? String(r.updated) : '';
+  if (!u) return 0;
+  var t = Date.parse(u.length === 10 ? u + 'T00:00:00+08:00' : u);
+  if (isNaN(t)) return 0;
+  var rev = r.revision ? Date.parse(r.revision) : 0;
+  return Math.max(t, isNaN(rev) ? 0 : rev);
+}
+
+function compareRadar(a, b) {
+  return radarTime(a) - radarTime(b);
+}
+
+function pickSource(local, cloud) {
+  var l = local && Array.isArray(local.items) && local.items.length ? local : null;
+  var c = cloud && Array.isArray(cloud.items) && cloud.items.length ? cloud : null;
+  if (c && c.enabled === false) {
+    return { source: 'disabled', radar: l, cloud: c, reason: 'disabled' };
+  }
+  if (!c) return { source: 'local', radar: l, reason: 'no-cloud' };
+  if (!l) return { source: 'cloud', radar: c, reason: 'no-local' };
+  if (compareRadar(c, l) >= 0) return { source: 'cloud', radar: c, reason: 'cloud-newer' };
+  return { source: 'local', radar: l, reason: 'local-newer' };
+}
+
+function isRadarStale(r, nowMs) {
+  if (!r) return true;
+  if (r.stale === true) return true;
+  var u = r.updated ? String(r.updated) : '';
+  if (!u) return true;
+  var t = Date.parse(u.length === 10 ? u + 'T00:00:00+08:00' : u);
+  if (isNaN(t)) return true;
+  var now = nowMs || Date.now();
+  return (now - t) > 36 * 3600 * 1000;
+}
+
 module.exports = {
   formatStars: formatStars,
   formatDate: formatDate,
@@ -111,4 +149,7 @@ module.exports = {
   sortItems: sortItems,
   apply: apply,
   categoryName: categoryName,
+  compareRadar: compareRadar,
+  pickSource: pickSource,
+  isRadarStale: isRadarStale,
 };

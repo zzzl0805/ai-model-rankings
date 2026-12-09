@@ -6,6 +6,7 @@
 // 与 admin 页「一键上传」最终写入的云存储文件和指针完全一致。
 const cloud = require('wx-server-sdk');
 const https = require('https');
+const { shouldUpload } = require('./decision.js');
 
 cloud.init({ env: cloud.DYNAMIC_CURRENT_ENV });
 const db = cloud.database();
@@ -86,10 +87,20 @@ function fetchUrl(url) {
   });
 }
 
-async function updatePointer(fileID, lastUpdated) {
+async function downloadCloudFile(fileID) {
+  const res = await withTimeout(cloud.downloadFile({ fileID: fileID }), 30000, '下载云端文件');
+  const buf = res && res.fileContent;
+  if (!buf) throw new Error('云端文件为空');
+  return JSON.parse(buf.toString('utf-8'));
+}
+
+async function updatePointer(fileID, lastUpdated, radarRevision, radarUpdated, radarDisabled) {
   const meta = {
     fileID: fileID,
     lastUpdated: lastUpdated || '',
+    radarRevision: radarRevision || '',
+    radarUpdated: radarUpdated || '',
+    radarDisabled: radarDisabled === true,
     updateTime: new Date(),
     lastCheckedAt: new Date(),
   };
@@ -157,23 +168,51 @@ exports.main = async (event, context) => {
   try {
     // 1. 拉取最新数据（多镜像 + 重试；已内含 JSON 完整性校验）
     const downloaded = await downloadWithRetry(40000);
-    const text = downloaded.text;
     const parsed = downloaded.parsed;
-    if (!text || !parsed) return { code: -1, msg: '拉取为空' };
-
-    // 幂等检查：GitHub Actions 定时任务可能延迟数小时，
-    // 云函数改为每天多次触发，数据没变时直接跳过，避免重复上传
+    if (!downloaded.text || !parsed) return { code: -1, msg: '拉取为空' };
+    let text = downloaded.text;
     const lastUpdated = parsed.lastUpdated || '';
+
+    let cur = null;
     try {
-      const cur = await db.collection('rankings').doc('current').get();
-      if (cur && cur.data && cur.data.lastUpdated === lastUpdated) {
-        // 记录检查时间，便于确认定时器是否按时运行（数据不变也有痕迹）
-        try {
-          await db.collection('rankings').doc('current').update({ data: { lastCheckedAt: new Date() } });
-        } catch (e2) {}
-        return { code: 0, msg: '已是最新，跳过上传', lastUpdated: lastUpdated };
-      }
-    } catch (e) { /* 指针不存在时继续正常流程 */ }
+      const curRes = await db.collection('rankings').doc('current').get();
+      cur = curRes && curRes.data ? curRes.data : null;
+    } catch (e) { /* 指针不存在 */ }
+
+    // 停用开关：云端不再分发 radar；已下发客户端回退本地快照。
+    if (cur && cur.radarDisabled === true) {
+      delete parsed.radar;
+      text = JSON.stringify(parsed);
+    } else if (!parsed.radar && cur && cur.fileID) {
+      // 本次载荷缺 radar（admin 上传/旧 CI）时，尽量把云端已有 radar 合并回来，
+      // 避免一次模型数据更新把雷达清空。
+      try {
+        const old = await downloadCloudFile(cur.fileID);
+        if (old && old.radar && Array.isArray(old.radar.items) && old.radar.items.length > 0) {
+          parsed.radar = old.radar;
+          text = JSON.stringify(parsed);
+        }
+      } catch (e2) {}
+    }
+
+    const radar = parsed.radar && Array.isArray(parsed.radar.items) ? parsed.radar : null;
+    const hasRadar = !!(radar && radar.items.length > 0);
+    const radarRevision = hasRadar ? String(radar.revision || radar.updated || '') : '';
+    const radarUpdated = hasRadar ? String(radar.updated || '') : '';
+    const curInfo = {
+      lastUpdated: cur ? (cur.lastUpdated || '') : '',
+      radarRevision: cur ? (cur.radarRevision || '') : '',
+      hasRadar: !!(cur && (cur.radarRevision || cur.radarUpdated)),
+    };
+    const incInfo = { lastUpdated: lastUpdated, radarRevision: radarRevision, hasRadar: hasRadar };
+
+    if (cur && !shouldUpload(curInfo, incInfo)) {
+      try {
+        await db.collection('rankings').doc('current').update({ data: { lastCheckedAt: new Date() } });
+      } catch (e2) {}
+      return { code: 0, msg: '已是最新，跳过上传', lastUpdated: lastUpdated,
+               radarRevision: radarRevision, radarUpdated: radarUpdated };
+    }
 
     // 3. 上传云存储（服务端有管理员权限）
     //    用「日期 + 时间戳」的唯一路径，彻底绕开 CDN 对同名文件的缓存
@@ -185,9 +224,11 @@ exports.main = async (event, context) => {
     if (!up.fileID) return { code: -1, msg: '上传云存储失败' };
 
     // 4. 更新数据库指针（小程序端 getRankings 据此拉取）
-    await updatePointer(up.fileID, lastUpdated);
+    await updatePointer(up.fileID, lastUpdated, radarRevision, radarUpdated,
+      cur ? cur.radarDisabled === true : false);
 
-    return { code: 0, msg: '同步成功', lastUpdated: lastUpdated, fileID: up.fileID };
+    return { code: 0, msg: '同步成功', lastUpdated: lastUpdated, fileID: up.fileID,
+             radarRevision: radarRevision, radarUpdated: radarUpdated };
   } catch (err) {
     return { code: -1, msg: (err && err.message) || String(err) };
   }

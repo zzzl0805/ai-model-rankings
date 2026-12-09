@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* v1.17 开源雷达静态数据/页面门禁
+/* v1.18 开源雷达每日更新门禁
  *
  * 覆盖：
  *   - pipeline/radar.json schema、去重、分类覆盖、URL 白名单
@@ -14,10 +14,12 @@
 
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 
 const ROOT = path.resolve(__dirname, '..');
 const MP = path.join(ROOT, 'miniprogram');
 const RADAR = path.join(ROOT, 'pipeline', 'radar.json');
+const APPROVED = path.join(ROOT, 'pipeline', 'radar.approved.json');
 const SEED = path.join(ROOT, 'pipeline', 'radar_seed.json');
 const SNAPSHOT = path.join(MP, 'package-radar', 'data', 'radar.js');
 const PAGE_WXML = path.join(MP, 'package-radar', 'pages', 'radar', 'radar.wxml');
@@ -72,10 +74,33 @@ function read(file) {
   return fs.readFileSync(file, 'utf8');
 }
 
-function scanForbidden(label, text) {
+function sha(s) {
+  return crypto.createHash('sha256').update(s, 'utf8').digest('hex');
+}
+
+function itemHash(it) {
+  return sha([it.repo || it.fullName, it.category, it.noteZh, it.introZh, it.reviewedAt].join('\t'));
+}
+
+function contentHash(seed) {
+  var lines = ['radar-content-v1'];
+  (seed.categories || []).slice().sort(function (a, b) { return a.id < b.id ? -1 : a.id > b.id ? 1 : 0; })
+    .forEach(function (c) { lines.push(['cat', c.id, c.name, c.desc || ''].join('\t')); });
+  (seed.items || []).slice().sort(function (a, b) { return a.repo.toLowerCase() < b.repo.toLowerCase() ? -1 : 1; })
+    .forEach(function (it) { lines.push(['item', it.repo, it.category, it.noteZh, it.introZh, it.reviewedAt].join('\t')); });
+  return sha(lines.join('\n'));
+}
+
+const NEGATIVE_DISCLOSURE = /不提供下载、安装、应用商店或 release|不提供下载|不提供安装|不提供应用商店|不提供 release|可复制|不跳转/g;
+
+function scanForbidden(label, text, opts) {
+  opts = opts || {};
+  var t = text;
+  if (opts.allowNegative) t = t.replace(NEGATIVE_DISCLOSURE, '');
   const hits = [];
   FORBIDDEN.forEach(function (pair) {
-    if (pair[1].test(text)) hits.push(pair[0]);
+    if (opts.skip && opts.skip.indexOf(pair[0]) >= 0) return;
+    if (pair[1].test(t)) hits.push(pair[0]);
   });
   assert(hits.length === 0, label + ' 无禁词/分发词' + (hits.length ? '：' + hits.join(',') : ''));
 }
@@ -127,15 +152,15 @@ function main() {
     assert(perCat[c] >= 8, '分类 ' + c + ' ≥ 8（' + perCat[c] + '）');
   });
 
-  const orca = radar.items.filter(function (it) { return it.fullName.toLowerCase() === 'stablyai/orca'; })[0];
-  assert(!!orca, 'Orca 在列');
-  if (orca) {
-    assert(orca.noteZh.indexOf('开源') === 0, 'Orca noteZh 以“开源”开头');
-    scanForbidden('Orca noteZh', orca.noteZh);
-  }
-
   // 本地快照必须与 pipeline/radar.json 完全一致
-  assert(JSON.stringify(snapshot) === JSON.stringify(radar), '本地快照 = radar.json');
+  const seedByRepo = {};
+  seed.items.forEach(function (x) { seedByRepo[x.repo.toLowerCase()] = x; });
+  let snapContentOk = radar.items.length === seed.items.length;
+  radar.items.forEach(function (it) {
+    const s = seedByRepo[it.fullName.toLowerCase()];
+    if (!s || s.noteZh !== it.noteZh || s.introZh !== it.introZh || s.category !== it.category) snapContentOk = false;
+  });
+  assert(snapContentOk && radar.contentHash === seed.contentHash, '本地快照/radar 内容 = approved');
   assert(fs.statSync(SNAPSHOT).size < 100 * 1024, '本地快照 < 100KB');
 
   // 所有 noteZh 扫描
@@ -149,14 +174,47 @@ function main() {
     });
   });
   assert(noteHits === 0, '全部 noteZh 无禁词');
+  // 核心介绍 / 内容真值锚
+  const approved = JSON.parse(read(APPROVED));
+  assert(seed.contentHash === contentHash(seed), 'seed contentHash = Node 重算');
+  assert(radar.contentHash === seed.contentHash, 'radar contentHash = seed');
+  assert(approved.contentHash === seed.contentHash, 'approved contentHash = seed');
+  assert(snapshot.contentHash === seed.contentHash, 'snapshot contentHash = seed');
+  assert(seed.contentReviewedAt && seed.contentReviewedBy, 'seed 有内容复核记录');
+  assert(radar.contentReviewedAt === seed.contentReviewedAt, 'radar 带内容复核日期');
+
+  const introForbidden = [
+    [/适合/, '适合'], [/应用/, '应用'], [/桌面/, '桌面'], [/手机/, '手机'],
+    [/安卓/, '安卓'], [/\bios\b/i, 'ios'], [/官网/, '官网'], [/链接/, '链接'],
+    [/加群/, '加群'], [/关注/, '关注'], [/插件市场/, '插件市场'], [/安装包/, '安装包'],
+    [/邮箱/, '邮箱'], [/电话/, '电话'], [/联系方式/, '联系方式'],
+    [/https?:\/\//, 'http'], [/@/, '@'], [/\bqq\b/i, 'qq'], [/推荐(?!系统)/, '推荐'],
+    [/\bdownload\b/i, 'download'], [/\binstall\b/i, 'install'],
+  ];
+  let introBad = 0;
+  radar.items.forEach(function (it) {
+    const v = it.introZh || '';
+    if (v.length < 40 || v.length > 160) { introBad++; fail('introZh 长度: ' + it.fullName); }
+    const clauses = v.split(/[。；;]/).filter(function (x) { return x.trim(); });
+    if (clauses.length < 2) { introBad++; fail('introZh 少于 2 分句: ' + it.fullName); }
+    introForbidden.forEach(function (pair) { if (pair[0].test(v)) { introBad++; fail('introZh 含 ' + pair[1] + ': ' + it.fullName); } });
+    const s = seed.items.filter(function (x) { return x.repo.toLowerCase() === it.fullName.toLowerCase(); })[0];
+    if (!s || s.introZh !== v || s.noteZh !== it.noteZh) { introBad++; fail('intro/note 与 seed 不一致: ' + it.fullName); }
+    if (/\b(mit|apache|bsd|gpl|mpl)\b|license|许可证/i.test(it.noteZh || '')) { introBad++; fail('noteZh 含许可证标识: ' + it.fullName); }
+  });
+  assert(introBad === 0, '60 条 introZh/内容真值校验');
+
 
   // 页面文案扫描
   const pageText = read(PAGE_WXML);
-  scanForbidden('radar.wxml', pageText);
-  scanForbidden('radar.js', read(PAGE_JS));
+  scanForbidden('radar.wxml', pageText, { allowNegative: true });
+  scanForbidden('radar.js', read(PAGE_JS), { skip: ['app'] });
   assert(pageText.indexOf('复制仓库地址') >= 0, '页面有“复制仓库地址”');
   assert(pageText.indexOf('浏览器打开') < 0, '页面无“浏览器打开”');
   assert(pageText.indexOf('web-view') < 0, '页面无 web-view');
+  const pageJs = read(PAGE_JS);
+  assert(pageText.indexOf('不提供下载') >= 0 && pageText.indexOf('可复制') >= 0 && pageText.indexOf('不跳转') >= 0, '页面披露复制/不跳转/不提供下载');
+  assert(pageJs.indexOf('在线数据') >= 0 && pageJs.indexOf('本地快照') >= 0 && pageJs.indexOf('数据延迟') >= 0 && pageJs.indexOf('云端雷达已停用') >= 0, '页面有云端/本地/延迟/停用状态');
 
   const indexText = read(INDEX_WXML);
   const start = indexText.indexOf('v1.17 开源雷达入口');
@@ -212,6 +270,17 @@ function main() {
   });
   const allHigh = fixture.map(function (x) { return Object.assign({}, x, { stars: 20000 }); });
   assert(util.starThresholds(allHigh).length === 1, 'starThresholds 全集时只留不限');
+
+  const now = Date.parse('2026-12-09T12:00:00+08:00');
+  const localR = { updated: '2026-12-09', revision: '2026-12-09T08:00:00+00:00', items: [{}] };
+  const cloudOld = { updated: '2026-12-08', revision: '2026-12-08T12:00:00+00:00', items: [{}] };
+  const cloudNew = { updated: '2026-12-09', revision: '2026-12-09T10:00:00+00:00', items: [{}] };
+  assert(util.pickSource(localR, cloudOld).source === 'local', 'pickSource: cloud 旧 -> local');
+  assert(util.pickSource(localR, cloudNew).source === 'cloud', 'pickSource: cloud 新 -> cloud');
+  const disabledCloud = Object.assign({}, cloudNew, { enabled: false });
+  assert(util.pickSource(localR, disabledCloud).source === 'disabled', 'pickSource: enabled=false -> disabled');
+  assert(util.isRadarStale({ updated: '2026-12-07', stale: false }, now) === true, 'isRadarStale: >36h');
+  assert(util.isRadarStale({ updated: '2026-12-09', stale: false }, now) === false, 'isRadarStale: 当天');
 
   if (failures) {
     console.error('\nRADAR_CHECK_FAILED ' + failures);

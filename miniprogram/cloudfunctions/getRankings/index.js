@@ -26,6 +26,9 @@ exports.main = async (event, context) => {
       updateTime: doc.updateTime,
       lastUpdated: doc.lastUpdated || '',
       lastCheckedAt: doc.lastCheckedAt || null,
+      radarRevision: doc.radarRevision || '',
+      radarUpdated: doc.radarUpdated || '',
+      radarDisabled: doc.radarDisabled === true,
     };
   } catch (err) {
     return { code: -1, msg: err.message };

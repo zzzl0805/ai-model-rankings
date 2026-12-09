@@ -116,3 +116,23 @@
   - 合规未确认前不做每日分发，降低平台审核风险。
 - **代价**：Star 数据只在发版时刷新；用户看到的是快照日期，不是每日最新。
 - **后续**：v1.17.1 若合规确认，再接 GitHub Actions → data tag → 云函数，复用 v1.16 之前的链路；届时再补 `radar.revision` 幂等与内容审核。
+
+---
+
+## ADR-010 开源雷达改为每日数字字段云端分发（内容仍随版本冻结）
+
+- **日期**：2026-12-09
+- **背景**：v1.17 的静态快照无法满足“每天更新”；用户 2026-12-09 明确要求“开源雷达的数据也要每天更新”。v1.17 内部合规评审对 2.5.10 的 reject 仍未解决；本条只记录技术决策，不代表合规通过。
+- **决策**：
+  - 内容真值：`pipeline/radar.approved.json`（由 `--approve` 从 seed 生成，随发版提交）。日报 CI **只**从 GitHub 刷新 stars/forks/language/license/pushedAt；`id/fullName/owner/name/url/category/noteZh/introZh/reviewedAt/categories` 逐项来自 approved，seed 与 approved 不一致时雷达步骤失败。
+  - 链路：CI → `pipeline/radar.json` + `pipeline/radar.run.json` → `scripts/lib/merge-radar.js` 合并进 `dist/rankings.json` → data tag → jsDelivr → `syncRankings` → 云存储 → 客户端。
+  - 失败：run.ok=false 时 merge 强制 `stale=true`；无 approved/无 radar 时不挂 radar；fallback 只复用 approved 中仍存在的仓库数字字段，已移除仓库不得复活。
+  - 停用：云端指针 `radarDisabled=true` 时 `syncRankings` 剔除 radar；admin 页提供“停用云端雷达（紧急）”。这是停止云端分发，不删除已安装客户端内的本地快照；合规移除必须重新发版。
+  - 客户端：云端 radar 必须 `contentHash` 与本地快照一致才展示；否则回退本地快照并提示“云端内容与本地版本不一致”。旧客户端无此校验，是已知残余风险。
+  - 同日 tag 缓存：只承诺“每天第一份快照可见”，不承诺同日多次更新立即生效。
+- **理由**：每日刷新数字字段可满足用户需求；内容随 approved/发版冻结，降低 2.5.19 内容漂移；停用开关走 DB，不依赖下一次 CI。
+- **代价/残余风险**：
+  - approved.json 仍在 main 上，有写权限者可通过同时修改 seed+approved+snapshot 绕过；客户端 hash 校验只保护新客户端，旧客户端不保护。
+  - 平台预审未提交；2.5.10 对“按 Star 排序的第三方仓库目录”的定性仍未解决；只上传体验版、不提审。
+  - 本地快照随包分发，停用开关不能清除已安装客户端内的内容；合规移除必须发版。
+- **后续**：平台预审结论/公开提审前，补 release tag + approvedHash 绑定、msgSecCheck、人工复核记录；若平台要求删除 app-like 仓库，按 seed→--approve→发版流程移除。
