@@ -2,3 +2,11 @@
 .rt-item { flex:1; display:flex; align-items:center; justify-content:center; gap:6rpx; padding:12rpx 18rpx; border-radius:999rpx; font-size:24rpx; color:#6B665B; transition:all .18s ease; }
 .rt-on { background:#0F172A; color:#FFF; box-shadow:0 2rpx 8rpx rgba(15,23,42,.18); }
 .rt-count { font-size:20rpx; opacity:.75; }
+
+/* v1.18.1 分段控件：36px 轨道 + 白色滑块 + 墨色指示条 */
+.region-toggle { height: 36px; box-sizing: border-box; padding: 3rpx; background: #EFF1F4; border: 1rpx solid #DDE2E8; border-radius: 10rpx; }
+.rt-item { height: 30px; padding: 0 12px; border-radius: 8rpx; font-size: 11px; color: #5B6675; gap: 6rpx; position: relative; }
+.rt-on { background: #FFFFFF; color: #0F172A; font-weight: 600; box-shadow: none; border: 1rpx solid #E2E6EC; }
+.rt-on::after { content: ''; position: absolute; left: 10px; right: 10px; bottom: 0; height: 2px; background: #0F172A; border-radius: 2rpx; }
+.rt-count { font-size: 10px; color: #5F6B7A; opacity: 1; }
+.rt-on .rt-count { color: #0F172A; }

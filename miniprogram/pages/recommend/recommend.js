@@ -69,6 +69,15 @@ function resolveRows(scene) {
 Page({
   goBudget: function () { wx.navigateTo({ url: '/pages/budget/budget' }); },
 
+  syncLandingCounts: function () {
+    try {
+      var cat = rankings && rankings.data && rankings.data.text;
+      var rows = (cat && cat.overall) || [];
+      var counts = regionUtil.counts(enrichRows(rows));
+      this.setData({ regionCountTotal: counts.total, regionCountCN: counts.domestic });
+    } catch (e) {}
+  },
+
   onLoad: function () {
     this.setData({ region: regionUtil.load() });
     this.syncRankings();
@@ -78,11 +87,13 @@ Page({
     var pref = regionUtil.load();
     if (pref !== this.data.region) this.setData({ region: pref });
     this.syncRankings();
+    if (!this.data.selectedScene) this.syncLandingCounts();
     if (this.data.selectedScene) this.renderScene(this.data.selectedScene, this.data.maxCount);
   },
 
   onCloudDataReady: function () {
     this.syncRankings();
+    if (!this.data.selectedScene) this.syncLandingCounts();
     if (this.data.selectedScene) this.renderScene(this.data.selectedScene, this.data.maxCount);
   },
 

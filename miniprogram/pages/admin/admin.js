@@ -22,7 +22,8 @@ Page({
           var time = (res.result.lastUpdated || '').toString().split('T')[0];
           that.cloudFileID = res.result.fileID;
           that.cloudLastUpdated = res.result.lastUpdated || '';
-          that.setData({ cloudStatus: '已上传 (' + time + ')' });
+          var radar = res.result.radarUpdated ? (' · 雷达 ' + res.result.radarUpdated) : '';
+          that.setData({ cloudStatus: '已上传 (' + time + ')' + radar });
         } else {
           that.setData({ cloudStatus: '云端未上传' });
         }

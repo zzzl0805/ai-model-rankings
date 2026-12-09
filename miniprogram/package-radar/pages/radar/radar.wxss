@@ -198,3 +198,43 @@ page {
   line-height: 1.55;
   color: #4B5563;
 }
+
+/* v1.18.1 雷达页与首页同一套编辑型视觉 */
+page { background: #FAFAF8; }
+.hero { padding: 24rpx 32rpx 22rpx; border-bottom: 0; }
+.hero-head { align-items: baseline; }
+.hero-title { font-size: 16px; font-weight: 600; letter-spacing: 0.2px; }
+.hero-updated { font-size: 11px; color: rgba(255,255,255,0.68); }
+.hero-sub { margin-top: 6rpx; font-size: 12px; color: rgba(255,255,255,0.86); }
+.hero-notice { font-size: 11px; line-height: 1.5; color: rgba(255,255,255,0.56); }
+.search-box { height: 30px; margin: 20rpx 24rpx 0; padding: 0 14rpx; background: #F4F6F8; border: 0; border-radius: 10rpx; }
+.search-input { font-size: 12px; }
+.chip { height: 28px; padding: 0 16rpx; border: 1rpx solid #E8ECF1; border-radius: 10rpx; background: #FFFFFF; color: #5F6B7A; font-size: 11px; }
+.chip.active { background: #F3F5F8; border-color: #DDE2E8; color: #0F172A; font-weight: 600; }
+.chip-small { height: 28px; padding: 0 14rpx; }
+.sort-chip { height: 28px; line-height: 28px; padding: 0 14rpx; border-radius: 10rpx; font-size: 11px; color: #5F6B7A; }
+.sort-chip.active { background: #F3F5F8; border-color: #DDE2E8; color: #0F172A; font-weight: 600; }
+.filter-label { font-size: 11px; color: #6B7280; }
+.result-line { font-size: 11px; color: #6B7280; }
+.list { margin: 0 24rpx; border: 1rpx solid #E8ECF1; border-radius: 12rpx; background: #FFFFFF; }
+.row { padding: 14rpx 20rpx; }
+.repo { font-size: 14px; font-weight: 600; }
+.note { font-size: 12px; color: #4B5563; }
+.meta { font-size: 11px; color: #6B7280; }
+.stars { font-size: 12px; color: #8A6420; }
+.foot text { font-size: 11px; color: #6B7280; }
+.sheet { border-radius: 16rpx 16rpx 0 0; }
+.sheet-title { font-size: 15px; font-weight: 600; }
+.sheet-intro { font-size: 13px; line-height: 1.55; }
+.sheet-kv .k { font-size: 10px; color: #6B7280; }
+.sheet-kv .v { font-size: 12px; }
+.sheet-btn { height: 44px; line-height: 44px; background: #0F172A; border-radius: 10rpx; font-size: 14px; font-weight: 600; }
+
+/* v1.18.1 Post-review fixes */
+.chip.active, .sort-chip.active { box-shadow: inset 0 -2px 0 #0F172A; }
+.sheet-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; word-break: normal; }
+.sheet-full { display: block; margin-top: 4rpx; font-size: 11px; color: #5F6B7A; word-break: break-all; }
+.sheet-close { min-height: 44px; display: flex; align-items: center; }
+.reset { min-height: 44px; display: flex; align-items: center; }
+.chevron { font-size: 16px; color: #8A93A0; }
+.sheet-disclaimer { color: #5F6B7A; }

@@ -2,7 +2,7 @@
 <view class="radar-page">
   <view class="hero">
     <view class="hero-head">
-      <text class="hero-title">开源雷达</text>
+      <text class="hero-title">每日抓取</text>
       <text class="hero-updated">{{sourceLabel}} · {{updated}}</text>
     </view>
     <text class="hero-sub">GitHub AI 开源项目 · 按 Star 筛选与排序</text>
@@ -99,9 +99,10 @@
   <view class="sheet" catchtap="noop">
     <scroll-view scroll-y class="sheet-scroll">
       <view class="sheet-head">
-        <text class="sheet-title">{{sheetItem.fullName}}</text>
+        <text class="sheet-title">{{sheetItem.name}}</text>
         <text class="sheet-close" bindtap="closeSheet">关闭</text>
       </view>
+      <text class="sheet-full">{{sheetItem.fullName}}</text>
       <text class="sheet-intro">{{sheetItem.introText}}</text>
       <view class="sheet-grid">
         <view class="sheet-kv"><text class="k">分类</text><text class="v">{{sheetItem.categoryName}}</text></view>

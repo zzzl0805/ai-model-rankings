@@ -1,7 +1,7 @@
 <!-- pages/index/index.wxml — v1.7 编辑型数据终端 -->
 <view class="page">
   <!-- 纸白 masthead -->
-  <view class="masthead" style="padding-top:{{statusBarHeight}}px;">
+  <view class="masthead" style="padding-top:{{statusBarHeight + 6}}px;">
     <view class="masthead-row" style="padding-right:{{menuRight}}px;">
       <text class="wordmark">AI 模型排行</text>
       <text class="masthead-date">构建 {{lastUpdated}}</text>
@@ -12,7 +12,7 @@
   <!-- v1.17 开源雷达入口（首屏） -->
   <view class="radar-entry" bindtap="goRadar">
     <view class="radar-entry-left">
-      <text class="radar-entry-star">★</text>
+      <view class="radar-entry-mark"><text>★</text></view>
       <view class="radar-entry-text">
         <text class="radar-entry-title">开源雷达</text>
         <text class="radar-entry-sub">GitHub AI 开源项目 · 按 Star 筛选与排序</text>
@@ -24,7 +24,7 @@
   <!-- 一行筛选：榜单 / 搜索 / 视角 -->
   <view class="filter-bar">
     <view class="filter-btn" bindtap="openFilter">
-      <image class="filter-icon" src="/assets/icons/icon-filter-gray.png" mode="aspectFit"></image>
+      <view class="icon-sliders"><view class="isl-line"></view><view class="isl-line"></view><view class="isl-line"></view></view>
       <text>{{activeCategoryName}} · {{activeDimensionName}}</text>
       <view class="caret"></view>
     </view>
@@ -33,7 +33,7 @@
       <input class="search-input" placeholder="搜索模型、厂商或任务" value="{{searchText}}" bindinput="onSearchInput" />
       <text wx:if="{{searchText}}" class="search-clear" bindtap="onSearchClear">✕</text>
     </view>
-    <text class="more-trigger" bindtap="openMore">更多</text>
+    <view class="more-trigger" bindtap="openMore"><view class="icon-more"><text></text><text></text><text></text></view><text>更多</text></view>
   </view>
 
   <view class="region-row">
@@ -47,7 +47,7 @@
       <view class="ov-head-right">
         <text class="ov-sub">{{activeCategoryName}} · {{activeDimensionName}}</text>
         <view class="ov-share" bindtap="onGeneratePoster">
-          <image class="ov-share-icon" src="/assets/icons/icon-image-gold.png" mode="aspectFit"></image>
+          <view class="icon-image"></view>
           <text>{{generatingPoster ? '生成中…' : '海报'}}</text>
         </view>
       </view>
@@ -56,7 +56,6 @@
       <view class="ov-main">
         <text class="ov-label">榜首</text>
         <view class="ov-name-line">
-          <image class="ov-crown" src="/assets/icons/icon-star-gold.png" mode="aspectFit"></image>
           <text class="ov-name">{{overview.top.name}}</text>
         </view>
         <text class="ov-value">{{overview.top.value}}<text wx:if="{{overview.top.delta}}" class="ov-delta">{{overview.top.delta}}</text></text>
@@ -89,8 +88,10 @@
   <view class="col-head">
     <text class="ch-rank">#</text>
     <text class="ch-model">模型</text>
-    <text class="ch-elo">{{searchMode ? '分数' : (isAgent ? '净提升率' : 'Elo')}}</text>
-    <text class="ch-price">{{priceHeader}}</text>
+    <view class="ch-right">
+      <text>{{searchMode ? '分数' : (isAgent ? '净提升率' : 'Elo')}}</text>
+      <text>{{priceHeader}}</text>
+    </view>
   </view>
 
   <view wx:if="{{searchMode && searchScenes.length}}" class="search-scenes">
