@@ -180,6 +180,7 @@ cli cloud functions deploy --env cloud1-d7g5tmh916383e8b5 \
 | v1.17.0 | 2026-12-08 上传（体验版，不提审） | 开源雷达：首页入口 + 单页静态快照 60 个 GitHub 开源项目；Star/分类/搜索/排序；45 页；主包 1.5MB / 分包 32.5KB |
 | v1.17.1 | 2026-12-08 上传（体验版，不提审） | 修复：按分类重算 Star 档位、复制 fallback 清空、check_radar 禁词/seed/preload 加固、release 页数从 app.json 推导、noteZh“应用”→“开发”；45 页；主包 1.5MB / 分包 32.7KB |
 | v1.17.2 | 2026-12-08 上传（体验版，不提审） | NOASSERTION→未标注（13 条）；新增 `docs/ops/radar-pre-review.md` 平台预审说明；45 页；主包 1.5MB / 分包 32.7KB |
+| v1.18.0 | 2026-12-09 上传（体验版，不提审） | 开源雷达每日更新 + 60 条 introZh；approved 内容真值 / merge-radar / run marker / radarDisabled；45 页；主包 1.5MB / 分包 50.6KB；云函数 syncRankings/getRankings/uploadRankings 已部署 |
 | v1.15.1 | 2026-12-06 上传（体验版） | 身份接入 UI：identity accessor、7 provider 映射、国产 229/0 未知厂商；44 页；1.5MB |
 | v1.15.0 | 2026-12-06 上传（体验版） | 数据审计/身份/price-view/结构化档案/detail basic/release gate；1.5MB；44页；预览码 CLI 路径报错待补 |
 
