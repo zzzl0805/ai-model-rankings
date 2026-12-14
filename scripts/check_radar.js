@@ -25,6 +25,7 @@ const SNAPSHOT = path.join(MP, 'package-radar', 'data', 'radar.js');
 const PAGE_WXML = path.join(MP, 'package-radar', 'pages', 'radar', 'radar.wxml');
 const PAGE_JS = path.join(MP, 'package-radar', 'pages', 'radar', 'radar.js');
 const INDEX_WXML = path.join(MP, 'pages', 'index', 'index.wxml');
+const FRONTIER_WXML = path.join(MP, 'pages', 'frontier', 'frontier.wxml');
 const APP_JSON = path.join(MP, 'app.json');
 
 const ROOT_CATS = ['agent', 'devtool', 'inference', 'training', 'multimodal'];
@@ -216,13 +217,10 @@ function main() {
   assert(pageText.indexOf('不提供下载') >= 0 && pageText.indexOf('可复制') >= 0 && pageText.indexOf('不跳转') >= 0, '页面披露复制/不跳转/不提供下载');
   assert(pageJs.indexOf('在线数据') >= 0 && pageJs.indexOf('本地快照') >= 0 && pageJs.indexOf('数据延迟') >= 0 && pageJs.indexOf('云端雷达已停用') >= 0, '页面有云端/本地/延迟/停用状态');
 
-  const indexText = read(INDEX_WXML);
-  const start = indexText.indexOf('v1.17 开源雷达入口');
-  const end = indexText.indexOf('一行筛选');
-  assert(start >= 0 && end > start, '首页有开源雷达入口块');
-  if (start >= 0 && end > start) {
-    scanForbidden('首页入口块', indexText.slice(start, end));
-  }
+  const frontierText = read(FRONTIER_WXML);
+  assert(frontierText.indexOf('完整产品库') >= 0, '前沿页有产品库入口');
+  assert(frontierText.indexOf('openLibrary') >= 0, '前沿页有 openLibrary');
+  scanForbidden('frontier.wxml', frontierText, { allowNegative: true, skip: ['top'] });
 
   // app.json：分包注册、页面不在主包、preloadRule
   const app = JSON.parse(read(APP_JSON));

@@ -35,7 +35,7 @@ Component({
     },
 
     goCompare: function () {
-      wx.switchTab({ url: '/pages/compare/compare' });
+      wx.navigateTo({ url: '/pages/compare/compare' });
     },
   },
 });

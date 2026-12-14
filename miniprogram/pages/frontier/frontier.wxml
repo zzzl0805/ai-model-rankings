@@ -1,0 +1,67 @@
+<view class="page">
+  <view class="masthead" style="padding-top:{{statusBarHeight}}px;">
+    <view class="mh-row" style="padding-right:{{menuRight}}px;">
+      <text class="wordmark">前沿雷达</text>
+      <text class="mh-date">{{updated}}</text>
+    </view>
+    <view class="mh-sub-row" style="padding-right:{{menuRight}}px;">
+      <text class="mh-sub">AI 前沿 · 每周 3–5 条 · 一手来源</text>
+      <text class="mh-weekly" bindtap="openWeekly">本周 {{eventCount}} 条 →</text>
+    </view>
+  </view>
+
+  <view class="searchbar" bindtap="openSearch">
+    <icon type="search" size="13" color="#6B7280" />
+    <text class="search-placeholder">搜模型、产品、能力（视频/Agent/推理/开源）</text>
+  </view>
+
+  <view class="seg-row">
+    <view class="seg">
+      <view class="seg-btn {{segment === 'feed' ? 'on' : ''}}" data-segment="feed" bindtap="setSegment">动态</view>
+      <view class="seg-btn {{segment === 'lib' ? 'on' : ''}}" data-segment="lib" bindtap="setSegment">产品库</view>
+    </view>
+    <view class="view-toggle">
+      <view class="vt-btn {{view === 'generalist' ? 'on' : ''}}" data-view="generalist" bindtap="setView">关注者</view>
+      <view class="vt-btn {{view === 'engineer' ? 'on' : ''}}" data-view="engineer" bindtap="setView">工程师</view>
+      <view class="vt-btn {{view === 'investor' ? 'on' : ''}}" data-view="investor" bindtap="setView">投资</view>
+    </view>
+  </view>
+
+  <scroll-view scroll-x class="cat-row" enhanced show-scrollbar="{{false}}">
+    <view class="cat {{category === 'all' ? 'on' : ''}}" data-id="all" bindtap="setCategory">全部</view>
+    <view wx:for="{{categories}}" wx:key="id" class="cat {{category === item.id ? 'on' : ''}}" data-id="{{item.id}}" bindtap="setCategory">{{item.name}}</view>
+  </scroll-view>
+
+  <view wx:if="{{segment === 'feed'}}" class="feed">
+    <view wx:if="{{!filteredEvents.length}}" class="empty">本周暂无已核实内容</view>
+    <view wx:for="{{filteredEvents}}" wx:key="id" class="card" data-id="{{item.id}}" bindtap="openEvent">
+      <view class="card-top">
+        <text class="type">{{item.typeLabel}}</text>
+        <text class="date">{{item.dateText}}</text>
+      </view>
+      <text class="title">{{item.title}}</text>
+      <text class="summary">{{item.summaryZh}}</text>
+      <view class="why"><text class="why-label">为什么重要</text><text class="why-text">{{item.whyZh}}</text></view>
+      <view wx:if="{{view === 'engineer'}}" class="layer engineer"><text class="layer-label">工程师层</text><text class="layer-text">{{item.engLine}}</text></view>
+      <view wx:if="{{view === 'investor'}}" class="layer investor"><text class="layer-label">投资层</text><text class="layer-text">{{item.invLine}}</text></view>
+      <view class="meta"><text>{{item.cnText}} · {{item.priceText}}</text><text>{{item.tagsText}}</text></view>
+    </view>
+  </view>
+
+  <view wx:else class="lib">
+    <view wx:if="{{!filteredProducts.length}}" class="empty">暂无匹配产品</view>
+    <view wx:for="{{filteredProducts}}" wx:key="id" class="product" data-id="{{item.id}}" bindtap="openProduct">
+      <view class="p-mark">{{item.initial}}</view>
+      <view class="p-main">
+        <text class="p-name">{{item.name}}</text>
+        <text class="p-sub">{{item.vendor}} · {{item.cnText}} · {{item.priceText}}</text>
+      </view>
+      <text class="p-arrow">›</text>
+    </view>
+    <view class="lib-more" bindtap="openLibrary">查看完整产品库（60+）→</view>
+  </view>
+
+  <view class="foot">
+    <text>数据为体验版种子；每个项目标注来源与核实日期。投资层为事实与信号，不构成投资建议。</text>
+  </view>
+</view>

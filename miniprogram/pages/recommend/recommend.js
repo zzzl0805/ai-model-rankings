@@ -68,6 +68,8 @@ function resolveRows(scene) {
 
 Page({
   goBudget: function () { wx.navigateTo({ url: '/pages/budget/budget' }); },
+  goCompare: function () { wx.navigateTo({ url: '/pages/compare/compare' }); },
+  goCalculator: function () { wx.navigateTo({ url: '/pages/calculator/calculator' }); },
 
   syncLandingCounts: function () {
     try {
@@ -187,6 +189,6 @@ Page({
     try { wx.setStorageSync('compareList', merged); } catch (e) {}
     try { if (getApp().globalData) getApp().globalData.compareList = merged; } catch (e) {}
     wx.showToast({ title: addedCount > 0 ? '已加入对比' : '已在对比列表', icon: 'none', duration: 1200 });
-    setTimeout(function () { wx.switchTab({ url: '/pages/compare/compare' }); }, 800);
+    setTimeout(function () { wx.navigateTo({ url: '/pages/compare/compare' }); }, 800);
   },
 });

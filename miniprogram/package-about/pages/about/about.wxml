@@ -5,13 +5,13 @@
     <view class="hero">
       <view class="hero-mark">AI</view>
       <text class="hero-name">AI模型排行</text>
-      <text class="hero-version">v1.18.0</text>
+      <text class="hero-version">v2.0.0-walk1</text>
     </view>
 
     <!-- Description -->
     <view class="section">
       <text class="section-body">
-        帮助中文开发者快速判断一个 AI 模型是否值得用。聚合 LMArena 人类盲测 Elo 与厂商公开 API 定价，覆盖文本、视觉、图像、视频等 12 个类目，提供模型档案、横向对比、成本估算与预算选型；并收录 GitHub 公开开源项目的 Star 数据，支持按 Star 筛选与排序。
+        帮助中文开发者快速判断一个 AI 模型是否值得用。聚合 LMArena 人类盲测 Elo 与厂商公开 API 定价，覆盖文本、视觉、图像、视频等 12 个类目，提供模型档案、横向对比、成本估算与预算选型；并新增 AI 前沿雷达：事件、产品与开源项目，支持关注者/工程师/投资三视角；排行与选型保留。
       </text>
     </view>
 
@@ -64,8 +64,8 @@
         <view class="feature-item">
           <text class="feature-index">07</text>
           <view class="feature-text">
-            <text class="feature-name">开源雷达</text>
-            <text class="feature-desc">人工收录约 60 个 GitHub 公开开源项目，按 Star、分类、关键词筛选与排序；项目备注由本站编写</text>
+            <text class="feature-name">前沿雷达</text>
+            <text class="feature-desc">每周 3–5 条 AI 前沿事件与产品库，支持关注者/工程师/投资三视角；投资层不构成投资建议</text>
           </view>
         </view>
       </view>

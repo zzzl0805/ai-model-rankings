@@ -100,3 +100,6 @@ page { background: #F6F7F9; font-size: 14px; }
 /* v1.13.1 region toggle */
 .region-row { padding: 0 32rpx 16rpx; }
 .price-source { font-size: 20rpx; color: #A39D90; }
+
+.select-links { display: flex; gap: 10rpx; margin: 0 24rpx 16rpx; }
+.select-link { flex: 1; padding: 14rpx 0; text-align: center; background: #fff; border: 1rpx solid #E8ECF1; border-radius: 10rpx; font-size: 12px; color: #0F172A; }

@@ -1,0 +1,46 @@
+page { background: #FAFAF8; color: #0F172A; font-size: 14px; }
+.page { min-height: 100vh; padding-bottom: 24rpx; }
+.masthead { background: #0F172A; color: #fff; padding: 14rpx 24rpx 18rpx; }
+.mh-row { display: flex; align-items: baseline; justify-content: space-between; }
+.wordmark { font-size: 20px; font-weight: 700; letter-spacing: .2px; }
+.mh-date { font-size: 10px; color: rgba(255,255,255,.62); }
+.mh-sub-row { display: flex; align-items: center; justify-content: space-between; margin-top: 4rpx; }
+.mh-sub { font-size: 10px; color: rgba(255,255,255,.55); letter-spacing: .3px; }
+.mh-weekly { font-size: 10px; color: #E8D9B0; }
+.searchbar { display: flex; align-items: center; height: 30px; margin: 12rpx 24rpx 0; padding: 0 14rpx; background: #F4F6F8; border-radius: 10rpx; }
+.search-placeholder { margin-left: 8rpx; font-size: 11px; color: #6B7280; }
+.seg-row { display: flex; align-items: center; justify-content: space-between; padding: 12rpx 24rpx 0; }
+.seg { display: flex; gap: 6rpx; }
+.seg-btn { padding: 6rpx 12rpx; font-size: 11px; color: #5F6B7A; border-radius: 8rpx; }
+.seg-btn.on { background: #fff; color: #0F172A; font-weight: 600; box-shadow: inset 0 -2px 0 #0F172A; }
+.view-toggle { display: flex; background: #EFF1F4; border: 1rpx solid #DDE2E8; border-radius: 8rpx; padding: 2rpx; }
+.vt-btn { padding: 4rpx 8rpx; font-size: 10px; color: #5F6B7A; border-radius: 6rpx; }
+.vt-btn.on { background: #fff; color: #0F172A; font-weight: 600; border: 1rpx solid #E2E6EC; }
+.cat-row { white-space: nowrap; padding: 10rpx 24rpx 0; }
+.cat { display: inline-block; margin-right: 8rpx; padding: 4rpx 10rpx; border: 1rpx solid #E8ECF1; border-radius: 8rpx; background: #fff; color: #5F6B7A; font-size: 10px; }
+.cat.on { background: #F3F5F8; color: #0F172A; font-weight: 600; border-color: #DDE2E8; }
+.feed, .lib { padding: 10rpx 24rpx 0; }
+.empty { padding: 80rpx 0; text-align: center; color: #6B7280; font-size: 12px; }
+.card { background: #fff; border: 1rpx solid #E8ECF1; border-radius: 12rpx; padding: 14rpx 16rpx; margin-bottom: 10rpx; }
+.card:active { background: #F7F8FA; }
+.card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6rpx; }
+.type { font-size: 9px; color: #8A6420; background: #FFF9EC; border: 1rpx solid #EFE3C8; border-radius: 5rpx; padding: 2rpx 6rpx; }
+.date { font-size: 9px; color: #8A93A0; }
+.title { display: block; font-size: 14px; line-height: 1.35; font-weight: 600; margin-bottom: 4rpx; }
+.summary { display: block; font-size: 12px; line-height: 1.5; color: #4B5563; }
+.why { margin-top: 8rpx; padding-left: 10rpx; border-left: 2rpx solid #B08A3E; }
+.why-label { display: block; font-size: 9px; color: #8A6420; letter-spacing: .4px; }
+.why-text { display: block; font-size: 11px; line-height: 1.5; color: #5F6B7A; margin-top: 2rpx; }
+.layer { margin-top: 8rpx; padding: 8rpx 10rpx; background: #F5F7FA; border-radius: 6rpx; }
+.layer-label { display: block; font-size: 9px; color: #6B7280; letter-spacing: .4px; }
+.layer-text { display: block; font-size: 10px; line-height: 1.5; color: #5F6B7A; margin-top: 2rpx; }
+.layer.investor { background: #FFF9EC; border: 1rpx solid #EFE3C8; }
+.meta { display: flex; justify-content: space-between; gap: 10rpx; margin-top: 8rpx; font-size: 9px; color: #8A93A0; }
+.product { display: flex; align-items: center; gap: 12rpx; padding: 12rpx 14rpx; background: #fff; border: 1rpx solid #E8ECF1; border-radius: 12rpx; margin-bottom: 8rpx; }
+.p-mark { width: 32rpx; height: 32rpx; border-radius: 8rpx; background: #F3E6C6; color: #8A6420; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0; }
+.p-main { flex: 1; min-width: 0; }
+.p-name { display: block; font-size: 13px; font-weight: 600; }
+.p-sub { display: block; margin-top: 2rpx; font-size: 10px; color: #5F6B7A; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.p-arrow { color: #B8C0CC; font-size: 18px; }
+.lib-more { margin-top: 10rpx; padding: 12rpx; text-align: center; background: #fff; border: 1rpx solid #E8ECF1; border-radius: 10rpx; font-size: 11px; color: #0F5EF0; }
+.foot { padding: 18rpx 28rpx 0; font-size: 10px; line-height: 1.6; color: #8A93A0; }

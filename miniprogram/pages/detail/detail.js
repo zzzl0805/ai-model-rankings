@@ -627,7 +627,7 @@ Page({
         confirmText: '去对比页',
         cancelText: '取消',
         success: function (res) {
-          if (res.confirm) wx.switchTab({ url: '/pages/compare/compare' });
+          if (res.confirm) wx.navigateTo({ url: '/pages/compare/compare' });
         },
       });
       return;
@@ -764,7 +764,7 @@ Page({
   },
 
   goCompare: function () {
-    wx.switchTab({ url: '/pages/compare/compare' });
+    wx.navigateTo({ url: '/pages/compare/compare' });
   },
 
   // 从分享卡片冷启动时页面栈只有 1 页，navigateBack 会失败 → 兜底回首页

@@ -1,5 +1,6 @@
 {
   "pages": [
+    "pages/frontier/frontier",
     "pages/index/index",
     "pages/mine/mine",
     "pages/detail/detail",
@@ -56,12 +57,29 @@
       "pages": [
         "pages/radar/radar"
       ]
+    },
+    {
+      "root": "package-frontier",
+      "pages": [
+        "pages/event/event",
+        "pages/product/product",
+        "pages/search/search",
+        "pages/weekly/weekly"
+      ]
     }
   ],
   "preloadRule": {
+    "pages/frontier/frontier": {
+      "network": "all",
+      "packages": [
+        "package-frontier"
+      ]
+    },
     "pages/index/index": {
       "network": "all",
-      "packages": ["package-radar"]
+      "packages": [
+        "package-radar"
+      ]
     }
   },
   "window": {
@@ -77,26 +95,20 @@
     "borderStyle": "white",
     "list": [
       {
+        "pagePath": "pages/frontier/frontier",
+        "text": "前沿",
+        "iconPath": "assets/icons/tab-frontier.png",
+        "selectedIconPath": "assets/icons/tab-frontier-gold.png"
+      },
+      {
         "pagePath": "pages/index/index",
         "text": "排行",
         "iconPath": "assets/icons/tab-rank.png",
         "selectedIconPath": "assets/icons/tab-rank-gold.png"
       },
       {
-        "pagePath": "pages/compare/compare",
-        "text": "对比",
-        "iconPath": "assets/icons/tab-compare.png",
-        "selectedIconPath": "assets/icons/tab-compare-gold.png"
-      },
-      {
-        "pagePath": "pages/calculator/calculator",
-        "text": "计算器",
-        "iconPath": "assets/icons/tab-calculator.png",
-        "selectedIconPath": "assets/icons/tab-calculator-gold.png"
-      },
-      {
         "pagePath": "pages/recommend/recommend",
-        "text": "推荐",
+        "text": "选型",
         "iconPath": "assets/icons/tab-recommend.png",
         "selectedIconPath": "assets/icons/tab-recommend-gold.png"
       },

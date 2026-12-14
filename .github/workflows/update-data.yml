@@ -131,6 +131,7 @@ jobs:
             dist/rankings.json \
             miniprogram/package-radar/data/radar.js
           ls -la dist/rankings.json
+          node -e "const fs=require('fs');const p='dist/rankings.json';const d=JSON.parse(fs.readFileSync(p,'utf8'));try{d.frontier=require('./pipeline/frontier.approved.json')}catch(e){console.log('::warning::frontier missing')}fs.writeFileSync(p,JSON.stringify(d));"
           node -e "const r=require('./pipeline/radar.run.json'); if(!r.ok) console.log('::warning::radar '+r.source+' stale='+r.stale+' missing='+r.missing+' reason='+r.reason);" || true
 
       # 微信云函数在境内，访问 GitHub Pages 会超时；改走 jsDelivr 镜像仓库文件。

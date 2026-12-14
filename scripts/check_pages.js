@@ -3,7 +3,7 @@
  *
  * Contract: docs/features/v1.15d0-release-gate.md (Round 2)
  *   - pages come from app.json `pages` + `subpackages`/`subPackages`
- *   - hard assertion: 45 pages
+ *   - hard assertion: 50 pages
  *   - every page has .js/.json/.wxml/.wxss on disk
  *   - automator reLaunch each page; any console.error / exception -> exit 1
  *   - watchdog: launch 60s, single page 20s, total 300s; always close
@@ -27,11 +27,11 @@ const APP_JSON = path.join(MP_ROOT, 'app.json');
 const CLI = process.env.WECHAT_CLI || '/Applications/wechatwebdevtools.app/Contents/MacOS/cli';
 const COUNT_FILE = process.env.CHECK_PAGES_COUNT_FILE || '';
 
-const EXPECTED_PAGES = 45;
+const EXPECTED_PAGES = 50;
 const PAGE_EXTS = ['.js', '.json', '.wxml', '.wxss'];
 const LAUNCH_TIMEOUT_MS = 60 * 1000;
 const PAGE_TIMEOUT_MS = 20 * 1000;
-const TOTAL_TIMEOUT_MS = 300 * 1000;
+const TOTAL_TIMEOUT_MS = 420 * 1000;
 const PAGE_SETTLE_MS = 300;
 const CLOSE_TIMEOUT_MS = 15 * 1000;
 

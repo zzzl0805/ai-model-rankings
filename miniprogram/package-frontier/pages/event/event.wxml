@@ -1,0 +1,49 @@
+<view class="detail-page">
+  <view wx:if="{{notFound}}" class="empty">事件不存在</view>
+  <block wx:else>
+    <view class="topline"><text class="type">{{event.typeLabel}}</text><text class="date">{{event.dateText}}</text></view>
+    <text class="title">{{event.title}}</text>
+    <text class="summary">{{event.summaryZh}}</text>
+    <view class="tags"><text wx:for="{{event.tags}}" wx:key="*this" class="tag">{{item}}</text></view>
+
+    <view class="section why"><text class="why-label">为什么重要</text><text class="section-body">{{event.whyZh}}</text><text class="disclaimer">{{event.whySignature}}</text></view>
+
+    <view class="section">
+      <text class="section-label">可用性</text>
+      <view class="meta-grid">
+        <view class="kv"><text class="k">国内可用</text><text class="v">{{event.cnText}}</text></view>
+        <view class="kv"><text class="k">价格/许可</text><text class="v">{{event.priceText}}</text></view>
+        <view class="kv"><text class="k">许可证</text><text class="v">{{event.license.name}}</text></view>
+        <view class="kv"><text class="k">核实日期</text><text class="v">{{event.verifiedAt}}</text></view>
+      </view>
+      <text wx:if="{{event.cnAvailability.note}}" class="section-body" style="margin-top:8rpx;">{{event.cnAvailability.note}}</text>
+    </view>
+
+    <view class="section engineer">
+      <text class="section-label">工程师层</text>
+      <text class="section-body">架构：{{event.eng.architecture || '待补'}}</text>
+      <text class="section-body">Benchmark：{{event.eng.benchmark || '待补'}}</text>
+      <text class="section-body">API：{{event.eng.api || '待补'}} · License：{{event.eng.license || '待补'}}</text>
+      <text class="section-body">延迟/成本：{{event.eng.latencyCost || '待补'}} · 复现：{{event.eng.repro || '待补'}}</text>
+    </view>
+
+    <view class="section investor">
+      <text class="section-label">投资层（不构成投资建议）</text>
+      <text class="section-body">市场结构：{{event.inv.marketStructure.commoditization || '待补'}}</text>
+      <text class="section-body">采用：{{event.inv.adoptionMetrics.arr || '待补'}} · 单位经济：{{event.inv.unitEconomics.perToken || '待补'}}</text>
+      <text class="section-body">下一步看什么：{{event.inv.nextWatch.catalyst || '待补'}}</text>
+      <text class="disclaimer">本内容为科技行业信息整理，不构成投资建议，不构成任何证券/基金买卖依据。</text>
+    </view>
+
+    <view class="section">
+      <text class="section-label">证据与来源</text>
+      <text class="section-body">{{event.evidenceSource.name}} · {{event.evidenceSource.publishedAt}}</text>
+      <text class="source">{{event.evidenceSource.url}}</text>
+    </view>
+
+    <view class="btn-row">
+      <view class="btn" bindtap="onCopyCitation">复制引用</view>
+      <view class="btn ghost" bindtap="onCopySource">复制来源</view>
+    </view>
+  </block>
+</view>

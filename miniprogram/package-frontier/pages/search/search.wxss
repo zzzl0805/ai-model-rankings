@@ -1,0 +1,6 @@
+@import "../../styles/frontier.wxss";
+.search-box { display: flex; align-items: center; height: 34px; padding: 0 14rpx; background: #F4F6F8; border-radius: 10rpx; }
+.search-input { flex: 1; margin-left: 8rpx; font-size: 12px; }
+.result-row { display: block; padding: 12rpx 0; border-bottom: 1rpx solid #EEF1F5; }
+.result-title { display: block; font-size: 13px; font-weight: 600; }
+.result-sub { display: block; margin-top: 2rpx; font-size: 11px; color: #6B7280; }

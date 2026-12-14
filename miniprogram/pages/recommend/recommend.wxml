@@ -1,8 +1,8 @@
 <!-- pages/recommend/recommend.wxml -->
 <view class="page">
   <view class="header">
-    <text class="header-title">智能推荐</text>
-    <text class="header-sub">选场景，查看模型排名</text>
+    <text class="header-title">选型</text>
+    <text class="header-sub">场景、预算、对比与成本</text>
   </view>
 
   <view class="region-row">
@@ -10,6 +10,10 @@
   </view>
 
   <view class="budget-entry" bindtap="goBudget"><text>按预算选模型 →</text></view>
+  <view class="select-links">
+    <view class="select-link" bindtap="goCompare">模型对比</view>
+    <view class="select-link" bindtap="goCalculator">成本计算器</view>
+  </view>
 
   <!-- 场景选择 -->
   <view wx:if="{{!selectedScene}}" class="scene-section">

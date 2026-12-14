@@ -212,7 +212,7 @@ Page({
       wx.setStorageSync('compareList', group.models);
       wx.setStorageSync('activeGroupId', group.id);
     } catch (err) {}
-    wx.switchTab({ url: '/pages/compare/compare' });
+    wx.navigateTo({ url: '/pages/compare/compare' });
   },
 
   onDeleteGroup: function (e) {

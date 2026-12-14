@@ -18,7 +18,8 @@ release.sh 是排他入口，按顺序执行：
 5. `check_fixture` → `check_audit` → `check_cost_value`
 6. `check_radar`（数据 schema/禁词/本地快照/分包归属）
 6.1 `check_radar_sync`（merge/stale/幂等/内容真值/CI 契约）
-7. `check_pages`（app.json + subpackages 动态生成，硬断言 45 页，0 console error）
+7. `check_frontier`（前沿数据/三视角/50 页契约）
+8. `check_pages`（app.json + subpackages 动态生成，硬断言 50 页，0 console error）
 7. `health_check --cloud`
 8. 主包体积（逐文件 `st_size` 求和，排除 subpackage/cloudfunctions/packOptions.ignore，<2MB）
 9. 生成 release manifest（commit/dataVersion/page count/gate 结果/gate hash）
@@ -182,6 +183,7 @@ cli cloud functions deploy --env cloud1-d7g5tmh916383e8b5 \
 | v1.17.2 | 2026-12-08 上传（体验版，不提审） | NOASSERTION→未标注（13 条）；新增 `docs/ops/radar-pre-review.md` 平台预审说明；45 页；主包 1.5MB / 分包 32.7KB |
 | v1.18.0 | 2026-12-09 上传（体验版，不提审） | 开源雷达每日更新 + 60 条 introZh；approved 内容真值 / merge-radar / run marker / radarDisabled；45 页；主包 1.5MB / 分包 50.6KB；云函数 syncRankings/getRankings/uploadRankings 已部署 |
 | v1.18.1 | 2026-12-09 上传（体验版，不提审） | 首页视觉精修：编辑型字号/密度/图标/面层级；列头对齐、对比度、热区、recommend counts；雷达页同套视觉；45 页；主包 1.5MB / 分包 52.2KB |
+| v2.0.0-walk1 | 2026-12-14 上传（体验版，不提审） | 4-tab Walking Skeleton：前沿/排行/选型/我的；5 事件+5 产品；三视角；事件/产品/搜索/周摘要；50 页 |
 | v1.15.1 | 2026-12-06 上传（体验版） | 身份接入 UI：identity accessor、7 provider 映射、国产 229/0 未知厂商；44 页；1.5MB |
 | v1.15.0 | 2026-12-06 上传（体验版） | 数据审计/身份/price-view/结构化档案/detail basic/release gate；1.5MB；44页；预览码 CLI 路径报错待补 |
 
@@ -214,3 +216,12 @@ Workflow 已改为同一天 3 个 cron：18:00 / 21:00 / 00:00 UTC（北京 02:0
 4. 部署云函数：`syncRankings`（双键幂等/停用开关）、`getRankings`（返回 radarUpdated/radarDisabled）、`uploadRankings`（radar 指针/admin 停用）。
 5. 只上传体验版，不提审；平台预审结论前不公开。
 6. 每日 CI 只刷新 stars/forks/language/license/pushedAt；内容字段来自 approved，不允许随 seed/push 漂移。
+
+### v2.0 Walking Skeleton 说明
+
+- 4 tab：前沿/排行/选型/我的；对比/计算器从 tabBar 移除，改 navigateTo。
+- 前沿 tab：5 事件 + 5 产品；关注者/工程师/投资三视角；产品库链接 `package-radar` 60+ 项目。
+- 新增 `package-frontier`：event/product/search/weekly 4 页；页数 45→50。
+- 数据：`pipeline/frontier.approved.json` + `miniprogram/data/frontier.js`；CI 合并进 `dist/rankings.json.frontier`。
+- 只上传体验版；平台预审通过前提审。
+- 内容为 walking skeleton 种子；正式 15+15 与内容管道在 v2.0.0。
