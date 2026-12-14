@@ -36,8 +36,8 @@ d.products.forEach(p=>{
 const app=JSON.parse(fs.readFileSync(APP,'utf8'));
 const tabs=(app.tabBar&&app.tabBar.list)||[];
 assert(tabs.length===4,'4 tabs');
-assert(tabs[0].pagePath==='pages/frontier/frontier','frontier first tab');
-assert(tabs.map(x=>x.text).join(',')==='前沿,排行,选型,我的','tab labels');
+assert(tabs[0].pagePath==='pages/index/index','ranking first tab');
+assert(tabs.map(x=>x.text).join(',')==='排行,前沿,选型,我的','tab labels');
 const sub=(app.subpackages||[]).filter(s=>s.root==='package-frontier')[0];
 assert(sub && sub.pages.length===4,'package-frontier 4 pages');
 assert(app.preloadRule && app.preloadRule['pages/frontier/frontier'],'frontier preload');

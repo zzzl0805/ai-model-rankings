@@ -5,8 +5,8 @@
       <text class="mh-date">{{updated}}</text>
     </view>
     <view class="mh-sub-row" style="padding-right:{{menuRight}}px;">
-      <text class="mh-sub">AI 前沿 · 每周 3–5 条 · 一手来源</text>
-      <text class="mh-weekly" bindtap="openWeekly">本周 {{eventCount}} 条 →</text>
+      <text class="mh-sub">AI 前沿 · 体验版种子 · 非正式发布</text>
+      <text class="mh-weekly" bindtap="openWeekly">{{eventCount}} 条种子 →</text>
     </view>
   </view>
 

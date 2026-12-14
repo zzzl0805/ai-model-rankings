@@ -1,7 +1,7 @@
 {
   "pages": [
-    "pages/frontier/frontier",
     "pages/index/index",
+    "pages/frontier/frontier",
     "pages/mine/mine",
     "pages/detail/detail",
     "pages/compare/compare",
@@ -95,16 +95,16 @@
     "borderStyle": "white",
     "list": [
       {
-        "pagePath": "pages/frontier/frontier",
-        "text": "前沿",
-        "iconPath": "assets/icons/tab-frontier.png",
-        "selectedIconPath": "assets/icons/tab-frontier-gold.png"
-      },
-      {
         "pagePath": "pages/index/index",
         "text": "排行",
         "iconPath": "assets/icons/tab-rank.png",
         "selectedIconPath": "assets/icons/tab-rank-gold.png"
+      },
+      {
+        "pagePath": "pages/frontier/frontier",
+        "text": "前沿",
+        "iconPath": "assets/icons/tab-frontier.png",
+        "selectedIconPath": "assets/icons/tab-frontier-gold.png"
       },
       {
         "pagePath": "pages/recommend/recommend",

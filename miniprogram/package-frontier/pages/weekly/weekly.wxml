@@ -1,6 +1,6 @@
 <view class="detail-page">
-  <text class="title">本周 AI 前沿 · 5 条</text>
-  <text class="summary">更新 {{updated}} · 每条可点进一手来源；投资层不构成投资建议。</text>
+  <text class="title">体验版 5 条种子</text>
+  <text class="summary">种子数据，非正式发布；每条可点进来源；投资层不构成投资建议。</text>
   <view class="section" wx:for="{{events}}" wx:key="id" data-id="{{item.id}}" bindtap="openEvent">
     <view class="topline"><text class="type">{{item.typeLabel}}</text><text class="date">{{item.publishedAt}}</text></view>
     <text class="result-title">{{item.title}}</text>
