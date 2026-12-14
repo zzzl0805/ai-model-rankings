@@ -49,7 +49,7 @@ Page({
     that.fetchCloudRadar(function (radar) {
       try {
         var payload = Object.assign({}, localData);
-        if (radar && radar.contentHash) payload.radar = radar;
+        if (!payload.radar && radar && radar.contentHash) payload.radar = radar;
         try { payload.frontier = require('../../data/frontier.js'); } catch (e) {}
 
         var fs = wx.getFileSystemManager();

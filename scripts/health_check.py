@@ -25,7 +25,8 @@ import urllib.request
 from datetime import datetime, timezone, timedelta
 
 REPO = "zzzl0805/ai-model-rankings"
-CDN = "https://cdn.jsdelivr.net/gh/%s@data/rankings.json" % REPO
+def cdn_tag_url(day):
+    return "https://cdn.jsdelivr.net/gh/%s@v%s/rankings.json" % (REPO, day)
 TZ_CN = timezone(timedelta(hours=8))
 
 OK, WARN, BAD = "✅", "⚠️ ", "❌"
@@ -136,7 +137,7 @@ def main():
     print("\n③ jsDelivr 数据")
     cdn_date = None
     try:
-        d = get_json(CDN, timeout=60)
+        d = get_json(cdn_tag_url(today_cn), timeout=60)
         cdn_date = d.get("lastUpdated")
         total = sum(len(v) for c in d.get("data", {}).values() for v in c.values())
         icon = OK if cdn_date == today_cn else WARN

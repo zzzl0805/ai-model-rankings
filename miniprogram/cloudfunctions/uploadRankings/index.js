@@ -11,10 +11,13 @@ exports.main = async (event, context) => {
   }
 
   let cur = null;
-  try {
-    const r = await db.collection('rankings').doc('current').get();
-    cur = r && r.data ? r.data : null;
-  } catch (e) {}
+  // admin 带 radarEnabled 时不需要读当前指针：少一次 DB 往返，避开 3s 冷启动超时。
+  if (radarEnabled === undefined) {
+    try {
+      const r = await db.collection('rankings').doc('current').get();
+      cur = r && r.data ? r.data : null;
+    } catch (e) {}
+  }
 
   const disabled = radarEnabled === false ? true
     : radarEnabled === true ? false
