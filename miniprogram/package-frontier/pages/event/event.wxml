@@ -1,7 +1,7 @@
 <view class="detail-page">
   <view wx:if="{{notFound}}" class="empty">事件不存在</view>
   <block wx:else>
-    <view class="topline"><text class="type">{{event.typeLabel}}</text><text class="date">{{event.dateText}}</text></view>
+    <view class="topline"><view><text class="type">{{event.typeLabel}}</text><text class="claim">{{event.claimLabel}}</text></view><text class="date">{{event.dateText}}</text></view>
     <text class="title">{{event.title}}</text>
     <text class="summary">{{event.summaryZh}}</text>
     <view class="tags"><text wx:for="{{event.tags}}" wx:key="*this" class="tag">{{item}}</text></view>

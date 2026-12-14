@@ -26,3 +26,5 @@ page { background: #FAFAF8; color: #0F172A; font-size: 14px; }
 .btn { flex: 1; height: 42px; line-height: 42px; text-align: center; background: #0F172A; color: #fff; border-radius: 10rpx; font-size: 13px; font-weight: 600; }
 .btn.ghost { background: #fff; color: #0F172A; border: 1rpx solid #E8ECF1; }
 .empty { padding: 100rpx 24rpx; text-align: center; color: #6B7280; font-size: 13px; }
+
+.claim { display:inline-block; margin-left:6rpx; font-size:9px; color:#5F6B7A; background:#F4F6F8; border-radius:5rpx; padding:2rpx 6rpx; }
