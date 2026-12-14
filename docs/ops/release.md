@@ -184,6 +184,7 @@ cli cloud functions deploy --env cloud1-d7g5tmh916383e8b5 \
 | v1.18.0 | 2026-12-09 上传（体验版，不提审） | 开源雷达每日更新 + 60 条 introZh；approved 内容真值 / merge-radar / run marker / radarDisabled；45 页；主包 1.5MB / 分包 50.6KB；云函数 syncRankings/getRankings/uploadRankings 已部署 |
 | v1.18.1 | 2026-12-09 上传（体验版，不提审） | 首页视觉精修：编辑型字号/密度/图标/面层级；列头对齐、对比度、热区、recommend counts；雷达页同套视觉；45 页；主包 1.5MB / 分包 52.2KB |
 | v2.0.0-walk1 | 2026-12-14 上传（体验版，不提审） | 4-tab Walking Skeleton：前沿/排行/选型/我的；5 事件+5 产品；三视角；事件/产品/搜索/周摘要；50 页；主包 1.5MB / 前沿分包 14.6KB / 雷达分包 52.2KB |
+| v2.0.0-walk2 | 2026-12-14 上传（体验版，不提审） | **排行第一 tab**；前沿第二；前沿标识「体验版种子/非正式发布」；50 页；主包 1.5MB |
 | v1.15.1 | 2026-12-06 上传（体验版） | 身份接入 UI：identity accessor、7 provider 映射、国产 229/0 未知厂商；44 页；1.5MB |
 | v1.15.0 | 2026-12-06 上传（体验版） | 数据审计/身份/price-view/结构化档案/detail basic/release gate；1.5MB；44页；预览码 CLI 路径报错待补 |
 
