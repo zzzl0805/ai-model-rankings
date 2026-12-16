@@ -19,6 +19,9 @@ const db = cloud.database();
 // （分支 URL 会被 jsDelivr 缓存 12 小时，导致数据看起来没更新）
 function buildDataUrls() {
   const urls = [];
+  // 优先 data 分支：CI 每次发布会 purge @data；日期 tag 会被 force-update，CDN tag 可能缓存旧内容
+  urls.push('https://cdn.jsdelivr.net/gh/zzzl0805/ai-model-rankings@data/rankings.json');
+  urls.push('https://fastly.jsdelivr.net/gh/zzzl0805/ai-model-rankings@data/rankings.json');
   const now = Date.now();
   for (let i = 0; i < 3; i++) {
     // 工作流按北京时间日期打 tag；这里 +8 小时后用 UTC 字段取北京日期
@@ -234,6 +237,7 @@ exports.main = async (event, context) => {
       frontierRevision: cur ? (cur.frontierRevision || '') : '',
       hasFrontier: !!(cur && (cur.frontierRevision || cur.frontierContentHash)),
     };
+    const frontierDebug = parsed.frontier ? { schema: parsed.frontier.schemaVersion, events: (parsed.frontier.events || []).length, products: (parsed.frontier.products || []).length, hash: String(parsed.frontier.contentHash || '').slice(0, 8) } : { present: false };
     const incInfo = {
       lastUpdated: lastUpdated, radarRevision: radarRevision, hasRadar: hasRadar,
       frontierRevision: frontierRevision, hasFrontier: hasFrontier,
@@ -245,7 +249,7 @@ exports.main = async (event, context) => {
       } catch (e2) {}
       return { code: 0, msg: '已是最新，跳过上传', lastUpdated: lastUpdated,
                radarRevision: radarRevision, radarUpdated: radarUpdated,
-               frontierRevision: frontierRevision, frontierContentHash: frontierContentHash };
+               frontierRevision: frontierRevision, frontierContentHash: frontierContentHash, frontierDebug: frontierDebug };
     }
 
     // 3. 上传云存储（服务端有管理员权限）
@@ -263,7 +267,7 @@ exports.main = async (event, context) => {
 
     return { code: 0, msg: '同步成功', lastUpdated: lastUpdated, fileID: up.fileID,
              radarRevision: radarRevision, radarUpdated: radarUpdated,
-             frontierRevision: frontierRevision, frontierContentHash: frontierContentHash };
+             frontierRevision: frontierRevision, frontierContentHash: frontierContentHash, frontierDebug: frontierDebug };
   } catch (err) {
     return { code: -1, msg: (err && err.message) || String(err) };
   }

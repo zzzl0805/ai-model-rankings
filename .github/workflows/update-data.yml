@@ -168,9 +168,11 @@ jobs:
         run: |
           echo "等待 GitHub 提交同步到 CDN 源站..."
           sleep 25
+          TAG_DATE=$(date +%Y-%m-%d)
           for i in 1 2; do
             curl -s --max-time 30 "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@data/rankings.json" > /dev/null || true
-            echo "第 $i 次 purge 完成"
+            curl -s --max-time 30 "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@v${TAG_DATE}/rankings.json" > /dev/null || true
+            echo "第 $i 次 purge 完成（data + v${TAG_DATE}）"
             sleep 10
           done
           # 验证缓存是否已更新到今天的数据

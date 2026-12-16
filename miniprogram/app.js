@@ -4,6 +4,7 @@ App({
     compareList: [],
     cloudRankings: null, // 云端数据（有则用，无则用本地）
     cloudState: 'local', // loading | local | ready | failed
+    _syncAttemptDay: '',
     launchSeq: 0,       // 每次 onShow 自增：区分「热启动带新参数」
     launch: null,       // { path, query } 最近一次启动/唤醒的参数
   },
@@ -46,6 +47,7 @@ App({
       name: 'getRankings',
       success: function (res) {
         if (res.result && res.result.code === 0) {
+          that.maybeSyncStale(res.result.lastUpdated);
           if (res.result.url) {
             that.downloadCloudData(res.result.url); // 新方案：签名链接
           } else if (res.result.fileID) {
@@ -65,6 +67,27 @@ App({
         that.notifyCloudDataReady();
       },
     });
+  },
+
+  // 云端数据落后北京时间今天时，客户端兜底触发一次 syncRankings（每小时触发器之外的第二道保险）
+  maybeSyncStale: function (lastUpdated) {
+    var that = this;
+    try {
+      var today = new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 10);
+      if (!lastUpdated || lastUpdated >= today) return;
+      if (that.globalData._syncAttemptDay === today) return;
+      that.globalData._syncAttemptDay = today;
+      wx.cloud.callFunction({
+        name: 'syncRankings',
+        success: function (r) {
+          if (r && r.result && r.result.code === 0) {
+            that.maybeSyncStale(r.result.lastUpdated);
+            that.loadCloudData();
+          }
+        },
+        fail: function () {},
+      });
+    } catch (e) {}
   },
 
   // 新方案：云函数服务端生成签名链接，客户端用 wx.downloadFile 下载，
