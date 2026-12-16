@@ -29,6 +29,8 @@ exports.main = async (event, context) => {
       radarRevision: doc.radarRevision || '',
       radarUpdated: doc.radarUpdated || '',
       radarDisabled: doc.radarDisabled === true,
+      frontierRevision: doc.frontierRevision || '',
+      frontierContentHash: doc.frontierContentHash || '',
     };
   } catch (err) {
     return { code: -1, msg: err.message };

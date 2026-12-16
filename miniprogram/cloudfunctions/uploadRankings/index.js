@@ -5,14 +5,14 @@ cloud.init({ env: cloud.DYNAMIC_CURRENT_ENV });
 const db = cloud.database();
 
 exports.main = async (event, context) => {
-  const { fileID, lastUpdated, radarRevision, radarUpdated, radarEnabled } = event;
+  const { fileID, lastUpdated, radarRevision, radarUpdated, radarEnabled, frontierRevision, frontierContentHash } = event;
   if (!fileID) {
     return { code: -1, msg: '缺少 fileID 参数' };
   }
 
   let cur = null;
-  // admin 带 radarEnabled 时不需要读当前指针：少一次 DB 往返，避开 3s 冷启动超时。
-  if (radarEnabled === undefined) {
+  // 需要保留旧 radar/frontier 时读取当前指针；admin 带 radarEnabled 且未带 frontier 时也读取。
+  if (radarEnabled === undefined || frontierRevision === undefined) {
     try {
       const r = await db.collection('rankings').doc('current').get();
       cur = r && r.data ? r.data : null;
@@ -29,6 +29,9 @@ exports.main = async (event, context) => {
     radarRevision: disabled ? '' : (radarRevision !== undefined ? radarRevision : ((cur && cur.radarRevision) || '')),
     radarUpdated: disabled ? '' : (radarUpdated !== undefined ? radarUpdated : ((cur && cur.radarUpdated) || '')),
     radarDisabled: disabled,
+    // frontier 指针只由 syncRankings 的 full approved 上云路径写入；admin/uploadRankings 只保留旧值，不接受外部覆盖
+    frontierRevision: (cur && cur.frontierRevision) || '',
+    frontierContentHash: (cur && cur.frontierContentHash) || '',
   };
 
   try {

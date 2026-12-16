@@ -1,9 +1,12 @@
 <view class="detail-page">
-  <text class="title">体验版 5 条种子</text>
-  <text class="summary">种子数据，非正式发布；每条可点进来源；投资层不构成投资建议。</text>
+  <text class="title">最近收录 {{events.length}} 条</text>
+  <text class="summary">公开来源与数据快照，非真人访谈；每条可点进来源；不展示投资卡，不构成投资建议。</text>
   <view class="section" wx:for="{{events}}" wx:key="id" data-id="{{item.id}}" bindtap="openEvent">
-    <view class="topline"><text class="type">{{item.typeLabel}}</text><text class="date">{{item.publishedAt}}</text></view>
+    <view class="topline"><text class="type">{{item.kindLabel}}</text><text class="date">{{item.dateText}}</text></view>
     <text class="result-title">{{item.title}}</text>
-    <text class="result-sub">{{item.whyZh}}</text>
+    <text class="result-sub">{{item.whyText}}</text>
+  </view>
+  <view class="foot-note">
+    <text>内容依据公开来源与合成研究假设，不是真人访谈；价格为页面快照，以官方为准；开源不等于免费或可商用。</text>
   </view>
 </view>

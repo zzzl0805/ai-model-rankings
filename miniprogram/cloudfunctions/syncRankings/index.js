@@ -94,13 +94,15 @@ async function downloadCloudFile(fileID) {
   return JSON.parse(buf.toString('utf-8'));
 }
 
-async function updatePointer(fileID, lastUpdated, radarRevision, radarUpdated, radarDisabled) {
+async function updatePointer(fileID, lastUpdated, radarRevision, radarUpdated, radarDisabled, frontierRevision, frontierContentHash) {
   const meta = {
     fileID: fileID,
     lastUpdated: lastUpdated || '',
     radarRevision: radarRevision || '',
     radarUpdated: radarUpdated || '',
     radarDisabled: radarDisabled === true,
+    frontierRevision: frontierRevision || '',
+    frontierContentHash: frontierContentHash || '',
     updateTime: new Date(),
     lastCheckedAt: new Date(),
   };
@@ -195,23 +197,55 @@ exports.main = async (event, context) => {
       } catch (e2) {}
     }
 
+    // frontier：只保留通过 v2 schema 校验的新版；旧 5+5 不保留。
+    function validFrontier(f) {
+      if (!f || String(f.schemaVersion || '').indexOf('2.0.1e') !== 0) return false;
+      if (!Array.isArray(f.events) || f.events.length !== 5) return false;
+      if (!Array.isArray(f.products) || f.products.length < 15) return false;
+      if (!/^[0-9a-f]{64}$/.test(String(f.contentHash || ''))) return false;
+      return true;
+    }
+    if (!parsed.frontier && cur && cur.fileID) {
+      try {
+        const old = await downloadCloudFile(cur.fileID);
+        if (old && validFrontier(old.frontier)) {
+          parsed.frontier = old.frontier;
+          text = JSON.stringify(parsed);
+        }
+      } catch (e3) {}
+    }
+    if (parsed.frontier && !validFrontier(parsed.frontier)) {
+      delete parsed.frontier;
+      text = JSON.stringify(parsed);
+    }
+
     const radar = parsed.radar && Array.isArray(parsed.radar.items) ? parsed.radar : null;
     const hasRadar = !!(radar && radar.items.length > 0);
     const radarRevision = hasRadar ? String(radar.revision || radar.updated || '') : '';
     const radarUpdated = hasRadar ? String(radar.updated || '') : '';
+    const frontier = validFrontier(parsed.frontier) ? parsed.frontier : null;
+    const hasFrontier = !!frontier;
+    const frontierRevision = hasFrontier ? String(frontier.frontierRevision || frontier.revision || '') : '';
+    const frontierContentHash = hasFrontier ? String(frontier.contentHash || '') : '';
     const curInfo = {
       lastUpdated: cur ? (cur.lastUpdated || '') : '',
       radarRevision: cur ? (cur.radarRevision || '') : '',
       hasRadar: !!(cur && (cur.radarRevision || cur.radarUpdated)),
+      frontierRevision: cur ? (cur.frontierRevision || '') : '',
+      hasFrontier: !!(cur && (cur.frontierRevision || cur.frontierContentHash)),
     };
-    const incInfo = { lastUpdated: lastUpdated, radarRevision: radarRevision, hasRadar: hasRadar };
+    const incInfo = {
+      lastUpdated: lastUpdated, radarRevision: radarRevision, hasRadar: hasRadar,
+      frontierRevision: frontierRevision, hasFrontier: hasFrontier,
+    };
 
     if (cur && !shouldUpload(curInfo, incInfo)) {
       try {
         await db.collection('rankings').doc('current').update({ data: { lastCheckedAt: new Date() } });
       } catch (e2) {}
       return { code: 0, msg: '已是最新，跳过上传', lastUpdated: lastUpdated,
-               radarRevision: radarRevision, radarUpdated: radarUpdated };
+               radarRevision: radarRevision, radarUpdated: radarUpdated,
+               frontierRevision: frontierRevision, frontierContentHash: frontierContentHash };
     }
 
     // 3. 上传云存储（服务端有管理员权限）
@@ -225,10 +259,11 @@ exports.main = async (event, context) => {
 
     // 4. 更新数据库指针（小程序端 getRankings 据此拉取）
     await updatePointer(up.fileID, lastUpdated, radarRevision, radarUpdated,
-      cur ? cur.radarDisabled === true : false);
+      cur ? cur.radarDisabled === true : false, frontierRevision, frontierContentHash);
 
     return { code: 0, msg: '同步成功', lastUpdated: lastUpdated, fileID: up.fileID,
-             radarRevision: radarRevision, radarUpdated: radarUpdated };
+             radarRevision: radarRevision, radarUpdated: radarUpdated,
+             frontierRevision: frontierRevision, frontierContentHash: frontierContentHash };
   } catch (err) {
     return { code: -1, msg: (err && err.message) || String(err) };
   }

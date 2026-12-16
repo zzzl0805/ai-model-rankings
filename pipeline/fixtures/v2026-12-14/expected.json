@@ -1,0 +1,276 @@
+{
+  "fixture": {
+    "sha256": "d59b4ce8d0ba7a20c3a56938f83ad4049cc56b2eeac62170f29fceeee9144a66",
+    "sizeBytes": 1023475,
+    "radarItems": 60,
+    "lastUpdated": "2026-12-14"
+  },
+  "events": {
+    "evt_kimi_k3_1": {
+      "path": "/data/text/overall[26]",
+      "name": "Kimi K3.1 Pro (Max)",
+      "provider": "Moonshot",
+      "elo": 1483.07,
+      "votes": 7378,
+      "price": {
+        "input": 1.94,
+        "output": 10.17,
+        "inputCNY": 13,
+        "outputCNY": 68,
+        "currency": "CNY",
+        "source": "阿里云官网"
+      },
+      "context": ""
+    },
+    "evt_deepseek_v4_1": {
+      "path": "/data/text/overall[42]",
+      "name": "DeepSeek-V4.1-Flash-20260910 (Max)",
+      "provider": "Deepseek",
+      "elo": 1474.37,
+      "votes": 13471,
+      "price": {
+        "input": 0.3,
+        "output": 1.2,
+        "inputCNY": 2,
+        "outputCNY": 8,
+        "currency": "CNY",
+        "source": "阿里云官网"
+      },
+      "context": ""
+    },
+    "evt_glm_5_3": {
+      "path": "/data/text/overall[32]",
+      "name": "GLM-5.3 (Max)",
+      "provider": "Zai",
+      "elo": 1481.14,
+      "votes": 35486,
+      "price": {
+        "input": 1.2,
+        "output": 4.19,
+        "inputCNY": 8,
+        "outputCNY": 28,
+        "currency": "CNY",
+        "source": "阿里云官网"
+      },
+      "context": "不区分阶梯"
+    },
+    "evt_orca_repo": {
+      "path": "/radar/items[53]",
+      "fullName": "stablyai/orca",
+      "stars": 180298,
+      "forks": 11627,
+      "language": "TypeScript",
+      "license": "MIT",
+      "pushedAt": "2026-12-14T03:28:15Z"
+    },
+    "evt_gemini4_price": {
+      "path": "/data/text/overall[0]",
+      "name": "Gemini 4 Carbon (High)",
+      "provider": "Google",
+      "elo": 1526.54,
+      "votes": 4255,
+      "price": {
+        "input": 4,
+        "output": 20,
+        "inputCNY": 26.75,
+        "outputCNY": 133.76,
+        "currency": "USD",
+        "source": "openrouter.ai"
+      },
+      "context": "1048K"
+    }
+  },
+  "products": {
+    "prod_orca": {
+      "path": "/radar/items[53]",
+      "fullName": "stablyai/orca",
+      "stars": 180298,
+      "forks": 11627,
+      "language": "TypeScript",
+      "license": "MIT",
+      "pushedAt": "2026-12-14T03:28:15Z"
+    },
+    "prod_qwen3vl": {
+      "path": "/radar/items[47]",
+      "fullName": "QwenLM/Qwen3-VL",
+      "stars": 20329,
+      "forks": 1920,
+      "language": "Jupyter Notebook",
+      "license": "Apache-2.0",
+      "pushedAt": "2026-01-30T04:47:30Z"
+    },
+    "prod_wan21": {
+      "path": "/radar/items[59]",
+      "fullName": "Wan-Video/Wan2.1",
+      "stars": 17634,
+      "forks": 4248,
+      "language": "Python",
+      "license": "Apache-2.0",
+      "pushedAt": "2026-03-05T09:38:07Z"
+    },
+    "prod_vllm": {
+      "path": "/radar/items[58]",
+      "fullName": "vllm-project/vllm",
+      "stars": 98821,
+      "forks": 26163,
+      "language": "Python",
+      "license": "Apache-2.0",
+      "pushedAt": "2026-12-14T03:20:55Z"
+    },
+    "prod_llamacpp": {
+      "path": "/radar/items[15]",
+      "fullName": "ggml-org/llama.cpp",
+      "stars": 139158,
+      "forks": 27150,
+      "language": "C++",
+      "license": "MIT",
+      "pushedAt": "2026-12-14T02:08:13Z"
+    },
+    "prod_dify": {
+      "path": "/radar/items[28]",
+      "fullName": "langgenius/dify",
+      "stars": 163002,
+      "forks": 25793,
+      "language": "Python",
+      "license": "未标注",
+      "pushedAt": "2026-12-14T03:29:03Z"
+    },
+    "prod_deepseek_v4_1": {
+      "path": "/data/text/overall[42]",
+      "name": "DeepSeek-V4.1-Flash-20260910 (Max)",
+      "provider": "Deepseek",
+      "elo": 1474.37,
+      "votes": 13471,
+      "price": {
+        "input": 0.3,
+        "output": 1.2,
+        "inputCNY": 2,
+        "outputCNY": 8,
+        "currency": "CNY",
+        "source": "阿里云官网"
+      },
+      "context": ""
+    },
+    "prod_firecrawl": {
+      "path": "/radar/items[12]",
+      "fullName": "firecrawl/firecrawl",
+      "stars": 220109,
+      "forks": 11603,
+      "language": "TypeScript",
+      "license": "AGPL-3.0",
+      "pushedAt": "2026-12-14T00:56:22Z"
+    },
+    "prod_gemini4": {
+      "path": "/data/text/overall[0]",
+      "name": "Gemini 4 Carbon (High)",
+      "provider": "Google",
+      "elo": 1526.54,
+      "votes": 4255,
+      "price": {
+        "input": 4,
+        "output": 20,
+        "inputCNY": 26.75,
+        "outputCNY": 133.76,
+        "currency": "USD",
+        "source": "openrouter.ai"
+      },
+      "context": "1048K"
+    },
+    "prod_gpt63": {
+      "path": "/data/agent/overall[1]",
+      "name": "GPT-6.3 Astra (Max)",
+      "provider": "Openai",
+      "elo": 28.39,
+      "votes": 4631,
+      "price": {
+        "input": 8,
+        "output": 40,
+        "inputCNY": 53.5,
+        "outputCNY": 267.52,
+        "currency": "USD",
+        "source": "openrouter.ai"
+      },
+      "context": "1050K"
+    },
+    "prod_claude_fable_5_2": {
+      "path": "/data/agent/overall[0]",
+      "name": "Claude Fable 5.2 (Max)",
+      "provider": "Anthropic",
+      "elo": 32.93,
+      "votes": 15543,
+      "price": {
+        "input": 10,
+        "output": 50,
+        "inputCNY": 66.88,
+        "outputCNY": 334.4,
+        "currency": "USD",
+        "source": "openrouter.ai"
+      },
+      "context": "1000K"
+    },
+    "prod_qwen3_8_max": {
+      "path": "/data/text/overall[25]",
+      "name": "Qwen3.8-Max",
+      "provider": "Alibaba",
+      "elo": 1483.52,
+      "votes": 41147,
+      "price": {
+        "input": 1.79,
+        "output": 5.38,
+        "inputCNY": 12,
+        "outputCNY": 36,
+        "currency": "CNY",
+        "source": "阿里云官网"
+      },
+      "context": "0<Token≤1M"
+    },
+    "prod_kimi_k3": {
+      "path": "/data/text/overall[21]",
+      "name": "Kimi K3 (Max)",
+      "provider": "Moonshot",
+      "elo": 1487.9,
+      "votes": 45111,
+      "price": {
+        "input": 2.99,
+        "output": 14.95,
+        "inputCNY": 20,
+        "outputCNY": 100,
+        "currency": "CNY",
+        "source": "阿里云官网"
+      },
+      "context": ""
+    },
+    "prod_glm_5_3": {
+      "path": "/data/text/overall[32]",
+      "name": "GLM-5.3 (Max)",
+      "provider": "Zai",
+      "elo": 1481.14,
+      "votes": 35486,
+      "price": {
+        "input": 1.2,
+        "output": 4.19,
+        "inputCNY": 8,
+        "outputCNY": 28,
+        "currency": "CNY",
+        "source": "阿里云官网"
+      },
+      "context": "不区分阶梯"
+    },
+    "prod_gemini_omni_1_2": {
+      "path": "/data/text-to-video/overall[0]",
+      "name": "Gemini Omni 1.2 Flash",
+      "provider": "Google",
+      "elo": 1540.65,
+      "votes": 32626,
+      "price": {
+        "input": 1.5,
+        "output": 9,
+        "inputCNY": 10.03,
+        "outputCNY": 60.19,
+        "currency": "USD",
+        "source": "openrouter.ai"
+      },
+      "context": "131K"
+    }
+  }
+}

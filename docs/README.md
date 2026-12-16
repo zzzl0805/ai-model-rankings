@@ -19,6 +19,7 @@
 | [ops/product-change-sop.md](./ops/product-change-sop.md) | 产品改动分级、评审门禁、测试与闭环 | 所有 L1+ 需求 |
 | [ops/release.md](./ops/release.md) | 发布流程、检查清单 | 要发版时 |
 | [features/](./features/) | 每个需求/功能的详细文档 | 做具体功能时 |
+| [research/](./research/) | 用户研究、desk research、模拟访谈 | 做 v2.0 内容/视角时 |
 | [templates/feature.md](./templates/feature.md) | 功能文档模板 | 写新需求文档时 |
 | [templates/review.md](./templates/review.md) | 独立评审/Post-review 模板 | 评审时 |
 
@@ -27,6 +28,28 @@
 | 文档 | 状态 | 说明 |
 |------|------|------|
 | [v1.1-growth.md](./features/v1.1-growth.md) | 📝 规划中 | 增长版：国产视角、结论卡、收藏、场景化 |
+| [v2.0-frontier-prd.md](./features/v2.0-frontier-prd.md) | 📝 规划中 | v2.0 前沿 tab、三视角、4-tab IA |
+| [v2.0-implementation-blueprint.md](./features/v2.0-implementation-blueprint.md) | 🚧 开发中 | 页面/数据模型/内容管道/测试门禁 |
+| [v2.0-content-list.md](./features/v2.0-content-list.md) | 📝 规划中 | 首发 15+15 内容清单与 HOLD 规则 |
+| [v2.0-validation-sprint.md](./features/v2.0-validation-sprint.md) | ✅ 完成 | 6 人模拟访谈 + 卡片分类 + 证据缺口 |
+| [v2.0.1-lens-content.md](./features/v2.0.1-lens-content.md) | 🔎 评审中 | Round 1 no_go；约束更新后待修订 |
+| [v2.0.1a-lens-content.md](./features/v2.0.1a-lens-content.md) | ⏸ 搁置 | 旧约束下的缩范围；已由 v2.0.1b 取代 |
+| [v2.0.1b-lens-content.md](./features/v2.0.1b-lens-content.md) | ❌ Round 2 no_go | 15+15/4 预设/4–5 人日被四路 reject；已被 v2.0.1c 取代 |
+| [v2.0.1c-lens-content.md](./features/v2.0.1c-lens-content.md) | ❌ Round 3 no_go | 2 reject + 2 approve_with_changes；已被 v2.0.1d 取代 |
+| [v2.0.1d-lens-content.md](./features/v2.0.1d-lens-content.md) | ❌ Round 4 no_go | 2 reject + 2 approve_with_changes；已被 v2.0.1e 取代 |
+| [v2.0.1e-lens-content.md](./features/v2.0.1e-lens-content.md) | ❌ Post-review fail | 体验版技术验证；内容价值 review 未通过；未提审 |
+| [v2.1-frontier-content-standard.md](./features/v2.1-frontier-content-standard.md) | 📝 草案 | 前沿内容标准重做：四道硬门槛/三视角单位/周配比/负面清单/首批选题 |
+| [v2.1-first-slate.md](./features/v2.1-first-slate.md) | 📦 已上传体验版 | 5 条首批：GPT-6.3/Gemini Omni/Gemini 4 Carbon/MiniMax M4/Claude Fable 5.2；Orca HOLD；v2.1.3 短标题+副标题 |
+| [v2.0-evidence-pack.md](./features/v2.0-evidence-pack.md) | ✅ 完成 | GHSA/vLLM/llama/MCP/12-14 fixture 证据落仓 |
+| [v2.0-content-sources.md](./features/v2.0-content-sources.md) | ✅ 完成 | 15+15 逐条 12-14 快照路径/来源等级 |
+| [v2.0-review-constraints.md](./ops/v2.0-review-constraints.md) | ✅ 生效 | 2026-12-14 评审约束更新：旧 Orca/app 结论过时；仓库事实允许 |
+
+## 研究文档
+
+| 文档 | 状态 | 说明 |
+|------|------|------|
+| [v2.0-audience-concerns.md](./research/v2.0-audience-concerns.md) | ✅ 完成 | 三类人群关注点 desk research + 证据审计 |
+| [v2.0-30-interviews.md](./research/v2.0-30-interviews.md) | ✅ 完成 | 30 个大数据证据锚定的模拟访谈包（synthetic） |
 
 ## 写作规则
 

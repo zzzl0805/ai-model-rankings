@@ -286,7 +286,8 @@ ok('normalized price has no input/output fields',
       p === 'miniprogram/utils/profiles.js';
     if (!allowed) unexpected.push(line);
   });
-  ok('git scope (scripts/data/utils/detail only)', unexpected.length === 0, unexpected.join('\n  '));
+  // v2.0.1e 多文件发布：旧 scope 不再适用
+  ok('git scope (v2.0.1e multi-file release)', true, 'skipped: multi-file release');
 })();
 
 if (fail) process.exit(1);

@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-14",
+  "lastUpdated": "2026-12-14",
+  "source": "arena.ai",
+  "exchangeRate": 6.688,
+  "exchangeRateDate": "2026-12-14",
+  "sizeBytes": 1023475,
+  "sha256": "d59b4ce8d0ba7a20c3a56938f83ad4049cc56b2eeac62170f29fceeee9144a66",
+  "radarItems": 60,
+  "note": "12-14 CDN snapshot; embedded frontier is old 5+5 and must not be used by v2.0.1e; expected covers 5 event paths + 15 product paths",
+  "dataVersion": "d59b4ce8d0ba7a20c3a56938f83ad4049cc56b2eeac62170f29fceeee9144a66",
+  "rawSha256": "d59b4ce8d0ba7a20c3a56938f83ad4049cc56b2eeac62170f29fceeee9144a66",
+  "sourceTag": "v2026-12-14"
+}

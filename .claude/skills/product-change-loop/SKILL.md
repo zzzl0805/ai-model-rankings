@@ -1,6 +1,6 @@
 ---
 name: product-change-loop
-description: 本项目所有 L1+ 产品/工程改动的强制闭环（新功能、bug 修复、数据修正、数据管道、云函数、页面/UI、SEO/入口、改版、落地、开工、实现、发版）。先方案，再分角色独立评审/红队，N/N 全部返回且无 reject 后实现，测试、Post-review、上传并更新文档。只读问答、方案咨询、代码评审、L0 错别字/纯文案/微样式不触发。
+description: 本项目所有 L1+ 产品/工程改动的强制闭环（新功能、bug 修复、数据修正、数据管道、云函数、页面/UI、SEO/入口、改版、落地、开工、实现、发版）。先方案，再分角色独立评审/红队，N/N 全部返回且无 blocker reject 后实现（major/minor 走 approve_with_changes punch list），测试、Post-review、上传并更新文档。只读问答、方案咨询、代码评审、L0 错别字/纯文案/微样式不触发。
 ---
 
 # product-change-loop
@@ -29,7 +29,7 @@ L0 也要做基础回归、数据安全阀、隐私/平台合规检查。级别�
    - L2：2–3 个相关角色 + 1 个红队
    - L3：8 个研究角色 + 2 个红队 + 收敛
    - 使用 `references/review-workflow.md`、`references/reviewer-prompts.md`、`references/review-output.schema.json`
-4. **N/N 屏障：所有已登记评审 + convergence 返回，且无 reject，才能实现。失败/超时重试一次；no_go/reject 进入 REVISE 循环，改方案、登记 round+1、重新评审，直到 go。**
+4. **N/N 屏障：所有已登记评审 + convergence 返回，且无 blocker reject，才能实现。** `major/minor` 不阻断：`approve_with_changes` 进入 punch list，在实现/Post-review 关闭。失败/超时重试一次；blocker reject/no_go 进入 REVISE 循环，改方案、登记 round+1；L2 首轮全量，后续只做 delta review（受影响角色），直到 0 blocker + N/N。`reject` 必须带至少一个 blocker + 具体失败场景；无 blocker 的 reject 视为 `approve_with_changes`。
 5. 首条回复写明级别与依据；用户未明确授权闭环时，评审后先汇报再开工；已授权闭环则直接执行，但不得跳过评审。
 6. 按**评审后的方案范围**实现，覆盖全部 must_change；不做范围外改动；偏离必须重新评审。
 7. 测试按 `references/gate-checklists.md`：L1 改动页+入口+空数据/云端晚到+目标 fixture；L2/L3 app.json 全页面+0 console error；`health_check.py`（登录加 --cloud）；node --check/包体；截图不提交。
@@ -45,7 +45,8 @@ L0 也要做基础回归、数据安全阀、隐私/平台合规检查。级别�
 ## 禁止
 
 - 评审未 N/N 就开工
-- 把 no_go/reject 当成本轮终点（必须进入 REVISE 循环）
+- 把 blocker reject/no_go 当成本轮终点（必须进入 REVISE 循环）
+- 把 major/minor 当作 blocker 阻断（不阻断，走 punch list）
 - 实现者自评/自收敛
 - 把未返回的评审当通过
 - 因工具不可用降级为 L0；应停止上报

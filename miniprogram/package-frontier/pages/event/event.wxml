@@ -1,49 +1,114 @@
 <view class="detail-page">
-  <view wx:if="{{notFound}}" class="empty">事件不存在</view>
+  <view wx:if="{{tombstone}}" class="empty">{{tombstone}}</view>
+  <view wx:elif="{{notFound}}" class="empty">事件不存在</view>
   <block wx:else>
-    <view class="topline"><view><text class="type">{{event.typeLabel}}</text><text class="claim">{{event.claimLabel}}</text></view><text class="date">{{event.dateText}}</text></view>
-    <text class="title">{{event.title}}</text>
-    <text class="summary">{{event.summaryZh}}</text>
+    <view class="topline"><view><text class="type">{{event.kindLabel}}</text><text class="claim">{{event.claimLabel}}</text></view><text class="date">{{event.dateText}}</text></view>
+    <text class="title">{{event.headline}}</text>
+    <text wx:if="{{event.subtitle}}" class="subtitle">{{event.subtitle}}</text>
+    <text class="summary">{{event.whyText}}</text>
     <view class="tags"><text wx:for="{{event.tags}}" wx:key="*this" class="tag">{{item}}</text></view>
+    <view class="chips"><text wx:for="{{event.chips}}" wx:for-item="c" wx:key="key" class="chip">{{c.text}}</text></view>
 
-    <view class="section why"><text class="why-label">为什么重要</text><text class="section-body">{{event.whyZh}}</text><text class="disclaimer">{{event.whySignature}}</text></view>
+    <view wx:if="{{event.whyFrontier}}" class="section">
+      <text class="section-label">前沿说明</text>
+      <text class="section-body">为什么是前沿：{{event.whyFrontier}}</text>
+      <text class="section-body">新在哪里：{{event.whatsNew}}</text>
+      <text class="section-body">独特之处：{{event.unique}}</text>
+    </view>
+
+    <text wx:if="{{event.actionText}}" class="section-body" style="margin-top:8rpx;">下一步：{{event.actionText}}</text>
+    <text wx:if="{{event.skipIf}}" class="section-body" style="margin-top:8rpx;">可跳过：{{event.skipIf}}</text>
 
     <view class="section">
       <text class="section-label">可用性</text>
       <view class="meta-grid">
-        <view class="kv"><text class="k">国内可用</text><text class="v">{{event.cnText}}</text></view>
-        <view class="kv"><text class="k">价格/许可</text><text class="v">{{event.priceText}}</text></view>
-        <view class="kv"><text class="k">许可证</text><text class="v">{{event.license.name}}</text></view>
-        <view class="kv"><text class="k">核实日期</text><text class="v">{{event.verifiedAt}}</text></view>
+        <view class="kv"><text class="k">访问方式</text><text class="v">{{event.cnText}}</text></view>
+        <view class="kv"><text class="k">价格 / 许可</text><text class="v">{{event.priceText}}</text></view>
+        <view class="kv"><text class="k">{{event.verifyLabel}}</text><text class="v">{{event.verifyDate}}</text></view>
+        <view class="kv"><text class="k">许可证</text><text class="v">{{event.licenseName}}（{{event.licenseStatus}}）</text></view>
       </view>
-      <text wx:if="{{event.cnAvailability.note}}" class="section-body" style="margin-top:8rpx;">{{event.cnAvailability.note}}</text>
+      <text wx:if="{{event.priceNote}}" class="section-body" style="margin-top:8rpx;">{{event.priceNote}}</text>
+      <text wx:if="{{event.cnAvailability && event.cnAvailability.note}}" class="section-body" style="margin-top:8rpx;">{{event.cnAvailability.note}}</text>
     </view>
 
-    <view class="section engineer">
-      <text class="section-label">工程师层</text>
-      <text class="section-body">架构：{{event.eng.architecture || '待补'}}</text>
-      <text class="section-body">Benchmark：{{event.eng.benchmark || '待补'}}</text>
-      <text class="section-body">API：{{event.eng.api || '待补'}} · License：{{event.eng.license || '待补'}}</text>
-      <text class="section-body">延迟/成本：{{event.eng.latencyCost || '待补'}} · 复现：{{event.eng.repro || '待补'}}</text>
+    <view wx:if="{{event.cardKind === 'capability'}}" class="section">
+      <text class="section-label">新能力 / 新东西</text>
+      <text class="section-body">{{event.what}}</text>
+      <text wx:if="{{event.howToTry}}" class="section-body">怎么试：{{event.howToTry}}</text>
+      <text wx:if="{{event.limits}}" class="section-body">限制：{{event.limits}}</text>
+      <text wx:if="{{event.env}}" class="section-body">环境：{{event.env}}</text>
+      <text wx:if="{{event.licenseNote}}" class="section-body">许可/说明：{{event.licenseNote}}</text>
     </view>
 
-    <view class="section investor">
-      <text class="section-label">投资层（不构成投资建议）</text>
-      <text class="section-body">市场结构：{{event.inv.marketStructure.commoditization || '待补'}}</text>
-      <text class="section-body">采用：{{event.inv.adoptionMetrics.arr || '待补'}} · 单位经济：{{event.inv.unitEconomics.perToken || '待补'}}</text>
-      <text class="section-body">下一步看什么：{{event.inv.nextWatch.catalyst || '待补'}}</text>
-      <text class="disclaimer">本内容为科技行业信息整理，不构成投资建议，不构成任何证券/基金买卖依据。</text>
+    <view wx:if="{{event.isInvestor && event.marketSignal}}" class="section investor">
+      <text class="section-label">市场信号（不构成投资建议）</text>
+      <text class="section-body">主体：{{event.marketSignal.entity}}</text>
+      <text class="section-body">指标：{{event.marketSignal.metric}}</text>
+      <text class="section-body">数值：{{event.marketSignal.value}}</text>
+      <text class="section-body">期间：{{event.marketSignal.period}}</text>
+      <text class="section-body">依据：{{event.marketSignal.basis}}</text>
+      <text class="section-body">投资者逻辑：{{event.investorLogic}}</text>
+      <text class="disclaimer">市场信号，不构成投资建议；无收入/采用数据时只作线索。</text>
+    </view>
+
+    <view wx:if="{{event.isEngineer && event.cardKind !== 'capability'}}" class="section engineer">
+      <text class="section-label">工程师字段</text>
+      <block wx:if="{{event.cardKind === 'security'}}">
+        <text class="section-body">受影响：{{event.affectedText}}</text>
+        <text class="section-body">修复：{{event.fixedText}}</text>
+        <text class="section-body">CVE：{{event.cveText}}</text>
+      </block>
+      <block wx:elif="{{event.cardKind === 'deprecation'}}">
+        <text class="section-body">弃用模块：{{event.deprecatedModulesText}}</text>
+        <text class="section-body">弃用后端：{{event.deprecatedBackendsText}}</text>
+        <text class="section-body">移除版本：{{event.removalVersion}}</text>
+      </block>
+      <block wx:elif="{{event.cardKind === 'regression'}}">
+        <text class="section-body">对比：{{event.goodBuild}} → {{event.badBuild}}</text>
+        <text class="section-body">原因：{{event.culprit}}</text>
+        <text class="section-body">变化：{{event.perfDelta}}</text>
+        <text class="section-body">复现：{{event.repro}}</text>
+        <text class="section-body">回滚：{{event.rollback}}</text>
+      </block>
+      <block wx:elif="{{event.cardKind === 'spec'}}">
+        <text class="section-body">规范：{{event.affectedSpec}} → {{event.fixedSpec}}</text>
+        <text class="section-body">变更：{{event.breakingText}}</text>
+      </block>
+      <block wx:elif="{{event.cardKind === 'repo'}}">
+        <text class="section-body">Stars：{{event.stars}} · Forks：{{event.forks}} · {{event.language}}</text>
+        <text class="section-body">最近推送：{{event.pushedAt}}</text>
+        <text class="section-body">仓库：{{event.repoUrl}}</text>
+      </block>
+    </view>
+
+    <view class="section">
+      <text class="section-label">为什么重要</text>
+      <text class="section-body">{{event.whyZh}}</text>
+      <text class="disclaimer">{{event.whySignature}}</text>
     </view>
 
     <view class="section">
       <text class="section-label">证据与来源</text>
-      <text class="section-body">{{event.evidenceSource.name}} · {{event.evidenceSource.publishedAt}}</text>
-      <text class="source">{{event.evidenceSource.url}}</text>
+      <text class="section-body">{{event.sourceName}} · {{event.sourceLevelLabel}} · {{event.verifyDate}}</text>
+      <text class="source">{{event.sourceUrl}}</text>
+      <view wx:if="{{event.secondaryEvidence.length}}" style="margin-top:8rpx;">
+        <text class="section-label">独立/媒体证据</text>
+        <view wx:for="{{event.secondaryEvidence}}" wx:key="url" style="margin-top:6rpx;">
+          <text class="section-body">{{item.name}} · {{item.publishedAt}}</text>
+          <text class="section-body">{{item.quote}}</text>
+          <text class="source">{{item.url}}</text>
+        </view>
+      </view>
+      <text class="disclaimer">来源等级以页面标注为准；价格以官方为准；开源不等于免费或可商用。</text>
     </view>
 
     <view class="btn-row">
       <view class="btn" bindtap="onCopyCitation">复制引用</view>
       <view class="btn ghost" bindtap="onCopySource">复制来源</view>
+    </view>
+
+    <view class="foot-note">
+      <text>内容依据公开来源与合成研究假设，不是真人访谈；本页不展示投资卡；市场信号不构成投资建议。</text>
     </view>
   </block>
 </view>

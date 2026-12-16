@@ -28,3 +28,7 @@ page { background: #FAFAF8; color: #0F172A; font-size: 14px; }
 .empty { padding: 100rpx 24rpx; text-align: center; color: #6B7280; font-size: 13px; }
 
 .claim { display:inline-block; margin-left:6rpx; font-size:9px; color:#5F6B7A; background:#F4F6F8; border-radius:5rpx; padding:2rpx 6rpx; }
+.chips { display: flex; flex-wrap: wrap; gap: 6rpx; margin-top: 8rpx; }
+.chip { font-size: 10px; color: #0F172A; background: #F3F5F8; border: 1rpx solid #E2E6EC; border-radius: 6rpx; padding: 3rpx 8rpx; }
+.foot-note { margin-top: 18rpx; font-size: 10px; line-height: 1.6; color: #8A93A0; }
+.subtitle { display: block; font-size: 12px; line-height: 1.5; color: #5F6B7A; margin-bottom: 6rpx; }

@@ -81,7 +81,10 @@ def main():
 
     problems = []
     warnings = []
-    today_cn = datetime.now(TZ_CN).strftime("%Y-%m-%d")
+    now_cn = datetime.now(TZ_CN)
+    today_cn = now_cn.strftime("%Y-%m-%d")
+    grace_cn = (now_cn - timedelta(days=1)).strftime("%Y-%m-%d")
+    early_grace = now_cn.hour < 9  # 北京时间 09:00 前，CI 当日 tag 通常还没生成，允许昨日数据
     want = "v" + today_cn  # raw fallback 在 tag 查询失败时也要可用
 
     print("=" * 58)
@@ -127,6 +130,9 @@ def main():
         want = "v" + today_cn
         if want in names:
             print("   %s 今天的 tag 已打：%s" % (OK, want))
+        elif early_grace and ("v" + grace_cn) in names:
+            warnings.append("早间宽限：今日 tag 未生成，按昨日 %s 验收" % grace_cn)
+            print("   %s 今日 tag 未生成（%s）；早间宽限按昨日 v%s" % (WARN, want, grace_cn))
         else:
             print("   %s 今天的 tag 尚未生成（%s），最新：%s" % (WARN, want, names[0] if names else "无"))
             problems.append("今日 tag 未生成（CI 可能还没跑完）")
@@ -137,13 +143,25 @@ def main():
     print("\n③ jsDelivr 数据")
     cdn_date = None
     try:
-        d = get_json(cdn_tag_url(today_cn), timeout=60)
+        try:
+            d = get_json(cdn_tag_url(today_cn), timeout=60)
+        except Exception as e0:
+            if not early_grace:
+                raise
+            d = get_json(cdn_tag_url(grace_cn), timeout=60)
+            warnings.append("早间宽限：今日 CDN tag 未生成，回退昨日 %s" % grace_cn)
         cdn_date = d.get("lastUpdated")
         total = sum(len(v) for c in d.get("data", {}).values() for v in c.values())
-        icon = OK if cdn_date == today_cn else WARN
+        if cdn_date == today_cn:
+            icon = OK
+        elif early_grace and cdn_date == grace_cn:
+            icon = WARN
+            warnings.append("早间宽限：CDN 为昨日数据（%s）" % cdn_date)
+        else:
+            icon = WARN
         print("   %s 数据日期：%s ｜ 条目：%d ｜ 汇率：%s（%s）"
               % (icon, cdn_date, total, d.get("exchangeRate"), d.get("exchangeRateDate")))
-        if cdn_date != today_cn:
+        if cdn_date != today_cn and not (early_grace and cdn_date == grace_cn):
             problems.append("CDN 数据不是今天（%s）" % cdn_date)
         rw = radar_warning(d)
         if rw:
@@ -163,6 +181,10 @@ def main():
                 if rw:
                     warnings.append(rw)
                     print("   ⚠️  " + rw)
+            elif early_grace and raw_date == grace_cn:
+                cdn_date = raw_date
+                warnings.append("早间宽限：CDN/raw 为昨日数据（%s）" % raw_date)
+                print("   %s jsDelivr 暂不可用；raw %s 早间宽限通过（%s）" % (WARN, want, raw_date))
             else:
                 print("   %s CDN 失败，raw tag 日期也不对：%s" % (BAD, raw_date))
                 problems.append("CDN/raw 数据不是今天（%s）" % raw_date)
@@ -188,13 +210,19 @@ def main():
                     except Exception:
                         pass
                 age = age_hours(checked)
-                icon = OK if cloud_date == today_cn else WARN
+                if cloud_date == today_cn:
+                    icon = OK
+                elif early_grace and cloud_date == grace_cn:
+                    icon = WARN
+                    warnings.append("早间宽限：云端为昨日数据（%s）" % cloud_date)
+                else:
+                    icon = WARN
                 print("   %s 云端数据日期：%s" % (icon, cloud_date))
                 print("      最近检查：%s（%s）" % (fmt_cn(checked), ("%.1f 小时前" % age) if age is not None else "未知"))
                 if age is not None and age > 12:
                     print("      ⚠️  超过 12 小时没检查过，触发器可能没在跑")
                     problems.append("云端超过 12 小时未检查")
-                if cloud_date != today_cn:
+                if cloud_date != today_cn and not (early_grace and cloud_date == grace_cn):
                     problems.append("云端数据不是今天（%s）" % cloud_date)
             else:
                 print("   %s 读取失败：%s" % (WARN, r.get("err")))

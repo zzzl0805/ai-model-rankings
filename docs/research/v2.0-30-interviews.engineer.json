@@ -1,0 +1,1712 @@
+[
+  {
+    "id": "eng-inference-01",
+    "synthetic": true,
+    "segment": "推理/平台工程师",
+    "profile": {
+      "role": "推理平台工程师（IC）",
+      "companySize": "约 80 人 AI 应用公司，GPU 平台 5 人",
+      "deployment": "自建 8×H100/H200，K8s + Ray Serve；少量云突发",
+      "language": "英文",
+      "stack": [
+        "Python",
+        "Kubernetes",
+        "Ray Serve",
+        "vLLM",
+        "Prometheus/Grafana",
+        "CUDA 13.x"
+      ],
+      "whyThisProfile": "负责把 vLLM 升级进生产，维护自定义 OpenAIServingChat 封装和 pinned 镜像；读过 Orca OSDI'22 的 iteration-level scheduling，用连续批处理解释容量。"
+    },
+    "decisionMoment": {
+      "trigger": "vLLM v0.35.0 发布，默认镜像从 Python 3.12 跳到 3.14、CUDA 13.0 跳到 13.2.1，同时 legacy grpc_server/api_server/run_batch 标记 v0.37.0 移除；两周后有一个客户 SLA 上线。",
+      "when": "release 当天 + 上线前 10 天",
+      "stakes": "升级能拿到安全修复和新模型支持；不升则 0.37 移除后自定义入口全断。升级失败会打乱客户上线。",
+      "currentWorkaround": "先在 staging pin 0.34.x 跑 golden set；用 try/except import 兼容旧模块路径；保留上一版镜像 tag。"
+    },
+    "concerns": [
+      {
+        "priority": 1,
+        "concern": "升级/破坏性变更（internal API 与 entrypoint）",
+        "questions": [
+          "这次动了哪些 import path 和构造参数？",
+          "我的 OpenAIServingChat 封装会不会 TypeError？",
+          "grpc_server 还能撑到哪个版本？",
+          "最小迁移命令是什么？",
+          "回滚到哪个 tag？"
+        ],
+        "blockers": [
+          "release notes 只写 deprecated，不写下游封装怎么改",
+          "issue 里是 silent break，CI 健康检查抓不到",
+          "客户上线窗口不允许大改"
+        ],
+        "vocabulary": [
+          "silent breaking change",
+          "entrypoint removal",
+          "deprecation window",
+          "pinned image",
+          "rollback tag"
+        ]
+      },
+      {
+        "priority": 2,
+        "concern": "安全修复与升级窗口",
+        "questions": [
+          "这个 GHSA 影响我吗？",
+          "需要立即升还是可以等？",
+          "修复版本是 0.32 还是 0.35？",
+          "我暴露了多模态 /v1/chat/completions 路径吗？"
+        ],
+        "blockers": [
+          "安全公告与 release note 分离",
+          "无法判断自己的部署是否触发 EPS/多模态路径",
+          "升级窗口和客户上线冲突"
+        ],
+        "vocabulary": [
+          "GHSA",
+          "CVE",
+          "affected/fixed versions",
+          "attack surface",
+          "mitigation"
+        ]
+      },
+      {
+        "priority": 3,
+        "concern": "容量与性能回归",
+        "questions": [
+          "新版本 decode 吞吐有没有回归？",
+          "p95 变了吗？",
+          "同样的 GPU/量化/上下文，tokens/s 和显存差多少？"
+        ],
+        "blockers": [
+          "官方 benchmark 不是我的 workload",
+          "社区只给单卡数字",
+          "没有按我的模型和并发拆的 p95"
+        ],
+        "vocabulary": [
+          "p95",
+          "TTFT",
+          "decode throughput",
+          "KV cache",
+          "golden set"
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "source": "vLLM issue #43411",
+        "url": "https://github.com/vllm-project/vllm/issues/43411",
+        "date": "2026-05-22",
+        "claim": "vLLM 0.18 起 OpenAIServingChat 新增必填 kwarg，下游 KubeRay/Ray Serve/FastAPI 封装直接 TypeError。",
+        "quote": "This is a silent breaking change for anyone constructing `OpenAIServingChat` directly. We are using KubeRay + Ray Serve + FastAPI encounter this issue.",
+        "quoteType": "verbatim",
+        "confidence": "high",
+        "scope": "单一下游部署报告；证明 silent break 的形态，不证明所有用户都遇到。"
+      },
+      {
+        "source": "vLLM v0.35.0 release notes",
+        "url": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0",
+        "date": "2026-12-07",
+        "claim": "legacy grpc_server/api_server/run_batch 和 TorchAO 后端标记在 v0.37.0 移除。",
+        "quote": "legacy `grpc_server`, `api_server`, `run_batch` (#66688) and the TorchAO quantization backend (#69066) are deprecated for removal in v0.37.0.",
+        "quoteType": "verbatim",
+        "confidence": "high",
+        "scope": "官方 release note。"
+      },
+      {
+        "source": "GitHub Security Advisory GHSA-h3rc-j82p-2c3h / CVE-2026-115915",
+        "url": "https://github.com/vllm-project/vllm/security/advisories/GHSA-h3rc-j82p-2c3h",
+        "date": "2026-10-20",
+        "claim": "vLLM 0.30.0 的 ImageMediaIO 未限制图片格式，EPS 可到达 Ghostscript；影响 0.30.0，修复 0.32.0，评级 high。",
+        "quote": "An EPS payload labeled `image/png` reached the host's Ghostscript executable.",
+        "quoteType": "verbatim",
+        "confidence": "high",
+        "scope": "官方安全公告；不代表所有部署都会被利用。"
+      }
+    ],
+    "wouldClick": [
+      "升级影响卡：current→target、affected/fixed、breaking list、最小迁移命令",
+      "已知回归/坏 build 列表（按 GPU/量化/模型过滤）",
+      "CVE/GHSA 卡：影响版本、修复版本、是否需要立即升级",
+      "环境矩阵：Python/CUDA/torch/vLLM commit"
+    ],
+    "wouldIgnore": [
+      "LMArena/Elo 排名",
+      "新模型发布通稿",
+      "「最强开源推理框架」对比",
+      "融资/估值新闻"
+    ],
+    "contentImplication": {
+      "fields": [
+        "current_version",
+        "target_version",
+        "affected_versions",
+        "fixed_versions",
+        "breaking_changes[]",
+        "migration_command",
+        "rollback_tag",
+        "cve_ids[]",
+        "python/cuda/torch matrix",
+        "known_regressions[]"
+      ],
+      "cards": [
+        "第一屏：Upgrade impact（只显示影响当前 pinned stack 的条目）",
+        "第二屏：Security advisory（只显示影响当前部署的 CVE）",
+        "第三屏：Known regressions（按 GPU/量化/模型过滤）",
+        "第四屏：Perf delta（p95/tokens per s，标实测/估算）"
+      ],
+      "ranking": "先按「是否影响我 pin 的版本」过滤，再按 blast radius、是否有 CVE、是否有回滚点排序；没有 affected/fixed 的条目不进第一屏。",
+      "avoid": "不要把「新模型支持」放头条；不要只写 deprecated 不写替代命令。"
+    },
+    "returnReason": {
+      "secondOpen": "每周只看一次「影响我 pin 的 vLLM/SGLang 版本」的 diff；有新的 silent break 或 CVE 会立刻再开。",
+      "pay": "愿意为「私有版本监控 + 回归告警 + 回滚建议」付费（公司出钱），不愿为 generic 新闻付费。",
+      "delete": "如果头版是模型榜单、融资、发布会直播，会删。"
+    },
+    "gap": [
+      "缺他所在公司的真实升级日历、回滚 MTTR、过去 6 个月因升级导致的 incident 数",
+      "缺自定义封装的具体代码与测试覆盖，无法判断 silent break 的实际概率"
+    ],
+    "syntheticNote": "Synthetic composite persona. Not a real person or real interview. Public-source quotes are attributed to their sources, not to this persona."
+  },
+  {
+    "id": "ml-eval-02",
+    "synthetic": true,
+    "segment": "ML 工程师（视觉/文档）",
+    "profile": {
+      "role": "ML 工程师，负责文档 OCR/发票抽取",
+      "companySize": "约 40 人垂直 SaaS",
+      "deployment": "单机 RTX 4090 24GB；偶尔租 A100 跑训练",
+      "language": "中文",
+      "stack": [
+        "PyTorch",
+        "Transformers",
+        "vLLM",
+        "LlamaFactory",
+        "Qwen3-VL",
+        "Qwen2.5-VL"
+      ],
+      "whyThisProfile": "要在 24GB 单卡上把 Qwen3-VL 放进发票 OCR 流水线，同时维护一套可复现的 eval；升级 Transformers 5.x 时被依赖打爆过。"
+    },
+    "decisionMoment": {
+      "trigger": "客户要求下月上线发票 OCR；Qwen3-VL 8B 在 4090 上跑 vLLM 直接 OOM，但 Qwen2.5-VL 7B 同数据集正常；要在 4B/8B、4-bit/8-bit、768/1024 图片短边之间做选择。",
+      "when": "上线前 3 周",
+      "stakes": "选错量化或 context 会导致峰值 OOM、OCR 准确率掉、交付延期；换 Transformers 版本可能让现有 eval 脚本全坏。",
+      "currentWorkaround": "先用 LlamaFactory 的 vllm_infer.py 复现；降 max-model-len、试 AWQ；把图片短边压到 768；保留 Qwen2.5-VL 7B 作 fallback。"
+    },
+    "concerns": [
+      {
+        "priority": 1,
+        "concern": "24GB 显存现实",
+        "questions": [
+          "8B 4-bit 在 24GB 上到底能开多大 context？",
+          "图片短边 768/1024 对峰值显存影响多少？",
+          "Qwen2.5-VL 7B 能跑，为什么 Qwen3-VL 4B 反而 OOM？",
+          "OOM 发生在 vision encoder、预处理还是 KV cache？"
+        ],
+        "blockers": [
+          "模型卡只给权重大小，不给 image token/vision encoder 峰值",
+          "社区数字互相矛盾",
+          "OOM 阶段不清楚，调参靠猜"
+        ],
+        "vocabulary": [
+          "VRAM peak",
+          "Q4_K_M/AWQ",
+          "vision encoder",
+          "image tokens",
+          "max-model-len",
+          "OOM"
+        ]
+      },
+      {
+        "priority": 2,
+        "concern": "环境与依赖兼容",
+        "questions": [
+          "Transformers 5.x 还能用 load_in_4bit 吗？",
+          "vLLM 0.26 + transformers 5.14 的 config class mismatch 怎么解？",
+          "CUDA/torch/transformers 哪个组合是验证过的？"
+        ],
+        "blockers": [
+          "v5 移除 TensorFlow/JAX 和 load_in_4bit",
+          "vLLM 与 transformers 版本强耦合",
+          "升级一个依赖就炸整条流水线"
+        ],
+        "vocabulary": [
+          "transformers v5",
+          "load_in_4bit",
+          "quantization_config",
+          "config class mismatch",
+          "pin"
+        ]
+      },
+      {
+        "priority": 3,
+        "concern": "Benchmark 可信度",
+        "questions": [
+          "这个 VLM benchmark 测的是 OCR 还是通用 VQA？",
+          "有没有污染？",
+          "有没有我自己任务形状的 held-out eval？"
+        ],
+        "blockers": [
+          "榜单不区分文档/截图/视频",
+          "自报分数无脚本",
+          "没有小样本金标"
+        ],
+        "vocabulary": [
+          "contamination",
+          "gold patch",
+          "task shape",
+          "held-out set",
+          "LLM-as-judge"
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "source": "LlamaFactory issue #9320",
+        "url": "https://github.com/hiyouga/LlamaFactory/issues/9320",
+        "date": "2025-10-21",
+        "claim": "同一张 24GB 4090，Qwen3-VL 8B/4B 推理 OOM，Qwen2.5-VL 7B 不 OOM。",
+        "quote": "When I use qwen3-vl 8B and qwen3-vl 4B to inference, my 24GB 4090 GPU will pump OOM problem. However, when I inference the same dataset using qwen2.5-vl 7B, the OOM will not occur.",
+        "quoteType": "verbatim",
+        "confidence": "high",
+        "scope": "单一用户报告；证明 VL 路径的显存行为异常，不证明所有 24GB 都跑不了。"
+      },
+      {
+        "source": "Hugging Face Transformers MIGRATION_GUIDE_V5",
+        "url": "https://github.com/huggingface/transformers/blob/main/MIGRATION_GUIDE_V5.md",
+        "date": "v5 迁移指南，accessed 2026-12-14",
+        "claim": "v5 移除 load_in_4bit/load_in_8bit，改用 quantization_config；同时移除 TensorFlow/JAX 后端。",
+        "quote": "We drop support for two quantization arguments that have been deprecated for some time: `load_in_4bit`, `load_in_8bit`",
+        "quoteType": "verbatim",
+        "confidence": "high",
+        "scope": "官方迁移指南。"
+      },
+      {
+        "source": "OpenAI, Why we no longer evaluate SWE-bench Verified",
+        "url": "https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/",
+        "date": "2026-02-23",
+        "claim": "前沿模型能复现 gold patch，说明训练集污染；该文只针对 SWE-bench Verified，不外推到所有 VLM benchmark。",
+        "quote": "In our analysis we found that all frontier models we tested were able to reproduce the original, human-written bug fix used as the ground-truth reference, known as the gold patch, or verbatim problem statement specifics for certain tasks",
+        "quoteType": "verbatim",
+        "confidence": "high",
+        "scope": "厂商官方审计，针对单一 benchmark；不是所有 benchmark 的普遍结论。"
+      }
+    ],
+    "wouldClick": [
+      "24GB 能跑什么：模型×量化×context×图片分辨率→峰值 VRAM",
+      "最小复现/Docker pin（CUDA/torch/transformers/vLLM）",
+      "Qwen3-VL 在文档 OCR 上的小样本实测",
+      "已知 OOM/回归 issue 的环境矩阵"
+    ],
+    "wouldIgnore": [
+      "通用 VLM 排行榜",
+      "Agent 框架教程",
+      "「一张卡跑 235B」的营销",
+      "模型发布 Elo 变化"
+    ],
+    "contentImplication": {
+      "fields": [
+        "gpu",
+        "vram_gb",
+        "quant",
+        "context_tokens",
+        "image_resolution",
+        "peak_vram_gb",
+        "tokens_per_s",
+        "transformers_version",
+        "vllm_version",
+        "known_oom"
+      ],
+      "cards": [
+        "第一屏：Can it run on my 24GB? 表（按 4090/3090/L4 过滤）",
+        "第二屏：Env matrix + 最小复现",
+        "第三屏：Task-shaped eval（OCR/文档，不给通用 VQA）",
+        "第四屏：Benchmark provenance（自报/第三方/污染）"
+      ],
+      "ranking": "先按显卡显存过滤，再按任务形状（OCR/文档/视频）排序；没有 peak VRAM 和 context 的数字不进表。",
+      "avoid": "不要用「4B 很小所以 24GB 肯定能跑」做结论；不要把通用 VQA 分数当 OCR 证据。"
+    },
+    "returnReason": {
+      "secondOpen": "下次换模型、换量化、换图片分辨率时会再开；需要同一张 4090 的可比数字。",
+      "pay": "愿意为「可复现的 eval 脚本 + 24GB 配置矩阵」付小额费用，不愿为榜单订阅付费。",
+      "delete": "如果只有排行榜和发布会，会删。"
+    },
+    "gap": [
+      "缺官方 Qwen3-VL 在 24GB 上的峰值显存表",
+      "缺他自己的 500 张发票金标集和 OCR 准确率",
+      "Reddit r/LocalLLaMA 直连失败，社区经验只拿到二手摘要"
+    ],
+    "syntheticNote": "Synthetic composite persona. Not a real person or real interview. Public-source quotes are attributed to their sources, not to this persona."
+  },
+  {
+    "id": "agent-app-03",
+    "synthetic": true,
+    "segment": "应用/Agent 工程师",
+    "profile": {
+      "role": "Agent 平台工程师",
+      "companySize": "Series B，约 150 人",
+      "deployment": "云托管为主 + 自建小模型做路由；K8s",
+      "language": "英文",
+      "stack": [
+        "TypeScript",
+        "Python",
+        "MCP",
+        "LangGraph",
+        "Postgres",
+        "Redis"
+      ],
+      "whyThisProfile": "负责把第三方 MCP server 接进客服 Agent，维护工具权限、重试、eval；正在评估 MCP 2026-07-28 的无状态迁移。"
+    },
+    "decisionMoment": {
+      "trigger": "要接入一个工单系统 MCP server；同月 MCP 2026-07-28 规范把协议改成 stateless，移除 initialize/session；客户安全评审要求给出 tool poisoning 防护。",
+      "when": "接入前安全评审 + 规范迁移窗口",
+      "stakes": "接错 server 会泄露工单数据；不迁 spec 会被 SDK 升级打断；迁移过头会让旧 server 全挂。",
+      "currentWorkaround": "先 pin 旧 spec 和 SDK；用 mcp-scan 做静态扫描；在 staging 跑 golden set；对写操作加人工审批。"
+    },
+    "concerns": [
+      {
+        "priority": 1,
+        "concern": "MCP 协议破坏性变更",
+        "questions": [
+          "stateless 后 initialize/session 怎么办？",
+          "Mcp-Method/Mcp-Name header 必须加吗？",
+          "旧 server 还能撑多久？",
+          "SDK 迁移成本多大？"
+        ],
+        "blockers": [
+          "spec 是 breaking",
+          "客户端/服务器版本不同步",
+          "网关/WAF 要改路由和鉴权"
+        ],
+        "vocabulary": [
+          "stateless core",
+          "Mcp-Session-Id",
+          "Mcp-Method",
+          "server/discover",
+          "SEP",
+          "deprecation window"
+        ]
+      },
+      {
+        "priority": 2,
+        "concern": "Tool poisoning / rug pull",
+        "questions": [
+          "这个 server 的 tool description 会不会藏指令？",
+          "安装后会不会改 description？",
+          "权限多大？",
+          "能不能 pin schema/hash？"
+        ],
+        "blockers": [
+          "tool description 对用户不可见但对模型可见",
+          "registry 不是安全边界",
+          "一次性审批挡不住 rug pull"
+        ],
+        "vocabulary": [
+          "tool poisoning",
+          "rug pull",
+          "tool shadowing",
+          "schema pin",
+          "least privilege"
+        ]
+      },
+      {
+        "priority": 3,
+        "concern": "Tool-call 可靠性与 eval",
+        "questions": [
+          "流式 tool call 会不会被丢/合并？",
+          "失败重试幂等吗？",
+          "有没有 golden set？"
+        ],
+        "blockers": [
+          "不同 parser 在 chunk 边界行为不同",
+          "没有生产 trace",
+          "eval 只看最终答案不看工具调用"
+        ],
+        "vocabulary": [
+          "streaming tool calls",
+          "idempotency",
+          "golden set",
+          "trace",
+          "pass^k"
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "source": "MCP 2026-07-28 specification GA blog",
+        "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/blog/content/posts/2026-07-28-spec-ga/index.md",
+        "date": "2026-07-28",
+        "claim": "MCP 改为 stateless core，移除 initialize/initialized 和 Mcp-Session-Id；官方称最大变化是 breaking。",
+        "quote": "The highlight of this release is a stateless protocol core - MCP is transforming from a bidirectional stateful protocol into a request/response stateless protocol.",
+        "quoteType": "verbatim",
+        "confidence": "high",
+        "scope": "官方规范公告。"
+      },
+      {
+        "source": "SGLang v1.0.0 release notes",
+        "url": "https://github.com/sgl-project/sglang/releases/tag/v1.0.0",
+        "date": "2026-12-01",
+        "claim": "流式 tool-call parser 在 chunk 边界被系统性测试，修复了 tool call 被丢弃/合并；仍有已知缺口。",
+        "quote": "Every tool-call parser is now tested at streaming chunk boundaries, and the fixes that came out of it stop tool calls from being dropped or merged mid-stream in several parsers; a few parsers still have known gaps",
+        "quoteType": "verbatim",
+        "confidence": "high",
+        "scope": "官方 release note；针对 SGLang 的 parser，不是所有框架。"
+      },
+      {
+        "source": "Invariant Labs, MCP Tool Poisoning Attacks",
+        "url": "https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks",
+        "date": "2025-04-01",
+        "claim": "恶意指令可藏在 tool description 里，用户不可见但模型可见；同文还定义 rug pull。",
+        "quote": "A Tool Poisoning Attack occurs when malicious instructions are embedded within MCP tool descriptions that are invisible to users but visible to AI models.",
+        "quoteType": "verbatim",
+        "confidence": "high",
+        "scope": "安全研究演示；证明机制，不证明企业中的发生率。"
+      }
+    ],
+    "wouldClick": [
+      "MCP spec diff：版本→breaking changes→迁移命令",
+      "MCP server 安全卡：tool description diff、权限、CVE、rug pull 历史",
+      "Agent eval：工具调用成功率/重试/幂等",
+      "SDK 版本兼容矩阵"
+    ],
+    "wouldIgnore": [
+      "模型 Elo/榜单",
+      "GPU 显存指南",
+      "推理引擎 kernel 优化",
+      "「Agent 将取代 SaaS」观点文"
+    ],
+    "contentImplication": {
+      "fields": [
+        "spec_version",
+        "transport",
+        "auth",
+        "tool_schema_hash",
+        "permissions[]",
+        "known_cves[]",
+        "eval_pass_rate",
+        "retry_idempotency",
+        "last_verified"
+      ],
+      "cards": [
+        "第一屏：Integration risk（spec version + breaking diff + 迁移命令）",
+        "第二屏：Server trust card（tool description diff、权限、维护者、CVE）",
+        "第三屏：Tool-call reliability（流式/重试/幂等/eval）",
+        "第四屏：Cost/latency per tool call"
+      ],
+      "ranking": "先按「我用的 spec/SDK 版本」过滤，再按权限范围（读/写/外部网络）和是否有 CVE 排序；没有 schema hash 的 server 不进推荐位。",
+      "avoid": "不要把「支持 MCP」当安全认证；不要只写协议新特性不写迁移成本。"
+    },
+    "returnReason": {
+      "secondOpen": "MCP server 更新、spec 新版本、新 CVE 时会再开；需要知道自己的 pin 是否还安全。",
+      "pay": "公司愿意为「MCP server 安全扫描 + schema diff + eval」付费；个人不愿。",
+      "delete": "如果内容是 Agent 创业融资、模型发布、prompt 技巧，会删。"
+    },
+    "gap": [
+      "缺真实 MCP 生产流量的 tool-call 失败率",
+      "缺他公司安全评审的实际 question list",
+      "缺 tool poisoning 在真实企业中的事件样本（公开多为研究演示）"
+    ],
+    "syntheticNote": "Synthetic composite persona. Not a real person or real interview. Public-source quotes are attributed to their sources, not to this persona."
+  },
+  {
+    "id": "founder-tech-04",
+    "synthetic": true,
+    "segment": "技术创始人",
+    "profile": {
+      "role": "创始人/CTO",
+      "companySize": "seed 阶段，12 人",
+      "deployment": "API-first + 一张 4090 做实验；无专职 infra",
+      "language": "英文",
+      "stack": [
+        "Python",
+        "Next.js",
+        "OpenAI/Anthropic API",
+        "vLLM",
+        "Postgres"
+      ],
+      "whyThisProfile": "产品毛利被推理成本吃掉，正在算自建 27B 是否能省 30%；同时要回答董事会「为什么不用开源」。"
+    },
+    "decisionMoment": {
+      "trigger": "agent 功能上线后 API 账单翻倍；董事会要求看 gross margin；GPU 租赁报价下降，团队提议自建一台 8×H100。",
+      "when": "月度 runway review",
+      "stakes": "自建省下的 token 成本可能抵不过人力和 idle GPU；选错会让 runway 少 3 个月。",
+      "currentWorkaround": "先做 prompt caching、路由小模型、限流；用一张 4090 跑低频任务；保留 API 作为峰值溢出。"
+    },
+    "concerns": [
+      {
+        "priority": 1,
+        "concern": "单位经济",
+        "questions": [
+          "我的 $/1M 到底多少？",
+          "prompt cache 命中率多少？",
+          "p95 多少？",
+          "自建按 30%/50%/80% 利用率分别是多少？"
+        ],
+        "blockers": [
+          "API 账单不按 feature 拆",
+          "自建 TCO 漏掉人力和 idle GPU",
+          "价格每月变"
+        ],
+        "vocabulary": [
+          "$/1M tokens",
+          "prompt caching",
+          "utilization",
+          "amortized cost",
+          "gross margin"
+        ]
+      },
+      {
+        "priority": 2,
+        "concern": "Break-even 与运维负担",
+        "questions": [
+          "多少 tokens/天 才值得自建？",
+          "谁 on-call？",
+          "模型落后怎么办？",
+          "退出成本？"
+        ],
+        "blockers": [
+          "自建要 ML infra 人",
+          "小团队没有 24×7",
+          "open-weight 落后 frontier 3-6 个月"
+        ],
+        "vocabulary": [
+          "break-even",
+          "TCO",
+          "on-call",
+          "model lag",
+          "exit path"
+        ]
+      },
+      {
+        "priority": 3,
+        "concern": "价格与合同风险",
+        "questions": [
+          "供应商会涨价吗？",
+          "合同能按月吗？",
+          "有 spending cap 吗？"
+        ],
+        "blockers": [
+          "API 价格下降但账单上升",
+          "企业客户要求 1 年合同",
+          "没有 cap 会爆"
+        ],
+        "vocabulary": [
+          "spending cap",
+          "committed use",
+          "contract length",
+          "price protection"
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "source": "arXiv 2607.13080, Inference Economics of Enterprise Coding Agents",
+        "url": "https://arxiv.org/abs/2607.13080",
+        "date": "2026-07-13",
+        "claim": "单一开发者 56 天案例：prompt caching 99.3% 命中把 API 成本降到 $0.57/M，低于共享自建 slice 的 $2.83/M；结论是利用率依赖的反转，不能外推。",
+        "quote": "prompt caching (99.3% hit rate) cuts realized API cost by 88.6% to an effective $0.57 per million tokens -- below even the $2.83 amortized unit cost of the shared on-premise slice (a utilization-dependent inversion; total realized spend and total cost of ownership (TCO) are the robust quantities).",
+        "quoteType": "verbatim",
+        "confidence": "high",
+        "scope": "单一开发者、单一仓库、非随机纵向案例；不是所有团队的成本规律。"
+      },
+      {
+        "source": "ICONIQ, From First Meeting to First Contract",
+        "url": "https://www.iconiq.com/growth/insights/from-first-meeting-to-first-contract-how-enterprises-buy-ai",
+        "date": "2026-11-30",
+        "claim": "64% 买家要 spending cap 或承诺用量折扣；65% 新 AI 合同平均 1 年以内。",
+        "quote": "64% of buyers want spending caps or committed-use discounts on consumption pricing.",
+        "quoteType": "verbatim",
+        "confidence": "high",
+        "scope": "130+ 位 $1B+ 营收企业买家；不代表 seed 阶段创业公司的采购。"
+      },
+      {
+        "source": "Hacker News comment 48106731",
+        "url": "https://news.ycombinator.com/item?id=48106731",
+        "date": "2026-12",
+        "claim": "单条评论认为本地模型对多数人是负 ROI，且 24GB/32GB 硬件不是普遍配置。",
+        "quote": "running local models almost certainly results in negative ROI overall. Not to mention that you need to have decent hardware (that is getting expensive by the day) to even have this conversation in the first place.",
+        "quoteType": "verbatim",
+        "confidence": "low",
+        "scope": "单条 HN 评论；只作情绪线索，不当人群规律。"
+      }
+    ],
+    "wouldClick": [
+      "$/1M + p95 + 利用率三档的自建 vs API 计算器",
+      "prompt cache 命中率对账单的影响",
+      "GPU 价格/租赁价格变化",
+      "退出路径：从自建回 API 的迁移成本"
+    ],
+    "wouldIgnore": [
+      "企业采购流程",
+      "GPU kernel 优化",
+      "消费者 AI 工具测评",
+      "模型榜单"
+    ],
+    "contentImplication": {
+      "fields": [
+        "api_price_per_1m",
+        "self_host_cost_per_1m_at_30/50/80",
+        "p95_latency",
+        "prompt_cache_hit_rate",
+        "break_even_tokens_per_day",
+        "gpu_hourly",
+        "human_cost",
+        "exit_cost"
+      ],
+      "cards": [
+        "第一屏：Unit economics（API vs self-host，三档利用率）",
+        "第二屏：Break-even calculator（按我的 tokens/天）",
+        "第三屏：Price change tracker（API/GPU）",
+        "第四屏：Ops burden（on-call/人力/模型 lag）"
+      ],
+      "ranking": "先按「我的日 tokens」算 break-even，再按毛利影响排序；没有利用率和人力的 TCO 不进第一屏。",
+      "avoid": "不要用「开源免费」当成本结论；不要只比较 token 单价不比 p95/利用率。"
+    },
+    "returnReason": {
+      "secondOpen": "每月账单、供应商涨价、新 GPU 价格时会再开；需要更新 break-even。",
+      "pay": "愿意为「按自己用量算的 cost model + 价格预警」付公司小额订阅。",
+      "delete": "如果内容是企业销售、模型发布、Agent 融资，会删。"
+    },
+    "gap": [
+      "缺他真实的 API 账单拆分、prompt cache 命中率、GPU 利用率",
+      "缺自建后实际人力成本与 on-call 负担",
+      "单条 HN 不能代表创始人群体"
+    ],
+    "syntheticNote": "Synthetic composite persona. Not a real person or real interview. Public-source quotes are attributed to their sources, not to this persona."
+  },
+  {
+    "id": "cn-xinchuang-05",
+    "synthetic": true,
+    "segment": "企业内网/信创环境工程师",
+    "profile": {
+      "role": "AI 平台工程师（内网）",
+      "companySize": "省级银行/国企科技子公司，500+ 人",
+      "deployment": "完全内网，Atlas 800T A2 / Ascend 910B，openEuler/Kylin；不能出公网",
+      "language": "中文",
+      "stack": [
+        "vLLM-Ascend",
+        "CANN",
+        "MindIE",
+        "torch_npu",
+        "Kubernetes",
+        "openEuler"
+      ],
+      "whyThisProfile": "负责把 Qwen3.5-27B 接进内网知识库；每次 CANN/驱动升级都要重新验收，最怕「能启动但精度掉」。"
+    },
+    "decisionMoment": {
+      "trigger": "新模型 Qwen3.5-27B 要上 Atlas 800T A2；现网 CANN 9.2 + vllm-ascend 0.30.0rc2 在持续 decode 下崩溃；厂商要求先升驱动/固件。",
+      "when": "内网验收前 2 周",
+      "stakes": "验收不过业务不能上线；升级失败会影响已运行的 3 个模型；内网无法在线回滚。",
+      "currentWorkaround": "先在测试环境用 16×910B2C 复现；锁 CANN/driver/torch_npu 版本；保留旧镜像；把 max-model-len 和 HCCL_BUFFSIZE 调低。"
+    },
+    "concerns": [
+      {
+        "priority": 1,
+        "concern": "环境矩阵与版本配套",
+        "questions": [
+          "CANN 9.2 配哪个 driver/torch_npu/vllm-ascend？",
+          "910B2C 和 910B3 的 soc_version 一样吗？",
+          "openEuler 24.03 支持吗？"
+        ],
+        "blockers": [
+          "驱动/固件/CANN 必须严格配套",
+          "错一个就 aclrtSetDevice 失败或静默精度掉",
+          "官方矩阵更新慢"
+        ],
+        "vocabulary": [
+          "CANN",
+          "driver/firmware",
+          "soc_version",
+          "torch_npu",
+          "openEuler",
+          "兼容矩阵"
+        ]
+      },
+      {
+        "priority": 2,
+        "concern": "显存账与性能",
+        "questions": [
+          "TP=4 时 KV cache 只分到一半显存，非 torch 内存 9.4GB 是什么？",
+          "HCCL_BUFFSIZE 调多少？",
+          "投机解码为什么在 310P3/910B 上负收益？"
+        ],
+        "blockers": [
+          "HCCL/CANN workspace 占显存",
+          "参数名还是 gpu-memory-utilization 但管 NPU",
+          "310P3/910B 差异大"
+        ],
+        "vocabulary": [
+          "HCCL_BUFFSIZE",
+          "KV cache",
+          "非 torch 内存",
+          "W8A8",
+          "投机解码",
+          "TP"
+        ]
+      },
+      {
+        "priority": 3,
+        "concern": "可维护与离线交付",
+        "questions": [
+          "能不能离线安装？",
+          "出问题找谁？",
+          "升级会不会破坏已验证模型？",
+          "有没有最小复现？"
+        ],
+        "blockers": [
+          "内网无外网",
+          "依赖包/镜像要离线搬",
+          "厂商支持响应慢",
+          "升级后精度/性能回退"
+        ],
+        "vocabulary": [
+          "离线安装",
+          "rpm/deb",
+          "镜像",
+          "验收测试",
+          "回退"
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "source": "vllm-ascend issue #19720",
+        "url": "https://github.com/vllm-project/vllm-ascend/issues/19720",
+        "date": "2026-10-24",
+        "claim": "16×910B2C、CANN 9.2.0、vllm-ascend 0.30.0rc2、Qwen3.5-27B 在持续 decode 下几分钟到 1 小时崩溃，错误码指向 FusedInferAttentionScoreV3。",
+        "quote": "Under sustained decode load the engine dies within minutes to ~1 hour.",
+        "quoteType": "verbatim",
+        "confidence": "high",
+        "scope": "单一部署报告；证明 910B 上存在该崩溃形态，不证明所有 910B 都中。"
+      },
+      {
+        "source": "vllm-ascend issue #23496",
+        "url": "https://github.com/vllm-project/vllm-ascend/issues/23496",
+        "date": "2026-11-27",
+        "claim": "Qwen3.5-4B 在 310P3/910B、vllm-ascend 0.30.0 上开投机解码无 TPS 收益、并发下严重负收益；环境为 openEuler 24.03 aarch64/Kunpeng。",
+        "quote": "Qwen3.5-4B（hybrid GDN+full 混合架构 + 单层 MTP）开启投机解码（qwen3_5_mtp, K=3）后 decode TPS 无收益、并发下严重负收益（310P3 与 910B，vllm-ascend v0.30.0）",
+        "quoteType": "verbatim",
+        "confidence": "high",
+        "scope": "单一 issue 标题与报告；不是所有模型/卡的性能结论。"
+      },
+      {
+        "source": "华为云论坛，Atlas 800T A2 vLLM-Ascend Qwen2.5-32B TP=4 KV cache 帖",
+        "url": "https://developer.huawei.com/home/forum/ascend/thread-02233231965451655159-1-1.html",
+        "date": "undated",
+        "claim": "TP=4 时非 torch 内存约 9.4GB（HCCL buffers + CANN workspace），建议降 HCCL_BUFFSIZE、max-model-len、max-num-seqs，或用 --kv-cache-memory-bytes。",
+        "paraphrase": "帖子把 KV cache 只分到一半显存归因于 HCCL/CANN workspace，并给出降 HCCL_BUFFSIZE、max-model-len、max-num-seqs 的排查顺序。",
+        "quoteType": "paraphrase",
+        "confidence": "medium",
+        "scope": "厂商论坛单帖；页面 JS 渲染，正文只能从搜索索引摘要核对。"
+      }
+    ],
+    "wouldClick": [
+      "信创环境矩阵：OS/CPU/NPU/CANN/driver/PyTorch/vllm-ascend",
+      "已验证模型/量化/TP 配置",
+      "已知崩溃/精度问题（按 910B/310P3 过滤）",
+      "离线安装包与验收脚本"
+    ],
+    "wouldIgnore": [
+      "LMArena/Elo",
+      "海外 API 价格",
+      "消费级 4090 24GB 指南",
+      "Agent 框架"
+    ],
+    "contentImplication": {
+      "fields": [
+        "npu_model",
+        "soc_version",
+        "os",
+        "cpu_arch",
+        "cann",
+        "driver",
+        "torch_npu",
+        "vllm_ascend",
+        "model",
+        "quant",
+        "tp",
+        "max_model_len",
+        "hccl_buffsize",
+        "verified"
+      ],
+      "cards": [
+        "第一屏：信创环境矩阵（按 910B/310P3/openEuler 过滤）",
+        "第二屏：已验证配置 + 最小启动命令",
+        "第三屏：Known crashes/精度回退（带错误码）",
+        "第四屏：离线安装/验收清单"
+      ],
+      "ranking": "先按硬件/OS 过滤，再按「是否已验证/是否有错误码/是否有回退」排序；没有 CANN/driver 版本的条目不进矩阵。",
+      "avoid": "不要写「支持昇腾」四个字就完了；不要把 GPU 参数名直接套 NPU 不解释。"
+    },
+    "returnReason": {
+      "secondOpen": "CANN/驱动升级、模型上新、出现新错误码时会再开；需要同一套内网环境的验证结果。",
+      "pay": "单位愿意为「离线验证包 + 厂商级支持 + 验收报告」付费；个人不为资讯付费。",
+      "delete": "如果内容是海外云、消费级显卡、模型榜单，会删。"
+    },
+    "gap": [
+      "缺银行/国企真实采购与安全评审流程",
+      "缺同一模型在 910B/310P3 上的官方性能表",
+      "Huawei 论坛页面 JS 渲染，部分内容只能 paraphrase"
+    ],
+    "syntheticNote": "Synthetic composite persona. Not a real person or real interview. Public-source quotes are attributed to their sources, not to this persona."
+  },
+  {
+    "id": "cloud-managed-06",
+    "synthetic": true,
+    "segment": "云厂商/托管服务工程师",
+    "profile": {
+      "role": "托管推理解决方案工程师",
+      "companySize": "hyperscaler，1000+ 人",
+      "deployment": "multi-region GPU + managed inference（Bedrock/Vertex 类）",
+      "language": "英文",
+      "stack": [
+        "AWS/GCP",
+        "Kubernetes",
+        "Terraform",
+        "vLLM/SGLang",
+        "OpenTelemetry"
+      ],
+      "whyThisProfile": "面对医疗/金融客户，要把「region + quota + SLA + residency」讲清楚；经常被客户问「EU region 是不是 EU-only」。"
+    },
+    "decisionMoment": {
+      "trigger": "医疗客户要求 EU-only inference + 99.9% SLA + 12 个月价格；所用模型 6 个月后 deprecated；客户还问能不能 pin 版本。",
+      "when": "续约/新 region 方案评审",
+      "stakes": "承诺错 residency 会违约；quota 当 SLA 会在峰值 429；模型 deprecation 会和合同期限错配。",
+      "currentWorkaround": "先给客户看 quota 文档和 provisioned throughput 报价；把 residency 拆成 inference/storage/metadata/backup 四项；准备 self-host 备选。"
+    },
+    "concerns": [
+      {
+        "priority": 1,
+        "concern": "Quota 与真实容量",
+        "questions": [
+          "客户的 TPM/RPM 配额能不能保证峰值？",
+          "quota 和 provisioned throughput 的差别怎么解释？",
+          "cross-region 会不会把请求路由出 EU？"
+        ],
+        "blockers": [
+          "quota 不是 reservation",
+          "demand spike 会在配额内 429",
+          "客户把 quota 当 SLA"
+        ],
+        "vocabulary": [
+          "quota",
+          "TPM/RPM",
+          "provisioned throughput",
+          "cross-region inference",
+          "429/503"
+        ]
+      },
+      {
+        "priority": 2,
+        "concern": "数据驻留与法律",
+        "questions": [
+          "inference、storage、metadata、backup 分别在哪？",
+          "EU region 是否等于 EU-only？",
+          "subprocessor 是谁？",
+          "CLOUD Act 风险怎么讲？"
+        ],
+        "blockers": [
+          "region 不是数据边界",
+          "US 总部厂商受 CLOUD Act",
+          "客户要 contractual guarantee 不是 assurance"
+        ],
+        "vocabulary": [
+          "data residency",
+          "data zone",
+          "subprocessor",
+          "CLOUD Act",
+          "DPA"
+        ]
+      },
+      {
+        "priority": 3,
+        "concern": "模型生命周期与 SLA",
+        "questions": [
+          "这个模型 6 个月后 deprecated 怎么办？",
+          "有没有 migration path？",
+          "SLA 覆盖 model quality 吗？"
+        ],
+        "blockers": [
+          "managed model 版本由厂商控制",
+          "客户不能 pin",
+          "deprecation 与合同期限错配"
+        ],
+        "vocabulary": [
+          "model deprecation",
+          "version pinning",
+          "SLA",
+          "migration path",
+          "EOL"
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "source": "Amazon Bedrock, Capacity best practices",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/scaling-throughput-best-practices.html",
+        "date": "accessed 2026-12-14",
+        "claim": "配额不是预留，也不是容量保证；需求峰值时即使远低于配额也可能被排队/拒绝。",
+        "quote": "It is not a reservation, and it does not set capacity aside specifically for your account. Increasing your quota raises the limit, not your available capacity, so it will not stop 503 or 529 errors on its own. Your quota is not a capacity guarantee.",
+        "quoteType": "verbatim",
+        "confidence": "high",
+        "scope": "官方文档。"
+      },
+      {
+        "source": "Doctolib, Senior IA Inference Engineer JD",
+        "url": "https://careers.doctolib.com/jobs/senior-ia-inference-engineer-x-f-m-8018820003/",
+        "date": "2026-10",
+        "claim": "受监管医疗客户要求自建 LLM serving，让患者数据留在自己控制的基础设施；JD 同时要求 SLO、rollback、on-call。",
+        "quote": "owning the self-hosted LLM serving platform that keeps the most sensitive patient data within infrastructure Doctolib controls",
+        "quoteType": "verbatim",
+        "confidence": "high",
+        "scope": "单条 JD；代表一类受监管买家的要求，不是所有客户。"
+      },
+      {
+        "source": "Safeguard, Enterprise AI Data Residency Requirements 2026",
+        "url": "https://safeguard.sh/resources/blog/enterprise-ai-data-residency-requirements",
+        "date": "2026",
+        "claim": "residency 要拆成 inference/storage/metadata/backup 四个维度，region 本身不够。",
+        "quote": "Four dimensions: Where model inference runs. Physical location of the GPUs. Where prompt and response data is stored. Logging, caching, audit. Where metadata lives. Access logs, usage metrics, billing data. Where backups sit.",
+        "quoteType": "verbatim",
+        "confidence": "medium",
+        "scope": "厂商博客；框架合理，但不是监管原文。"
+      }
+    ],
+    "wouldClick": [
+      "region × model × quota 矩阵",
+      "quota vs provisioned throughput 解释卡",
+      "model deprecation/EOL 日历",
+      "residency 四维数据流图"
+    ],
+    "wouldIgnore": [
+      "消费者 AI 工具",
+      "本地 24GB 指南",
+      "开源 license 争论",
+      "模型 Elo"
+    ],
+    "contentImplication": {
+      "fields": [
+        "region",
+        "model",
+        "quota_tpm",
+        "quota_rpm",
+        "provisioned_available",
+        "residency_inference/storage/metadata/backup",
+        "deprecation_date",
+        "sla",
+        "price_per_1m"
+      ],
+      "cards": [
+        "第一屏：Region/model/quota matrix（按客户 region 过滤）",
+        "第二屏：Quota ≠ capacity 解释 + provisioned 选项",
+        "第三屏：Residency 四维表",
+        "第四屏：Model deprecation calendar"
+      ],
+      "ranking": "先按 region/residency 过滤，再按 quota headroom 和 deprecation date 排序；没有 residency 四维的条目不进客户方案。",
+      "avoid": "不要把「EU region」写成「EU-only」；不要把 quota 当 SLA。"
+    },
+    "returnReason": {
+      "secondOpen": "客户续约、新 region、模型 deprecation 时会再开；需要能直接给客户的证据。",
+      "pay": "公司为「合规证据包 + quota/容量预警」付费；个人不为资讯付费。",
+      "delete": "如果内容是消费级工具、模型榜单、开源八卦，会删。"
+    },
+    "gap": [
+      "缺云厂商内部 quota/容量真实数据",
+      "缺客户合同中的 residency/SLA 条款原文",
+      "缺客户 churn 与 deprecation 的实际影响"
+    ],
+    "syntheticNote": "Synthetic composite persona. Not a real person or real interview. Public-source quotes are attributed to their sources, not to this persona."
+  },
+  {
+    "id": "oss-maintainer-07",
+    "synthetic": true,
+    "segment": "开源维护者",
+    "profile": {
+      "role": "推理框架贡献者/维护者（兼职转全职）",
+      "companySize": "个人 + 小核心团队；项目有商业赞助",
+      "deployment": "本地/CI GPU 矩阵；用户自建为主",
+      "language": "英文",
+      "stack": [
+        "C++",
+        "CUDA",
+        "Python",
+        "GitHub Actions",
+        "llama.cpp",
+        "SGLang"
+      ],
+      "whyThisProfile": "负责 triage 性能回归和 release gate；既看代码也看治理/资金，担心「PR 量超过 review 能力」。"
+    },
+    "decisionMoment": {
+      "trigger": "一份 CUDA decode 回归报告：b12973→b13085 在 RTX 3090 上从 ~88 降到 ~79.5 tok/s，bisect 到 #34030（ggml-alloc）。要不要 revert，还是修 fusion？下一版 tag 要不要带这个 commit？",
+      "when": "release gate 前 48 小时",
+      "stakes": "revert 会让 allocator 优化回退；不 revert 会让 Inkling 2 用户掉 10% 性能；release note 已冻结。",
+      "currentWorkaround": "先让报告者补环境和权重 hash；本地复现；对比 revert 单文件；把 regression 标 known issue。"
+    },
+    "concerns": [
+      {
+        "priority": 1,
+        "concern": "回归归因",
+        "questions": [
+          "能不能 bisect 到单 commit？",
+          "有没有最小复现和环境？",
+          "是 allocator 还是 fusion？",
+          "影响哪些模型/量化？"
+        ],
+        "blockers": [
+          "报告缺环境/权重 hash",
+          "性能回归可能是噪声",
+          "修 fusion 可能引入更大风险"
+        ],
+        "vocabulary": [
+          "bisect",
+          "culprit commit",
+          "revert",
+          "ggml-alloc",
+          "fusion",
+          "tok/s"
+        ]
+      },
+      {
+        "priority": 2,
+        "concern": "兼容性与 release gate",
+        "questions": [
+          "这个 breaking change 是否必须？",
+          "有没有 deprecation window？",
+          "迁移命令写了吗？",
+          "CI 覆盖了吗？"
+        ],
+        "blockers": [
+          "用户 pin 旧版",
+          "下游封装 silent break",
+          "release note 只写 removed"
+        ],
+        "vocabulary": [
+          "deprecation policy",
+          "breaking change",
+          "migration",
+          "release gate",
+          "CI matrix"
+        ]
+      },
+      {
+        "priority": 3,
+        "concern": "可持续性与治理",
+        "questions": [
+          "谁 review？",
+          "谁 on-call？",
+          "钱从哪来？",
+          "商业公司会不会改变治理？"
+        ],
+        "blockers": [
+          "PR 量超过 review 能力",
+          "维护者 burnout",
+          "商业实体与基金会边界"
+        ],
+        "vocabulary": [
+          "review capacity",
+          "sponsor",
+          "foundation",
+          "governance",
+          "burnout"
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "source": "llama.cpp issue #34369",
+        "url": "https://github.com/ggml-org/llama.cpp/issues/34369",
+        "date": "2026-12-11",
+        "claim": "b12973→b13085 在 RTX 3090/IQ4_NL 上 decode 掉 9.7%，单 commit #34030 可解释；revert 单文件恢复。",
+        "quote": "After updating llama.cpp from b12973 to b13085, token generation (decode) for the Inkling 2 Mini model (`inkling2_loop`) on CUDA dropped from ~88 tok/s to ~79.5 tok/s (−9.7%) on an RTX 3090.",
+        "quoteType": "verbatim",
+        "confidence": "high",
+        "scope": "单一高质量报告；证明该回归，不证明所有 build 都有问题。"
+      },
+      {
+        "source": "SGLang v1.0.0 release notes",
+        "url": "https://github.com/sgl-project/sglang/releases/tag/v1.0.0",
+        "date": "2026-12-01",
+        "claim": "1.0 把「不支持就报错」写成兼容契约；1835 PR/418 contributors；admin route 需独立 key。",
+        "quote": "Unsupported settings are rejected. In the cases fixed in this release, a setting SGLang cannot honor now stops the server, or fails the request, with an error that names the setting, where 0.5 adjusted or ignored it",
+        "quoteType": "verbatim",
+        "confidence": "high",
+        "scope": "官方 release note。"
+      },
+      {
+        "source": "BusinessWire, RadixArk $100M seed",
+        "url": "https://www.businesswire.com/news/home/20260505077157/en/RadixArk-Launches-with-$100-Million-in-Seed-Funding-Led-by-Accel-to-Grow-SGLang-and-Democratize-Frontier-AI-Infrastructure",
+        "date": "2026-05-05",
+        "claim": "SGLang 商业化实体 RadixArk 拿 $100M seed；说明维护者从 volunteer 转向有资金团队，但治理仍待观察。",
+        "quote": "RadixArk Launches with $100 Million in Seed Funding Led by Accel to Grow SGLang and Democratize Frontier AI Infrastructure",
+        "quoteType": "verbatim",
+        "confidence": "high",
+        "scope": "公司新闻稿；资金事实，不代表社区治理结论。"
+      }
+    ],
+    "wouldClick": [
+      "最小复现 + bad/good build + culprit commit",
+      "性能测试方法（Nsight/benchmark 参数）",
+      "release gate checklist",
+      "兼容性/deprecation diff"
+    ],
+    "wouldIgnore": [
+      "厂商 benchmark 图",
+      "「最强模型」榜单",
+      "star 数",
+      "融资新闻（除非影响治理）"
+    ],
+    "contentImplication": {
+      "fields": [
+        "bad_build",
+        "good_build",
+        "culprit_commit",
+        "affected_arch",
+        "gpu",
+        "quant",
+        "repro_command",
+        "revert_patch",
+        "ci_coverage",
+        "deprecation_window"
+      ],
+      "cards": [
+        "第一屏：Regression card（bad/good build + culprit + revert）",
+        "第二屏：Release gate（breaking changes + migration + CI）",
+        "第三屏：Open issues needing repro",
+        "第四屏：Governance/funding（低权重）"
+      ],
+      "ranking": "先按「有最小复现/有 culprit/有 revert」排序；没有环境矩阵和 build 号的 regression 不进第一屏。",
+      "avoid": "不要把单条用户抱怨当生态事实；不要把融资当技术信号。"
+    },
+    "returnReason": {
+      "secondOpen": "有新 regression/bisect 报告、release gate 争议时会再开；需要能直接复现的 issue。",
+      "pay": "个人不为内容付费；项目/赞助方可能为 hosted CI benchmark、bisect 服务付费。",
+      "delete": "如果内容是厂商营销、模型榜单、star 数竞赛，会删。"
+    },
+    "gap": [
+      "缺维护者真实 review 时间分配和 PR 积压数据",
+      "缺赞助收入/治理条款原文",
+      "缺 regression 在整体用户中的发生率"
+    ],
+    "syntheticNote": "Synthetic composite persona. Not a real person or real interview. Public-source quotes are attributed to their sources, not to this persona."
+  },
+  {
+    "id": "sre-platform-08",
+    "synthetic": true,
+    "segment": "SRE/平台工程师",
+    "profile": {
+      "role": "SRE，负责 GPU 推理平台",
+      "companySize": "电商/金融科技，约 200 人",
+      "deployment": "K8s + vLLM + 共享 GPU 池；自建为主",
+      "language": "英文",
+      "stack": [
+        "Prometheus",
+        "Grafana",
+        "Argo",
+        "Helm",
+        "vLLM",
+        "Kubernetes"
+      ],
+      "whyThisProfile": "值班时要在 30 秒内判断是模型、引擎还是容量问题；最关心 p95、OOM、回滚点，而不是模型分数。"
+    },
+    "decisionMoment": {
+      "trigger": "晚高峰 p95 从 1.8s 涨到 6s，随后 vLLM OOM；过去 24 小时只改过 gpu-memory-utilization 和一个模型版本；本周他 on-call。",
+      "when": "incident 后 1 小时 + 次日月度复盘",
+      "stakes": "不回滚会继续 5xx；回滚错版本会丢新模型；加卡会超预算。",
+      "currentWorkaround": "先把流量切到备用 pool；回滚上一版镜像；把 gpu-memory-utilization 从 0.9 降到 0.8；加 queue depth 告警。"
+    },
+    "concerns": [
+      {
+        "priority": 1,
+        "concern": "OOM 与 KV cache",
+        "questions": [
+          "OOM 发生在权重、KV cache 还是 CUDA graph？",
+          "gpu_memory_utilization 是上限还是预算？",
+          "同样 0.8 为什么有时 OOM？"
+        ],
+        "blockers": [
+          "参数是 soft budget",
+          "KV cache 预分配不可回收",
+          "fragmentation 和 CUDA graph 让账算不准"
+        ],
+        "vocabulary": [
+          "KV cache",
+          "gpu_memory_utilization",
+          "fragmentation",
+          "CUDA graph",
+          "pre-allocation"
+        ]
+      },
+      {
+        "priority": 2,
+        "concern": "Incident 检测与回滚",
+        "questions": [
+          "p95 从什么时候开始涨？",
+          "哪个版本/配置变更？",
+          "回滚到哪个 tag？",
+          "回滚多久？"
+        ],
+        "blockers": [
+          "指标只看 GPU util 不看 TTFT/queue",
+          "release 和 incident 没关联",
+          "rollback 要重建镜像"
+        ],
+        "vocabulary": [
+          "p95",
+          "TTFT",
+          "error budget",
+          "rollback",
+          "change correlation"
+        ]
+      },
+      {
+        "priority": 3,
+        "concern": "容量与 SLO",
+        "questions": [
+          "峰值要多少 GPU？",
+          "KV cache 能撑多少并发？",
+          "要不要 PD 分离？",
+          "成本多少？"
+        ],
+        "blockers": [
+          "容量按平均利用率算，峰值不够",
+          "没有 queue depth",
+          "SLO 没写进 runbook"
+        ],
+        "vocabulary": [
+          "SLO",
+          "queue depth",
+          "headroom",
+          "PD disaggregation",
+          "capacity planning"
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "source": "vLLM Forums, How to understand OOM and foresee memory usage",
+        "url": "https://discuss.vllm.ai/t/how-to-understand-oom-and-foresee-memory-usage/2584",
+        "date": "2026-04-24",
+        "claim": "OOM 常发生在 KV cache 分配阶段；gpu_memory_utilization 的最优值取决于实际空闲显存和 fragmentation，不只是模型大小/量化。",
+        "quote": "The optimal value depends on your system's actual free VRAM and fragmentation at allocation time, not just the model size or quantization.",
+        "quoteType": "verbatim",
+        "confidence": "medium",
+        "scope": "论坛回答（含 RunLLM 自动回复）；机制解释合理，但不是官方文档。"
+      },
+      {
+        "source": "arXiv 2511.07424, Enhancing reliability in AI inference services",
+        "url": "https://arxiv.org/abs/2511.07424",
+        "date": "2025-10-17",
+        "claim": "单一 provider 的 156 起高严重度推理 incident 中，约 60% 是 inference engine failure，其中约 40% 是 timeout；约 74% 自动发现，28% 需 hotfix。",
+        "quote": "in our dataset ~60% inference engine failures, within that category ~40% timeouts",
+        "quoteType": "verbatim",
+        "confidence": "high",
+        "scope": "provider-internal 单数据集；不能外推为所有 SRE 的分布。"
+      },
+      {
+        "source": "USENIX OSDI '22, Orca: A Distributed Serving System for Transformer-Based Generative Models",
+        "url": "https://www.usenix.org/conference/osdi22/presentation/yu",
+        "date": "2022",
+        "claim": "Orca 提出 iteration-level scheduling（连续批处理）和 selective batching；这是今天 vLLM/SGLang 容量模型的基础。",
+        "quote": "we propose iteration-level scheduling, a new scheduling mechanism that schedules execution at the granularity of iteration (instead of request) where the scheduler invokes the execution engine to run only a single iteration of the model on the batch.",
+        "quoteType": "verbatim",
+        "confidence": "high",
+        "scope": "论文设计事实，不是当前产品性能。"
+      }
+    ],
+    "wouldClick": [
+      "Incident card：症状→影响版本→回滚→修复",
+      "OOM/KV cache 计算器",
+      "p95/TTFT/queue 的 dashboard 模板",
+      "Known regression + runbook"
+    ],
+    "wouldIgnore": [
+      "模型质量榜单",
+      "prompt 技巧",
+      "融资新闻",
+      "GPU kernel 优化（除非影响 p95）"
+    ],
+    "contentImplication": {
+      "fields": [
+        "symptom",
+        "affected_versions",
+        "fixed_versions",
+        "rollback_tag",
+        "p95_delta",
+        "ttft_delta",
+        "oom_stage",
+        "kv_cache_gb",
+        "gpu_count",
+        "slo_impact"
+      ],
+      "cards": [
+        "第一屏：Incident/rollback card（按版本/症状过滤）",
+        "第二屏：OOM & KV cache 账",
+        "第三屏：p95/TTFT/queue 趋势",
+        "第四屏：Capacity/SLO headroom"
+      ],
+      "ranking": "先按「是否影响当前生产版本/是否可回滚」排序，再按 SLO 影响和 blast radius；没有 rollback tag 的条目不进第一屏。",
+      "avoid": "不要只写「升级修复」不写回滚；不要用平均延迟代替 p95。"
+    },
+    "returnReason": {
+      "secondOpen": "值班、告警、新版本上线时会再开；需要 30 秒内找到回滚点和 runbook。",
+      "pay": "公司为「on-call runbook + 版本回归告警 + SLO 模板」付费；个人不为资讯付费。",
+      "delete": "如果内容是模型榜单、Agent 教程、融资，会删。"
+    },
+    "gap": [
+      "缺真实 incident ticket、SLO burn、回滚 MTTR",
+      "缺他所在集群的 GPU/queue 数据",
+      "arXiv 样本是单一 provider，不可外推所有 SRE"
+    ],
+    "syntheticNote": "Synthetic composite persona. Not a real person or real interview. Public-source quotes are attributed to their sources, not to this persona."
+  },
+  {
+    "id": "security-compliance-09",
+    "synthetic": true,
+    "segment": "安全/合规工程师",
+    "profile": {
+      "role": "应用安全/合规工程师",
+      "companySize": "受监管金融科技，约 300 人",
+      "deployment": "混合云 + 自建推理；有 SOC2/ISO27001 要求",
+      "language": "英文",
+      "stack": [
+        "OPA",
+        "Sigstore",
+        "SBOM",
+        "Kubernetes",
+        "vLLM",
+        "MCP"
+      ],
+      "whyThisProfile": "负责供应商安全评审：新 MCP server、Qwen3-VL 权重、vLLM 升级都要他签字；法务和隐私团队分别问许可与数据驻留。"
+    },
+    "decisionMoment": {
+      "trigger": "业务要接一个第三方 MCP server 并上线 Qwen3-VL 文档抽取；法务问 Apache 2.0 能否商用，安全问 GHSA，隐私问 EU 数据驻留。",
+      "when": "供应商评审会前 5 天",
+      "stakes": "签错会让公司暴露在 CVE、许可违约或跨境数据风险；签太慢会挡业务上线。",
+      "currentWorkaround": "先要 SBOM、LICENSE、安全公告、data-flow；用 mcp-scan 和 OPA 做初筛；把不确定项写进 risk register。"
+    },
+    "concerns": [
+      {
+        "priority": 1,
+        "concern": "CVE 与供应链",
+        "questions": [
+          "这个 GHSA 影响哪个版本？",
+          "修复版本？",
+          "需要认证才能触发吗？",
+          "有没有在野利用？",
+          "镜像/权重有没有签名？"
+        ],
+        "blockers": [
+          "CVE 与 release note 分离",
+          "affected/fixed 不清楚",
+          "开源不等于安全",
+          "依赖链长"
+        ],
+        "vocabulary": [
+          "GHSA/CVE",
+          "affected/fixed",
+          "CVSS",
+          "attack surface",
+          "SBOM",
+          "provenance"
+        ]
+      },
+      {
+        "priority": 2,
+        "concern": "许可与商用",
+        "questions": [
+          "代码/权重许可是否一致？",
+          "能商用/再分发/微调吗？",
+          "有 MAU/收入门槛吗？",
+          "下游 fork 加了 NC 怎么办？"
+        ],
+        "blockers": [
+          "README 写 Apache 但 fork/衍生项目加限制",
+          "权重许可与代码许可不同",
+          "法务要原文"
+        ],
+        "vocabulary": [
+          "Apache 2.0",
+          "non-commercial",
+          "derivative work",
+          "MAU threshold",
+          "redistribution"
+        ]
+      },
+      {
+        "priority": 3,
+        "concern": "数据驻留与数据流",
+        "questions": [
+          "inference/storage/metadata/backup 分别在哪？",
+          "subprocessor 是谁？",
+          "能不能 self-host/air-gap？"
+        ],
+        "blockers": [
+          "region 不等于 residency",
+          "US 厂商受 CLOUD Act",
+          "日志/缓存/备份常被忽略"
+        ],
+        "vocabulary": [
+          "data residency",
+          "subprocessor",
+          "CLOUD Act",
+          "DPA",
+          "air-gap"
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "source": "GHSA-h3rc-j82p-2c3h / CVE-2026-115915",
+        "url": "https://github.com/vllm-project/vllm/security/advisories/GHSA-h3rc-j82p-2c3h",
+        "date": "2026-10-20",
+        "claim": "vLLM 0.30.0 的图片加载可被 EPS 触发 Ghostscript RCE；影响 0.30.0，修复 0.32.0，high。",
+        "quote": "An EPS payload labeled `image/png` reached the host's Ghostscript executable.",
+        "quoteType": "verbatim",
+        "confidence": "high",
+        "scope": "官方安全公告；利用需要可达的图片请求路径和 vulnerable Ghostscript。"
+      },
+      {
+        "source": "WanGP issue #648, license violation",
+        "url": "https://github.com/deepbeepmeep/WanGP/issues/648",
+        "date": "2025-08-06",
+        "claim": "Wan2.1 是 Apache 2.0，但下游 WanGP 给整个 repo 加了 non-commercial license；投诉者认为这违反 Apache 2.0。",
+        "quote": "However, Wan2GP currently applies a non-commercial license to the entire repository. This is not legally allowed under the terms of Apache 2.0.",
+        "quoteType": "verbatim",
+        "confidence": "high",
+        "scope": "单条投诉，不是法院判决；证明 license 边界争议真实存在。"
+      },
+      {
+        "source": "Safeguard, Enterprise AI Data Residency Requirements 2026",
+        "url": "https://safeguard.sh/resources/blog/enterprise-ai-data-residency-requirements",
+        "date": "2026",
+        "claim": "residency 要拆成 inference/storage/metadata/backup 四个维度；region 本身不够。",
+        "quote": "Four dimensions: Where model inference runs. Physical location of the GPUs. Where prompt and response data is stored. Logging, caching, audit. Where metadata lives. Access logs, usage metrics, billing data. Where backups sit.",
+        "quoteType": "verbatim",
+        "confidence": "medium",
+        "scope": "厂商博客；框架合理，但不是监管原文。"
+      }
+    ],
+    "wouldClick": [
+      "CVE/GHSA 卡：affected/fixed、触发条件、是否需认证",
+      "License 六行卡：代码/权重/商用/再分发/门槛/署名",
+      "Data-flow/residency 四维图",
+      "Provenance：repo/maintainer/signed release/SBOM"
+    ],
+    "wouldIgnore": [
+      "模型 Elo/榜单",
+      "GPU 吞吐",
+      "消费者 AI 工具",
+      "Agent 创业新闻"
+    ],
+    "contentImplication": {
+      "fields": [
+        "cve_id",
+        "ghsa_id",
+        "severity",
+        "affected_versions",
+        "fixed_versions",
+        "auth_required",
+        "exploit_status",
+        "license_code",
+        "license_weights",
+        "commercial_use",
+        "redistribution",
+        "mau_threshold",
+        "residency_inference/storage/metadata/backup",
+        "provenance"
+      ],
+      "cards": [
+        "第一屏：Security advisory（按当前部署版本过滤）",
+        "第二屏：License 六行 + 许可 diff",
+        "第三屏：Residency 四维 + subprocessor",
+        "第四屏：Provenance/SBOM"
+      ],
+      "ranking": "先按「是否影响已部署版本/是否需立即升级」排序，再按 CVSS 和攻击面；没有 affected/fixed 的安全条目不上头版。",
+      "avoid": "不要把「开源」当「安全」；不要只写「可商用」不写权重许可和门槛。"
+    },
+    "returnReason": {
+      "secondOpen": "新 CVE、许可变更、客户审计时会再开；需要能直接贴进评审的证据。",
+      "pay": "公司为「合规证据包 + CVE/许可变更告警」付费；个人不为资讯付费。",
+      "delete": "如果内容是模型榜单、性能对比、融资，会删。"
+    },
+    "gap": [
+      "缺法务对 Apache/NC 边界的正式意见",
+      "缺真实 SOC2/审计发现和 data-flow 图",
+      "WanGP issue 是投诉，不是法院判决"
+    ],
+    "syntheticNote": "Synthetic composite persona. Not a real person or real interview. Public-source quotes are attributed to their sources, not to this persona."
+  },
+  {
+    "id": "startup-fullstack-10",
+    "synthetic": true,
+    "segment": "初创全栈",
+    "profile": {
+      "role": "全栈工程师/联合创始人",
+      "companySize": "2 人 AI 视频工具",
+      "deployment": "API + 单张 4090/云 GPU 混合；无专职 infra",
+      "language": "中文/英文",
+      "stack": [
+        "Next.js",
+        "Python",
+        "Wan2.1",
+        "ComfyUI",
+        "FFmpeg",
+        "Stripe"
+      ],
+      "whyThisProfile": "要在一个月内上线 5 秒视频生成，按条收费；最怕许可不能商用、显存不够、$/clip 算错。"
+    },
+    "decisionMoment": {
+      "trigger": "准备上线视频功能；Wan2.1 1.3B 在 4090 上可跑，但 14B 要 24GB+；法务问 Apache 2.0 生成的视频能否商用；定价页要写每条成本。",
+      "when": "上线前 2 周",
+      "stakes": "许可判断错会被下架；显存估错会 OOM；$/clip 算错会卖一条亏一条。",
+      "currentWorkaround": "先用 1.3B + 480P 5 秒；把 14B 放云 GPU 按需；用 API 做峰值溢出；在定价页留「价格可能变」条款。"
+    },
+    "concerns": [
+      {
+        "priority": 1,
+        "concern": "许可与商用",
+        "questions": [
+          "Wan2.1 是 Apache 2.0 吗？",
+          "生成的视频能商用吗？",
+          "下游 fork 加 NC 会影响我吗？",
+          "要署名吗？"
+        ],
+        "blockers": [
+          "README 说 Apache + 不主张生成内容权利，但 fork/衍生项目可能加限制",
+          "法务不敢只读 README",
+          "不同版本/组件的许可可能不一致"
+        ],
+        "vocabulary": [
+          "Apache 2.0",
+          "commercial use",
+          "generated content",
+          "derivative work",
+          "attribution"
+        ]
+      },
+      {
+        "priority": 2,
+        "concern": "显存与单位经济",
+        "questions": [
+          "1.3B 8.19GB 在 4090 上 4 分钟一条，成本多少？",
+          "14B 要 24GB+，值吗？",
+          "云 GPU 每小时多少？"
+        ],
+        "blockers": [
+          "官方数字是 480P 5 秒无量化",
+          "实际分辨率/时长/并发不同",
+          "API 价格变化快"
+        ],
+        "vocabulary": [
+          "VRAM",
+          "8.19GB",
+          "5-second 480P",
+          "$/clip",
+          "GPU hour",
+          "utilization"
+        ]
+      },
+      {
+        "priority": 3,
+        "concern": "定价与合同",
+        "questions": [
+          "API 会涨价吗？",
+          "能按月吗？",
+          "有 spending cap 吗？",
+          "免费额度够测试吗？"
+        ],
+        "blockers": [
+          "小团队现金流紧",
+          "企业客户要 1 年合同",
+          "没有 cap 会爆"
+        ],
+        "vocabulary": [
+          "spending cap",
+          "monthly contract",
+          "free tier",
+          "price change",
+          "runway"
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "source": "Wan-Video/Wan2.1 README",
+        "url": "https://github.com/Wan-Video/Wan2.1",
+        "date": "repo README, accessed 2026-12-14",
+        "claim": "Wan2.1 模型 Apache 2.0，不主张生成内容权利；T2V-1.3B 仅需 8.19GB VRAM，4090 上 5 秒 480P 约 4 分钟。",
+        "quote": "The models in this repository are licensed under the Apache 2.0 License. We claim no rights over the your generated contents, granting you the freedom to use them while ensuring that your usage complies with the provisions of this license.",
+        "quoteType": "verbatim",
+        "confidence": "high",
+        "scope": "官方 README；VRAM 数字对应 1.3B/480P/无量化，不是 14B。"
+      },
+      {
+        "source": "WanGP issue #648",
+        "url": "https://github.com/deepbeepmeep/WanGP/issues/648",
+        "date": "2025-08-06",
+        "claim": "下游项目给 Wan2.1 衍生代码加 non-commercial license，被投诉违反 Apache 2.0；说明「上游 Apache」不等于「所有 fork 都能商用」。",
+        "quote": "However, Wan2GP currently applies a non-commercial license to the entire repository. This is not legally allowed under the terms of Apache 2.0.",
+        "quoteType": "verbatim",
+        "confidence": "high",
+        "scope": "单一投诉；证明 license 争议存在，不是法律裁决。"
+      },
+      {
+        "source": "ICONIQ, From First Meeting to First Contract",
+        "url": "https://www.iconiq.com/growth/insights/from-first-meeting-to-first-contract-how-enterprises-buy-ai",
+        "date": "2026-11-30",
+        "claim": "65% 新 AI 合同平均 1 年以内；小团队更倾向短合同和 spending cap。",
+        "quote": "65% reporting average contract lengths of one year or less for new AI vendors, compared with just 12% signing contracts of three years or longer.",
+        "quoteType": "verbatim",
+        "confidence": "high",
+        "scope": "$1B+ 企业买家调查；不是 2 人创业公司的采购行为。"
+      }
+    ],
+    "wouldClick": [
+      "License + 商用 + 水印 一张卡",
+      "8GB/24GB 能跑什么 + $/clip",
+      "API vs 自建成本计算器",
+      "免费额度/价格变更"
+    ],
+    "wouldIgnore": [
+      "企业采购流程",
+      "多 region 合规",
+      "GPU kernel 优化",
+      "模型榜单"
+    ],
+    "contentImplication": {
+      "fields": [
+        "license",
+        "commercial_use",
+        "generated_content_rights",
+        "attribution",
+        "min_vram_gb",
+        "resolution",
+        "clip_seconds",
+        "minutes_per_clip",
+        "cost_per_clip",
+        "api_price",
+        "free_tier"
+      ],
+      "cards": [
+        "第一屏：Can I ship it?（license + commercial + watermark）",
+        "第二屏：Can I run it?（8GB/24GB + clip cost）",
+        "第三屏：API vs self-host $/clip",
+        "第四屏：Price/free-tier changes"
+      ],
+      "ranking": "先按「能不能商用」过滤，再按显存和 $/clip 排序；没有 license 和生成内容权利的条目不进推荐。",
+      "avoid": "不要写「开源免费」不写商用限制；不要用 1.3B 的数字代替 14B。"
+    },
+    "returnReason": {
+      "secondOpen": "价格、免费额度、许可变更时会再开；每次上新品都要重算 $/clip。",
+      "pay": "愿意为「hosted inference + 成本计算器」付费；不愿为资讯订阅付费。",
+      "delete": "如果内容是企业销售、模型榜单、kernel 优化，会删。"
+    },
+    "gap": [
+      "缺真实付费用户和 $/clip 数据",
+      "缺 Wan2.1 在实际分辨率/时长下的成本",
+      "缺小团队对 license 的实际法务判断"
+    ],
+    "syntheticNote": "Synthetic composite persona. Not a real person or real interview. Public-source quotes are attributed to their sources, not to this persona."
+  }
+]

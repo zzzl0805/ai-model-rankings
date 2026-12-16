@@ -3,7 +3,7 @@
 
     <view class="page-header">
       <text class="page-title">隐私政策</text>
-      <text class="page-date">更新日期：2026年12月08日</text>
+      <text class="page-date">更新日期：2026年12月14日</text>
     </view>
 
     <!-- 我们收集的信息 -->
@@ -22,7 +22,10 @@
         在开源雷达点击「复制仓库地址」时，小程序只把你主动选择的仓库地址写入剪贴板，不读取剪贴板中的其他内容。
       </text>
       <text class="section-body">
-        开源雷达的搜索词仅在你的设备本地用于过滤，不会上传到服务器。
+        前沿与开源雷达的搜索词仅在你的设备本地用于过滤，不会上传到服务器，也不会记录自由文本。
+      </text>
+      <text class="section-body">
+        前沿页复制引用/来源/仓库地址时，只把你主动选择的文本写入剪贴板，不读取剪贴板；分享不携带用户标识。
       </text>
     </view>
 
@@ -52,7 +55,7 @@
     <view class="section">
       <text class="section-title">第三方服务与数据来源</text>
       <text class="section-body">
-        · 微信云开发：用于托管榜单数据与提供数据下载。
+        · 微信云开发：用于托管榜单数据与提供数据加载；不新增第三方 SDK。
       </text>
       <text class="section-body">
         · LMArena：提供人类盲测 Elo 排名数据。
@@ -72,7 +75,7 @@
     <view class="section">
       <text class="section-title">联系方式</text>
       <text class="section-body">
-        如果你对隐私政策或数据处理有疑问，欢迎在公众号「在新世界里安身」留言。
+        如果你对隐私政策或数据处理有疑问，欢迎在公众号「在新世界里安身」留言；数据纠错/权利人移除请求将在 7 个工作日内处理。
       </text>
     </view>
 

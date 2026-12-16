@@ -50,7 +50,7 @@ Page({
       try {
         var payload = Object.assign({}, localData);
         if (!payload.radar && radar && radar.contentHash) payload.radar = radar;
-        try { payload.frontier = require('../../data/frontier.js'); } catch (e) {}
+        // v2.0.1e: admin 不注入 frontier，避免 slim seed 覆盖云端 full approved；frontier 只由 syncRankings 上云。
 
         var fs = wx.getFileSystemManager();
         var tempPath = wx.env.USER_DATA_PATH + '/rankings.json';

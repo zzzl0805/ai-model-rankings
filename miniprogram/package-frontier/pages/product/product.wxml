@@ -1,48 +1,48 @@
 <view class="detail-page">
-  <view wx:if="{{notFound}}" class="empty">产品不存在</view>
+  <view wx:if="{{tombstone}}" class="empty">{{tombstone}}</view>
+  <view wx:elif="{{notFound}}" class="empty">产品不存在</view>
   <block wx:else>
-    <view class="topline"><text class="type">{{product.typeLabel}}</text><text class="date">{{product.releaseDate}}</text></view>
-    <text class="title">{{product.name}}</text>
-    <text class="summary">{{product.vendor}} · {{product.categoryLabel}} · {{product.tagsText}}</text>
+    <view class="topline"><text class="type">{{product.typeLabel}}</text><text class="date">{{product.dateText}}</text></view>
+    <text class="title">{{product.displayName}}</text>
+    <text class="summary">{{product.vendor}} · {{product.categoryLabel}}</text>
 
     <view class="section"><text class="section-label">简介</text><text class="section-body">{{product.introZh}}</text></view>
 
     <view class="section">
       <text class="section-label">可用性</text>
       <view class="meta-grid">
-        <view class="kv"><text class="k">国内可用</text><text class="v">{{product.cnText}}</text></view>
-        <view class="kv"><text class="k">价格/许可</text><text class="v">{{product.priceText}}</text></view>
-        <view class="kv"><text class="k">许可证</text><text class="v">{{product.license.name}}</text></view>
-        <view class="kv"><text class="k">最新版本</text><text class="v">{{product.latestVersion || '待补'}}</text></view>
+        <view class="kv"><text class="k">访问方式</text><text class="v">{{product.cnText}}</text></view>
+        <view class="kv"><text class="k">价格 / 许可</text><text class="v">{{product.priceText}}</text></view>
+        <view class="kv"><text class="k">许可证</text><text class="v">{{product.licenseName}}（{{product.licenseStatus}}）</text></view>
+        <view class="kv"><text class="k">{{product.verifyLabel}}</text><text class="v">{{product.verifyDate}}</text></view>
       </view>
-      <text wx:if="{{product.cnAvailability.note}}" class="section-body" style="margin-top:8rpx;">{{product.cnAvailability.note}}</text>
+      <text wx:if="{{product.cnAvailability && product.cnAvailability.note}}" class="section-body" style="margin-top:8rpx;">{{product.cnAvailability.note}}</text>
+      <text wx:if="{{product.obligations}}" class="section-body" style="margin-top:8rpx;">许可义务：{{product.obligations}}</text>
+      <text wx:if="{{product.generatedRights === 'unknown'}}" class="section-body" style="margin-top:8rpx;">生成内容权利未确认，以官方许可/条款为准。</text>
     </view>
 
     <view class="section engineer">
-      <text class="section-label">工程师层</text>
-      <text class="section-body">Stars：{{product.eng.stars || '—'}} · 最近 commit：{{product.eng.lastCommit || '—'}}</text>
-      <text class="section-body">环境：{{product.eng.requirements || '待补'}} · 部署：{{product.eng.deployment || '待补'}}</text>
-      <text class="section-body">许可证：{{product.license.name}}；商用/分发以 LICENSE 原文为准。</text>
-    </view>
-
-    <view class="section investor">
-      <text class="section-label">投资层（不构成投资建议）</text>
-      <text class="section-body">市场结构：{{product.inv.marketStructure || '待补'}}</text>
-      <text class="section-body">采用：{{product.inv.adoptionMetrics || '待补'}}</text>
-      <text class="section-body">单位经济：{{product.inv.unitEconomics || '待补'}}</text>
-      <text class="section-body">下一步看什么：{{product.inv.nextWatch || '待补'}}</text>
-      <text class="disclaimer">本内容为科技行业信息整理，不构成投资建议，不构成任何证券/基金买卖依据。</text>
+      <text class="section-label">仓库事实</text>
+      <text class="section-body">Stars：{{product.stars}} · Forks：{{product.forks}} · {{product.language}}</text>
+      <text class="section-body">最近推送：{{product.pushedAt}}</text>
+      <text class="section-body">环境：{{product.engineerNotes.requirements || '按仓库 README'}}</text>
+      <text class="section-body">部署：{{product.engineerNotes.deployment || '按仓库 README'}}</text>
+      <text class="section-body">仓库：{{product.repoUrl}}</text>
     </view>
 
     <view class="section">
       <text class="section-label">来源</text>
-      <text class="section-body">{{product.evidenceSource.name}} · {{product.evidenceSource.verifiedAt}}</text>
+      <text class="section-body">{{product.evidenceSource.name}} · {{product.verifyDate}}</text>
       <text class="source">{{product.repoUrl}}</text>
+      <text class="disclaimer">非 GitHub 官方；Star 不代表质量；开源不等于免费或可商用；只复制仓库地址，不跳转。</text>
     </view>
 
-    <view class="btn-row">
-      <view class="btn" bindtap="onCopyOfficial">复制官方地址</view>
-      <view class="btn ghost" bindtap="onCopyRepo">复制仓库地址</view>
+    <view wx:if="{{product.repoUrl}}" class="btn-row">
+      <view class="btn" bindtap="onCopyRepo">复制仓库地址</view>
+    </view>
+
+    <view class="foot-note">
+      <text>内容依据公开来源与合成研究假设，不是真人访谈；本页不展示投资卡，不构成投资建议。</text>
     </view>
   </block>
 </view>

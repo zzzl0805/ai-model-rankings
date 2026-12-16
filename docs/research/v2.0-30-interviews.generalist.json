@@ -1,0 +1,1479 @@
+[
+  {
+    "synthetic": true,
+    "id": "S01",
+    "segment": "独立创作者（solo creator）",
+    "profile": {
+      "age": 28,
+      "gender": "女",
+      "city": "成都（新一线）",
+      "occupation": "自由撰稿人 / 公众号 + 小红书",
+      "technicalLevel": "非技术，会用模板和现成工具",
+      "budget": "AI 0–150 元/月，能省则省",
+      "devices": "MacBook Air + iPhone",
+      "infoSources": [
+        "小红书收藏",
+        "公众号",
+        "B站测评",
+        "同行微信群"
+      ]
+    },
+    "decisionMoment": "这周要给一个护肤品牌交 3 篇小红书种草文和 1 条 30 秒口播视频，甲方把发布时间提前了两天。她需要今晚找到一个能写初稿、能出图、最好能出口播视频的工具，免费额度要够撑过这一单，不想再开新会员。",
+    "concerns": [
+      {
+        "priority": 1,
+        "concern": "免费额度够不够跑完这一单",
+        "questions": [
+          "今天注册送多少？每天送多少？会不会当天清零？",
+          "生成 3 篇 800 字加 6 张图够不够？要不要绑卡？",
+          "额度用完后是限速、排队，还是直接不能生成？"
+        ],
+        "blockers": [
+          "积分、次数、时长混着卖，算不明白",
+          "免费额度只够试用，一到批量就跳付费",
+          "当天过期，断一天就亏"
+        ],
+        "vocabulary": [
+          "积分",
+          "额度",
+          "签到",
+          "白嫖",
+          "试用",
+          "够不够用",
+          "清零"
+        ]
+      },
+      {
+        "priority": 2,
+        "concern": "产出能不能直接交",
+        "questions": [
+          "有没有 AI 味？能不能改成我的语气？",
+          "配图会不会一眼假？文字会不会乱码？",
+          "平台会不会因为 AI 生成限流？"
+        ],
+        "blockers": [
+          "原理和说明写得太规整，像事件说明不像文章",
+          "图片文字、手部、尺寸容易崩",
+          "改稿时间超过自己写"
+        ],
+        "vocabulary": [
+          "AI 味",
+          "人味",
+          "润色",
+          "改写",
+          "过稿",
+          "限流",
+          "封面"
+        ]
+      },
+      {
+        "priority": 3,
+        "concern": "会员会不会自动续费、白花钱",
+        "questions": [
+          "月费多少？首月便宜，续费多少？",
+          "自动续费怎么关？积分月底清零吗？",
+          "买了用不上，能不能退？"
+        ],
+        "blockers": [
+          "首充优惠掩盖续费价",
+          "取消入口难找，支付渠道还要再关一次",
+          "会员权益经常变，买完才发现额度缩水"
+        ],
+        "vocabulary": [
+          "连续包月",
+          "自动续费",
+          "首充",
+          "年卡",
+          "回本",
+          "吃灰"
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "source": "中国青年报社会调查中心（网易转载）",
+        "url": "https://www.163.com/dy/article/LC40HNNK0530WJIN.html",
+        "quote": "58.6%的受访者觉得额度算不明白，Token、次数、时长混着来",
+        "quoteType": "verbatim",
+        "confidence": "high",
+        "note": "全国性问卷 n=1334，能说明收费困惑普遍，但不能推出她个人会付费。"
+      },
+      {
+        "source": "什么值得买《全网都在手搓工作台》",
+        "url": "https://post.smzdm.com/p/a82lw6el/",
+        "quote": "小红书用户实测：注册送 2000 积分、邀 3 人、每天领 100 积分，做完一个简单功能和半个工作台就告罄；充值 70 元换 4000 积分，很快又用完并被提示升级 140 元档。",
+        "quoteType": "paraphrase",
+        "confidence": "medium",
+        "note": "文章转述单条小红书实测，不是官方额度页；只能当线索。"
+      },
+      {
+        "source": "观猹·即梦用户评价",
+        "url": "https://watcha.cn/reply/24377",
+        "quote": "每天登录都会送积分，免费额度足够新手日常练手",
+        "quoteType": "verbatim",
+        "confidence": "medium",
+        "note": "单条用户好评，不能升格为独立创作者群体规律。"
+      }
+    ],
+    "wouldClick": [
+      "这周就能用：3 个免费额度够写 3 篇小红书文的工具",
+      "不绑卡、不自动续费的试用",
+      "30 分钟出初稿的实测",
+      "AI 味怎么改成自己的语气"
+    ],
+    "wouldIgnore": [
+      "模型跑分和参数",
+      "发布会、融资新闻",
+      "标题写“最强/第一”的内容",
+      "长篇原理和行业趋势"
+    ],
+    "contentImplication": {
+      "firstLine": "这周要交 3 篇种草文：先用 X 的免费额度写初稿，Y 出图，Z 先别碰（要会员/有水印）",
+      "fields": [
+        "免费额度：注册/每日/是否当天清零/是否绑卡",
+        "单篇或单条成本",
+        "导出限制：水印/分辨率/商用",
+        "AI 味改写步骤",
+        "核实日期"
+      ],
+      "sorting": "按「今天能打开且免费够一单」>「要会员但单篇更便宜」>「只是发布新闻」",
+      "emptyState": "没核实到官方额度就写「官方未写清，实测到 X 次（日期）」；不写 0、不写无限。"
+    },
+    "returnReason": {
+      "secondOpen": "每周任务模板加额度日历：这周写几篇、哪个工具还剩多少免费次数",
+      "pay": "一个工具能稳定过稿，单篇成本低于请人，且不默认勾选自动续费",
+      "delete": "每次都要重新算积分、标题党、默认勾选连续包月"
+    },
+    "gap": "缺她真实的打开/收藏/付费行为和公众号后台数据；缺小红书对 AI 内容的实际限流规则；单条观猹或什么值得买用户不能代表独立创作者。",
+    "syntheticNote": "Synthetic composite persona. Not a real person or real interview. Public-source quotes are attributed to their sources, not to this persona."
+  },
+  {
+    "synthetic": true,
+    "id": "S02",
+    "segment": "接单自由职业者（freelance commission）",
+    "profile": {
+      "age": 26,
+      "gender": "男",
+      "city": "洛阳（三线，远程接单）",
+      "occupation": "AI 视觉设计接单：电商主图、头像、海报",
+      "technicalLevel": "非科班自学，会用多款生图工具",
+      "budget": "AI 100–300 元/月，收入不稳定",
+      "devices": "Windows 笔记本 + 手机",
+      "infoSources": [
+        "闲鱼",
+        "小红书",
+        "B站教程",
+        "同行微信群"
+      ]
+    },
+    "decisionMoment": "这周接了一个淘宝店主的 12 张夏季上新主图，客户按张给价、总价压得很低，还要求「看起来像大牌、能商用、不要 AI 感」。他要在 3 天内交付并留出改稿余地；上个月刚有一张图因为太像某插画师风格被客户退回。",
+    "concerns": [
+      {
+        "priority": 1,
+        "concern": "商用授权与侵权",
+        "questions": [
+          "这个工具生成的图能不能商用？会员版和免费版授权一样吗？",
+          "像某品牌或某画师风格，会不会侵权？客户让我模仿怎么办？",
+          "客户提供参考图，版权归谁？出事谁赔？"
+        ],
+        "blockers": [
+          "工具条款看不清，免费版不可商用",
+          "训练数据和风格模仿风险说不清",
+          "客户不知道是 AI 生成，发现后反诉退款"
+        ],
+        "vocabulary": [
+          "商用",
+          "授权",
+          "版权",
+          "二创",
+          "抄袭",
+          "律师函",
+          "买断"
+        ]
+      },
+      {
+        "priority": 2,
+        "concern": "交付质量与改稿",
+        "questions": [
+          "能不能出 4K？有没有图层、能不能拆？",
+          "文字会不会乱码？尺寸能不能延展？",
+          "客户说「再高级一点」怎么改？最多改几轮？"
+        ],
+        "blockers": [
+          "AI 图没有图层，不能拆分和延展",
+          "手、字、产品与实物不一致",
+          "改稿十几版，时薪不如去搬砖"
+        ],
+        "vocabulary": [
+          "出图",
+          "抽卡",
+          "废片",
+          "改稿",
+          "图层",
+          "分辨率",
+          "交付"
+        ]
+      },
+      {
+        "priority": 3,
+        "concern": "报价被 AI 打穿",
+        "questions": [
+          "9.9 元头像单还能不能接？",
+          "客户拿 AI 图压价怎么办？",
+          "我该按张、按秒，还是按服务报价？"
+        ],
+        "blockers": [
+          "低价单崩盘，走量不赚钱",
+          "客户觉得「AI 一键出图」不值钱",
+          "同行用免费工具卷价"
+        ],
+        "vocabulary": [
+          "接单",
+          "客单价",
+          "压价",
+          "走量",
+          "私单",
+          "复购"
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "source": "今日头条《普通人用AI视觉设计赚钱，我踩过的那些坑》",
+        "url": "https://m.toutiao.com/article/7623817637188944403/",
+        "quote": "AI只占20%的工作量，剩下80%是沟通、修改、打磨、解释。",
+        "quoteType": "verbatim",
+        "confidence": "medium",
+        "note": "单篇从业者自述，不是行业统计；能说明交付重心，不能代表所有接单者。"
+      },
+      {
+        "source": "什么值得买《AI生图真能赚钱？》",
+        "url": "https://post.smzdm.com/p/anvp9m77/",
+        "quote": "纯靠卖AI生成的图片本身，现在已经赚不到钱了，你得把AI生成的图片变成“能解决具体问题的服务”，才能收到溢价。",
+        "quoteType": "verbatim",
+        "confidence": "medium",
+        "note": "平台聚合文章，引用多位从业者，但不是抽样调查。"
+      },
+      {
+        "source": "观猹·可灵用户长评",
+        "url": "https://watcha.cn/reply/34885",
+        "quote": "免费层能出片，但封在 720p 且带水印；1080p、4K、去水印、商用、多任务并发都要会员。",
+        "quoteType": "verbatim",
+        "confidence": "medium",
+        "note": "单条详细评测，产品限制描述具体，但仍需回官方条款核对。"
+      }
+    ],
+    "wouldClick": [
+      "哪些工具免费版可商用、哪些只能个人用",
+      "12 张电商主图 3 天交付工作流",
+      "客户要模仿大牌风格，怎么拒绝还不丢单",
+      "9.9 元头像单还能不能做"
+    ],
+    "wouldIgnore": [
+      "模型跑分",
+      "“AI 取代设计师”的宏论",
+      "纯 prompt 分享，不解决交付",
+      "没有商用授权的灵感图"
+    ],
+    "contentImplication": {
+      "firstLine": "这单能不能商用：工具→授权→水印→交付格式→改稿轮次，五步先过一遍",
+      "fields": [
+        "商用许可",
+        "免费版限制",
+        "水印",
+        "分辨率",
+        "是否可编辑",
+        "单张成本",
+        "侵权红线",
+        "核实日期"
+      ],
+      "sorting": "按「能商用且能交付」>「便宜但只能个人用」>「纯灵感参考」",
+      "emptyState": "授权未核实就标「未核实，按个人用途处理」，不写“可商用”。"
+    },
+    "returnReason": {
+      "secondOpen": "商用授权对照表、改稿模板、报价参考",
+      "pay": "能减少一次侵权或返工，比赔钱便宜",
+      "delete": "只讲灵感不讲授权，或者报价脱离接单市场"
+    },
+    "gap": "缺真实接单合同、客户拒付/退款记录；缺各平台商用条款原文核对；单一从业者经验不能当市场价。",
+    "syntheticNote": "Synthetic composite persona. Not a real person or real interview. Public-source quotes are attributed to their sources, not to this persona."
+  },
+  {
+    "synthetic": true,
+    "id": "S03",
+    "segment": "内容运营（content operations）",
+    "profile": {
+      "age": 30,
+      "gender": "女",
+      "city": "上海",
+      "occupation": "消费品牌新媒体运营，一人管 3 个平台",
+      "technicalLevel": "非技术，会用后台和模板",
+      "budget": "公司付工具费，但需审批",
+      "devices": "Mac + 公司手机",
+      "infoSources": [
+        "新榜",
+        "36氪",
+        "同行群",
+        "平台后台"
+      ]
+    },
+    "decisionMoment": "这周品牌要做 618 预热，她要在 3 天内产出 6 条小红书图文、2 篇公众号推文和 1 条 30 秒视频；老板要求每个平台语气不同、不要 AI 味、数据能复盘。设计/视频外包排期满，只能先用 AI 出初稿。",
+    "concerns": [
+      {
+        "priority": 1,
+        "concern": "多平台交付质量与 AI 味",
+        "questions": [
+          "能不能一次生成小红书、公众号、视频三种格式？",
+          "语气能不能调成品牌口吻？",
+          "哪些段落必须人工重写？"
+        ],
+        "blockers": [
+          "输出像事件说明，太规整",
+          "平台格式要手工改",
+          "视频还要另找工具"
+        ],
+        "vocabulary": [
+          "一稿多平台",
+          "AI 味",
+          "改写",
+          "排版",
+          "封面",
+          "口播"
+        ]
+      },
+      {
+        "priority": 2,
+        "concern": "数据可核验与复盘",
+        "questions": [
+          "热点数据从哪来？",
+          "公众号阅读、点赞、在看拿不到怎么办？",
+          "AI 说的传播指数可信吗？"
+        ],
+        "blockers": [
+          "公众号数据不开放",
+          "AI 把估算当事实",
+          "来源链接缺失，无法复盘"
+        ],
+        "vocabulary": [
+          "爆款",
+          "传播指数",
+          "复盘",
+          "数据口径",
+          "来源",
+          "截图"
+        ]
+      },
+      {
+        "priority": 3,
+        "concern": "审批、预算与合规",
+        "questions": [
+          "公司让不让用？能不能开发票？",
+          "客户数据会不会传给模型？",
+          "AI 生成内容要不要加标识？"
+        ],
+        "blockers": [
+          "采购流程长",
+          "客户数据不能上传",
+          "平台要求 AI 标识"
+        ],
+        "vocabulary": [
+          "采购",
+          "席位",
+          "发票",
+          "脱敏",
+          "合规",
+          "标识"
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "source": "新榜《实测四大国产AI智能体》",
+        "url": "https://www.newrank.cn/article/detail/34627",
+        "quote": "客观来说，几款AI助手在这方面都有同样的问题——那就是各种原理、事件、说明写得过分详细且规整，比起一篇文章，更像是一篇供创作者参考的事件说明——这也是当前大语言模型的通病，那就是有“AI味儿”。要想直接获得可用的文字输出，还得继续深入调教。",
+        "quoteType": "verbatim",
+        "confidence": "high",
+        "note": "媒体横评，四个工具同一批任务；结论只适用于这次测试任务。"
+      },
+      {
+        "source": "C114/36氪《实测AI办公三强》",
+        "url": "https://www.c114.net.cn/industry/125675.html",
+        "quote": "这道题的问题在于，三家都没办法拿到完整、可核验的公众号阅读、点赞和在看数据。",
+        "quoteType": "verbatim",
+        "confidence": "high",
+        "note": "媒体实测记录，说明平台数据缺口；不代表所有内容运营都做同样复盘。"
+      }
+    ],
+    "wouldClick": [
+      "6 条小红书 + 2 篇公众号 + 1 条视频，一套工作流",
+      "AI 味修改清单",
+      "公众号数据拿不到时怎么做复盘",
+      "公司采购能开票的 AI"
+    ],
+    "wouldIgnore": [
+      "模型跑分",
+      "纯工具发布",
+      "“一人公司”神话",
+      "没有案例的提效数字"
+    ],
+    "contentImplication": {
+      "firstLine": "这周 6 条小红书 + 2 篇公众号：哪 2 个工具能覆盖，哪一步必须人工",
+      "fields": [
+        "平台",
+        "格式",
+        "生成时间",
+        "人工改写分钟数",
+        "数据来源",
+        "是否可开票",
+        "合规标识"
+      ],
+      "sorting": "按「本周能交付的格式」>「需要另接工具」>「单点功能」",
+      "emptyState": "平台数据未开放时写「平台未开放，改用可核验的站内指标」，不编传播指数。"
+    },
+    "returnReason": {
+      "secondOpen": "平台模板、本周热点、可复用 prompt",
+      "pay": "团队席位、可开票、稳定过审",
+      "delete": "每次都要重写，数据不可信，只有发布新闻"
+    },
+    "gap": "缺她真实的后台数据、审批流程、被老板打回记录；缺多平台账号权限与 AI 标识执行细节。",
+    "syntheticNote": "Synthetic composite persona. Not a real person or real interview. Public-source quotes are attributed to their sources, not to this persona."
+  },
+  {
+    "synthetic": true,
+    "id": "S04",
+    "segment": "产品经理（product manager）",
+    "profile": {
+      "age": 32,
+      "gender": "男",
+      "city": "深圳",
+      "occupation": "B2B SaaS 产品经理，带 3 人小组",
+      "technicalLevel": "中等，会 SQL、看得懂 API 文档",
+      "budget": "公司有采购预算，按年付",
+      "devices": "MacBook Pro",
+      "infoSources": [
+        "36氪",
+        "人人都是产品经理",
+        "Worktile/飞书文档",
+        "同行群"
+      ]
+    },
+    "decisionMoment": "这周要给团队选一个 AI 办公/原型工具，下周一交 3 个候选的试用报告；老板要求用真实需求跑一遍：奶茶点单小程序原型加一份数据看板归因报告，预算按年付，还要过安全/法务。",
+    "concerns": [
+      {
+        "priority": 1,
+        "concern": "真实任务效果与可复核",
+        "questions": [
+          "用我的真实需求跑，能不能出可编辑原型？",
+          "数据口径对不对？结论有没有来源？",
+          "输出能不能写回现有文档和任务系统？"
+        ],
+        "blockers": [
+          "演示好看但落地差",
+          "AI 编数据、口径不清",
+          "输出不可编辑，二次修改成本高"
+        ],
+        "vocabulary": [
+          "原型",
+          "PRD",
+          "数据看板",
+          "归因",
+          "口径",
+          "可编辑",
+          "验收"
+        ]
+      },
+      {
+        "priority": 2,
+        "concern": "团队采用与总成本",
+        "questions": [
+          "席位怎么算？Credits 怎么消耗？",
+          "培训多久？能不能接现有文档/IM？",
+          "迁移和权限配置要多少人天？"
+        ],
+        "blockers": [
+          "按 credits 计费不可预测",
+          "成员不用，买了吃灰",
+          "迁移、字段映射、权限配置重"
+        ],
+        "vocabulary": [
+          "席位",
+          "Credits",
+          "TCO",
+          "迁移",
+          "采用率",
+          "工作流"
+        ]
+      },
+      {
+        "priority": 3,
+        "concern": "安全、合规与采购",
+        "questions": [
+          "数据会不会用于训练？能不能私有化/脱敏？",
+          "有没有审计日志、SSO？",
+          "合同怎么签？出问题谁负责？"
+        ],
+        "blockers": [
+          "安全评审一票否决",
+          "数据出境",
+          "供应商条款模糊"
+        ],
+        "vocabulary": [
+          "私有化",
+          "脱敏",
+          "审计",
+          "SSO",
+          "DPA",
+          "采购"
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "source": "C114/36氪《实测AI办公三强》",
+        "url": "https://www.c114.net.cn/industry/125675.html",
+        "quote": "它还主动交代了结论缺哪些数据验证、各项指标用的什么口径。",
+        "quoteType": "verbatim",
+        "confidence": "high",
+        "note": "媒体对单次产品经理任务的实测；说明“交代口径”是差异点，不是普遍能力。"
+      },
+      {
+        "source": "Worktile《2026年最值得尝试的5款PM AI管理工具》",
+        "url": "https://worktile.com/solution-1/archives/265564",
+        "quote": "2026年选 PM AI 管理工具，最容易犯的错不是选错模型，而是把“能生成一份需求文档”误当成“能改善产品决策”。",
+        "quoteType": "verbatim",
+        "confidence": "high",
+        "note": "厂商内容博客，但选型框架可复用；具体产品评价需独立验证。"
+      },
+      {
+        "source": "Worktile 同上",
+        "url": "https://worktile.com/solution-1/archives/265564",
+        "quote": "工具总成本不只是许可费用，还包括流程配置、历史数据迁移、字段映射、集成开发、培训、管理员维护和退出时的数据导出。",
+        "quoteType": "verbatim",
+        "confidence": "high",
+        "note": "成本清单来自从业者文章，不是采购成交数据。"
+      }
+    ],
+    "wouldClick": [
+      "3 个候选用同一道真实题跑分",
+      "AI 原型能不能导出可编辑",
+      "按席位/credits 的两年 TCO",
+      "安全评审会问什么"
+    ],
+    "wouldIgnore": [
+      "模型跑分",
+      "发布会",
+      "消费级玩法",
+      "没有验收标准的“提效 10 倍”"
+    ],
+    "contentImplication": {
+      "firstLine": "下周要交 3 个候选：用同一道奶茶小程序题，谁能在 30 分钟内出可编辑原型，谁的数据口径能复核",
+      "fields": [
+        "任务",
+        "耗时",
+        "可编辑",
+        "数据来源",
+        "席位价",
+        "credits",
+        "安全",
+        "试用日期"
+      ],
+      "sorting": "按「真实任务通过」>「集成与治理」>「功能数量」",
+      "emptyState": "没有实测就写「未实测，仅官方演示」，不写推荐。"
+    },
+    "returnReason": {
+      "secondOpen": "同题横评、验收模板、采购问题清单",
+      "pay": "团队能少走一次选型弯路",
+      "delete": "软文、只堆功能、不敢写失败"
+    },
+    "gap": "缺真实采购合同、安全评审记录、团队采用率；缺中国企业内部权限与数据出境细节。",
+    "syntheticNote": "Synthetic composite persona. Not a real person or real interview. Public-source quotes are attributed to their sources, not to this persona."
+  },
+  {
+    "synthetic": true,
+    "id": "S05",
+    "segment": "创业者/小老板（founder / small business owner）",
+    "profile": {
+      "age": 38,
+      "gender": "男",
+      "city": "北京（一线，小店生意）",
+      "occupation": "餐饮小店老板，1–2 家酸菜鱼/轻餐",
+      "technicalLevel": "非技术，手机和店里电脑为主",
+      "budget": "AI 0–500 元/月，按效果追加",
+      "devices": "手机 + 店里电脑",
+      "infoSources": [
+        "抖音",
+        "美团后台",
+        "同行群",
+        "服务商电话"
+      ]
+    },
+    "decisionMoment": "这周新店要开业，需要 10 条同城探店视频和 2 张海报，预算控制在 1000 元内；真人探店报价太高，服务商包月又怕画面失真被投诉。他想知道自助 AI、服务商、真人三种方式，按团购核销算每单成本到底差多少。",
+    "concerns": [
+      {
+        "priority": 1,
+        "concern": "获客成本与核销",
+        "questions": [
+          "一条视频多少钱？播放多少、核销多少？",
+          "每单核销成本怎么算？",
+          "包月和单条，哪种更适合新店？"
+        ],
+        "blockers": [
+          "播放不等于到店",
+          "AI 画面过度美化导致差评",
+          "服务商刷量，数据不真实"
+        ],
+        "vocabulary": [
+          "核销",
+          "团购",
+          "引流",
+          "ROI",
+          "单条成本",
+          "包月"
+        ]
+      },
+      {
+        "priority": 2,
+        "concern": "真实感、差评与合规",
+        "questions": [
+          "画面和实物差多少？会不会被说照骗？",
+          "AI 标识要不要加？平台会不会罚？",
+          "服务商拿我的素材去别家复用怎么办？"
+        ],
+        "blockers": [
+          "客人到店觉得落差大",
+          "虚假宣传投诉",
+          "素材授权不清，被混剪到别的城市"
+        ],
+        "vocabulary": [
+          "照骗",
+          "虚假宣传",
+          "限流",
+          "标识",
+          "素材授权"
+        ]
+      },
+      {
+        "priority": 3,
+        "concern": "自己能不能用起来",
+        "questions": [
+          "要不要学提示词？手机能不能做？",
+          "多久出一条？员工能不能接手？",
+          "出问题找谁？"
+        ],
+        "blockers": [
+          "忙，没精力研究",
+          "通用模型不会用",
+          "员工流动，刚教会就走"
+        ],
+        "vocabulary": [
+          "上手",
+          "代运营",
+          "自助",
+          "模板",
+          "傻瓜式"
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "source": "创业邦《月流水800万的AI探店生意》",
+        "url": "https://www.cyzone.cn/article/854200.html",
+        "quote": "自助工具：10 ÷ 37 ≈ 0.27 元 / 单",
+        "quoteType": "verbatim",
+        "confidence": "high",
+        "note": "单店单条样片的算术，不是全行业均值；原文同时给出服务商 1.35 元/单、真人 37.5 元/单。"
+      },
+      {
+        "source": "创业邦 同上",
+        "url": "https://www.cyzone.cn/article/854200.html",
+        "quote": "每月固定支出是 商用视频大模型的订阅费 260 元， 商用餐饮图库年费摊到每个月约 33 元， 再加平台推广和工具服务费 150 元，固定成本合计 443 元。",
+        "quoteType": "verbatim",
+        "confidence": "medium",
+        "note": "单个服务商自述，不能当标准报价。"
+      },
+      {
+        "source": "余杭时报《一张随手拍怎么变成菜单、海报、爆款视频？》",
+        "url": "https://yhcb.eyh.cn/html/2026-11/17/content_82168_4020433.htm",
+        "quote": "以前请摄影师拍一张菜品图要50元，还要30张起拍，现在用我们平台，一张只要一两块钱；发一天传单成本要300元，现在生成一条视频成本仅需十几块钱。",
+        "quoteType": "verbatim",
+        "confidence": "medium",
+        "note": "平台联合创始人自述，属厂商口径；需按自己门店核销验证。"
+      }
+    ],
+    "wouldClick": [
+      "10 条探店视频 1000 元内怎么做",
+      "自助、服务商、真人每单成本对比",
+      "AI 视频被说照骗怎么办",
+      "团购核销数据怎么看"
+    ],
+    "wouldIgnore": [
+      "模型跑分",
+      "AI 取代人类",
+      "面向大品牌的创意案例",
+      "需要电脑部署的教程"
+    ],
+    "contentImplication": {
+      "firstLine": "新店开业 10 条视频 1000 元：自助 X 元/条、服务商 Y 元/条、真人 Z 元/条，按核销算谁便宜",
+      "fields": [
+        "单条成本",
+        "包月价",
+        "核销率",
+        "是否含拍摄",
+        "素材授权",
+        "合规标识",
+        "适用门店"
+      ],
+      "sorting": "按「每核销单成本」>「省心程度」>「画面质感」",
+      "emptyState": "没有核销数据就写「只有播放，没有到店数据」，不拿播放当 ROI。"
+    },
+    "returnReason": {
+      "secondOpen": "按品类/预算的报价表加核销计算器",
+      "pay": "能直接带来客人且不被投诉",
+      "delete": "只讲播放量、案例是假的、通篇服务商广告"
+    },
+    "gap": "缺他自己店的后台核销数据、投诉记录、服务商合同；缺不同城市/品类的报价分布。",
+    "syntheticNote": "Synthetic composite persona. Not a real person or real interview. Public-source quotes are attributed to their sources, not to this persona."
+  },
+  {
+    "synthetic": true,
+    "id": "S06",
+    "segment": "学生（student）",
+    "profile": {
+      "age": 22,
+      "gender": "女",
+      "city": "武汉",
+      "occupation": "研一文科，新闻传播方向",
+      "technicalLevel": "非技术，会用聊天机器人和模板",
+      "budget": "AI 0–50 元/月，生活费 2000–2500 元",
+      "devices": "轻薄本 + 手机",
+      "infoSources": [
+        "小红书",
+        "B站",
+        "同学群",
+        "学校通知"
+      ]
+    },
+    "decisionMoment": "这周要交 5000 字课程论文和一组课堂展示 PPT；导师说可以用 AI 辅助，但不能编文献、要标来源。她的免费额度用完了，在考虑开 38 元学生会员，或去闲鱼买共享账号。",
+    "concerns": [
+      {
+        "priority": 1,
+        "concern": "免费额度与学生认证",
+        "questions": [
+          "学生认证怎么弄？要学信网还是抖音？",
+          "认证送多少？能用多久？",
+          "38 元学生会员够写几篇论文？"
+        ],
+        "blockers": [
+          "认证流程麻烦",
+          "优惠期限短，到期恢复原价",
+          "免费额度每天清零，不够写长文"
+        ],
+        "vocabulary": [
+          "学生认证",
+          "教育优惠",
+          "免费额度",
+          "会员",
+          "拼车"
+        ]
+      },
+      {
+        "priority": 2,
+        "concern": "学术诚信与查重",
+        "questions": [
+          "AI 写的会不会被查出来？",
+          "能不能编参考文献？",
+          "学校让不让用？要不要标注？"
+        ],
+        "blockers": [
+          "AIGC 检测",
+          "文献造假风险",
+          "导师要求逐条标来源"
+        ],
+        "vocabulary": [
+          "查重",
+          "AIGC 检测",
+          "降重",
+          "参考文献",
+          "学术不端"
+        ]
+      },
+      {
+        "priority": 3,
+        "concern": "共享账号、封号与隐私",
+        "questions": [
+          "闲鱼共享号能不能买？",
+          "会不会封号？聊天记录会不会被看？",
+          "代充值跑路怎么办？"
+        ],
+        "blockers": [
+          "平台禁止出租共享",
+          "封号不退款",
+          "隐私泄露"
+        ],
+        "vocabulary": [
+          "拼车",
+          "共享",
+          "代充",
+          "封号",
+          "跑路"
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "source": "IT之家《字节跳动为豆包推出在校大学生专属优惠活动》",
+        "url": "https://m.ithome.com/html/988891.htm",
+        "quote": "完成学生认证后，大学生用户可获得 2.5 倍的免费使用额度，同时可以 38 元 / 月的连续包月特惠价订阅原价 68 元 / 月的豆包专业版标准套餐。",
+        "quoteType": "verbatim",
+        "confidence": "high",
+        "note": "官方活动报道；优惠有期限，发布前需回站内页核对。"
+      },
+      {
+        "source": "观猹·豆包学生用户评价",
+        "url": "https://watcha.cn/reply/29536",
+        "quote": "刚开学给学生党免费送了四个月会员，在一些简单的任务上完全可以平替 codex 这样的 agent",
+        "quoteType": "verbatim",
+        "confidence": "medium",
+        "note": "单条学生评价，不能代表所有学生都能领到或够用。"
+      },
+      {
+        "source": "IT之家《闲鱼社区规范 AI 商品及服务》",
+        "url": "https://m.ithome.com/html/1040761.htm",
+        "quote": "平台禁止发布或交易境外大模型账号买卖、出租、共享服务，会员订阅代购、代充值服务",
+        "quoteType": "verbatim",
+        "confidence": "high",
+        "note": "平台官方公告；说明共享号风险，不说明学生实际购买比例。"
+      }
+    ],
+    "wouldClick": [
+      "学生认证免费额度汇总（含截止日期）",
+      "38 元学生会员够写几篇论文",
+      "AI 写论文怎么标来源、不被判抄袭",
+      "共享账号封号案例"
+    ],
+    "wouldIgnore": [
+      "模型跑分",
+      "开发者工具",
+      "企业采购",
+      "需要信用卡的海外服务"
+    ],
+    "contentImplication": {
+      "firstLine": "学生这周写论文：X 认证送 Y，够不够 5000 字；Z 别买（共享号会封）",
+      "fields": [
+        "认证方式",
+        "免费额度",
+        "有效期",
+        "是否绑卡",
+        "查重风险",
+        "共享号风险",
+        "核实日期"
+      ],
+      "sorting": "按「能认证且免费」>「低价学生会员」>「需要海外支付」",
+      "emptyState": "没核实到学生价就写「未公布，别信截图」，不放猜测价格。"
+    },
+    "returnReason": {
+      "secondOpen": "开学/考试周额度日历加论文标注模板",
+      "pay": "比打印/查重便宜，且能省时间",
+      "delete": "优惠过期、广告多、引导买课"
+    },
+    "gap": "缺她真实使用 AI 的论文与检测结果；缺学校具体规定；缺学生付费转化数据；单条观猹评价不能代表学生群体。",
+    "syntheticNote": "Synthetic composite persona. Not a real person or real interview. Public-source quotes are attributed to their sources, not to this persona."
+  },
+  {
+    "synthetic": true,
+    "id": "S07",
+    "segment": "非技术管理者（non-technical manager）",
+    "profile": {
+      "age": 36,
+      "gender": "女",
+      "city": "苏州",
+      "occupation": "外企/合资制造企业中国区运营主管，管 12 人",
+      "technicalLevel": "非技术，能看懂报表和流程",
+      "budget": "公司统一采购工具，个人不付费",
+      "devices": "Windows + iPhone",
+      "infoSources": [
+        "公司邮件",
+        "总部 LMS",
+        "行业群",
+        "公众号"
+      ]
+    },
+    "decisionMoment": "这周总部要求 Q4 前团队完成 AI 基础课并提交 2 个「AI 提效案例」；她刚上完 4 节录播课，发现课上教的工具中国区账号还没批下来，团队里还有人用客户数据试 AI 被合规约谈。她需要给老板一个能落地但不闯祸的团队方案。",
+    "concerns": [
+      {
+        "priority": 1,
+        "concern": "工具能不能用、审批要多久",
+        "questions": [
+          "总部推的工具中国区能登吗？",
+          "数据出境评估要多久？有没有本地版？",
+          "本地版少哪些功能？"
+        ],
+        "blockers": [
+          "IT 白名单和数据分级审批慢",
+          "本地版功能少一截",
+          "账号没批下来，课先上完了"
+        ],
+        "vocabulary": [
+          "白名单",
+          "数据分级",
+          "出境",
+          "本地化",
+          "审批",
+          "账号"
+        ]
+      },
+      {
+        "priority": 2,
+        "concern": "数据合规与客户信息",
+        "questions": [
+          "哪些数据不能贴进 AI？",
+          "脱敏怎么做？",
+          "员工偷偷用，出了事谁负责？"
+        ],
+        "blockers": [
+          "客户个人信息、报价、合同一律不许",
+          "合规约谈",
+          "没有统一红线清单"
+        ],
+        "vocabulary": [
+          "脱敏",
+          "红线",
+          "合规",
+          "客户信息",
+          "审计"
+        ]
+      },
+      {
+        "priority": 3,
+        "concern": "团队真实提效与抗拒",
+        "questions": [
+          "学完能不能用在工作里？",
+          "怎么证明提效，不是打卡？",
+          "员工反感形式主义怎么办？"
+        ],
+        "blockers": [
+          "课程案例是总部场景",
+          "完成率考核",
+          "员工表演式学习"
+        ],
+        "vocabulary": [
+          "提效案例",
+          "打卡",
+          "完成率",
+          "KPI",
+          "落地",
+          "形式主义"
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "source": "澎湃新闻《AI写进KPI，“逼疯”打工人》",
+        "url": "https://m.thepaper.cn/newsDetail_forward_30423634",
+        "quote": "总经理要求所有管理人员学会使用新科技，让AI辅助工作，并表示‘再也不想看到年终总结还自己手做PPT了’。",
+        "quoteType": "verbatim",
+        "confidence": "medium",
+        "note": "受访者晴天自述，单家公司案例，不能代表所有企业。"
+      },
+      {
+        "source": "澎湃新闻 同上",
+        "url": "https://m.thepaper.cn/newsDetail_forward_30423634",
+        "quote": "AI生成的内容质量一般，我还要花大量时间去核对信息和优化，整个过程既痛苦又低效。",
+        "quoteType": "verbatim",
+        "confidence": "medium",
+        "note": "受访者张宇自述，说明核对成本；不是效率测量。"
+      },
+      {
+        "source": "FlowPix《外企ai培训上了四节课》",
+        "url": "https://flowpixai.com/ai-training/ai-peixun-ai-5e80b3.html",
+        "quote": "想用课上教的工具，得先过IT白名单和数据分级两道审批，我今年4月提交的申请5月20日才拿到账号，前后22个工作日，还算是快的。",
+        "quoteType": "verbatim",
+        "confidence": "medium",
+        "note": "单家外企员工一手记录；审批时长因公司而异。"
+      }
+    ],
+    "wouldClick": [
+      "中国区能登的 AI 工具清单（含审批时长）",
+      "客户数据红线一页纸",
+      "不打卡的团队 AI 落地方案",
+      "真实提效案例模板"
+    ],
+    "wouldIgnore": [
+      "模型跑分",
+      "开发者教程",
+      "消费级玩法",
+      "没有合规说明的“10 倍提效”"
+    ],
+    "contentImplication": {
+      "firstLine": "总部推的 AI 课，中国区这周能不能用：账号审批 X 天、本地版少 Y 功能、客户数据 Z 不能碰",
+      "fields": [
+        "工具",
+        "中国区可用",
+        "审批时长",
+        "本地版差异",
+        "数据红线",
+        "课程完成要求",
+        "案例模板"
+      ],
+      "sorting": "按「能过合规且团队能用」>「总部推荐但未批」>「消费级工具」",
+      "emptyState": "没有中国区可用信息就写「未核实，先问 IT/合规」，不写“可用”。"
+    },
+    "returnReason": {
+      "secondOpen": "合规红线、审批清单、团队案例模板",
+      "pay": "能少一次合规事故，也能拿去跟老板汇报",
+      "delete": "只有总部通稿、不讲中国区限制、鼓励绕过合规"
+    },
+    "gap": "缺她公司真实审批记录、合规口径、团队完成率；缺中国企业（非外企）数据分级样本；单一外企员工记录不能代表所有管理者。",
+    "syntheticNote": "Synthetic composite persona. Not a real person or real interview. Public-source quotes are attributed to their sources, not to this persona."
+  },
+  {
+    "synthetic": true,
+    "id": "S08",
+    "segment": "下沉/非一线用户（lower-tier owner）",
+    "profile": {
+      "age": 42,
+      "gender": "女",
+      "city": "广西防城港 / 辽宁建平（县域）",
+      "occupation": "快餐店/卷饼店/民宿店主",
+      "technicalLevel": "非技术，主要用手机",
+      "budget": "AI 0–200 元/月，先算账再掏钱",
+      "devices": "智能手机为主，店里偶尔用电脑",
+      "infoSources": [
+        "抖音",
+        "快手",
+        "美团后台",
+        "同行群",
+        "亲戚推荐"
+      ]
+    },
+    "decisionMoment": "这周店里要上美团/抖音团购套餐，需要 1 套菜品图和 1 条 15 秒团购视频；之前请人拍一套图要几百元，代运营每月 1000 多元还不回消息。她刷到「AI 一张图一两块钱」的视频，但怕像邻居一样被「0 元学 AI」课骗。",
+    "concerns": [
+      {
+        "priority": 1,
+        "concern": "便宜、能不能省下代运营",
+        "questions": [
+          "一个月要花多少？比请人便宜吗？",
+          "会不会用着用着加钱？",
+          "代运营跑了怎么办？"
+        ],
+        "blockers": [
+          "低价引流后升级",
+          "积分/算力另外收费",
+          "代运营收钱不回消息"
+        ],
+        "vocabulary": [
+          "代运营",
+          "设计费",
+          "套餐",
+          "团购",
+          "划不划算",
+          "加钱"
+        ]
+      },
+      {
+        "priority": 2,
+        "concern": "好不好上手、手机能不能做",
+        "questions": [
+          "要不要学提示词？",
+          "手机点几下能出图吗？",
+          "员工能不能学会？"
+        ],
+        "blockers": [
+          "通用大模型不会用",
+          "要电脑、装软件",
+          "忙起来没时间"
+        ],
+        "vocabulary": [
+          "上手",
+          "点选",
+          "模板",
+          "傻瓜式",
+          "手机"
+        ]
+      },
+      {
+        "priority": 3,
+        "concern": "会不会被骗、画面失真",
+        "questions": [
+          "是不是又是卖课？",
+          "生成的图和实物不一样怎么办？",
+          "平台会不会罚？"
+        ],
+        "blockers": [
+          "0 元课、2980 元大师课",
+          "AI 图过度美化",
+          "团购投诉"
+        ],
+        "vocabulary": [
+          "骗局",
+          "割韭菜",
+          "照骗",
+          "投诉",
+          "罚款",
+          "标识"
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "source": "搜狐/投资界《县域小店商家，开始算一笔「AI账」》",
+        "url": "https://m.sohu.com/coo/heisha/1103083576_122014422",
+        "quote": "一张想要的设计图或海报，基本两小时搞定；整套统一做一遍，约需一天。过去每月大几百元的设计师费用，就这样省了下来",
+        "quoteType": "verbatim",
+        "confidence": "medium",
+        "note": "广西防城港快餐店主刘志林单店案例，不能代表所有县域商家。"
+      },
+      {
+        "source": "搜狐/投资界 同上",
+        "url": "https://m.sohu.com/coo/heisha/1103083576_122014422",
+        "quote": "当前餐饮AI渗透率约15%，71.4%的从业者仍无法把业务问题转化成具体的AI方案",
+        "quoteType": "verbatim",
+        "confidence": "medium",
+        "note": "文章引用的行业调研，样本与口径未展开；只能当方向。"
+      },
+      {
+        "source": "大众日报《揭开高价AI培训课的“画皮”》",
+        "url": "https://paper.dzwww.com/dzrb/content/20260603/Articel06002MT.htm",
+        "quote": "课程也从699元福利价，逐级推高至2980元高阶课、6980元大师课等，声称保证学成月入过千，否则全额退款。",
+        "quoteType": "verbatim",
+        "confidence": "medium",
+        "note": "党报调查，能证明套路存在；具体金额和话术因机构而异。"
+      }
+    ],
+    "wouldClick": [
+      "县城小店 0 元/几十元能做一套团购图吗",
+      "美团后台自带的 AI 怎么用",
+      "AI 培训课骗局名单",
+      "生成的图和实物不像怎么办"
+    ],
+    "wouldIgnore": [
+      "模型跑分",
+      "英文工具",
+      "需要翻墙",
+      "面向大城市品牌的案例",
+      "长篇技术原理"
+    ],
+    "contentImplication": {
+      "firstLine": "县城小店这周上团购：手机能做的 X，一套图 Y 元，别报 2980 元课",
+      "fields": [
+        "是否手机可用",
+        "单套成本",
+        "是否要电脑",
+        "是否含视频",
+        "有没有隐藏加价",
+        "骗局提示",
+        "核实日期"
+      ],
+      "sorting": "按「手机能上手且总价低」>「需要电脑但便宜」>「要报课」",
+      "emptyState": "没有本地案例就写「没查到这家店的实际效果，先看免费额度」，不拿一线案例冒充县城。"
+    },
+    "returnReason": {
+      "secondOpen": "按行业/预算的傻瓜教程加骗局避雷",
+      "pay": "比代运营便宜，且真能带来团购单",
+      "delete": "要学提示词、全是广告、课程推销"
+    },
+    "gap": "缺她真实手机操作录屏、团购核销数据、被骗经历；缺县域样本的定量数据；媒体案例集中在少数受访者。",
+    "syntheticNote": "Synthetic composite persona. Not a real person or real interview. Public-source quotes are attributed to their sources, not to this persona."
+  },
+  {
+    "synthetic": true,
+    "id": "S09",
+    "segment": "设计/视频从业者（design / video professional）",
+    "profile": {
+      "age": 29,
+      "gender": "男",
+      "city": "上海",
+      "occupation": "影视后期/设计，自由职业加小工作室",
+      "technicalLevel": "中高，Premiere/AE/达芬奇/ComfyUI",
+      "budget": "AI 500–2000 元/月",
+      "devices": "高配 PC/Mac + 校色屏",
+      "infoSources": [
+        "B站",
+        "影视工业网",
+        "同行群",
+        "36氪/界面"
+      ]
+    },
+    "decisionMoment": "这周要给一个母婴品牌交 1 条 30 秒 TVC 风格短片和 3 版竖屏切片；客户预算比去年明显低，但要求电影感、角色一致、能商用。他打算用 AI 生成部分镜头，再用达芬奇调色/剪辑，需要判断会员档、商用授权、抽卡成本，以及这个价能不能接。",
+    "concerns": [
+      {
+        "priority": 1,
+        "concern": "商用授权、水印与交付",
+        "questions": [
+          "这个会员档能不能商用？",
+          "去水印后还要不要标 AI？",
+          "客户平台认不认？音乐/字体/肖像授权怎么办？"
+        ],
+        "blockers": [
+          "免费层 720p 加水印",
+          "商用要会员",
+          "AI 标识和平台规则不清",
+          "音乐/字体/肖像授权链断"
+        ],
+        "vocabulary": [
+          "商用",
+          "水印",
+          "4K",
+          "标识",
+          "授权链",
+          "交付"
+        ]
+      },
+      {
+        "priority": 2,
+        "concern": "抽卡成本与一致性",
+        "questions": [
+          "一条 30 秒要抽多少次？",
+          "角色一致怎么保？",
+          "失败生成扣不扣积分？"
+        ],
+        "blockers": [
+          "一个镜头抽 3–5 次",
+          "失败也扣积分",
+          "积分月底清零",
+          "改一版要重排"
+        ],
+        "vocabulary": [
+          "抽卡",
+          "废片率",
+          "一致性",
+          "关键帧",
+          "积分/灵感值",
+          "排队"
+        ]
+      },
+      {
+        "priority": 3,
+        "concern": "报价与被低价冲击",
+        "questions": [
+          "客户拿 AI 报价压我怎么办？",
+          "按秒还是按项目？",
+          "我的判断力怎么收费？"
+        ],
+        "blockers": [
+          "低端剪辑 5–50 元/条",
+          "品牌压低制作费",
+          "AI 质检没有独立计价"
+        ],
+        "vocabulary": [
+          "报价",
+          "按秒",
+          "按项目",
+          "压价",
+          "返工",
+          "审美溢价"
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "source": "界面新闻《AI剪辑混战，钱从剪辑师流向了谁？》",
+        "url": "https://www.jiemian.com/article/15182959.html",
+        "quote": "6分钟原始口播素材，剪成3分钟成片，人工粗剪耗时32分钟，剪映助手仅用10分钟，积分成本约2元。",
+        "quoteType": "verbatim",
+        "confidence": "high",
+        "note": "剪映发布会演示数据，属厂商演示；不代表所有项目。"
+      },
+      {
+        "source": "创业邦《月流水800万的AI探店生意》",
+        "url": "https://www.cyzone.cn/article/854200.html",
+        "quote": "贵的不是算力，不是时间，真的区别你和其他人价格的是视觉设计和音乐版权。",
+        "quoteType": "verbatim",
+        "confidence": "medium",
+        "note": "23 岁高校视觉设计研一学生艾姗的个案，不能当行业报价标准。"
+      },
+      {
+        "source": "观猹·可灵用户长评",
+        "url": "https://watcha.cn/reply/34885",
+        "quote": "免费层能出片，但封在 720p 且带水印；1080p、4K、去水印、商用、多任务并发都要会员。",
+        "quoteType": "verbatim",
+        "confidence": "medium",
+        "note": "单条详细评测；商用条款仍需回官方协议核对。"
+      }
+    ],
+    "wouldClick": [
+      "30 秒 TVC 用 AI 做哪几段、抽卡多少次",
+      "会员档商用/水印/4K 对比",
+      "客户压价怎么报",
+      "AI 标识怎么加"
+    ],
+    "wouldIgnore": [
+      "零基础教程",
+      "“AI 取代设计师”",
+      "模型跑分",
+      "消费级模板"
+    ],
+    "contentImplication": {
+      "firstLine": "30 秒品牌片 AI 部分：哪档会员能商用、去水印后要不要标、按 3–5 次抽卡算单条成本",
+      "fields": [
+        "会员档",
+        "商用",
+        "水印",
+        "分辨率",
+        "积分消耗",
+        "失败是否扣",
+        "抽卡次数",
+        "交付格式",
+        "标识"
+      ],
+      "sorting": "按「能商用交付」>「单条成本」>「画面风格」",
+      "emptyState": "没有官方商用条款就写「条款未核实，先按个人用途」，不写“可商用”。"
+    },
+    "returnReason": {
+      "secondOpen": "商用授权表、抽卡成本计算器、报价模板",
+      "pay": "能保住客户、少返工",
+      "delete": "只讲炫技、不讲授权、报价脱离市场"
+    },
+    "gap": "缺他真实项目工程、客户合同、抽卡日志；缺平台官方商用条款原文核对；个体报价不能当行业标准。",
+    "syntheticNote": "Synthetic composite persona. Not a real person or real interview. Public-source quotes are attributed to their sources, not to this persona."
+  },
+  {
+    "synthetic": true,
+    "id": "S10",
+    "segment": "企业内训/行政（enterprise L&D / admin）",
+    "profile": {
+      "age": 40,
+      "gender": "女",
+      "city": "南京",
+      "occupation": "国企/保险公司培训专员（行政/HR）",
+      "technicalLevel": "非技术，熟悉采购和培训流程",
+      "budget": "年度培训预算 10–50 万",
+      "devices": "Windows + 公司手机",
+      "infoSources": [
+        "供应商报价",
+        "行业协会通知",
+        "领导邮件",
+        "同行群"
+      ]
+    },
+    "decisionMoment": "这周要交 2027 年 Q1 全员 AI 培训方案和预算：领导要求覆盖 200 名内勤、能开发票、能考核、不能只讲理论。她手上收到 3 种报价：2 天线下 6 万元、线上 580 元/人、录播加直播 7.6 万元；需要判断哪种能过采购、员工真的会用、数据安全不踩线。",
+    "concerns": [
+      {
+        "priority": 1,
+        "concern": "课程实操、员工能不能用",
+        "questions": [
+          "是讲概念还是带做？",
+          "有没有保险/国企行业案例？",
+          "员工回去能不能用在工作里？"
+        ],
+        "blockers": [
+          "纯理论、念 PPT",
+          "通用案例不贴业务",
+          "讲师不懂保险/国企场景"
+        ],
+        "vocabulary": [
+          "实操",
+          "案例",
+          "工作坊",
+          "考核",
+          "落地",
+          "转化"
+        ]
+      },
+      {
+        "priority": 2,
+        "concern": "采购、发票与预算",
+        "questions": [
+          "能不能开专票？",
+          "按人还是按天？",
+          "要不要 3 家比价？预算怎么拆？"
+        ],
+        "blockers": [
+          "最低价成交法",
+          "供应商资质",
+          "课程版权"
+        ],
+        "vocabulary": [
+          "专票",
+          "比价",
+          "限价",
+          "采购包",
+          "预算",
+          "供应商资质"
+        ]
+      },
+      {
+        "priority": 3,
+        "concern": "数据安全、合规与员工抵触",
+        "questions": [
+          "客户数据能不能进 AI？",
+          "课程要不要讲合规？",
+          "员工反感打卡怎么办？"
+        ],
+        "blockers": [
+          "数据分级",
+          "AI 标识",
+          "强制培训引发抵触"
+        ],
+        "vocabulary": [
+          "脱敏",
+          "合规",
+          "红线",
+          "打卡",
+          "完成率",
+          "形式主义"
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "source": "中国邮政广州市分公司 AI 智能体培训采购公告",
+        "url": "https://www.chinapost.com.cn/cn/report/2606/5412-1.html",
+        "quote": "本次采购项目预算费用约6万元，共2天（含培训费、电脑教室租赁费用、学员午餐、基础物资费、场地布置及学习文具费等）。",
+        "quoteType": "verbatim",
+        "confidence": "high",
+        "note": "官方采购公告，含分项限价和 55 人规模；属单次采购，不是市场均价。"
+      },
+      {
+        "source": "中国电子学会《2026年AI办公应用培训通知》",
+        "url": "http://px.cie.org.cn/portal/article/index/id/1328/cid/3.html",
+        "quote": "580元/人，费用由中国电子学会收取并开具增值税电子发票。",
+        "quoteType": "verbatim",
+        "confidence": "high",
+        "note": "官方培训通知；85 学时线上课，对象含行政、人事、财务、运营。"
+      },
+      {
+        "source": "太保寿险 AI+全员赋能培训采购公告",
+        "url": "https://www.jinrongzhaobiao.com/news-ae507048efa059afb087298ced2414c2",
+        "quote": "本项目最高限价7.6万元，价格包含授课费、税费等全部费用。",
+        "quoteType": "verbatim",
+        "confidence": "high",
+        "note": "官方采购邀请书；含 4 课时直播加 7 门约 40 分钟在线定制课。"
+      }
+    ],
+    "wouldClick": [
+      "200 人全员 AI 培训 10 万预算怎么配",
+      "能开专票的 AI 课程供应商",
+      "国企/保险行业 AI 培训案例",
+      "员工抵触打卡怎么办"
+    ],
+    "wouldIgnore": [
+      "模型跑分",
+      "开发者工具",
+      "消费级会员",
+      "没有资质/发票的个体讲师"
+    ],
+    "contentImplication": {
+      "firstLine": "200 人全员培训 10 万：线下 2 天 6 万、线上 580/人、录播加直播 7.6 万，各适合谁",
+      "fields": [
+        "培训形式",
+        "时长",
+        "单价",
+        "总价",
+        "是否含实操",
+        "是否开票",
+        "师资行业经验",
+        "数据合规模块"
+      ],
+      "sorting": "按「能过采购且含实操」>「单价低但无案例」>「纯理论」",
+      "emptyState": "没有报价就写「未公开报价，需询价 3 家」，不编人均价。"
+    },
+    "returnReason": {
+      "secondOpen": "预算计算器、供应商对比表、课程大纲模板",
+      "pay": "能直接交方案、过采购",
+      "delete": "只讲趋势、没有报价、没有发票资质"
+    },
+    "gap": "缺她真实采购文件、供应商合同、员工考核结果；缺国企/保险行业课程效果数据；公开招标价不能代表所有企业。",
+    "syntheticNote": "Synthetic composite persona. Not a real person or real interview. Public-source quotes are attributed to their sources, not to this persona."
+  }
+]

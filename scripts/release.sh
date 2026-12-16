@@ -128,7 +128,7 @@ const out = process.argv[3];
 const metaPath = path.join(dir, 'fixture-meta.json');
 const meta = JSON.parse(fs.readFileSync(metaPath, 'utf8'));
 const tag = path.basename(dir);
-if (!/^[0-9a-f]{64}$/.test(String(meta.dataVersion || ''))) {
+if (!/^[0-9a-f]{64}$/.test(String(meta.dataVersion || meta.sha256 || ''))) {
   console.error('invalid dataVersion in ' + metaPath);
   process.exit(1);
 }
@@ -138,7 +138,7 @@ if (meta.sourceTag && meta.sourceTag !== tag) {
 }
 fs.writeFileSync(out, JSON.stringify({
   tag: tag,
-  dataVersion: meta.dataVersion,
+  dataVersion: meta.dataVersion || meta.sha256,
   rawSha256: meta.rawSha256 || null,
   source: 'fixture-meta.json',
   dir: path.relative(process.cwd(), dir).split(path.sep).join('/')
@@ -481,12 +481,12 @@ run_step check_identity node "$ROOT/scripts/check_identity.js"
 run_step check_profiles node "$ROOT/scripts/check_profiles.js"
 run_step check_profile_data node "$ROOT/scripts/check_profile_data.js"
 run_step check_list_price node "$ROOT/scripts/check_list_price.js"
-run_step check_fixture node "$ROOT/scripts/check_fixture.js"
+run_step check_fixture node "$ROOT/scripts/check_fixture.js" --tag "$DATA_TAG"
 run_step check_audit node "$ROOT/scripts/check_audit.js"
 run_step check_cost_value node "$ROOT/scripts/check_cost_value.js"
 run_step check_radar node "$ROOT/scripts/check_radar.js"
 run_step check_radar_sync node "$ROOT/scripts/check_radar_sync.js"
-run_step check_frontier node "$ROOT/scripts/check_frontier.js"
+run_step check_frontier node "$ROOT/scripts/check_frontier.js" --phase=c
 
 CURRENT_STEP="check_pages"
 export CHECK_PAGES_COUNT_FILE="$PAGE_COUNT_FILE"

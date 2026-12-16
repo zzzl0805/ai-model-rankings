@@ -1,6 +1,6 @@
 # 产品改动 SOP（L1+ 强制）
 
-> 版本：1.1（2026-12-02，按独立评审修订）
+> 版本：1.2（2026-12-14，按 Round 4 评审修订：blocker-only gate、红队具体失败场景、方案/实现分离、L2 一轮+delta、用户豁免）
 > 适用范围：本项目所有 L1 及以上的产品、功能、页面、数据、UI 改动
 > 执行入口：`.claude/skills/product-change-loop/SKILL.md`
 > 目的：避免“没想清楚就开工”“评审没回来就动手”“自己实现自己验收”
@@ -30,6 +30,8 @@
 - L0 限纯展示/文案、≤2 文件/≤30 行；L1 限单页、≤3 文件、无数据语义变化，且写一页方案
 
 L0 也不得绕过数据安全阀、隐私、平台合规和基础回归。每个需求首条回复必须写明级别和依据。
+
+**Gate 2 判定（v1.2）**：只有 `blocker` 级的 reject 才阻断；`major/minor` 走 `approve_with_changes` + punch list，不阻断 go。`reject` 必须带至少一个 blocker 和具体失败场景；无 blocker 的 reject 视为 `approve_with_changes`。`approve_with_changes` 在无 blocker reject 时即可进入实现，must_change 必须在 Post-review/上传前关闭。
 
 ## 2. 角色矩阵
 
@@ -77,22 +79,24 @@ L0 也不得绕过数据安全阀、隐私、平台合规和基础回归。每�
 - L3：8 个研究角色 + 2 个红队 + 1 个收敛
 - 先在 `docs/reviews/v<版本>-<主题>.md` 登记 reviewer manifest（角色/agent id/pending）
 - 并行分派只读评审，互不可见；用 `review-output.schema.json`
-- 评审输出：`approve` / `approve_with_changes` / `reject`、带 id 的 must_change、证据、blocking_risks、stop_conditions
+- 评审输出：`approve` / `approve_with_changes` / `reject`、带 id 和 severity 的 must_change、证据、blocking_risks、stop_conditions
 - **N/N 屏障：`N_received == N_registered` 才能进 Build；失败/超时视为未返回，重试一次后停止。**
-- **任一 reject 或未 N/N，不得写实现代码。**
-- 收敛 agent 不得由实现者担任；L2/L3 的产品负责人=用户，收敛必须输出 `go/no_go`、冲突裁决、合并 must_change。
+- **任一 blocker reject 或未 N/N，不得写实现代码。** `major/minor` 不阻断：进入 `approve_with_changes` 的 punch list，在实现/Post-review 关闭。
+- **reject 的硬条件**：必须至少有一个 `blocker`（用户可见事实错误、数据/资金/合规风险、旧数据覆盖、隐私/平台一票否决）+ 具体失败场景（什么输入/路径→什么后果）。没有 blocker 的 reject 视为 `approve_with_changes`。
+- 收敛 agent 不得由实现者担任；L2/L3 的产品负责人=用户，收敛必须输出 `go/no_go`、冲突裁决、合并 must_change；**go = 0 个 blocker + N/N**，不是 0 个 must_change。
 - 任一红队 blocker 未解决即 No-Go，不得被平均掉；L3 或范围/数据模型变更需用户显式批准。
+- **方案评审边界**：Gate 2 只审范围、数据模型、来源等级、验收、合规、风险；fixture 脚本兼容、admin 合并、hash 内部实现、旧客户端兼容等实现级细节，列入 Gate 3/4/5 的验证项，不在 Gate 2 逐行卡死（除非直接影响数据/合规/用户结论）。
 - 工具与模板：`references/review-workflow.md`（manifest/N/N）、`references/review-output.schema.json`（评审输出）、`references/reviewer-prompts.md`（独立评审/红队 prompt）、`references/gate-checklists.md`（Gate 0/4/5/6 清单）。
-- `reject`/`no_go`：**进入 REVISE 循环**，不是终点。按 must_change 修改方案，登记下一轮（round+1），同一评审面板重新评审；在拿到 `go`/`approve` 前不得实现、不得上传。
-- `approve_with_changes`：按**评审后的方案范围**实现，覆盖全部 must_change；不做范围外改动；偏离必须说明并重新评审。
-- **no_go 循环**：每轮记录 round/verdict/must_change/方案变更；改完重新评审，直到 go；禁止把 no_go 当“本轮结束”或“等用户决定”。详见 `docs/ops/review-loop.md`。
+- `blocker reject`/`no_go`：**进入 REVISE 循环**，不是终点。按 blocker must_change 修改方案，登记下一轮（round+1）；**L2 首轮全量，后续只做 delta review（受影响角色）**，除非范围/数据模型/合规变化才全量重审。
+- `approve_with_changes`：**无 blocker 时默认 go**；按评审后的方案范围实现，覆盖全部 must_change；不做范围外改动；偏离必须说明并重新评审。major/minor 可在 Post-review 前关闭。
+- **no_go 循环**：每轮记录 round/verdict/blocker must_change/方案变更；只有 blocker reject 触发 REVISE；禁止把 no_go 当“本轮结束”或“等用户决定”。详见 `docs/ops/review-loop.md`。
 - `approve` 且 must_change 为空：按评审通过的方案范围实现，不是“什么都不做”。
 
 ### Gate 2.5：用户确认（按授权）
 
 - 用户没有明确说“按这个做/闭环”时：先汇报评审结论、must_change、风险，得到确认再开工。
 - 用户已经明确授权闭环时：记录评审结论后直接进入实现；不得跳过评审。
-- `reject`/`no_go` 不进入确认，进入 REVISE 循环；不得直接停止。
+- `blocker reject`/`no_go` 不进入确认，进入 REVISE 循环；不得直接停止。无 blocker 的 `approve_with_changes` 直接进入实现，按 punch list 关闭。
 
 ### Gate 3：实现
 
@@ -135,13 +139,17 @@ L0 也不得绕过数据安全阀、隐私、平台合规和基础回归。每�
 ## 4. 评审规则
 
 1. 独立：评审 agent 不参与实现，不共享实现者结论作为前提。
-2. 反驳：红队必须尝试推翻方案，不许只写“建议优化”。
+2. 反驳：红队必须尝试推翻方案，但必须给**具体失败场景**（什么输入/路径→什么错误后果）；只有 blocker 才 reject，写不出 blocker 就给 `approve_with_changes`，不能因为“还能更好”否决。
 3. 证据：每个关键结论引用代码/数据/官方文档/来源。
-4. 分级：不要把 L1 跑成 L3；也不要拿 L1 流程做 L3。
-5. 收敛：多角色意见冲突时，产品负责人必须裁决并记录理由。
+4. 分级：不要把 L1 跑成 L3；也不要拿 L1 流程做 L3。must_change 必须标 `blocker/major/minor`；**只有 blocker 阻断**。
+5. 收敛：多角色意见冲突时，产品负责人必须裁决并记录理由；`go = 0 blocker + N/N`。
 6. 记录：评审结论统一写入 `docs/reviews/v<版本>-<主题>.md`（模板 `docs/templates/review.md`）；功能文档只放摘要/链接。
 7. 独立：每个评审新上下文、只读；只接收冻结方案+仓库+证据，不接收其他评审 verdict；红队不得兼任研究角色，两个红队不同 brief；收敛只能汇总不能改写个人 verdict。
-8. 停止：No-Go/评审未 N/N/记录缺失/登录阻塞/测试失败时，不伪装闭环。
+8. 停止：blocker reject/评审未 N/N/记录缺失/登录阻塞/测试失败时，不伪装闭环。
+9. **方案/实现分离**：Gate 2 只审范围/数据模型/来源/验收/合规/风险；实现级细节（脚本兼容、admin 合并、hash 内部、旧客户端兼容）作为 Gate 3/4/5 验证项，不在方案阶段逐行卡。
+10. **L2 一轮 + delta**：L2 首轮全量 2–3 角色 + 红队；后续只让受影响角色看 delta；范围/数据模型/合规变化才全量重审。
+11. **时间盒/成本**：评审工作量应 ≤ 实现工作量；L2 方案评审最多 1 轮全量，超时/超成本升级产品负责人决定（缩范围/豁免/延期），不得无限加轮次。
+12. **用户豁免**：产品负责人可书面豁免非合规/非平台硬阻塞的 must_change（记录在评审文件：豁免人/范围/理由/风险）；不得豁免数据造假、旧数据覆盖、隐私/平台一票否决。用户豁免后可按剩余 blocker 判断 go。
 
 ## 5. 必需产物
 
@@ -152,15 +160,16 @@ L0 也不得绕过数据安全阀、隐私、平台合规和基础回归。每�
 | 发布记录 | `docs/ops/release.md` |
 | 预览码 | `~/Downloads/ai-model-rankings-preview-<版本>.png` |
 | 测试结果 | 命令/截图说明（截图不提交） |
+| 用户豁免（如有） | 评审记录内：豁免人/范围/理由/风险 |
 
 ## 6. 停止条件
 
 - 外部硬阻塞：开发者工具登录/上传能力、上游数据源不可用、平台合规一票否决、必须由用户拍板的数据口径
-- 评审 `no_go` **不再是停止条件**；它只触发 REVISE 循环（见 `docs/ops/review-loop.md`）
+- 评审 `no_go` **不再是停止条件**；只有 blocker reject 触发 REVISE 循环（见 `docs/ops/review-loop.md`）；major/minor 走 punch list，不阻断
 - 平台合规一票否决
 - 数据口径不成立/无法验证
 - 测试失败且无法在范围内修复
-- 评审未 N/N / 评审记录缺失
+- 评审未 N/N / 存在 blocker reject / 评审记录缺失
 - 数据过期 / CI 未更新
 - 开发者工具未登录，无法上传/预览
 - 维护成本超过约定上限（L1 ≤0.5 人日、L2 ≤2 人日、L3 ≤5 人日，或用户约定）
@@ -170,6 +179,7 @@ L0 也不得绕过数据安全阀、隐私、平台合规和基础回归。每�
 - v1.11 变化日志：数据 delta 被新模型插入污染，评审 reject；停在评审阶段是对的。
 - v1.12 场景页：第三路评审/收敛未返回就开工，流程提前；本 SOP 明确 Gate 2 必须等全部返回。
 - 数据更新延迟：CI 漏跑时不要用“已上传”冒充“已发布”；先修链路。
+- v2.0.1 Round 1–4：任一 reject 一票否决 + 红队必须反对 → 4 轮 no_go；方案阶段评审实现细节（fixture 脚本/admin/hash）导致方案膨胀、成本远超实现。v1.2 改为 blocker-only、红队具体失败场景、方案/实现分离、L2 一轮+delta、用户豁免。
 
 ## 8. 工具
 

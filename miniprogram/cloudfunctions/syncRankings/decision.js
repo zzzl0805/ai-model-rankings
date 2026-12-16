@@ -1,16 +1,9 @@
 'use strict';
 /**
- * v1.18 同步决策（纯函数，可被 Node 测试）
- *
- * current / incoming:
- *   { lastUpdated, radarRevision, hasRadar }
- *
- * 规则：
- * - incoming 无 radar、current 有 radar：模型数据更新优先；lastUpdated 更新才上传，
- *   否则跳过（避免无意义重传）。
- * - incoming 有 radar、current 无：上传。
+ * v2.0.1e 同步决策（纯函数）
+ * current / incoming: { lastUpdated, radarRevision, hasRadar, frontierRevision, hasFrontier }
  * - 任一字段严格新于 current：上传。
- * - 否则跳过。
+ * - incoming 缺 radar/frontier 时：模型数据更新优先（lastUpdated 更新才上传），否则跳过。
  */
 function shouldUpload(current, incoming) {
   current = current || {};
@@ -19,16 +12,24 @@ function shouldUpload(current, incoming) {
   var incLast = incoming.lastUpdated || '';
   var curRev = current.radarRevision || '';
   var incRev = incoming.radarRevision || '';
-  var curHas = !!current.hasRadar;
-  var incHas = !!incoming.hasRadar;
+  var curFR = current.frontierRevision || '';
+  var incFR = incoming.frontierRevision || '';
+  var curHasR = !!current.hasRadar;
+  var incHasR = !!incoming.hasRadar;
+  var curHasF = !!current.hasFrontier;
+  var incHasF = !!incoming.hasFrontier;
 
-  if (!incHas && curHas) {
-    return !!(incLast && incLast > curLast);
+  if (incHasF && !curHasF) return true;
+  if (incFR && (!curFR || incFR > curFR)) return true;
+  if (!incHasR && curHasR) {
+    return !!(incLast && incLast > curLast) || !!(incFR && (!curFR || incFR > curFR));
   }
-  if (incHas && !curHas) return true;
+  if (incHasR && !curHasR) return true;
   if (incLast && (!curLast || incLast > curLast)) return true;
   if (incRev && (!curRev || incRev > curRev)) return true;
+  if (!incHasF && curHasF) {
+    return !!(incLast && incLast > curLast);
+  }
   return false;
 }
-
 module.exports = { shouldUpload: shouldUpload };

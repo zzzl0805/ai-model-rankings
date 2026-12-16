@@ -1,0 +1,1536 @@
+[
+  {
+    "id": "INV-01",
+    "synthetic": true,
+    "syntheticNote": "Synthetic composite persona. Not a real person or real interview. Public-source quotes are attributed to their sources, not to this persona.",
+    "segment": "早期 VC（种子轮/A 轮）",
+    "profile": {
+      "institutionType": "独立早期 VC（synthetic composite）",
+      "stage": "种子轮至 A 轮（不设具体 check size）",
+      "focus": "AI 原生应用、vertical AI、agent workflow、开发者工具",
+      "region": "美国/欧洲，少量跨境 deal",
+      "decisionRole": "Partner / 投资经理；IC 前做 deal screening、memo 和创始人判断"
+    },
+    "decisionMoment": {
+      "trigger": "2026-11 底至 12 月初：Anthropic 以 $83/股完成 IPO、Databricks 以 $190B 估值融资，LP 追问应用层是否还有 entry；同时组合里一家 agent 产品出现续约率低于计划。",
+      "when": "2026-12 第二周，准备下一次 IC",
+      "whatChanged": "模型价格继续下降，但应用层毛利没有同步改善；“增长快”不再等于“值得投”。",
+      "decision": "是否给一家 AI 工作流公司开第二张支票；是否把 thesis 从“模型能力套利”改成“分发与工作流”"
+    },
+    "concerns": [
+      {
+        "priority": 1,
+        "concern": "种子/A 阶段的收入质量：ARR 里有多少是试用、一次性项目或 best-4-weeks 年化",
+        "questions": [
+          "ARR 里多少是试用/一次性项目？GRR 和 NRR 各多少？前 5 客户占比？",
+          "续约是自动续费还是重新采购？如果模型价格再降 50%，客户会不会自己做？",
+          "按 ACV 分层后，哪一层在流失、哪一层在扩张？"
+        ],
+        "blockers": [
+          "私营公司不披露 GRR/NRR；创始团队只给 best 4 weeks × 13 的 run-rate",
+          "ACV 太小、cohort 太新，样本不足以判断 retention"
+        ],
+        "vocabulary": [
+          "ARR quality",
+          "GRR/NRR",
+          "logo churn",
+          "negative churn",
+          "POC-to-paid"
+        ]
+      },
+      {
+        "priority": 2,
+        "concern": "毛利与推理成本：毛利率是否扣掉推理、缓存、重试和人工交付",
+        "questions": [
+          "毛利率有没有扣推理、缓存、重试、人工交付？",
+          "模型路由/自建/开源权重各占多少？如果 CSP 或模型涨价，毛利还剩多少？",
+          "模型降价 40% 后，多少落到毛利、多少被客户拿走？"
+        ],
+        "blockers": [
+          "COGS 口径不统一；把 inference 算进 R&D 或 COGS 都能做高毛利",
+          "价格战让降价被客户拿走，应用层没有定价权"
+        ],
+        "vocabulary": [
+          "gross margin after inference",
+          "COGS per task",
+          "model routing",
+          "token cost",
+          "price pass-through"
+        ]
+      },
+      {
+        "priority": 3,
+        "concern": "护城河与分发：客户为什么不用 ChatGPT/Claude 直接做",
+        "questions": [
+          "客户为什么不用 ChatGPT/Claude 直接做？",
+          "护城河是工作流、私有数据、合规还是分发？换成另一个模型，产品还成立吗？",
+          "如果大模型厂商下场做这个 vertical，公司还剩什么？"
+        ],
+        "blockers": [
+          "模型能力外溢，功能 3 个月被复制；“套壳”难区分",
+          "早期数据不足以证明 workflow lock-in 或 data flywheel"
+        ],
+        "vocabulary": [
+          "workflow lock-in",
+          "proprietary data",
+          "distribution moat",
+          "system of record",
+          "model-agnostic"
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "source": "a16z, Anish Acharya, “Intelligence is the Primitive. Applications are the Diffusion Layer.” (2026-08-25)",
+        "url": "https://www.a16z.news/p/intelligence-is-the-primitive-applications",
+        "date": "2026-08-25",
+        "quoteType": "verbatim",
+        "quote": "Intelligence is the Primitive. Applications are the Diffusion Layer.",
+        "confidence": "medium",
+        "whyItMatters": "这是 a16z 的投资 thesis，不是行业数据：应用层靠分发、工作流、私有上下文赚钱，而不是靠模型本身；它支撑早期 VC 看“应用层是否成立”，但也意味着 generic AI features 会快速收敛。"
+      },
+      {
+        "source": "Dealroom, citing Bessemer Venture Partners (2026)",
+        "url": "https://dealroom.co/news/143812-uk-ai-startups-raised-12-6b-in-h1-2026-but-the-margin-math-still-doesn-t/",
+        "date": "2026",
+        "quoteType": "paraphrase",
+        "paraphrase": "Bessemer 样本里最快达到约 1 亿美元 ARR 的 AI 公司（约 18 个月）毛利率只有约 25%，更资本高效的 cohort 约 60%；增长是用算力买来的。",
+        "confidence": "medium",
+        "whyItMatters": "早期 VC 不能只看 ARR 增速，必须把毛利和获客成本一起看；25% 毛利的 $100M ARR 与 60% 毛利的估值逻辑完全不同。"
+      },
+      {
+        "source": "ChartMogul, “The SaaS Retention Report: The AI Churn Wave” (2025-12; cited 2026)",
+        "url": "https://chartmogul.com/reports/saas-retention-the-ai-churn-wave/",
+        "date": "2025-12",
+        "quoteType": "paraphrase",
+        "paraphrase": "AI-native 公司中位 GRR 约 40%、NRR 约 48%，而 B2B SaaS 的 NRR 约 82%；$250+/月的高价位产品 retention 接近传统 SaaS，低价位产品 churn 更高。",
+        "confidence": "medium",
+        "whyItMatters": "早期 VC 最容易被“增长快”骗；retention 是判断 PMF 和后续融资能力的硬指标。"
+      }
+    ],
+    "wouldClick": [
+      "种子/A 轮 AI 应用公司的 ARR、毛利率、GRR/NRR、ACV、销售周期一张卡",
+      "同一赛道 5–10 个 AI 应用的定价、打包、续约对比",
+      "模型降价后，应用层 COGS 和毛利变化的拆解",
+      "创始人把“我们不是套壳”讲清楚的产品 teardown"
+    ],
+    "wouldIgnore": [
+      "模型 benchmark / Elo 排名",
+      "GPU 型号、显存、推理框架",
+      "大厂发布会的功能清单，除非带价格/使用量",
+      "没有收入/客户数的“AI 将改变一切”观点"
+    ],
+    "contentImplication": {
+      "card": "早期 deal radar（默认首屏）",
+      "fields": [
+        "company",
+        "segment",
+        "stage",
+        "ARR",
+        "ARR growth",
+        "gross margin after inference",
+        "GRR",
+        "NRR",
+        "ACV",
+        "sales cycle",
+        "top-5 concentration",
+        "burn multiple",
+        "last round price",
+        "source date"
+      ],
+      "sort": "先按 quality-adjusted growth（ARR growth × gross margin）排，再按 freshness；不按 ARR 绝对值排",
+      "suppress": "没有毛利/retention 的 deal 只进“线索”不进“可投”；模型发布不带价格/token share 不置顶"
+    },
+    "returnReason": {
+      "comeBack": "每周一更新 seed/A deal 的“可投清单”，并附一张 unit economics 卡；他会为了下一张支票回来。",
+      "pay": "同赛道 private comps、IC-ready 的 retention/COGS 模板、可导出 CSV。",
+      "delete": "如果变成 AI 新闻聚合、只有融资快讯没有 metrics，或数据过期不标日期。"
+    },
+    "gap": [
+      "缺真实 seed/A 公司的 GRR/NRR、毛利率、ACV；公开来源几乎不披露。",
+      "缺 IC memo 和对创始人/客户的直接访谈；Bessemer/ChartMogul 是二手样本。",
+      "缺中国早期 AI 应用的定价与续约数据。"
+    ]
+  },
+  {
+    "id": "INV-02",
+    "synthetic": true,
+    "syntheticNote": "Synthetic composite persona. Not a real person or real interview. Public-source quotes are attributed to their sources, not to this persona.",
+    "segment": "成长基金（Series C–Pre-IPO / crossover）",
+    "profile": {
+      "institutionType": "成长型 VC / crossover fund（synthetic composite）",
+      "stage": "Series C 至 Pre-IPO（不设具体 check size）",
+      "focus": "AI 基础设施、企业软件、pre-IPO AI 资产",
+      "region": "美国/全球",
+      "decisionRole": "Partner / 投资总监；负责 comps、IC memo、mark 与退出判断"
+    },
+    "decisionMoment": {
+      "trigger": "2026-11-18 Anthropic 以 $83/股定价、$81.34B 募资；2026-08 Databricks 以 $190B 估值融 $5B。手上有一个 AI 数据/agent 公司的 Pre-IPO 额度，需要判断 entry price 和退出路径。",
+      "when": "2026-12，季度 mark 与 IC 前",
+      "whatChanged": "AI 一级市场估值继续上行，但 IPO 窗口只对头部打开；DPI 仍然低。",
+      "decision": "是否参与 Pre-IPO；是否在二级市场买 AI 敞口；如何给现有持仓 mark"
+    },
+    "concerns": [
+      {
+        "priority": 1,
+        "concern": "Entry multiple 与增长质量：高增长能不能支撑高估值",
+        "questions": [
+          "EV/run-rate 和 EV/gross profit 各多少？",
+          "增长里多少来自新 logo、多少来自提价/用量？FCF 转正路径是什么？",
+          "如果增长从 80% 降到 40%，multiple 会怎么变？"
+        ],
+        "blockers": [
+          "私营公司只有 run-rate，没有审计收入；comps 混用 ARR/run-rate/RPO",
+          "AI 公司毛利比 SaaS 低 20–30 个点，SaaS multiple 不适用"
+        ],
+        "vocabulary": [
+          "EV/run-rate",
+          "EV/gross profit",
+          "Rule of 40",
+          "FCF conversion",
+          "quality of growth"
+        ]
+      },
+      {
+        "priority": 2,
+        "concern": "退出路径与 DPI：IPO 窗口、锁定期、二级折价",
+        "questions": [
+          "IPO 窗口什么时候开？锁定期多久？",
+          "如果 IPO 不开，战略买家/PE 接盘的概率？",
+          "DPI 什么时候能回到 LP？二级市场给多少折价？"
+        ],
+        "blockers": [
+          "IPO 市场只对 marquee names 开；exit value 靠少数 outlier",
+          "二级折价和 lock-up 让 mark 与现金脱节"
+        ],
+        "vocabulary": [
+          "IPO window",
+          "lock-up",
+          "DPI",
+          "TVPI",
+          "secondary discount"
+        ]
+      },
+      {
+        "priority": 3,
+        "concern": "收入集中度与合同质量：RPO、CSP 依赖、take-or-pay",
+        "questions": [
+          "top 5 客户占比？RPO 多久转收入？",
+          "多少收入来自 CSP marketplace？抽成多少？",
+          "合同是 take-or-pay 还是可随时降？"
+        ],
+        "blockers": [
+          "S-1 只披露 marketplace 收入占比，不披露 take rate",
+          "RPO 可能包含可取消/关联方承诺"
+        ],
+        "vocabulary": [
+          "RPO",
+          "customer concentration",
+          "take-or-pay",
+          "marketplace share",
+          "net revenue retention"
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "source": "Databricks press release, “Databricks Grows >80% YoY, Surpasses $7B Revenue Run-Rate…” (2026-08-13)",
+        "url": "https://www.databricks.com/company/newsroom/press-releases/databricks-grows-80-yoy-surpasses-7b-revenue-run-rate-scales",
+        "date": "2026-08-13",
+        "quoteType": "verbatim",
+        "quote": "crossed a $7 billion revenue run-rate, delivering >80% year-over-year growth during its Q2 … closed a $5 billion strategic funding round at a $190 billion valuation",
+        "confidence": "high",
+        "whyItMatters": "Late-stage AI 资产可以在高增长同时给 positive adjusted FCF；但 $190B 估值意味着 entry multiple 很高，必须看退出。"
+      },
+      {
+        "source": "Anthropic, PBC, SEC Form 424B4 free-writing prospectus (pricing) (2026-11-18)",
+        "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074937/anthropicpbc-fwppricing.htm",
+        "date": "2026-11-18",
+        "quoteType": "verbatim",
+        "quote": "Price to Public: $83.00 per share … Size (excluding Option to Purchase Additional Shares): $81,340,000,000 … 980,000,000 Shares of Class A Common Stock",
+        "confidence": "high",
+        "whyItMatters": "这是 2026 年 AI IPO 的公开定价锚；但它是 marquee name，不能外推到所有 AI 资产。"
+      },
+      {
+        "source": "PitchBook-NVCA Venture Monitor, Q3 2026",
+        "url": "https://pitchbook.com/news/reports/q3-2026-pitchbook-nvca-venture-monitor",
+        "date": "2026-10",
+        "quoteType": "paraphrase",
+        "paraphrase": "2026 年前三季度 US VC deal value $515.8B，AI 占 82.7%；Q3 仅 18 家公司 IPO（12 家 healthcare），exit value 靠 SpaceX/Cursor 等 outlier；Carta 数据 2017/2018/2019 vintage 的 median DPI 分别为 0.37x/0.15x/0.04x。",
+        "confidence": "high",
+        "whyItMatters": "成长基金的核心矛盾：AI 吸走大部分资金，但退出/DPI 没恢复；entry 和 exit 之间的时间差是最大风险。"
+      }
+    ],
+    "wouldClick": [
+      "AI Pre-IPO comps：EV/run-rate、EV/gross profit、lock-up、IPO 后表现",
+      "S-1/424B4 的收入质量拆解：NRR、top5、RPO、marketplace share",
+      "IPO 日历 + 锁定期 + 二次发售/老股折价",
+      "LP 季度信里的 DPI/TVPI 基准"
+    ],
+    "wouldIgnore": [
+      "种子轮 AI 应用发布",
+      "模型 benchmark",
+      "没有收入/利润的“AI 趋势”长文",
+      "单条 VC 播客的观点，除非带 portfolio 数据"
+    ],
+    "contentImplication": {
+      "card": "Growth / Pre-IPO lens",
+      "fields": [
+        "company",
+        "round",
+        "post-money",
+        "EV/run-rate",
+        "EV/gross profit",
+        "ARR/run-rate",
+        "growth",
+        "gross margin",
+        "FCF",
+        "NRR",
+        "top-5 concentration",
+        "RPO",
+        "liquidation preference",
+        "IPO status",
+        "lock-up"
+      ],
+      "sort": "先按 next liquidity event（90 天内 IPO/锁定期/二次）排，再按 entry multiple 与 quality 排",
+      "suppress": "没有收入/毛利/退出信息的“估值新闻”不置顶；不要把融资额当估值"
+    },
+    "returnReason": {
+      "comeBack": "每周 IPO 日历 + 新 S-1/424B4 + 二级折价；季度 mark 时回来查 comps。",
+      "pay": "可导出的 Pre-IPO comps、lock-up 日历、S-1 指标标准化。",
+      "delete": "如果 comps 不标口径/日期、把 ARR 和 run-rate 混用，或只报融资不报估值。"
+    },
+    "gap": [
+      "缺私营公司真实估值、liquidation preference、老股折价；公开页只有新闻稿。",
+      "缺基金层面 DPI/TVPI 和 IPO 分配；PitchBook/Carta 是样本，不是你的 LP。",
+      "缺中国/香港 Pre-IPO 资产的同口径 comps。"
+    ]
+  },
+  {
+    "id": "INV-03",
+    "synthetic": true,
+    "syntheticNote": "Synthetic composite persona. Not a real person or real interview. Public-source quotes are attributed to their sources, not to this persona.",
+    "segment": "CVC / 战略投资",
+    "profile": {
+      "institutionType": "云/芯片/运营商 CVC（synthetic composite）",
+      "stage": "B 轮至 Pre-IPO，战略投资 + 少数股权",
+      "focus": "AI 算力、数据中心、系统软件、光学互连、企业 AI",
+      "region": "美国/亚洲",
+      "decisionRole": "CVC 负责人/投资总监；向 CEO/CSO 汇报，KPI 含战略协同与财务回报"
+    },
+    "decisionMoment": {
+      "trigger": "2026-09 SK hynix Ventures 在硅谷启动，明确从“技术侦察”转向 AI 生态协同；2026-11 NVIDIA 披露 $118B guarantees、$105B 是土地/电力/壳体的信用支持。公司年度战略复盘要决定：投一家 neocloud/推理平台，还是签 offtake/联合开发。",
+      "when": "2026-Q4 年度战略复盘 + 2027 预算",
+      "whatChanged": "CVC 的 KPI 从“财务回报”转向“订单/产能/供应链/生态”；但 AI 资产的估值和监管风险都在上升。",
+      "decision": "是否领投/跟投；是否用 offtake、云 credits、联合 PoC 替代纯股权；是否因中国收入/出口管制退出"
+    },
+    "concerns": [
+      {
+        "priority": 1,
+        "concern": "战略价值 vs 财务回报：这笔投资到底换来什么",
+        "questions": [
+          "这笔投资能带来多少 offtake/design win/联合 PoC？",
+          "如果财务回报为 0，战略价值还成立吗？",
+          "母公司业务部门愿意签 multi-year commitment 吗？"
+        ],
+        "blockers": [
+          "战略协同难量化；业务部门不愿意被“投资绑定”",
+          "CVC 的估值纪律弱，容易为战略付溢价"
+        ],
+        "vocabulary": [
+          "strategic fit",
+          "offtake",
+          "design win",
+          "joint PoC",
+          "ecosystem"
+        ]
+      },
+      {
+        "priority": 2,
+        "concern": "渠道依赖与抽成：CSP marketplace 既是渠道又是股东",
+        "questions": [
+          "目标公司多少收入来自 CSP marketplace？抽成多少？",
+          "能否直签？云厂商既是股东又是渠道，冲突怎么处理？",
+          "top 5 客户占比？合同多长？"
+        ],
+        "blockers": [
+          "S-1 只给 marketplace 收入占比，不给 take rate；AWS Marketplace Seller Guide 的 SaaS listing fee 3% 只能作参照，不能套到所有 CSP",
+          "CSP 可能优先推自己的模型，渠道冲突无法用合同解决"
+        ],
+        "vocabulary": [
+          "marketplace share",
+          "take rate",
+          "channel conflict",
+          "direct vs channel",
+          "customer concentration"
+        ]
+      },
+      {
+        "priority": 3,
+        "concern": "监管/出口管制：中国收入与 TPP 规则",
+        "questions": [
+          "中国收入占比多少？licensed Hopper 还是替代品？",
+          "新规 12M aggregate TPP 是否覆盖我们的数据中心/客户？",
+          "如果 license 被拒，收入/估值影响多少？"
+        ],
+        "blockers": [
+          "规则按 knowledge 和 aggregate TPP 判定，数据中心/最终用户穿透难",
+          "公司不披露中国收入占比；guidance 可能已排除"
+        ],
+        "vocabulary": [
+          "aggregate TPP",
+          "Country Group D:5",
+          "licensed Hopper",
+          "export license",
+          "entity list"
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "source": "Korea Herald, “SK hynix Launches ‘SK hynix Ventures’ in Silicon Valley…” (2026-09-18)",
+        "url": "https://www.koreaherald.com/article/10878709",
+        "date": "2026-09-18",
+        "quoteType": "verbatim",
+        "quote": "Competitiveness in the AI era stems not just from rapidly securing innovative technologies, but from ecosystem capabilities where customers, partners, and startups create new value together.",
+        "confidence": "high",
+        "whyItMatters": "CVC 的差异化是生态协同，不是资金；这决定 CVC lens 的第一屏应该是 offtake/design win，而不是 IRR。"
+      },
+      {
+        "source": "Anthropic, PBC, SEC Form S-1/A (2026-11-02)",
+        "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026068676/anthropicpbc-sx1ax1.htm",
+        "date": "2026-11-02",
+        "quoteType": "verbatim",
+        "quote": "revenue generated from sales to customers through CSP marketplaces represented approximately 11%, 32%, 47%, and 44%, respectively, of total revenue.",
+        "confidence": "high",
+        "whyItMatters": "渠道依赖是战略投资的核心风险；但这是收入占比，不是抽成。产品必须把两个字段分开，缺 take rate 就写未披露。"
+      },
+      {
+        "source": "NVIDIA Q3 FY2027 earnings call transcript (2026-11-17)",
+        "url": "https://stockanalysis.com/stocks/nvda/transcripts/739383-q3-2027/",
+        "date": "2026-11-17",
+        "quoteType": "verbatim",
+        "quote": "Q3 sales of licensed Hopper data center products to China was $2.4 billion. Our guidance does not have any licensed Hopper data center products included",
+        "confidence": "high",
+        "whyItMatters": "战略投资人必须把中国收入和 guidance 分开看；出口管制不是“趋势”，是具体收入/许可问题。"
+      }
+    ],
+    "wouldClick": [
+      "CVC 战略协同 scorecard：offtake、design win、联合 PoC、供应链",
+      "CSP marketplace 收入占比 vs take rate vs 直签比例",
+      "出口管制规则卡：TPP 阈值、生效日、90 天补救、覆盖国家",
+      "被投企业与母公司业务部门的联合 case"
+    ],
+    "wouldIgnore": [
+      "纯财务 VC 的种子轮 gossip",
+      "消费级 AI 应用发布",
+      "模型 benchmark",
+      "没有战略协同的“高回报”故事"
+    ],
+    "contentImplication": {
+      "card": "CVC / strategic lens",
+      "fields": [
+        "target",
+        "strategic thesis",
+        "offtake/commitment",
+        "design win",
+        "supply-chain link",
+        "joint PoC",
+        "marketplace revenue share",
+        "take rate (or 未披露)",
+        "direct/channel mix",
+        "top-5 concentration",
+        "China revenue",
+        "export-control exposure",
+        "financial mark"
+      ],
+      "sort": "先按 strategic value at risk 排（offtake/design win 有时限的优先），再按 financial return",
+      "suppress": "不要把 marketplace 收入占比当抽成；不要把“合作备忘录”当 offtake；没有战略 KPI 的 deal 不进 CVC 首屏"
+    },
+    "returnReason": {
+      "comeBack": "季度战略复盘 + 出口管制更新 + 被投企业 offtake 进度；他会为了“这家公司还值不值得继续战略绑定”回来。",
+      "pay": "CVC scorecard 模板、offtake/design-win 追踪、监管规则库。",
+      "delete": "如果只有融资快讯、没有战略协同字段，或把传闻当公告。"
+    },
+    "gap": [
+      "缺 CVC 内部战略 KPI、母公司业务部门 commitment、真实 offtake 合同。",
+      "缺 CSP 抽成/直签比例的披露；S-1 只有 marketplace 收入占比。",
+      "缺中国 CVC/产业资本的治理与关联交易数据。"
+    ]
+  },
+  {
+    "id": "INV-04",
+    "synthetic": true,
+    "syntheticNote": "Synthetic composite persona. Not a real person or real interview. Public-source quotes are attributed to their sources, not to this persona.",
+    "segment": "二级市场科技分析师",
+    "profile": {
+      "institutionType": "sell-side / buy-side 科技研究（synthetic composite）",
+      "stage": "覆盖大型科技/半导体/云",
+      "focus": "NVIDIA、Microsoft、Amazon、AI 基础设施链",
+      "region": "美国/全球",
+      "decisionRole": "VP/研究总监；写模型、earnings preview/review、给 PM 建议"
+    },
+    "decisionMoment": {
+      "trigger": "2026-11-17 NVIDIA Q3 FY2027：营收 $115.8B、DC $107.6B、Q4 guide $130B、cloud industry backlog $2.5T、guarantees $118B；2026-07 Microsoft Q4：capex $41B、2/3 short-lived、RPO $678B；2026-10 Amazon Q3：AWS backlog $578B、2026 capex ~$220B。三份财报把“capex vs 回报”推到模型中心。",
+      "when": "2026-11/12 财报后，更新 2027 模型",
+      "whatChanged": "backlog/RPO 很强，但 FCF 承压、折旧上升、guarantees 变成新的表外风险；市场开始区分“有 backlog”和“能转现金”。",
+      "decision": "上调/下调 NVIDIA、Microsoft、Amazon 的 2027–28 收入/EPS；给 PM 的 overweight/underweight"
+    },
+    "concerns": [
+      {
+        "priority": 1,
+        "concern": "Capex vs revenue/ROIC：投入什么时候能回本",
+        "questions": [
+          "capex 增速 vs cloud revenue 增速？",
+          "折旧/运营费用需要多少 AI 收入才能 break even？",
+          "FCF 什么时候转正？"
+        ],
+        "blockers": [
+          "capex 口径含 finance lease/土地/电力，company 之间不可比",
+          "AI 收入没有统一披露；backlog 不等于收入"
+        ],
+        "vocabulary": [
+          "capex intensity",
+          "ROIC",
+          "FCF conversion",
+          "depreciation",
+          "break-even revenue"
+        ]
+      },
+      {
+        "priority": 2,
+        "concern": "Backlog/RPO 质量：多少能转收入、多少是行业口径",
+        "questions": [
+          "RPO 里多少 12 个月内确认？多少来自 OpenAI/Anthropic？",
+          "backlog 是可取消还是 take-or-pay？",
+          "cloud industry backlog 是公司的还是行业的？"
+        ],
+        "blockers": [
+          "NVIDIA 的 $2.5T 是 cloud industry backlog，不是 NVIDIA backlog；标题容易误读",
+          "RPO 可能包含关联方/可取消承诺；公司不披露客户集中度"
+        ],
+        "vocabulary": [
+          "RPO",
+          "backlog",
+          "bookings",
+          "take-or-pay",
+          "customer concentration"
+        ]
+      },
+      {
+        "priority": 3,
+        "concern": "会计与表外承诺：guarantees、lease、useful life",
+        "questions": [
+          "guarantees 的最大敞口多少？触发条件？",
+          "数据中心/办公楼 useful life 改了吗？",
+          "finance lease vs operating lease 怎么影响 capex/EPS？"
+        ],
+        "blockers": [
+          "guarantees 不在传统 backlog 里；披露分散在 10-Q/10-K",
+          "useful life 延长只改 timing，不改现金流，但会改变 EPS"
+        ],
+        "vocabulary": [
+          "guarantees",
+          "credit support",
+          "useful life",
+          "finance lease",
+          "off-balance-sheet"
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "source": "NVIDIA Q3 FY2027 earnings call transcript (2026-11-17)",
+        "url": "https://stockanalysis.com/stocks/nvda/transcripts/739383-q3-2027/",
+        "date": "2026-11-17",
+        "quoteType": "verbatim",
+        "quote": "Cloud industry backlog now sits at $2.5 trillion, up from $2 trillion just three months ago … Total guarantees were $118 billion at the end of Q3, including the $105 billion in credit support for land, power, and shell capacity",
+        "confidence": "high",
+        "whyItMatters": "把 industry backlog 与 company backlog 分开；guarantees 是新风险科目，不能混进 backlog。"
+      },
+      {
+        "source": "Microsoft Q4 FY2026 earnings call transcript (2026-07-29)",
+        "url": "https://www.fool.com/earnings/call-transcripts/2026/08/07/microsoft-msft-q4-2026-earnings-call-transcript/",
+        "date": "2026-07-29",
+        "quoteType": "verbatim",
+        "quote": "Capital expenditures were $41 billion … Roughly 2/3 of our CapEx was for short-lived assets, primarily CPUs and GPUs … Commercial remaining performance obligation grew 84% to $678 billion … weighted average duration of 2.3 years and roughly 30% will be recognized in revenue in the next 12 months",
+        "confidence": "high",
+        "whyItMatters": "capex 结构决定 down-cycle 灵活性；RPO 的 duration/12-month conversion 比总额更重要。"
+      },
+      {
+        "source": "Amazon Q3 2026 earnings call transcript (2026-10-29)",
+        "url": "https://www.fool.com/earnings/call-transcripts/2026/10/30/amazon-amzn-q3-2026-earnings-call-transcript/",
+        "date": "2026-10-29",
+        "quoteType": "verbatim",
+        "quote": "Backlog is $578 billion, growing triple digits year-over-year and well-diversified … We still expect 2026 cash CapEx of approximately $220 billion, the majority for AWS",
+        "confidence": "high",
+        "whyItMatters": "AWS backlog 和 capex 同时加速，是 demand > supply 的强信号，但 FCF 为负；分析师要拆“增长”与“回报”。"
+      }
+    ],
+    "wouldClick": [
+      "财报后 10 分钟 delta：capex、backlog/RPO、guarantees、FCF、guidance 变化",
+      "NVIDIA 10-Q/10-K 的 guarantees、purchase commitments、lease 表",
+      "Microsoft/Amazon 的 RPO duration、12 个月转化、折旧假设",
+      "卖方 consensus vs 实际、EPS revision"
+    ],
+    "wouldIgnore": [
+      "AI 应用层 seed 融资",
+      "模型 benchmark/Elo",
+      "没有财务数字的“AI 泡沫”评论",
+      "单条播客的观点"
+    ],
+    "contentImplication": {
+      "card": "Public earnings lens（财报季首屏）",
+      "fields": [
+        "company",
+        "quarter",
+        "revenue",
+        "capex",
+        "capex guide",
+        "cloud backlog/RPO",
+        "backlog owner",
+        "RPO duration",
+        "% recognized next 12m",
+        "guarantees",
+        "FCF",
+        "depreciation",
+        "useful life",
+        "EPS vs consensus",
+        "guidance change"
+      ],
+      "sort": "按 estimate revision magnitude 排；财报后 24 小时内只显示有数字变化的卡",
+      "suppress": "没有口径/来源的“backlog 创新高”不置顶；不要把 industry backlog 写成公司 backlog"
+    },
+    "returnReason": {
+      "comeBack": "财报日历 + 10-Q/10-K 发布提醒；每次财报后回来更新模型。",
+      "pay": "可导出到 Excel 的时间序列、guarantees/lease 明细、consensus delta。",
+      "delete": "如果数字不标来源/口径、把不同公司 backlog 直接相加，或只有观点没有模型。"
+    },
+    "gap": [
+      "缺卖方 consensus、买方持仓、channel checks；公开财报不够。",
+      "缺 NVIDIA/Microsoft/Amazon 的客户集中度、guarantees 触发概率。",
+      "缺中国/欧洲云厂商的同口径 capex/backlog 数据。"
+    ]
+  },
+  {
+    "id": "INV-05",
+    "synthetic": true,
+    "syntheticNote": "Synthetic composite persona. Not a real person or real interview. Public-source quotes are attributed to their sources, not to this persona.",
+    "segment": "PE（软件/科技 buyout）",
+    "profile": {
+      "institutionType": "中型软件 PE（synthetic composite）",
+      "stage": "buyout / growth buyout",
+      "focus": "vertical SaaS、企业软件、IT services、AI-enabled software",
+      "region": "美国/欧洲",
+      "decisionRole": "Partner / Investment Director；管 IC、lender、portfolio value creation"
+    },
+    "decisionMoment": {
+      "trigger": "2026 年软件板块“SaaSpocalypse”：S&P North American Tech Software Index 1/1–4/10 最大回撤 27.7%，Apollo 称软件从峰值回撤最高 35%；手上一个 legacy SaaS 平台要 refi，另一个 AI-native 资产要续投。",
+      "when": "2026-Q4 年度预算 + 两个 portfolio 的 refi/exit 窗口",
+      "whatChanged": "AI 把 seat-based ARR 的久期打短；entry multiple 下来了，但 exit multiple 也下来了，杠杆放大 downside。",
+      "decision": "是否按 5–6x revenue 抄底 legacy SaaS；是否对 AI-native 资产追加投资；是否用 continuation fund 延长期限"
+    },
+    "concerns": [
+      {
+        "priority": 1,
+        "concern": "AI 对 recurring revenue 的侵蚀：seat-based ARR 还能撑多久",
+        "questions": [
+          "多少收入是 seat-based、多少是 usage/outcome？",
+          "客户会不会用 AI 自己做？NRR/GRR 最近 4 个季度？",
+          "AI-native 竞品融资/定价/渗透率？"
+        ],
+        "blockers": [
+          "portfolio 公司不按 AI 风险拆收入；board pack 只给 total ARR",
+          "AI 对 churn 的影响有滞后，历史数据不能外推"
+        ],
+        "vocabulary": [
+          "seat-based ARR",
+          "AI disruption",
+          "NRR/GRR",
+          "revenue at risk",
+          "AI-native competitor"
+        ]
+      },
+      {
+        "priority": 2,
+        "concern": "Entry/exit multiple 与杠杆：旧 playbook 失效",
+        "questions": [
+          "entry EV/EBITDA 多少？exit 假设多少？",
+          "AI transition 需要多少 capex/opex？",
+          "lender 的 covenant 对 AI 投资怎么限制？"
+        ],
+        "blockers": [
+          "EBITDA 里没有扣 AI 转型成本；add-back 口径可操纵",
+          "exit 假设还按另一个 PE 接盘，但 buyer universe 在缩小"
+        ],
+        "vocabulary": [
+          "EV/EBITDA",
+          "entry/exit multiple",
+          "leverage",
+          "covenant",
+          "EBITDA add-back"
+        ]
+      },
+      {
+        "priority": 3,
+        "concern": "Hold period 与流动性：DPI 什么时候回来",
+        "questions": [
+          "5 年 hold 还能不能退出？",
+          "continuation fund 的 LP 接受度？",
+          "strategic buyer 还是 IPO？"
+        ],
+        "blockers": [
+          "software hold period 继续拉长、27%+ 已超过 5 年；exit market 只对头部开",
+          "continuation fund 有利益冲突，LP 不一定同意"
+        ],
+        "vocabulary": [
+          "hold period",
+          "continuation fund",
+          "DPI",
+          "exit route",
+          "strategic buyer"
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "source": "Apollo, “A Reset in Software — And Why Discipline Always Matters” (2026-03)",
+        "url": "https://www.apollo.com/content/dam/apolloaem/documents/insights/2026/reset-in-software.pdf",
+        "date": "2026-03",
+        "quoteType": "paraphrase",
+        "paraphrase": "软件在 2016–2025 年约占 PE deal flow 的 40%、科技交易的 85%；峰值 purchase multiple 15–20x EBITDA、约 6x 杠杆、累计部署 $348B；2026 年软件从峰值回撤最高 35%，growth/exit multiple 两个价值杠杆同时承压。",
+        "confidence": "high",
+        "whyItMatters": "PE 的旧 playbook 依赖 multiple expansion + leverage；AI 把这两个杠杆都打断，必须回到 EBITDA 和现金流。"
+      },
+      {
+        "source": "S&P Global Market Intelligence, “Exit outlook dims for private equity’s long-held software investments” (2026-05)",
+        "url": "https://spglobal.cn/market-intelligence/en/news-insights/articles/2026/5/exit-outlook-dims-for-private-equity-s-long-held-software-investments-100924122",
+        "date": "2026-05",
+        "quoteType": "paraphrase",
+        "paraphrase": "2026 年报告显示，27%+ 的北美软件 portfolio 公司是在 5 年以上前收购的，约 11% 超过 7 年；software exit market 变窄，hold period 继续拉长。",
+        "confidence": "high",
+        "whyItMatters": "hold period 拉长会压低 IRR/DPI；LP 对 continuation fund 的容忍度有限。"
+      },
+      {
+        "source": "ICONIQ, “From First Meeting to First Contract: How Enterprises Buy AI” (2026-11-30)",
+        "url": "https://www.iconiq.com/growth/insights/from-first-meeting-to-first-contract-how-enterprises-buy-ai",
+        "date": "2026-11-30",
+        "quoteType": "verbatim",
+        "quote": "65% reporting average contract lengths of one year or less for new AI vendors … 64% of buyers want spending caps or committed-use discounts on consumption pricing",
+        "confidence": "high",
+        "whyItMatters": "企业采购在缩短合同、加 spending cap；这直接削弱 legacy SaaS 的 ARR 久期和 renewals，PE 的 underwriting 要按更短 duration。"
+      }
+    ],
+    "wouldClick": [
+      "AI disruption heatmap：按 vertical 拆 revenue at risk、NRR/GRR、seat vs usage",
+      "软件 PE 的 entry/exit multiple、leverage、hold period、continuation fund 案例",
+      "portfolio 公司的 AI transition capex/opex 和 EBITDA bridge",
+      "SaaS cohort 的 churn/expansion 数据"
+    ],
+    "wouldIgnore": [
+      "frontier model 发布",
+      "seed AI 应用",
+      "GPU/算力技术细节",
+      "没有 EBITDA/现金流的“AI 转型”故事"
+    ],
+    "contentImplication": {
+      "card": "PE software lens",
+      "fields": [
+        "company",
+        "vertical",
+        "ARR",
+        "ARR growth",
+        "gross margin",
+        "NRR/GRR",
+        "seat vs usage",
+        "% revenue at risk",
+        "EBITDA",
+        "AI capex/opex",
+        "entry multiple",
+        "exit multiple",
+        "leverage",
+        "covenant",
+        "hold period",
+        "exit route"
+      ],
+      "sort": "先按 EBITDA at risk 排，再按 entry/exit multiple gap；不按融资新闻排",
+      "suppress": "没有 EBITDA/现金流/contract duration 的 AI 公司不进 PE 首屏；不要把“AI-native”当质量标签"
+    },
+    "returnReason": {
+      "comeBack": "季度 portfolio mark + 年度 budget/refi；他会为了“这个资产还能不能 hold”回来。",
+      "pay": "vertical 级 AI disruption 基准、continuation fund/exit comps、EBITDA bridge 模板。",
+      "delete": "如果只是 AI 新闻、没有 private company 财务数据，或数据不标来源。"
+    },
+    "gap": [
+      "缺 portfolio 公司真实 AI 收入占比、churn、AI transition 成本；公开数据只有行业层。",
+      "缺 lender covenant、continuation fund 条款、IC memo。",
+      "缺欧洲/中国软件 PE 的同口径数据。"
+    ]
+  },
+  {
+    "id": "INV-06",
+    "synthetic": true,
+    "syntheticNote": "Synthetic composite persona. Not a real person or real interview. Public-source quotes are attributed to their sources, not to this persona.",
+    "segment": "FOF / LP",
+    "profile": {
+      "institutionType": "FOF/母基金、养老金/保险 LP（synthetic composite）",
+      "stage": "承诺新基金/二手份额",
+      "focus": "VC/PE 组合、AI 暴露、DPI",
+      "region": "美国/欧洲/中东",
+      "decisionRole": "投资总监/CIO；做 manager selection、pacing、LPAC"
+    },
+    "decisionMoment": {
+      "trigger": "2026-Q4 年度 re-up：PitchBook 数据显示 2026 年前三季度 US VC deal value $515.8B、AI 占 82.7%，但 Q3 只有 18 家 IPO、DPI 仍低（2017 vintage 0.37x、2018 0.15x、2019 0.04x）；现有 GP 的 AI 基金要求追加承诺。",
+      "when": "2026-12 年度 pacing / 2027 承诺计划",
+      "whatChanged": "AI 吸走大部分资金，但现金回报没回来；denominator effect 让 LP 超配，二级份额折价扩大。",
+      "decision": "是否 re-up AI 基金；是否买二手份额；是否降低 VC 配置"
+    },
+    "concerns": [
+      {
+        "priority": 1,
+        "concern": "DPI/liquidity：marks 很漂亮，现金回不来",
+        "questions": [
+          "基金 DPI/TVPI 各多少？distribution pace？",
+          "未实现 marks 里多少是 AI？",
+          "如果 IPO 窗口再关 2 年，DPI 怎么办？"
+        ],
+        "blockers": [
+          "GP 只给 TVPI，不给 DPI/现金流水；marks 由 GP 定",
+          "AI 资产的退出依赖少数 IPO/战略买家，现金回流慢"
+        ],
+        "vocabulary": [
+          "DPI",
+          "TVPI",
+          "distribution pace",
+          "unrealized marks",
+          "denominator effect"
+        ]
+      },
+      {
+        "priority": 2,
+        "concern": "AI 集中度与估值：NAV 里有多少是 AI beta",
+        "questions": [
+          "组合里 AI 占 NAV 多少？集中度？",
+          "AI 资产的 entry multiple 和最新 mark 差多少？",
+          "如果 AI 估值回撤 30%，NAV 影响多少？"
+        ],
+        "blockers": [
+          "GP 的 AI 暴露没有统一口径；不同基金对 AI 定义不同",
+          "marks 滞后于公开市场，回撤要到下一轮才反映"
+        ],
+        "vocabulary": [
+          "AI NAV exposure",
+          "mark-to-market",
+          "concentration",
+          "vintage",
+          "overvaluation"
+        ]
+      },
+      {
+        "priority": 3,
+        "concern": "Manager selection/access：AI 基金是 skill 还是 beta",
+        "questions": [
+          "GP 的 AI thesis 是什么？和上一期基金有何不同？",
+          "团队/策略有没有 drift？",
+          "我们能拿到 top-quartile 的 allocation 吗？"
+        ],
+        "blockers": [
+          "AI 基金业绩期短，无法判断 skill vs beta",
+          "热门基金超额认购，LP 没有 access"
+        ],
+        "vocabulary": [
+          "manager selection",
+          "strategy drift",
+          "access",
+          "top quartile",
+          "vintage diversification"
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "source": "PitchBook-NVCA Venture Monitor, Q3 2026",
+        "url": "https://pitchbook.com/news/reports/q3-2026-pitchbook-nvca-venture-monitor",
+        "date": "2026-10",
+        "quoteType": "paraphrase",
+        "paraphrase": "2026 年前三季度 US VC deal value $515.8B，AI 占 82.7%；Q3 仅 18 家公司 IPO（12 家 healthcare），exit value 靠 SpaceX/Cursor 等 outlier；Carta 数据 2017/2018/2019 vintage 的 median DPI 分别为 0.37x/0.15x/0.04x。",
+        "confidence": "high",
+        "whyItMatters": "LP 的核心不是 AI 叙事，而是现金回报；deal value 和 DPI 的背离是 2026 年最大的资产配置问题。"
+      },
+      {
+        "source": "EIF, Equity Barometer Survey Q2 2026 (Working Paper 2026/113)",
+        "url": "https://www.eif.org/publications/all/eif-equity-barometer-2026-q2",
+        "date": "2026-07-09",
+        "quoteType": "paraphrase",
+        "paraphrase": ">70% 的受访 GP/LP 投资 AI；近 90% 认为全球 AI 估值过热（56% 认为“高度高估”）；多数认为价值更可能落在既有产业的 AI adoption 和应用层；过半预期 3–5 年才有 material fund-level returns。",
+        "confidence": "high",
+        "whyItMatters": "LP 对 AI 的配置意愿高，但对估值和回报期限有分歧；FOF 要把“AI 暴露”和“现金回报”分开。"
+      },
+      {
+        "source": "Reserve Bank of Australia, “The AI Investment Boom: What Are Financial Markets Signalling?” Insight 2026-14",
+        "url": "https://www.rba.gov.au/publications/insights/financial-markets/2026/the-ai-investment-boom-what-are-financial-markets-signalling.html",
+        "date": "2026",
+        "quoteType": "paraphrase",
+        "paraphrase": "RBA 基准情形要求 AI labs 到 2030 年达到约 $1.6T 收入，是当前合计年化收入（约 $100–200B）的 8–16 倍；否则 capex 的回报假设不成立。",
+        "confidence": "high",
+        "whyItMatters": "LP 要判断 GP 的 AI 组合是否依赖一个非常激进的收入曲线；这是 denominator/valuation 风险的宏观锚。"
+      }
+    ],
+    "wouldClick": [
+      "DPI/TVPI by vintage、distribution pace、NAV 里 AI 占比",
+      "GP 的 AI 组合集中度、entry mark vs 最新 mark",
+      "二手份额折价、continuation fund、LPAC 材料",
+      "AI 估值回撤对 NAV 的敏感性"
+    ],
+    "wouldIgnore": [
+      "单个 AI deal 的融资新闻",
+      "模型 benchmark",
+      "seed 阶段的产品发布",
+      "没有基金层数据的 AI 观点"
+    ],
+    "contentImplication": {
+      "card": "LP / FOF lens",
+      "fields": [
+        "fund",
+        "vintage",
+        "commitment",
+        "DPI",
+        "TVPI",
+        "net IRR",
+        "distribution pace",
+        "AI % of NAV",
+        "top-5 position concentration",
+        "unrealized marks",
+        "secondary discount",
+        "next re-up date"
+      ],
+      "sort": "先按 cash vs marks 排（DPI 优先），再按 AI 集中度/估值风险",
+      "suppress": "没有基金层现金流的“AI 基金”新闻不置顶；不要把单个 deal 的 mark 当基金 DPI"
+    },
+    "returnReason": {
+      "comeBack": "季度 LP 报告 + 年度 re-up；他会为了“这只基金还能不能追加”回来。",
+      "pay": "基金层 DPI/TVPI 基准、AI NAV 暴露、二手份额定价。",
+      "delete": "如果只有 deal 新闻、没有基金层数据，或 marks 不标日期/口径。"
+    },
+    "gap": [
+      "缺 GP 的 fund-level cash flows、LPAC 材料、二手份额真实成交价。",
+      "缺 AI 组合的底层公司估值/收入；公开数据只有行业层。",
+      "缺中国/中东 LP 的配置偏好与分母效应数据。"
+    ]
+  },
+  {
+    "id": "INV-07",
+    "synthetic": true,
+    "syntheticNote": "Synthetic composite persona. Not a real person or real interview. Public-source quotes are attributed to their sources, not to this persona.",
+    "segment": "跨境/中国基金",
+    "profile": {
+      "institutionType": "美元/人民币双币基金（synthetic composite）",
+      "stage": "A 轮至 Pre-IPO，兼顾港股 18C",
+      "focus": "中国 AI、机器人、AI 芯片、AI 应用",
+      "region": "中国内地/香港/新加坡",
+      "decisionRole": "Partner / 投资总监；负责 deal、港股退出、跨境合规"
+    },
+    "decisionMoment": {
+      "trigger": "2026-11 港股 18C 板块扩至 29 家、今年 21 家 18C 上市；但智谱从高点跌去近万亿港元、MiniMax 跌破发行价；手上一个 AI 芯片/机器人项目要选 18C 还是 A 股，人民币基金 LP 又在催 DPI。",
+      "when": "2026-Q4 项目退出方案 + 2027 基金到期",
+      "whatChanged": "18C 成为 AI 资产的主要退出通道，但破发/锁定期/流动性让“上市≠退出”；美国 OISP/COINS 规则又在收紧跨境投资。",
+      "decision": "是否推动被投企业去港股 18C；是否折价卖老股；是否用美元/人民币双架构"
+    },
+    "concerns": [
+      {
+        "priority": 1,
+        "concern": "退出路径与估值：18C 上市不等于能卖",
+        "questions": [
+          "18C 上市后市值/流动性/破发率？",
+          "锁定期多久？基石/Pre-IPO 轮什么时候能卖？",
+          "A 股/港股/美股哪个退出更快？"
+        ],
+        "blockers": [
+          "18C 只对特专科技，估值/流动性分化；破发后 LP 不认 mark",
+          "锁定期 1 年 + 基石 6 个月，解禁后成交量不够"
+        ],
+        "vocabulary": [
+          "18C",
+          "lock-up",
+          "break issue",
+          "A/H premium",
+          "DPI"
+        ]
+      },
+      {
+        "priority": 2,
+        "concern": "跨境合规：OISP/COINS、SPV、出口管制",
+        "questions": [
+          "美国 LP/美元基金是否受 OISP/COINS 约束？",
+          "SPV/开曼/香港架构能不能规避？",
+          "AI 芯片/模型是否受出口管制/TPP 规则影响？"
+        ],
+        "blockers": [
+          "OISP 拟将 AI/SI 开发列为禁止技术，不再按算力分级；SPV 不能当然规避",
+          "规则仍在拟议/过渡期，法律解释不确定"
+        ],
+        "vocabulary": [
+          "OISP",
+          "COINS Act",
+          "SI system",
+          "SPV",
+          "export controls"
+        ]
+      },
+      {
+        "priority": 3,
+        "concern": "人民币基金期限与 LP 压力：5+2 到期、DPI 要现金",
+        "questions": [
+          "基金 5+2 到期，DPI 多少？",
+          "国资 LP 能不能接受折价/延期？",
+          "S 基金/老股折价的底线？"
+        ],
+        "blockers": [
+          "人民币基金 2018–2021 集中到期，LP 要现金；IPO 排队/锁定期太长",
+          "国资折价转让受限，S 基金估值难统一"
+        ],
+        "vocabulary": [
+          "5+2",
+          "DPI",
+          "S fund",
+          "state-owned LP",
+          "old shares"
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "source": "HKEX, “股权资本市场系列：《上市规则》18C章，成就香港特专科技企业融资佳绩” (2026-05-20)",
+        "url": "https://www.hkexgroup.com/media-centre/insight/insight/2026/ecm-series/specialist-fundraising-via-chapter-18c?sc_lang=zh-hk",
+        "date": "2026-05-20",
+        "quoteType": "verbatim",
+        "quote": "2026年第一季共有六家公司循18C章上市（相对2025年全年：五家），合计融资额达25亿美元 … 是过去两年循18C章上市公司的融资额总和的两倍多",
+        "confidence": "high",
+        "whyItMatters": "18C 是 2026 年中国 AI 资产最现实的境外退出通道；但 Q1 只有 6 家，窗口窄，不是所有公司都能上。"
+      },
+      {
+        "source": "TMTPost, “B轮后的项目，赚不到钱了？” (2026-11-24)",
+        "url": "https://www.tmtpost.com/8216169.html",
+        "date": "2026-11-24",
+        "quoteType": "paraphrase",
+        "paraphrase": "2026 上半年中国 AI 创业公司融资超 RMB3000 亿，AI 占一级市场约 48.6%；有家大模型公司估值约年化收入 100 倍；智谱 4 个月跌去近万亿港元、MiniMax 跌破 165 港元发行价；静态测算全部清仓中位需 473 个交易日（约两年）。",
+        "confidence": "medium",
+        "whyItMatters": "一级市场估值与二级市场表现脱节；“上市”不等于“退出”，DPI 才是 LP 的硬约束。"
+      },
+      {
+        "source": "贸企通/律所分析, “美国对外投资新规解析——兼论对中国AI及生物医药创投市场的影响” (2026-11-20)",
+        "url": "https://www.eccpit.com/news/Y21zcG86MzM5MDQ",
+        "date": "2026-11-20",
+        "quoteType": "paraphrase",
+        "paraphrase": "2026-10-22 美国财政部拟议规则把 AI 系统改称 SI 系统，拟将任何 SI 系统开发列为禁止技术，不再按训练算力/用途分级；开曼/香港/新加坡 SPV 不能当然规避美国人士义务；2026-07 已出现首张 20 万美元民事罚单。",
+        "confidence": "medium",
+        "whyItMatters": "跨境基金的投资架构、LP 来源、被投企业业务都会影响可投性；合规不再是后台事项，是 deal 的前置条件。"
+      }
+    ],
+    "wouldClick": [
+      "18C 上市日历/排队名单/锁定期/破发率",
+      "A/H 估值差、港股通/南向资金、流动性",
+      "OISP/COINS、出口管制 TPP、PIPL 规则卡",
+      "人民币基金 DPI/到期/S 基金折价"
+    ],
+    "wouldIgnore": [
+      "美国 seed/AI 应用 gossip",
+      "模型 benchmark",
+      "没有中国/香港退出路径的全球 AI 新闻",
+      "纯技术发布"
+    ],
+    "contentImplication": {
+      "card": "China / HK exit lens",
+      "fields": [
+        "company",
+        "sector",
+        "18C status",
+        "filing date",
+        "IPO date",
+        "raise",
+        "post-IPO market cap",
+        "break issue",
+        "lock-up expiry",
+        "cornerstone",
+        "A/H premium",
+        "southbound inclusion",
+        "RMB fund vintage/DPI",
+        "OISP/export-control exposure"
+      ],
+      "sort": "先按 next executable exit（锁定期/递表/聆讯）排，再按 A/H 折价与流动性",
+      "suppress": "没有 18C/IPO 路径的“中国 AI 融资”不置顶；不要把“递表”当“上市”"
+    },
+    "returnReason": {
+      "comeBack": "每周 18C/港股 IPO 日历 + 锁定期提醒；季度 LP DPI 报告。",
+      "pay": "18C 排队/锁定期数据库、A/H 估值差、跨境合规规则库。",
+      "delete": "如果只覆盖美国市场、没有中国/香港退出数据，或把传闻当递表。"
+    },
+    "gap": [
+      "缺人民币基金真实 DPI、LP 构成、S 基金成交价；公开报道是样本。",
+      "缺 18C 基石/锁定期/解禁后实际成交数据；需要券商/托管数据。",
+      "缺 OISP 最终规则和个案法律意见；目前是拟议规则 + 律所解读。"
+    ]
+  },
+  {
+    "id": "INV-08",
+    "synthetic": true,
+    "syntheticNote": "Synthetic composite persona. Not a real person or real interview. Public-source quotes are attributed to their sources, not to this persona.",
+    "segment": "AI 应用层投资人",
+    "profile": {
+      "institutionType": "专注 AI 应用的成长/早期基金（synthetic composite）",
+      "stage": "A 轮至 C 轮",
+      "focus": "vertical AI、agent、AI SaaS、AI 原生工作流",
+      "region": "美国/全球",
+      "decisionRole": "Partner / 投资总监；看 cohort、pricing、retention"
+    },
+    "decisionMoment": {
+      "trigger": "2026-Q4 组合里一家 AI 应用公司 ARR 增长很快，但毛利率和 NRR 都低于计划；同时 ICONIQ 调研显示企业 $100K+ 采购周期从 6 个月降到 4 个月、65% 合同≤1 年。",
+      "when": "2026-12 月度 portfolio review + 新 deal IC",
+      "whatChanged": "AI 应用增长快，但毛利/retention/合同久期比 SaaS 差；“ARR 增速”不再能单独支撑估值。",
+      "decision": "是否续投；是否要求创始人改 pricing/contract；是否把 thesis 从“AI 原生”转向“durable workflow”"
+    },
+    "concerns": [
+      {
+        "priority": 1,
+        "concern": "Retention/ARR quality：增长里有多少会留下",
+        "questions": [
+          "GRR/NRR 各多少？按 ACV 分层？",
+          "logo churn 和 dollar churn 差多少？",
+          "续约是自动还是重新采购？"
+        ],
+        "blockers": [
+          "AI 应用 cohort 太新，12 个月 retention 不可得",
+          "run-rate 把试用/一次性收入年化，虚高"
+        ],
+        "vocabulary": [
+          "GRR",
+          "NRR",
+          "logo churn",
+          "cohort retention",
+          "ARR quality"
+        ]
+      },
+      {
+        "priority": 2,
+        "concern": "毛利与推理成本：毛利率是不是“真毛利”",
+        "questions": [
+          "毛利率有没有扣推理/缓存/重试/人工交付？",
+          "模型路由/自建/开源权重占比？",
+          "模型降价能不能落到毛利？"
+        ],
+        "blockers": [
+          "COGS 口径不一致；inference 可能被算进 R&D",
+          "价格战让降价被客户拿走，毛利不改善"
+        ],
+        "vocabulary": [
+          "gross margin after inference",
+          "COGS per task",
+          "model routing",
+          "token cost",
+          "gross profit"
+        ]
+      },
+      {
+        "priority": 3,
+        "concern": "采购与合同久期：POC 到 production、合同长度、spending cap",
+        "questions": [
+          "POC 到付费多久？合同多长？",
+          "预算 owner 是 CIO/业务/财务？",
+          "有没有 spending cap/outcome 条款？"
+        ],
+        "blockers": [
+          "企业采购缩短合同、加 cap，ARR 久期变短",
+          "POC 成功不等于 production；安全/法务评审会拖"
+        ],
+        "vocabulary": [
+          "POC-to-production",
+          "contract length",
+          "spending cap",
+          "budget owner",
+          "procurement cycle"
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "source": "ChartMogul, “The SaaS Retention Report: The AI Churn Wave” (2025-12; cited 2026)",
+        "url": "https://chartmogul.com/reports/saas-retention-the-ai-churn-wave/",
+        "date": "2025-12",
+        "quoteType": "paraphrase",
+        "paraphrase": "AI-native 公司中位 GRR 约 40%、NRR 约 48%，B2B SaaS NRR 约 82%；$250+/月的高价位产品 retention 接近传统 SaaS，低价位产品 churn 更高。",
+        "confidence": "medium",
+        "whyItMatters": "AI 应用的 retention 不是“比 SaaS 差一点”，而是低约一半（中位 NRR 48% vs 82%）；估值必须按更短的客户寿命。"
+      },
+      {
+        "source": "ICONIQ, “From First Meeting to First Contract: How Enterprises Buy AI” (2026-11-30)",
+        "url": "https://www.iconiq.com/growth/insights/from-first-meeting-to-first-contract-how-enterprises-buy-ai",
+        "date": "2026-11-30",
+        "quoteType": "verbatim",
+        "quote": "median cycles for $100K+ purchases have dropped from 6 months in 2025 to 4 months in 2026 … 65% reporting average contract lengths of one year or less for new AI vendors … 64% of buyers want spending caps or committed-use discounts",
+        "confidence": "high",
+        "whyItMatters": "采购变快是好事，但合同变短、cap 变多，意味着 ARR 更脆弱；应用层投资人要把 duration 和 cap 写进模型。"
+      },
+      {
+        "source": "Dealroom, citing Bessemer Venture Partners (2026)",
+        "url": "https://dealroom.co/news/143812-uk-ai-startups-raised-12-6b-in-h1-2026-but-the-margin-math-still-doesn-t/",
+        "date": "2026",
+        "quoteType": "paraphrase",
+        "paraphrase": "Bessemer 样本里最快到 $100M ARR 的 AI 公司毛利率约 25%，更资本高效的 cohort 约 60%；增长是用算力买来的。",
+        "confidence": "medium",
+        "whyItMatters": "应用层公司的“增长质量”差异极大；同样 $100M ARR，25% 毛利和 60% 毛利的估值/续投逻辑完全不同。"
+      }
+    ],
+    "wouldClick": [
+      "AI 应用 cohort benchmark：ARR band × GM × GRR/NRR × ACV",
+      "pricing 从 seat 到 usage/outcome 的案例与财务影响",
+      "POC-to-production、合同长度、spending cap 数据",
+      "模型降价对 COGS/毛利的敏感性"
+    ],
+    "wouldIgnore": [
+      "GPU/算力 capex",
+      "出口管制",
+      "模型 benchmark",
+      "没有 retention/毛利的“AI 应用爆发”新闻"
+    ],
+    "contentImplication": {
+      "card": "AI app cohort lens",
+      "fields": [
+        "company",
+        "category",
+        "ARR",
+        "ARR growth",
+        "gross margin after inference",
+        "GRR",
+        "NRR",
+        "logo churn",
+        "ACV",
+        "contract length",
+        "POC-to-paid",
+        "spending cap",
+        "inference COGS %",
+        "pricing model"
+      ],
+      "sort": "先按 durable ARR（ARR × GM × NRR）排，再按 growth；不按 ARR 增速单独排",
+      "suppress": "没有 retention/毛利/合同长度的 AI 应用不置顶；不要把“ARR run-rate”当审计收入"
+    },
+    "returnReason": {
+      "comeBack": "每月 cohort benchmark 更新 + 季度 portfolio review；他会为了“这家公司还值不值得续投”回来。",
+      "pay": "private cohort 数据、pricing 实验、COGS 拆解、IC 模板。",
+      "delete": "如果只有融资/发布新闻、没有 retention/毛利，或样本太小不标样本量。"
+    },
+    "gap": [
+      "缺 AI 应用公司真实 GRR/NRR、毛利率、合同长度；ChartMogul/Bessemer 是二手样本。",
+      "缺按 ACV/vertical 分层的 cohort；公开数据不够。",
+      "缺中国 AI 应用的定价/续约数据。"
+    ]
+  },
+  {
+    "id": "INV-09",
+    "synthetic": true,
+    "syntheticNote": "Synthetic composite persona. Not a real person or real interview. Public-source quotes are attributed to their sources, not to this persona.",
+    "segment": "基础设施投资人",
+    "profile": {
+      "institutionType": "基础设施/能源/半导体基金（synthetic composite）",
+      "stage": "growth/项目融资/私募基础设施",
+      "focus": "数据中心、电力、GPU/neocloud、半导体供应链",
+      "region": "美国/中东/亚洲",
+      "decisionRole": "Partner / 投资总监；做 project finance、offtake、asset economics"
+    },
+    "decisionMoment": {
+      "trigger": "2026-11 NVIDIA Q3：cloud industry backlog $2.5T、guarantees $118B（$105B 土地/电力/壳体）；Microsoft Q4 capex $41B、2/3 short-lived；Amazon 2026 capex ~$220B；Goldman 估计 hyperscaler 需要 ~$308B 年 AI 收入才能 break even。一个 neocloud/电力项目要过 IC。",
+      "when": "2026-Q4 项目 IC + 2027 融资",
+      "whatChanged": "需求/backlog 很强，但 financing、power、depreciation 三个约束同时收紧；guarantees 把 NVIDIA 变成信用提供者。",
+      "decision": "是否给 neocloud/数据中心项目融资；是否承销 GPU/电力资产；是否要求 offtake/take-or-pay"
+    },
+    "concerns": [
+      {
+        "priority": 1,
+        "concern": "Capex/offtake gap：backlog 能不能覆盖 capex",
+        "questions": [
+          "offtake 合同多少是 take-or-pay？counterparty 信用？",
+          "backlog 是终端需求还是供应商融资？",
+          "gap 收敛还是扩大？"
+        ],
+        "blockers": [
+          "backlog/RPO 可能可取消；guarantees 不是收入",
+          "终端 AI 收入不足以覆盖 capex/折旧；需要激进增长假设"
+        ],
+        "vocabulary": [
+          "capex/offtake gap",
+          "take-or-pay",
+          "backlog quality",
+          "guarantees",
+          "counterparty risk"
+        ]
+      },
+      {
+        "priority": 2,
+        "concern": "折旧与资产经济：GPU 残值、租金、利用率",
+        "questions": [
+          "GPU 折旧几年？残值假设？",
+          "GPU 租金/token 价格走势？",
+          "利用率多少？power cost 多少？"
+        ],
+        "blockers": [
+          "GPU 经济寿命不确定；技术迭代快，残值可能归零",
+          "token 价格下降 vs GPU 租金上升，neocloud 利差被夹"
+        ],
+        "vocabulary": [
+          "GPU depreciation",
+          "residual value",
+          "utilization",
+          "GPU rent",
+          "token price"
+        ]
+      },
+      {
+        "priority": 3,
+        "concern": "电力/许可/执行：GW、并网、设备交期",
+        "questions": [
+          "多少 GW 已签约/已通电/在建？",
+          "电网 interconnection 排队多久？",
+          "变压器/涡轮机 lead time？"
+        ],
+        "blockers": [
+          "power 是 binding constraint；2027 北美新增通电容量可能低于芯片隐含需求（卖方/IDC 估算，需按项目复核）",
+          "项目延期/取消风险高；offtake 合同可能因未通电违约"
+        ],
+        "vocabulary": [
+          "GW",
+          "interconnection queue",
+          "energized capacity",
+          "transformer lead time",
+          "project delay"
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "source": "NVIDIA Q3 FY2027 earnings call transcript (2026-11-17)",
+        "url": "https://stockanalysis.com/stocks/nvda/transcripts/739383-q3-2027/",
+        "date": "2026-11-17",
+        "quoteType": "verbatim",
+        "quote": "Cloud industry backlog now sits at $2.5 trillion, up from $2 trillion just three months ago … Total guarantees were $118 billion at the end of Q3, including the $105 billion in credit support for land, power, and shell capacity",
+        "confidence": "high",
+        "whyItMatters": "需求信号强，但 guarantees 说明 NVIDIA 在承担土地/电力/壳体的信用风险；基础设施投资人要把 backlog 和 guarantee 分开。"
+      },
+      {
+        "source": "Microsoft Q4 FY2026 earnings call transcript (2026-07-29)",
+        "url": "https://www.fool.com/earnings/call-transcripts/2026/08/07/microsoft-msft-q4-2026-earnings-call-transcript/",
+        "date": "2026-07-29",
+        "quoteType": "verbatim",
+        "quote": "Capital expenditures were $41 billion … Roughly 2/3 of our CapEx was for short-lived assets, primarily CPUs and GPUs … we are extending the estimated useful life of our data centers and office buildings from 15 to 25 years",
+        "confidence": "high",
+        "whyItMatters": "短周期资产占比高意味着 down-cycle 可以快速减速；但 GPU 折旧/残值仍是黑箱，useful life 延长只适用于建筑，不适用于 GPU。"
+      },
+      {
+        "source": "Goldman Sachs research, reported by Yahoo Finance (2026-09-25)",
+        "url": "https://sg.finance.yahoo.com/news/hyperscalers-300-billion-annual-ai-124157578.html",
+        "date": "2026-09-25",
+        "quoteType": "paraphrase",
+        "paraphrase": "Goldman 估计大型 hyperscaler 2026–27 平均年 capex 下需要约 $308B 年 AI 收入才能 break even；10–20% ROIC 需要 $417–526B；2026 capex 约 $800B、2027 约 $1.2T。",
+        "confidence": "high",
+        "whyItMatters": "offtake gap 不是叙事，是可以用收入/折旧/资本成本算出来的数；项目融资要按这个 gap 做 downside。"
+      }
+    ],
+    "wouldClick": [
+      "capex vs offtake 季度缺口表：capex、backlog、guarantees、take-or-pay、终端收入",
+      "GPU 租金/token 价格/利用率/折旧/残值",
+      "power pipeline：GW、interconnection、transformer lead time、delay/cancel",
+      "neocloud/数据中心 project finance 结构与 counterparty"
+    ],
+    "wouldIgnore": [
+      "AI 应用 ARR/融资",
+      "模型 benchmark",
+      "消费级 AI 发布",
+      "没有 GW/$/合同期限的“AI 基建”评论"
+    ],
+    "contentImplication": {
+      "card": "Infra economics lens",
+      "fields": [
+        "project/company",
+        "capex",
+        "cloud backlog",
+        "backlog owner",
+        "guarantees",
+        "take-or-pay",
+        "terminal AI revenue",
+        "coverage ratio",
+        "GPU rent",
+        "token price",
+        "utilization",
+        "depreciation life",
+        "residual value",
+        "power cost",
+        "GW secured/energized",
+        "interconnection queue",
+        "delay risk"
+      ],
+      "sort": "先按 coverage ratio（offtake/终端收入 ÷ capex+固定费用）排，再按 schedule risk",
+      "suppress": "不要把 cloud industry backlog 当项目 offtake；没有 take-or-pay/期限的“意向”不进 IC 首屏"
+    },
+    "returnReason": {
+      "comeBack": "季度 earnings/commitments + 项目融资窗口；他会为了“这个项目的 offtake 还成不成立”回来。",
+      "pay": "asset-level 数据、project finance 模板、power pipeline、GPU 租金指数。",
+      "delete": "如果只有“AI 基建热”观点、没有 $/GW/合同期限，或把 guarantees 当收入。"
+    },
+    "gap": [
+      "缺项目层 offtake 合同、counterparty 信用、真实利用率/租金；公开披露只有公司层。",
+      "缺 GPU 折旧/残值的独立数据；厂商/云厂商口径不一致。",
+      "缺中国/中东数据中心和电力项目的同口径数据。"
+    ]
+  },
+  {
+    "id": "INV-10",
+    "synthetic": true,
+    "syntheticNote": "Synthetic composite persona. Not a real person or real interview. Public-source quotes are attributed to their sources, not to this persona.",
+    "segment": "投行/FA",
+    "profile": {
+      "institutionType": "科技投行/FA（synthetic composite）",
+      "stage": "M&A sell-side/buy-side、IPO 承销",
+      "focus": "AI 软件、半导体、数据中心、AI 应用",
+      "region": "美国/亚洲",
+      "decisionRole": "MD/Director；负责 mandate、comps、buyer list、IPO execution"
+    },
+    "decisionMoment": {
+      "trigger": "2026-11 Anthropic $81.34B IPO 定价；2026-Q3 Stripe 以约 $8B 收购 OpenRouter（约 6x 前一轮 private mark）；PitchBook 称 Q3 exit value 靠 SpaceX/Cursor 等 outlier，M&A 成为 AI 主要退出通道。手上一个 AI 应用/基础设施公司要卖，需要做 comps 和 buyer list。",
+      "when": "2026-12 新 mandate pitch + 2027 IPO 窗口规划",
+      "whatChanged": "AI M&A 活跃，但 IPO 窗口只对 marquee names 开；strategic buyer 愿意付 AI premium，PE 更挑剔。",
+      "decision": "推 IPO 还是 M&A；估值区间；buyer list；交易结构（earnout/retention/secondary）"
+    },
+    "concerns": [
+      {
+        "priority": 1,
+        "concern": "估值/comps：AI premium 到底给多少",
+        "questions": [
+          "EV/revenue 和 EV/gross profit 各多少？",
+          "AI-native 的 premium 能不能持续？",
+          "最近 6 个月同赛道 precedent transactions？"
+        ],
+        "blockers": [
+          "AI 公司收入质量差异大，revenue multiple 不可比",
+          "private mark 和公开 comps 脱节；6x prior mark 是个案"
+        ],
+        "vocabulary": [
+          "EV/revenue",
+          "EV/gross profit",
+          "precedent transaction",
+          "AI premium",
+          "comps"
+        ]
+      },
+      {
+        "priority": 2,
+        "concern": "退出路径/buyer universe：IPO、战略、PE 的概率",
+        "questions": [
+          "战略买家/PE/IPO 各概率？",
+          "反垄断/CFIUS 风险？",
+          "IPO 窗口 2027 开不开？"
+        ],
+        "blockers": [
+          "IPO 只对头部开；中小 AI 公司只能卖",
+          "strategic buyer 数量有限；PE 对 AI 风险挑剔"
+        ],
+        "vocabulary": [
+          "exit route",
+          "buyer universe",
+          "antitrust",
+          "CFIUS",
+          "IPO window"
+        ]
+      },
+      {
+        "priority": 3,
+        "concern": "交易结构/条款：现金/股票/earnout/retention",
+        "questions": [
+          "对价多少现金/股票/earnout？",
+          "创始团队 retention 多久？",
+          "卖方老股能卖多少？"
+        ],
+        "blockers": [
+          "AI 公司估值高，买家要求 earnout/retention",
+          "二级/老股折价；清算优先影响普通股"
+        ],
+        "vocabulary": [
+          "earnout",
+          "retention",
+          "secondary",
+          "liquidation preference",
+          "consideration mix"
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "source": "Anthropic, PBC, SEC Form 424B4 free-writing prospectus (pricing) (2026-11-18)",
+        "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074937/anthropicpbc-fwppricing.htm",
+        "date": "2026-11-18",
+        "quoteType": "verbatim",
+        "quote": "Price to Public: $83.00 per share … Size (excluding Option to Purchase Additional Shares): $81,340,000,000 … 980,000,000 Shares of Class A Common Stock",
+        "confidence": "high",
+        "whyItMatters": "这是 2026 年 AI IPO 的定价锚；但它是 marquee name，不能外推到所有 AI 公司。"
+      },
+      {
+        "source": "PitchBook, “Q3 2026 Stripe’s $8 Billion OpenRouter Deal: M&A Beats IPOs for AI Exits” (2026-Q3)",
+        "url": "https://pitchbook.com/news/reports/q3-2026-stripes-8-billion-openrouter-deal-m-a-beats-ipos-for-ai-exits",
+        "date": "2026-Q3",
+        "quoteType": "paraphrase",
+        "paraphrase": "2026-Q3 Stripe 以约 $8B 收购 OpenRouter，约为其前一轮 private mark 的 6 倍；PitchBook 称 M&A 而非 IPO 成为 AI 的主要退出通道。",
+        "confidence": "medium",
+        "whyItMatters": "战略买家愿意为 AI 分发/模型路由付溢价；FA 的 buyer list 要把“AI 战略买家”单列。"
+      },
+      {
+        "source": "Solganick & Co., “Artificial Intelligence M&A Market Update, YTD 2026” (2026-06)",
+        "url": "https://solganick.com/wp-content/uploads/2026/06/Solganick-AI-MA-Update-YTD-2026.pdf",
+        "date": "2026-06",
+        "quoteType": "paraphrase",
+        "paraphrase": "2026 年 Q1 全球 AI M&A 约 305 笔（+90% YoY）；AI-native software 的 M&A 估值约 11.5x EV/revenue，legacy SaaS 约 3.8x。",
+        "confidence": "medium",
+        "whyItMatters": "AI premium 在 M&A 市场是真实存在的，但只给“AI-native”；FA 要证明收入/增长/技术壁垒，而不是贴 AI 标签。"
+      }
+    ],
+    "wouldClick": [
+      "AI precedent transactions：EV/revenue、EV/gross profit、premium、结构",
+      "IPO pipeline：递表/定价/锁定期/承销团",
+      "buyer universe：战略/PE/主权基金/反垄断",
+      "deal terms：earnout、retention、secondary、consideration mix"
+    ],
+    "wouldIgnore": [
+      "模型 benchmark",
+      "seed AI 应用",
+      "没有交易数字的“AI 并购潮”评论",
+      "单一 VC 的观点"
+    ],
+    "contentImplication": {
+      "card": "Deal comps / exit lens",
+      "fields": [
+        "target",
+        "acquirer",
+        "deal type",
+        "date",
+        "EV",
+        "EV/revenue",
+        "EV/gross profit",
+        "premium",
+        "consideration mix",
+        "earnout",
+        "retention",
+        "status (rumor/confirmed)",
+        "IPO filing status",
+        "lock-up"
+      ],
+      "sort": "先按 similarity + recency 排，再按 deal size；rumor 单独标灰",
+      "suppress": "没有 EV/收入/结构的“并购传闻”不置顶；不要把 private mark 当 transaction comp"
+    },
+    "returnReason": {
+      "comeBack": "每周新 deal/IPO 日历；每次 pitch 前回来查 comps。",
+      "pay": "precedent transaction 数据库、buyer list、IPO 承销数据。",
+      "delete": "如果 comps 不标来源/状态、把传闻当 confirmed，或没有 EV/结构。"
+    },
+    "gap": [
+      "缺 private deal 的对价/earnout/retention；公开公告只有 headline。",
+      "缺 buyer appetite/反垄断/CFIUS 一手信息；需要 banker 网络。",
+      "缺中国/亚洲 AI M&A 的同口径 comps。"
+    ]
+  }
+]

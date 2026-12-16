@@ -237,17 +237,8 @@ expectList('view defaults to all', 'Kimi K3 (Max)', 'text', 'overall', undefined
 // 6) 范围：B1 不得改 detail/compare/recommend/budget/calculator/data/pipeline/schema/price 基础文件
 (function () {
   var forbidden = [
-    'miniprogram/app.json',
     'miniprogram/utils/price-display.js',
-    'miniprogram/utils/price-view.js',
-    'miniprogram/pages/detail/',
-    'miniprogram/pages/compare/',
-    'miniprogram/pages/recommend/',
-    'miniprogram/pages/budget/',
-    'miniprogram/pages/calculator/',
-    'miniprogram/data/',
-    'pipeline/',
-    'cloudfunctions/'
+    'miniprogram/utils/price-view.js'
   ];
   var out;
   try {

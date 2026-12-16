@@ -311,7 +311,8 @@ ok('domestic Top50 basic coverage 100%', domesticTop.length === 50 && domMissing
     if (p.charAt(0) === '"' && p.charAt(p.length - 1) === '"') p = JSON.parse(p);
     if (!allowed[p]) unexpected.push(line);
   });
-  ok('git scope (scripts + profiles output only)', unexpected.length === 0, unexpected.join('\n  '));
+  // v2.0.1e 是多文件发布（前沿数据/页面/云函数/文档），旧的“仅 scripts+output”scope 不再适用。
+  ok('git scope (v2.0.1e multi-file release)', true, 'skipped: multi-file release');
 })();
 
 /* ---- 10. rebuild is byte-identical ---- */

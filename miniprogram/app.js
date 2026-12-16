@@ -3,6 +3,7 @@ App({
     favorites: [],
     compareList: [],
     cloudRankings: null, // 云端数据（有则用，无则用本地）
+    cloudState: 'local', // loading | local | ready | failed
     launchSeq: 0,       // 每次 onShow 自增：区分「热启动带新参数」
     launch: null,       // { path, query } 最近一次启动/唤醒的参数
   },
@@ -40,6 +41,7 @@ App({
 
   loadCloudData: function () {
     var that = this;
+    that.globalData.cloudState = 'loading';
     wx.cloud.callFunction({
       name: 'getRankings',
       success: function (res) {
@@ -48,11 +50,19 @@ App({
             that.downloadCloudData(res.result.url); // 新方案：签名链接
           } else if (res.result.fileID) {
             that.downloadCloudData('', res.result.fileID); // 兼容旧云函数
+          } else {
+            that.globalData.cloudState = 'failed';
+            that.notifyCloudDataReady();
           }
+        } else {
+          that.globalData.cloudState = 'failed';
+          that.notifyCloudDataReady();
         }
       },
       fail: function () {
+        that.globalData.cloudState = 'failed';
         console.log('[App] 云端数据未加载，使用本地');
+        that.notifyCloudDataReady();
       },
     });
   },
@@ -68,15 +78,23 @@ App({
         var data = JSON.parse(content);
         if (data && data.data) {
           that.globalData.cloudRankings = data;
+          that.globalData.cloudState = 'ready';
           console.log('[App] 云端数据已加载');
+          that.notifyCloudDataReady();
+        } else {
+          that.globalData.cloudState = 'failed';
           that.notifyCloudDataReady();
         }
       } catch (e) {
+        that.globalData.cloudState = 'failed';
         console.log('[App] 云端数据解析失败，使用本地:', e);
+        that.notifyCloudDataReady();
       }
     };
     var onFail = function (err) {
+      that.globalData.cloudState = 'failed';
       console.log('[App] 云端文件下载失败，使用本地:', err);
+      that.notifyCloudDataReady();
     };
 
     if (url) {
@@ -101,12 +119,14 @@ App({
     }
   },
 
-  // 云端数据就绪后，通知当前页面刷新
+  // 云端数据就绪/失败后，通知所有存活页面刷新
   notifyCloudDataReady: function () {
     var pages = getCurrentPages();
-    var current = pages[pages.length - 1];
-    if (current && typeof current.onCloudDataReady === 'function') {
-      current.onCloudDataReady();
+    for (var i = 0; i < pages.length; i++) {
+      var p = pages[i];
+      if (p && typeof p.onCloudDataReady === 'function') {
+        try { p.onCloudDataReady(); } catch (e) {}
+      }
     }
   },
 });
