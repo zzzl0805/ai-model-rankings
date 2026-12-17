@@ -33,6 +33,10 @@ function urlAllowed(u) {
   if (/^https:\/\/blog\.google\/innovation-and-ai\/models-and-research\/gemini-models\/gemini-4-carbon-now-available\/$/.test(u)) return true;
   if (/^https:\/\/www\.minimax\.io\/blog\/m4$/.test(u)) return true;
   if (/^https:\/\/www\.anthropic\.com\/claude-fable-and-mythos-5-2$/.test(u)) return true;
+  if (/^https:\/\/openai\.com\/index\/meet-skydive\/?$/.test(u)) return true;
+  if (/^https:\/\/blog\.google\/innovation-and-ai\/models-and-research\/gemini-models\/gemini-live-duplex-1\/?$/.test(u)) return true;
+  if (/^https:\/\/api-docs\.deepseek\.com\/news\/news261214\/?$/.test(u)) return true;
+  if (/^https:\/\/claude\.com\/changelog\/claude-duet-out-of-research-preview\/?$/.test(u)) return true;
   if (/^https:\/\/deepmind\.google\/models\/model-cards\//.test(u)) return true;
   if (/^https:\/\/platform\.minimax\.io\/docs\/release-notes\/models$/.test(u)) return true;
   if (/^https:\/\/(simonwillison\.net|siliconangle\.com)\//.test(u)) return true;
@@ -78,16 +82,16 @@ function validateContent() {
   assert(eng === 2, 'engineer visible 2 (' + eng + ')');
   assert(inv === 1, 'investor visible 1 (' + inv + ')');
   assert(gen + eng + inv === 5, 'visible 5');
-  assert(ev('evt_gpt63_astra') && ev('evt_gemini_omni_1_2') && ev('evt_gemini4_carbon') && ev('evt_minimax_m4') && ev('evt_claude_fable_5_2'), '5 expected event ids');
+  assert(ev('evt_gpt63_astra') && ev('evt_openai_skydive') && ev('evt_gemini_live_duplex_1') && ev('evt_deepseek_v41_flash_1214') && ev('evt_claude_duet_ga'), '5 expected event ids');
   assert(d.events.every(function (e) {
     if (e.audience.indexOf('generalist') >= 0) return e.what && e.howToTry && e.limits;
     if (e.audience.indexOf('engineer') >= 0) return e.what && e.env;
     if (e.audience.indexOf('investor') >= 0) return e.claimType === 'inference' && e.marketSignal && e.marketSignal.entity && e.marketSignal.metric && e.marketSignal.value && e.marketSignal.period && e.marketSignal.basis && e.marketSignal.sourceUrl;
     return false;
   }), 'capability/marketSignal required fields');
-  assert(ev('evt_claude_fable_5_2').audience.indexOf('investor') >= 0, 'Fable investor lens');
+  assert(ev('evt_claude_duet_ga').audience.indexOf('investor') >= 0, 'Duet investor lens');
   assert(d.events.every(function (e) { return e.whyFrontier && e.whatsNew && e.unique; }), 'whyFrontier/whatsNew/unique fields');
-  assert(ev('evt_claude_fable_5_2').investorLogic, 'investorLogic for market signal');
+  assert(ev('evt_claude_duet_ga').investorLogic, 'investorLogic for market signal');
   assert(!!(ev('evt_gpt63_astra').secondaryEvidence && ev('evt_gpt63_astra').secondaryEvidence.length >= 1), 'GPT-6.3 secondary evidence');
   d.events.forEach(function (e) {
     assert(e.evidenceSource && urlAllowed(e.evidenceSource.url), e.id + ' source URL allowlist');
@@ -98,16 +102,15 @@ function validateContent() {
   });
   const gpt = ev('evt_gpt63_astra');
   assert(gpt.publishedAt === '2026-12-11' && gpt.evidenceSource.url === 'https://help.openai.com/en/articles/9624314-model-release-notes', 'GPT-6.3 official date/source');
-  const omni = ev('evt_gemini_omni_1_2');
-  assert(omni.publishedAt === '2026-11-06' && omni.price && omni.price.unit === 'per_second' && omni.price.inputUSD === 0.07, 'Omni GA date/price per second');
-  assert(rules.formatPrice(omni.price).indexOf('$0.07/秒') >= 0, 'Omni price format');
-  const carbon = ev('evt_gemini4_carbon');
-  assert(carbon.publishedAt === '2026-11-10' && carbon.price && carbon.price.inputUSD === 4 && carbon.price.outputUSD === 20, 'Carbon date/price');
-  const m4 = ev('evt_minimax_m4');
-  assert(m4.publishedAt === '2026-12-03' && m4.price && m4.price.inputUSD === 0.8 && m4.price.outputUSD === 3.1, 'M4 date/price');
-  assert(m4.cnAvailability && m4.cnAvailability.mode === 'api', 'M4 domestic API');
-  const fable = ev('evt_claude_fable_5_2');
-  assert(fable.marketSignal && fable.marketSignal.sourceUrl === 'https://www.anthropic.com/claude-fable-and-mythos-5-2', 'Fable market signal');
+  const skydive = ev('evt_openai_skydive');
+  assert(skydive.publishedAt === '2026-12-14' && skydive.evidenceSource.url === 'https://openai.com/index/meet-skydive/', 'Skydive date/source');
+  const geminiLive = ev('evt_gemini_live_duplex_1');
+  assert(geminiLive.publishedAt === '2026-12-16' && geminiLive.evidenceSource.url === 'https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/', 'Gemini Live date/source');
+  const ds = ev('evt_deepseek_v41_flash_1214');
+  assert(ds.publishedAt === '2026-12-14' && ds.evidenceSource.url === 'https://api-docs.deepseek.com/news/news261214/', 'DeepSeek date/source');
+  assert(ds.cnAvailability && ds.cnAvailability.mode === 'api', 'DeepSeek domestic API');
+  const duet = ev('evt_claude_duet_ga');
+  assert(duet.marketSignal && duet.marketSignal.sourceUrl === 'https://claude.com/changelog/claude-duet-out-of-research-preview', 'Duet market signal');
   assert((d.products || []).filter(function (p) { return p.productDetail === true; }).length === 5, '5 productDetail=true');
   assert((d.products || []).filter(function (p) { return p.productDetail === false; }).length === 10, '10 data-only products');
   assert(new Set(d.products.map(function (p) { return p.entityId; })).size === 15, '15 unique product entityIds');

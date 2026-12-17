@@ -39,7 +39,7 @@
 | [v2.0.1d-lens-content.md](./features/v2.0.1d-lens-content.md) | ❌ Round 4 no_go | 2 reject + 2 approve_with_changes；已被 v2.0.1e 取代 |
 | [v2.0.1e-lens-content.md](./features/v2.0.1e-lens-content.md) | ❌ Post-review fail | 体验版技术验证；内容价值 review 未通过；未提审 |
 | [v2.1-frontier-content-standard.md](./features/v2.1-frontier-content-standard.md) | 📝 草案 | 前沿内容标准重做：四道硬门槛/三视角单位/周配比/负面清单/首批选题 |
-| [v2.1-first-slate.md](./features/v2.1-first-slate.md) | 📦 已上传体验版 | 5 条首批：GPT-6.3/Gemini Omni/Gemini 4 Carbon/MiniMax M4/Claude Fable 5.2；Orca HOLD；v2.1.3 短标题+副标题 |
+| [v2.1-first-slate.md](./features/v2.1-first-slate.md) | 📦 已上传体验版 | 2026-12-17 最新 5 条：GPT-6.3/Skydive/Gemini Live Duplex/DeepSeek V4.1 Flash 1214/Claude Duet；v2.1.7 |
 | [v2.0-evidence-pack.md](./features/v2.0-evidence-pack.md) | ✅ 完成 | GHSA/vLLM/llama/MCP/12-14 fixture 证据落仓 |
 | [v2.0-content-sources.md](./features/v2.0-content-sources.md) | ✅ 完成 | 15+15 逐条 12-14 快照路径/来源等级 |
 | [v2.0-review-constraints.md](./ops/v2.0-review-constraints.md) | ✅ 生效 | 2026-12-14 评审约束更新：旧 Orca/app 结论过时；仓库事实允许 |

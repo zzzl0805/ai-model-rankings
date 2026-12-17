@@ -1,14 +1,14 @@
 {
   "schemaVersion": "2.0.1e",
-  "contentVersion": "2026-12-15.2",
-  "contentHash": "dd17cd6f640aa178563ce854b8627f11ac622725fcb0112600788e58dfd4044b",
+  "contentVersion": "2026-12-17.1",
+  "contentHash": "6895f22ad5866e01186263c434cf29d74deaa5507f4793b69b6df3b3fcbc8de4",
   "hashAlgorithm": "sha256-canonical-json-v1",
   "enabled": true,
-  "updated": "2026-12-14",
-  "revision": "2026-12-14T18:00:00+00:00",
-  "frontierRevision": "2.0.1e:2026-12-15.2:dd17cd6f640a",
-  "contentReviewedAt": "2026-12-14",
-  "contentReviewedBy": "editor-v2.1 + round5-punch-list",
+  "updated": "2026-12-17",
+  "revision": "2026-12-17T10:30:00+00:00",
+  "frontierRevision": "2.0.1e:2026-12-17.1:6895f22ad586",
+  "contentReviewedAt": "2026-12-17",
+  "contentReviewedBy": "editor-v2.1 + latest-slate-2026-12-17",
   "research": {
     "basis": "synthetic_evidence_anchored",
     "realInterviews": 0,
@@ -25,7 +25,7 @@
       "15 条为回源转述",
       "快照不是官方核实"
     ],
-    "note": "v2.1 前沿首批 5 条；内容依据公开来源，不是真人访谈"
+    "note": "v2.1 前沿 2026-12-17 更新 5 条；内容依据公开来源，不是真人访谈"
   },
   "presets": [
     {
@@ -152,7 +152,7 @@
       "title": "GPT-6.3 Astra：LLM 用代码生成视频/3D，不是视频模型",
       "summaryZh": "GPT-6.3 Astra 是通用 LLM；可写 C++/Python/JS 驱动 Blender/3D/动画生成视频，原生理解音频/视频。",
       "whyZh": "OpenAI 2026-12-11 发布；独立复现显示它能用代码生成 30 秒视频/3D；这不是专用视频模型，而是 LLM 的 coding/agent 能力。",
-      "whySignature": "编辑：AI 辅助整理 · 人工核对来源 / 2026-12-14",
+      "whySignature": "编辑：AI 辅助整理 · 人工核对来源 / 2026-12-17",
       "lensCopy": {
         "generalist": {
           "headline": "AI 写 1600 行 C++，做出 30 秒视频",
@@ -172,8 +172,8 @@
         "3D"
       ],
       "publishedAt": "2026-12-11",
-      "observedAt": "2026-12-14",
-      "verifiedAt": "2026-12-14",
+      "observedAt": "2026-12-17",
+      "verifiedAt": "2026-12-17",
       "cnAvailability": {
         "mode": "unavailable",
         "requiresTech": false,
@@ -188,7 +188,7 @@
         "inputCNY": null,
         "outputCNY": null,
         "freeQuota": null,
-        "observedAt": "2026-12-14",
+        "observedAt": "2026-12-17",
         "priceSource": "媒体口径：SiliconANGLE（待官方定价页复核）",
         "unitSource": "editorial:text-pricing",
         "fxRate": null,
@@ -205,19 +205,19 @@
         "name": "OpenAI Model Release Notes",
         "url": "https://help.openai.com/en/articles/9624314-model-release-notes",
         "publishedAt": "2026-12-11",
-        "verifiedAt": "2026-12-14"
+        "verifiedAt": "2026-12-17"
       },
       "verificationLog": {
         "sourceUrl": "https://help.openai.com/en/articles/9624314-model-release-notes",
-        "fetchedAt": "2026-12-14",
+        "fetchedAt": "2026-12-17",
         "quote": "We’re introducing GPT-6.3 Astra in the OpenAI API for demanding work such as coding, analysis, and research.",
         "fieldSources": {
           "publishedAt": "OpenAI Model Release Notes",
           "verifiedAt": "review"
         },
         "reviewer": "editor-v2.1",
-        "reviewedAt": "2026-12-14",
-        "verifiedAt": "2026-12-14"
+        "reviewedAt": "2026-12-17",
+        "verifiedAt": "2026-12-17"
       },
       "secondaryEvidence": [
         {
@@ -250,9 +250,9 @@
       "subtitle": "独立复现：GPT-6.3 用代码/Blender 生成动画，不是专用视频模型"
     },
     {
-      "id": "evt_gemini_omni_1_2",
+      "id": "evt_openai_skydive",
       "entityType": "event",
-      "entityId": "entity:gemini-omni-1.2-flash",
+      "entityId": "entity:openai-skydive",
       "type": "capability",
       "cardKind": "capability",
       "audience": [
@@ -268,48 +268,48 @@
       "contentStatus": "verified",
       "verificationLevel": "primary",
       "claimType": "fact",
-      "title": "Gemini Omni 1.2 Flash：视频生成/编辑 GA，15 秒、$0.07/秒 720p",
-      "summaryZh": "Google 视频生成/编辑模型 GA：最长 15 秒带音频、1080p/4K、参考图/视频/音频、对话式编辑。",
-      "whyZh": "Google Cloud 2026-11-06 宣布 GA：$0.07/秒 720p，比 1.1 Flash 低 30%；15 秒、1080p/4K、音频/口型、对话式编辑；输出带 SynthID 水印。",
-      "whySignature": "编辑：AI 辅助整理 · 人工核对来源 / 2026-12-14",
+      "title": "OpenAI Skydive：说句话，AI 替你操作电脑",
+      "summaryZh": "OpenAI 2026-12-14 发布 Skydive：macOS ChatGPT 桌面端用语音/文字实时控制电脑；官方称比现有 computer use 快 10×+。",
+      "whyZh": "OpenAI 2026-12-14 发布；不是新模型，而是基于 GPT-6.1 Terra 的实时电脑操作界面：流式看屏+语音，直接点击/输入；OSWorld 2.1 约 2 分钟 vs 旧版 11 分钟。",
+      "whySignature": "编辑：AI 辅助整理 · 人工核对来源 / 2026-12-17",
       "lensCopy": {
         "generalist": {
-          "headline": "一句话改视频：换产品、改灯光、15 秒出片",
-          "why": "Google Cloud 2026-11-06 宣布 GA：$0.07/秒 720p，比 1.1 Flash 低 30%；15 秒、1080p/4K、音频/口型、对话式编辑；输出带 SynthID 水印。",
-          "action": "用 Google Cloud/API 试 15 秒产品视频；看参考图一致性与水印",
-          "skipIf": "只做文本、不需要视频"
+          "headline": "说句话，AI 替你操作电脑",
+          "why": "OpenAI 2026-12-14 发布；官方称比旧 computer use 快 10×+，OSWorld 2.1 任务约 2 分钟 vs 11 分钟；基于 GPT-6.1 Terra。",
+          "action": "看官方公告；Pro/Business Premium 在 ChatGPT macOS 桌面端试",
+          "skipIf": "不用 macOS/不想让 AI 操作桌面"
         }
       },
-      "what": "15 秒带音频视频生成/编辑；1080p/4K；参考图/视频/音频；对话式编辑；自然语音/口型",
-      "howToTry": "Google Cloud / Gemini for business / Google Vids / API；$0.07/秒 720p（官方）；其他分辨率另计",
-      "limits": "最长 15 秒；SynthID 水印；国内需海外 API/支付；免费层未确认",
-      "env": "Google Cloud/API；Gemini for business/Google Vids",
-      "licenseNote": "闭源 API；输出带 SynthID 水印",
+      "what": "实时看屏 + 语音/文字控制鼠标键盘；用 GPT-6.1 Terra 流式处理屏幕/音频，可随时打断、接管鼠标",
+      "howToTry": "ChatGPT macOS 桌面端；Skydive；Pro（EEA/UK/CH 外）或 Business Premium；共享 ChatGPT/Codex 用量",
+      "limits": "仅 macOS；Pro/Business Premium；需等待应用响应；原始屏幕/麦克风音视频不保存（安全触发除外）",
+      "env": "ChatGPT desktop for macOS; GPT-6.1 Terra; Pro / Business Premium",
+      "licenseNote": "闭源；订阅内含，无独立 API 定价；原始屏幕/音频不保存（安全触发除外）",
       "tags": [
-        "Gemini Omni",
-        "视频",
-        "编辑"
+        "OpenAI",
+        "Skydive",
+        "Computer Use"
       ],
-      "publishedAt": "2026-11-06",
-      "observedAt": "2026-12-14",
-      "verifiedAt": "2026-12-14",
+      "publishedAt": "2026-12-14",
+      "observedAt": "2026-12-17",
+      "verifiedAt": "2026-12-17",
       "cnAvailability": {
         "mode": "unavailable",
         "requiresTech": false,
         "freeQuota": null,
-        "note": "海外 API，需海外支付/网络"
+        "note": "仅 macOS；Pro/Business Premium；国内需海外网络/订阅"
       },
       "price": {
         "currency": "USD",
-        "unit": "per_second",
-        "inputUSD": 0.07,
+        "unit": "unknown",
+        "inputUSD": null,
         "outputUSD": null,
         "inputCNY": null,
         "outputCNY": null,
         "freeQuota": null,
-        "observedAt": "2026-12-14",
-        "priceSource": "Google Cloud Blog 2026-11-06",
-        "unitSource": "official:per-second-720p",
+        "observedAt": "2026-12-17",
+        "priceSource": "OpenAI 官方 2026-12-14：随 Pro/Business Premium 订阅用量，无独立定价",
+        "unitSource": "editorial:unknown",
         "fxRate": null,
         "fxDate": null,
         "fxSource": null
@@ -321,51 +321,39 @@
         "generatedContentRights": "unknown"
       },
       "evidenceSource": {
-        "name": "Google Cloud Blog",
-        "url": "https://cloud.google.com/blog/products/ai-machine-learning/gemini-omni-1-2-flash-generally-available",
-        "publishedAt": "2026-11-06",
-        "verifiedAt": "2026-12-14"
+        "name": "OpenAI",
+        "url": "https://openai.com/index/meet-skydive/",
+        "publishedAt": "2026-12-14",
+        "verifiedAt": "2026-12-17"
       },
       "verificationLog": {
-        "sourceUrl": "https://cloud.google.com/blog/products/ai-machine-learning/gemini-omni-1-2-flash-generally-available",
-        "fetchedAt": "2026-12-14",
-        "quote": "A lower price: $0.07 per second of 720p video, 30% less than Gemini Omni 1.1 Flash, with similar savings at other resolutions. Longer clips: Generate and edit videos of up to 15 seconds, up from 10s.",
+        "sourceUrl": "https://openai.com/index/meet-skydive/",
+        "fetchedAt": "2026-12-17",
+        "quote": "Skydive is a new interface for your computer that turns words into actions. Just tell it what you want, by speaking or typing, and watch it happen in real-time at speeds over 10× faster than ChatGPT’s existing computer use capabilities. … Skydive takes around 2 minutes per task compared to 11 minutes before.",
         "fieldSources": {
-          "publishedAt": "Google Cloud Blog",
+          "publishedAt": "OpenAI",
           "verifiedAt": "review"
         },
         "reviewer": "editor-v2.1",
-        "reviewedAt": "2026-12-14",
-        "verifiedAt": "2026-12-14"
+        "reviewedAt": "2026-12-17",
+        "verifiedAt": "2026-12-17"
       },
-      "secondaryEvidence": [
-        {
-          "name": "DeepMind Model Card",
-          "url": "https://deepmind.google/models/model-cards/gemini-omni-1-2-flash/",
-          "publishedAt": "2026-11-05",
-          "quote": "Published 5 November 2026"
-        }
-      ],
+      "secondaryEvidence": [],
       "relatedProductIds": [
-        "prod_gemini_omni_1_2"
+        "prod_gpt63"
       ],
-      "legacy": {
-        "title": "Gemini Omni 1.2 Flash：视频生成/编辑 GA，15 秒、$0.07/秒 720p",
-        "summaryZh": "Google 视频生成/编辑模型 GA：最长 15 秒带音频、1080p/4K、参考图/视频/音频、对话式编辑。",
-        "whyZh": "Google Cloud 2026-11-06 宣布 GA：$0.07/秒 720p，比 1.1 Flash 低 30%；15 秒、1080p/4K、音频/口型、对话式编辑；输出带 SynthID 水印。"
-      },
-      "whyFrontier": "视频生成从抽卡走向可编辑生产工作流：15 秒、1080p/4K、音频/口型、对话式编辑，价格降到 $0.07/秒 720p。",
-      "whatsNew": "相比 1.1 Flash：10s→15s、价格低 30%、参考图/视频/音频、1080p/4K、对话式编辑。",
-      "unique": "同一片段里换产品/改灯光/换镜头并保持参考一致性；输出带 SynthID 水印。",
-      "valueLine": "Gemini Omni 1.2：15 秒、4K、$0.07/秒，对话式编辑",
-      "shortNew": "10s→15s、4K、音频、对话式编辑",
-      "shortUnique": "参考一致性+SynthID",
-      "subtitle": "Gemini Omni 1.2：15 秒、4K、$0.07/秒，对话式编辑"
+      "whyFrontier": "电脑操作从“截图→推理→点击”变成流式实时看屏/听音/动作；交互延迟大幅下降，AI 从工具变成可打断的桌面协作者。",
+      "whatsNew": "以前 computer use 要等截图再点；Skydive 把屏幕视频/音频流给 GPT-6.1 Terra，边看边做；官方称响应快 17×/26×，OSWorld 2.1 约 2 分钟 vs 11 分钟。",
+      "unique": "不是新模型而是新界面/推理栈：语音直接驱动鼠标键盘；用户可随时移动鼠标接管；原始屏幕/麦克风音视频不保存（安全触发时只留转写/摘要/操作日志）。",
+      "valueLine": "macOS 实时看屏/点击/输入；官方称比旧 computer use 快 10×+；Pro 起",
+      "subtitle": "macOS 实时看屏/点击/输入；官方称比旧 computer use 快 10×+；Pro 起",
+      "shortNew": "语音/文字→实时操作电脑",
+      "shortUnique": "10×+ 快；可随时打断"
     },
     {
-      "id": "evt_gemini4_carbon",
+      "id": "evt_gemini_live_duplex_1",
       "entityType": "event",
-      "entityId": "entity:gemini-4-carbon",
+      "entityId": "entity:gemini-live-duplex-1",
       "type": "capability",
       "cardKind": "capability",
       "audience": [
@@ -381,48 +369,48 @@
       "contentStatus": "verified",
       "verificationLevel": "primary",
       "claimType": "fact",
-      "title": "Gemini 4 Carbon：长时 Agent 工作流 + /swarm 多 Agent 团队预览",
-      "summaryZh": "面向长时 agentic 工作流的模型；Google Antigravity 预览 /swarm：一个 prompt 变成协调的 agent 团队。",
-      "whyZh": "Google 2026-11-10 发布；/swarm 让 Carbon 做架构/协调/审计，轻模型并行执行；11-30 后 API $4/$20 每百万 token。",
-      "whySignature": "编辑：AI 辅助整理 · 人工核对来源 / 2026-12-14",
+      "title": "Gemini Live Duplex 1：边看边听边说的全双工语音模型",
+      "summaryZh": "Google 2026-12-16 发布 Gemini Live 1（GA）与 Gemini Live Duplex 1（全双工）：Duplex 1 能同时看/听/说，支持自然打断与主动接话。",
+      "whyZh": "Google DeepMind 2026-12-16 发布；Duplex 1 是 Google 首个全双工模型，能边看摄像头/屏幕边听边说；Live 1 是生产级实时对话模型（70+ 语言/2000+ 音色）。",
+      "whySignature": "编辑：AI 辅助整理 · 人工核对来源 / 2026-12-17",
       "lensCopy": {
         "engineer": {
-          "headline": "一个 prompt，指挥一队 Agent 干活",
-          "why": "Google 2026-11-10 发布；/swarm 让 Carbon 做架构/协调/审计，轻模型并行执行；11-30 后 API $4/$20 每百万 token。",
-          "action": "看官方 /swarm 段；在 Antigravity 试跨包迁移/审计",
-          "skipIf": "只做单次问答/简单脚本"
+          "headline": "边看边听边说，还能随时打断",
+          "why": "Google 2026-12-16 发布；Duplex 1 全双工实时音视频对话，说话时仍看屏/摄像头；Live 1 GA 覆盖 70+ 语言/2000+ 音色。",
+          "action": "看 Google 官方博客；Google AI Studio / Live Interactions API 试",
+          "skipIf": "只需要纯文本/离线批处理，不做实时语音 Agent"
         }
       },
-      "what": "长时 agentic；/swarm 多 Agent 团队预览；Carbon 做架构/协调/审计；1M context（待核）",
-      "howToTry": "Gemini API/AI Studio/Gemini for business；intro $2/$10，11-30 后 $4/$20；AI Ultra 在 Antigravity/Gemini app/AI Mode",
-      "limits": "/swarm 仍为 preview；benchmark 为厂商自报；1M context 需 model card 复核；国内需海外 API/支付",
-      "env": "Gemini API/AI Studio/Gemini for business；Antigravity",
-      "licenseNote": "闭源 API；benchmark 厂商自报",
+      "what": "全双工实时音视频对话：边看摄像头/屏幕、边听、边说；Live 1 生产级实时语音 + 多步工具调用；Live Interactions API（WebRTC/WebSocket）",
+      "howToTry": "Google AI Studio；Live Interactions API（WebRTC/WebSocket）；Gemini app 的 Gemini Live（Live 1）",
+      "limits": "Duplex 1 仍为预览/实验性，主要优化英语；非 always-on；并发会话有限；与 Live 1 是不同模型；国内需海外网络",
+      "env": "Gemini Live Interactions API (WebRTC/WebSocket); Google AI Studio; Gemini app",
+      "licenseNote": "闭源；模型/接口以 Google 官方为准",
       "tags": [
-        "Gemini 4 Carbon",
-        "Agent",
-        "swarm"
+        "Gemini Live",
+        "语音",
+        "全双工"
       ],
-      "publishedAt": "2026-11-10",
-      "observedAt": "2026-12-14",
-      "verifiedAt": "2026-12-14",
+      "publishedAt": "2026-12-16",
+      "observedAt": "2026-12-17",
+      "verifiedAt": "2026-12-17",
       "cnAvailability": {
         "mode": "unavailable",
         "requiresTech": false,
         "freeQuota": null,
-        "note": "海外 API，需海外支付/网络"
+        "note": "海外 API/Google AI Studio；国内需海外网络"
       },
       "price": {
         "currency": "USD",
-        "unit": "per_million_tokens",
-        "inputUSD": 4,
-        "outputUSD": 20,
+        "unit": "unknown",
+        "inputUSD": null,
+        "outputUSD": null,
         "inputCNY": null,
         "outputCNY": null,
         "freeQuota": null,
-        "observedAt": "2026-12-14",
-        "priceSource": "Google Blog 2026-11-10（11-30 后价格）",
-        "unitSource": "editorial:text-pricing",
+        "observedAt": "2026-12-17",
+        "priceSource": "Google 官方 2026-12-16（页面未列单价，以 API 定价页为准）",
+        "unitSource": "editorial:unknown",
         "fxRate": null,
         "fxDate": null,
         "fxSource": null
@@ -435,50 +423,38 @@
       },
       "evidenceSource": {
         "name": "Google Blog",
-        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/",
-        "publishedAt": "2026-11-10",
-        "verifiedAt": "2026-12-14"
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+        "publishedAt": "2026-12-16",
+        "verifiedAt": "2026-12-17"
       },
       "verificationLog": {
-        "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/",
-        "fetchedAt": "2026-12-14",
-        "quote": "To put Carbon’s capabilities to work on larger and complex projects, we’re previewing /swarm in Google Antigravity, turning a single prompt into a coordinated team of agents you can track in real time. … After the introductory period expires on November 30, 2026, the price of $4 per 1M input tokens and $20 per 1M output tokens will apply.",
+        "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+        "fetchedAt": "2026-12-17",
+        "quote": "Gemini Live Duplex 1 debuts as our full-duplex model that can see, listen, and talk at once, while Gemini Live 1 upgrades our production engine for global scale. … Gemini Live Duplex 1 leads Full-Duplex-Bench v1.5 … with an 88.4% average.",
         "fieldSources": {
           "publishedAt": "Google Blog",
           "verifiedAt": "review"
         },
         "reviewer": "editor-v2.1",
-        "reviewedAt": "2026-12-14",
-        "verifiedAt": "2026-12-14"
+        "reviewedAt": "2026-12-17",
+        "verifiedAt": "2026-12-17"
       },
-      "secondaryEvidence": [
-        {
-          "name": "DeepMind Model Card",
-          "url": "https://deepmind.google/models/model-cards/gemini-4-carbon/",
-          "publishedAt": "2026-11-10",
-          "quote": "Gemini 4 Carbon - Model Card"
-        }
-      ],
+      "secondaryEvidence": [],
       "relatedProductIds": [
         "prod_gemini4"
       ],
-      "legacy": {
-        "title": "Gemini 4 Carbon：长时 Agent 工作流 + /swarm 多 Agent 团队预览",
-        "summaryZh": "面向长时 agentic 工作流的模型；Google Antigravity 预览 /swarm：一个 prompt 变成协调的 agent 团队。",
-        "whyZh": "Google 2026-11-10 发布；/swarm 让 Carbon 做架构/协调/审计，轻模型并行执行；11-30 后 API $4/$20 每百万 token。"
-      },
-      "whyFrontier": "把多 Agent 协作做进 IDE：/swarm 一个 prompt 生成协调的 agent 团队，Carbon 做架构/协调/审计，轻模型并行执行。",
-      "whatsNew": "从单 agent 到 /swarm 团队；长时 agentic 工作流；1M context（待核）；11-30 后 $4/$20。",
-      "unique": "Carbon 负责最深推理/协调/审计，轻模型并行执行；在 Antigravity 里跟踪团队；当前 preview。",
-      "valueLine": "Gemini 4 Carbon /swarm：Carbon 做架构/协调/审计，轻模型并行",
-      "shortNew": "单 Agent→协调团队",
-      "shortUnique": "Carbon 架构/审计+轻模型并行",
-      "subtitle": "Gemini 4 Carbon /swarm：Carbon 做架构/协调/审计，轻模型并行"
+      "whyFrontier": "语音交互从半双工（说完再答）走到全双工：模型边听、边看摄像头/屏幕、边说，支持自然打断/接话；会改变实时语音 Agent 的交互范式。",
+      "whatsNew": "以前语音模型多数是“用户说完→模型回答”；Duplex 1 同时看/听/说，说话时仍持续看摄像头/屏幕（1 FPS），支持主动插话、被插话、背景声；Live 1 把实时对话做成生产级（70+ 语言、2000+ 音色）。",
+      "unique": "Duplex 1 说话时仍持续看屏/摄像头；官方称 Full-Duplex-Bench v1.5 88.4%、Speech-to-Speech #1；当前预览、主要优化英语。",
+      "valueLine": "Google 2026-12-16：Live 1 GA + Duplex 1 全双工（70+ 语言/2000+ 音色）",
+      "subtitle": "Google 2026-12-16：Live 1 GA + Duplex 1 全双工（70+ 语言/2000+ 音色）",
+      "shortNew": "半双工→边看边听边说",
+      "shortUnique": "说话时仍看屏；可自然打断"
     },
     {
-      "id": "evt_minimax_m4",
+      "id": "evt_deepseek_v41_flash_1214",
       "entityType": "event",
-      "entityId": "entity:minimax-m4",
+      "entityId": "entity:deepseek-v4.1-flash-1214",
       "type": "capability",
       "cardKind": "capability",
       "audience": [
@@ -494,102 +470,92 @@
       "contentStatus": "verified",
       "verificationLevel": "primary",
       "claimType": "fact",
-      "title": "MiniMax M4：2.74T 原生多模态、1M 上下文，适配华为 950DT/平头哥 M890",
-      "summaryZh": "MiniMax 旗舰 M4（权重计划开源）：2.74T 总参/66B 激活、原生多模态、1M 上下文；MSA2/MFlashKV；国产芯片适配。",
-      "whyZh": "MiniMax 2026-12-03 发布；官方称权重将在安全评估后开源；MSA2 降 KV cache、MFlashKV 下放 SSD，在国产芯片上换吞吐。",
-      "whySignature": "编辑：AI 辅助整理 · 人工核对来源 / 2026-12-14",
+      "title": "DeepSeek V4.1 Flash 1214：开源 Agent 能看屏操作电脑",
+      "summaryZh": "DeepSeek 2026-12-14 发布 V4.1-Flash-1214：强化长时 Agent、Computer Use、3D 重建；权重开源，API 不变。",
+      "whyZh": "DeepSeek 官方 2026-12-14 发布 V4.1-Flash-1214：以长时 agent/并行工具调用/CUA 为核心；官方称整体性能可对标数倍参数的开源模型，仍落后领先闭源；权重开源。",
+      "whySignature": "编辑：AI 辅助整理 · 人工核对来源 / 2026-12-17",
       "lensCopy": {
         "engineer": {
-          "headline": "2.74T 跑在国产芯片上：1M 上下文、$0.8 起",
-          "why": "MiniMax 2026-12-03 发布；官方称权重将在安全评估后开源；MSA2 降 KV cache、MFlashKV 下放 SSD，在国产芯片上换吞吐。",
-          "action": "看官方 MSA2/MFlashKV；用 API/MiniMax Code 试 1M 上下文/多模态",
-          "skipIf": "只用海外闭源 API、不关心国产芯片"
+          "headline": "开源 Agent 自己看屏操作电脑",
+          "why": "DeepSeek 2026-12-14：V4.1-Flash-1214 强化长时 Agent/CUA/3D 重建；权重开源（HF/ModelScope），API 不变。",
+          "action": "DeepSeek Web/App/API；HF/ModelScope 权重；Harness",
+          "skipIf": "不做 agent/自部署，只需要通用聊天"
         }
       },
-      "what": "2.74T MoE/66B 激活；原生多模态；1M 上下文；MSA2+MFlashKV；华为 950DT/平头哥 M890",
-      "howToTry": "API $0.80/M 输入、$3.10/M 输出、$0.05/M 缓存；MiniMax Code/M Plan；权重开源待定",
-      "limits": "权重目前是计划开源（安全评估后，license 未公布）；吞吐/对比为厂商口径（引用 SemiAnalysis）；需独立复现",
-      "env": "API/MiniMax Code/M Plan；国内 API",
-      "licenseNote": "当前闭源 API；权重计划开源；license 未公布",
+      "what": "DeepSeek-V4.1-Flash-1214：长时 Agent、并行工具调用、Computer Use（读屏/后台操作电脑）、从视频重建 3D 动态场景；开源权重",
+      "howToTry": "DeepSeek Web/App/API（deepseek-flash）；HF/ModelScope 权重；Harness 0.3.0-rc2 等 agent 框架",
+      "limits": "权重开源但自建算力另计；官方称仍落后领先闭源；CUA 需框架/权限/清晰指令；Ascend kernel bench 为内部基准",
+      "env": "Web/App/API (deepseek-flash); open weights HF/ModelScope; DeepSeek Harness",
+      "licenseNote": "权重开源；具体许可/商用条款以 Hugging Face/ModelScope 模型卡为准",
       "tags": [
-        "MiniMax M4",
-        "国产芯片",
-        "多模态"
+        "DeepSeek",
+        "Agent",
+        "开源"
       ],
-      "publishedAt": "2026-12-03",
-      "observedAt": "2026-12-14",
-      "verifiedAt": "2026-12-14",
+      "publishedAt": "2026-12-14",
+      "observedAt": "2026-12-17",
+      "verifiedAt": "2026-12-17",
       "cnAvailability": {
         "mode": "api",
         "requiresTech": false,
         "freeQuota": null,
-        "note": "国内 API；价格以官方页为准"
+        "note": "国内 Web/App/API 可用；权重可自建"
       },
       "price": {
-        "currency": "USD",
+        "currency": "CNY",
         "unit": "per_million_tokens",
-        "inputUSD": 0.8,
-        "outputUSD": 3.1,
-        "inputCNY": null,
-        "outputCNY": null,
+        "inputUSD": null,
+        "outputUSD": null,
+        "inputCNY": 2,
+        "outputCNY": 8,
         "freeQuota": null,
-        "observedAt": "2026-12-14",
-        "priceSource": "MiniMax Blog 2026-12-03",
+        "observedAt": "2026-12-17",
+        "priceSource": "DeepSeek API/阿里云官网快照（API 调用不变）",
         "unitSource": "editorial:text-pricing",
         "fxRate": null,
         "fxDate": null,
         "fxSource": null
       },
       "license": {
-        "name": "闭源",
+        "name": "开源权重",
         "status": "unknown",
-        "obligations": "",
+        "obligations": "以模型卡许可为准",
         "generatedContentRights": "unknown"
       },
       "evidenceSource": {
-        "name": "MiniMax Blog",
-        "url": "https://www.minimax.io/blog/m4",
-        "publishedAt": "2026-12-03",
-        "verifiedAt": "2026-12-14"
+        "name": "DeepSeek API Docs",
+        "url": "https://api-docs.deepseek.com/news/news261214/",
+        "publishedAt": "2026-12-14",
+        "verifiedAt": "2026-12-17"
       },
       "verificationLog": {
-        "sourceUrl": "https://www.minimax.io/blog/m4",
-        "fetchedAt": "2026-12-14",
-        "quote": "Natively multimodal with 2.74 trillion total parameters, 66 billion active parameters per token, and a 1-million-token context window, it is the most intelligent model we have ever trained. … M4 makes full use of domestic chips, including Huawei's 950DT and T-Head's Zhenwu M890 SuperNode. … API pricing is $0.80 per million input tokens, $3.10 per million output tokens, and $0.05 per million cached input tokens. … we will continue to open-source the model weights.",
+        "sourceUrl": "https://api-docs.deepseek.com/news/news261214/",
+        "fetchedAt": "2026-12-17",
+        "quote": "DeepSeek-V4.1-Flash-1214 is here! More autonomy. Less effort. Now live across Web, App & API, with stronger agentic capabilities and faster task completion. API calls remain unchanged.",
         "fieldSources": {
-          "publishedAt": "MiniMax Blog",
+          "publishedAt": "DeepSeek API Docs",
           "verifiedAt": "review"
         },
         "reviewer": "editor-v2.1",
-        "reviewedAt": "2026-12-14",
-        "verifiedAt": "2026-12-14"
+        "reviewedAt": "2026-12-17",
+        "verifiedAt": "2026-12-17"
       },
-      "secondaryEvidence": [
-        {
-          "name": "MiniMax Platform Release Notes",
-          "url": "https://platform.minimax.io/docs/release-notes/models",
-          "publishedAt": "2026-12-03",
-          "quote": "MiniMax M4 (Dec. 3, 2026) — New Open-Weight Flagship"
-        }
+      "secondaryEvidence": [],
+      "relatedProductIds": [
+        "prod_deepseek_v4_1"
       ],
-      "relatedProductIds": [],
-      "legacy": {
-        "title": "MiniMax M4：2.74T 原生多模态、1M 上下文，适配华为 950DT/平头哥 M890",
-        "summaryZh": "MiniMax 旗舰 M4（权重计划开源）：2.74T 总参/66B 激活、原生多模态、1M 上下文；MSA2/MFlashKV；国产芯片适配。",
-        "whyZh": "MiniMax 2026-12-03 发布；官方称权重将在安全评估后开源；MSA2 降 KV cache、MFlashKV 下放 SSD，在国产芯片上换吞吐。"
-      },
-      "whyFrontier": "在有限 HBM 上做 2.74T/1M 上下文/原生多模态：MSA2 把每 token KV cache 降到约 1/4，MFlashKV 下放 SSD；适配国产芯片。",
-      "whatsNew": "2.74T 总参/66B 激活、1M 上下文、原生多模态；MSA2/MFlashKV；华为 950DT/平头哥 M890；API $0.8/$3.1。",
-      "unique": "面向 HBM 受限/国产算力的系统级优化；官方称 950DT 上 3× throughput vs Kimi K3.1 on GB300（厂商引用 SemiAnalysis，待复现）；权重计划开源。",
-      "valueLine": "MiniMax M4：2.74T/66B、MSA2+MFlashKV，适配华为 950DT/平头哥 M890",
-      "shortNew": "2.74T/1M/原生多模态",
-      "shortUnique": "MSA2 降 KV 4×+国产芯片",
-      "subtitle": "MiniMax M4：2.74T/66B、MSA2+MFlashKV，适配华为 950DT/平头哥 M890"
+      "whyFrontier": "开源模型把长时 Agent/CUA 拉到可自部署：能读屏、后台操作电脑、从视频重建 3D 场景；权重开源，降低团队自建 agent 的门槛。",
+      "whatsNew": "V4.1-Flash-1214 强化长时复杂任务/并行工具调用/Computer Use（读屏、后台操作电脑）、3D 动态场景重建；权重在 Hugging Face/ModelScope 开源，API 调用名不变。",
+      "unique": "开源权重 + CUA（可在 DeepSeek Harness/Codex/Claude Code/OpenCode 等框架用）+ 3D 场景重建；官方自述仍落后领先闭源，适合关注成本/自部署的团队。",
+      "valueLine": "DeepSeek 2026-12-14：Agent/CUA 升级，权重开源，API 不变",
+      "subtitle": "DeepSeek 2026-12-14：Agent/CUA 升级，权重开源，API 不变",
+      "shortNew": "长时 Agent+CUA+开源权重",
+      "shortUnique": "能看屏操作电脑；API 不变"
     },
     {
-      "id": "evt_claude_fable_5_2",
+      "id": "evt_claude_duet_ga",
       "entityType": "event",
-      "entityId": "entity:claude-fable-5.2",
+      "entityId": "entity:claude-duet",
       "type": "marketSignal",
       "cardKind": "marketSignal",
       "audience": [
@@ -605,48 +571,48 @@
       "contentStatus": "verified",
       "verificationLevel": "primary",
       "claimType": "inference",
-      "title": "Claude Fable 5.2：$8/$40 + 1,000+ subagents/8 天演示",
-      "summaryZh": "Anthropic 发布 Fable 5.2：API $8/$40；官方演示 1,000+ subagents/8 天从空目录写出可启动操作系统。",
-      "whyZh": "Anthropic 2026-11-09 发布；官方称 lower price $8/$40；官方演示长时多 Agent 协调；无收入/采用数据，只是市场信号。",
-      "whySignature": "编辑：AI 辅助整理 · 人工核对来源 / 2026-12-14",
+      "title": "Claude Duet 转正：主动 Agent 开放 150+ 国家",
+      "summaryZh": "Anthropic 2026-12-10：Claude Duet 结束研究预览、无 waitlist，面向 150+ 国家/地区的 Pro/Max/Ultra/Team 订阅开放。",
+      "whyZh": "Anthropic 2026-12-10：主动 Agent Claude Duet 从 research preview 进入 GA；检查邮箱/日历/Slack 主动领任务；Pro/Max/Ultra/Team 内含；无收入/留存数据。",
+      "whySignature": "编辑：AI 辅助整理 · 人工核对来源 / 2026-12-17",
       "lensCopy": {
         "investor": {
-          "headline": "1000+ Agent 连干 8 天，写出能启动的操作系统",
-          "why": "市场信号：官方称 lower price $8/$40 + 长时多 Agent 演示；无收入/采用数据，不构成投资建议。",
-          "action": "看官方定价/演示；跟踪企业采用与竞品价格",
-          "skipIf": "只看模型 benchmark"
+          "headline": "主动 Agent 转正：150+ 国家，Pro 起不加价",
+          "why": "Anthropic 2026-12-10：Claude Duet 结束研究预览、无 waitlist；Pro/Max/Ultra/Team 订阅内含；150+ 国家/地区；企业仍私有 beta。",
+          "action": "看 Anthropic changelog；关注付费转化/留存/用量成本",
+          "skipIf": "只做模型 benchmark，不看分发/采用"
         }
       },
-      "what": "API 价格 $8/M 输入、$40/M 输出；fast mode $16/$80；官方演示 1,000+ subagents/8 天",
-      "howToTry": "Anthropic API/Claude Code/云平台",
-      "limits": "无 ARR/客户数/采用率；演示为厂商自述；不构成投资建议",
-      "env": "Claude API/Claude Code/AWS/Google Cloud/Microsoft Foundry",
+      "what": "主动式 Agent：检查邮箱/日历/Slack，主动接任务；独立云端电脑/浏览器，设备关闭也能继续工作；高风险动作仍需确认",
+      "howToTry": "Claude iOS/Android/Mac/web → Claude Duet（Pro/Max/Ultra/Team）；Enterprise 可申请私有 beta",
+      "limits": "EEA/UK/瑞士暂不可用；Enterprise 私有 beta；高风险动作（发邮件/购买）需确认；共享订阅用量；没有公开收入/留存数据",
+      "env": "Claude apps iOS/Android/Mac/web; Claude Opus 5.5; connects email/calendar/Slack",
       "licenseNote": "闭源；市场信号，不构成投资建议",
       "tags": [
-        "Claude Fable 5.2",
+        "Claude Duet",
         "Anthropic",
         "Agent"
       ],
-      "publishedAt": "2026-11-09",
-      "observedAt": "2026-12-14",
-      "verifiedAt": "2026-12-14",
+      "publishedAt": "2026-12-10",
+      "observedAt": "2026-12-17",
+      "verifiedAt": "2026-12-17",
       "cnAvailability": {
         "mode": "unavailable",
         "requiresTech": false,
         "freeQuota": null,
-        "note": "海外 API，需海外支付/网络"
+        "note": "海外 Claude 订阅；EEA/UK/瑞士暂不可用；国内需海外网络"
       },
       "price": {
         "currency": "USD",
-        "unit": "per_million_tokens",
-        "inputUSD": 8,
-        "outputUSD": 40,
+        "unit": "unknown",
+        "inputUSD": null,
+        "outputUSD": null,
         "inputCNY": null,
         "outputCNY": null,
         "freeQuota": null,
-        "observedAt": "2026-12-14",
-        "priceSource": "Anthropic 官方公告 2026-11-09",
-        "unitSource": "editorial:text-pricing",
+        "observedAt": "2026-12-17",
+        "priceSource": "Anthropic 2026-12-10：Pro/Max/Ultra/Team 订阅内含，不单独收费",
+        "unitSource": "editorial:unknown",
         "fxRate": null,
         "fxDate": null,
         "fxSource": null
@@ -658,48 +624,48 @@
         "generatedContentRights": "unknown"
       },
       "evidenceSource": {
-        "name": "Anthropic",
-        "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
-        "publishedAt": "2026-11-09",
-        "verifiedAt": "2026-12-14"
+        "name": "Anthropic Changelog",
+        "url": "https://claude.com/changelog/claude-duet-out-of-research-preview",
+        "publishedAt": "2026-12-10",
+        "verifiedAt": "2026-12-17"
       },
       "verificationLog": {
-        "sourceUrl": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
-        "fetchedAt": "2026-12-14",
-        "quote": "they’re available at a lower price: $8 per million input tokens and $40 per million output tokens. … the model coordinated over 1,000 subagents, working around the clock for eight days writing, testing, and reviewing code.",
+        "sourceUrl": "https://claude.com/changelog/claude-duet-out-of-research-preview",
+        "fetchedAt": "2026-12-17",
+        "quote": "Claude Duet is out of research preview, with no waitlist. It’s available on iOS, Android, Mac, and the web to all Pro, Max, Ultra, and Team subscribers, except in the EEA, the UK, and Switzerland … On Team plans, it turns on December 17, 2026.",
         "fieldSources": {
-          "publishedAt": "Anthropic",
+          "publishedAt": "Anthropic Changelog",
           "verifiedAt": "review"
         },
         "reviewer": "editor-v2.1",
-        "reviewedAt": "2026-12-14",
-        "verifiedAt": "2026-12-14"
+        "reviewedAt": "2026-12-17",
+        "verifiedAt": "2026-12-17"
       },
       "secondaryEvidence": [],
       "relatedProductIds": [
         "prod_claude_fable_5_2"
       ],
-      "legacy": {
-        "title": "Claude Fable 5.2：$8/$40 + 1,000+ subagents/8 天演示",
-        "summaryZh": "Anthropic 发布 Fable 5.2：API $8/$40；官方演示 1,000+ subagents/8 天从空目录写出可启动操作系统。",
-        "whyZh": "Anthropic 2026-11-09 发布；官方称 lower price $8/$40；官方演示长时多 Agent 协调；无收入/采用数据，只是市场信号。"
-      },
+      "whyFrontier": "主动式 Agent 从研究预览进入主流订阅分发：会检查邮箱/日历/Slack 主动领任务；在云端电脑/浏览器上跑，设备关机也能继续。",
+      "whatsNew": "Claude Duet 结束 research preview、无 waitlist；150+ 国家/地区（除 EEA/UK/CH）；Pro/Max/Ultra/Team 订阅内含；Team 12-17 默认开启；审批请求少约 1/3。",
+      "unique": "主动巡检 connected tools 并领任务；独立云电脑/浏览器；高风险动作（发邮件/购买）仍要确认；Enterprise 仍私有 beta；无收入/留存数据。",
+      "valueLine": "Anthropic 2026-12-10：主动 Agent 转正，150+ 国家，订阅内含",
+      "subtitle": "Anthropic 2026-12-10：主动 Agent 转正，150+ 国家，订阅内含",
+      "shortNew": "研究预览→150+ 国家/订阅内含",
+      "shortUnique": "主动巡检+云电脑；不加价",
       "marketSignal": {
-        "entity": "Anthropic (Claude Fable 5.2)",
-        "metric": "API input/output price + long-horizon agent demo",
-        "value": "$8/$40 per million tokens; fast mode $16/$80; 1,000+ subagents / 8 days",
-        "period": "2026-11-09",
-        "basis": "Anthropic official announcement; no revenue/adoption disclosed",
-        "sourceUrl": "https://www.anthropic.com/claude-fable-and-mythos-5-2"
+        "entity": "Anthropic (Claude Duet)",
+        "metric": "Consumer/team distribution + plan inclusion",
+        "value": "150+ countries; no waitlist; included on Pro/Max/Ultra/Team; Team default on 2026-12-17",
+        "period": "2026-12-10",
+        "basis": "Anthropic official changelog; no revenue/retention disclosed",
+        "sourceUrl": "https://claude.com/changelog/claude-duet-out-of-research-preview"
       },
-      "whyFrontier": "长时多 Agent 从短任务走向 8 天/1,000+ subagents 的持续工作；模型层 API 价格下探，可能改变 agent 应用的成本曲线。",
-      "whatsNew": "官方演示 1,000+ subagents/8 天写出可启动 OS；API $8/$40，fast mode $16/$80；long-horizon agentic。",
-      "unique": "超长时多 Agent 协调/自检；官方称 lower price；但没有收入/采用数据。",
-      "investorLogic": "投资者不是只盯价格。$8/$40 是模型层定价信号：若长时 agent 提升 token 消耗/任务量，价格下探可能压缩模型层毛利，同时降低应用层 COGS；要看谁拿走向量（模型层/云/应用层）、企业采用/续费、实际 $/task、竞品价格。没有收入/客户/毛利数据，只能作价格/能力信号，不构成投资建议。",
-      "valueLine": "Claude Fable 5.2：长时多 Agent 演示；API $8/$40；投资看成本/毛利/采用",
-      "shortNew": "短任务→8 天/1000+ Agent",
-      "shortUnique": "超长时协调；$8/$40",
-      "subtitle": "Claude Fable 5.2：长时多 Agent 演示；API $8/$40；投资看成本/毛利/采用"
+      "investorLogic": "投资者不是只盯价格：Claude Duet 从研究预览变成订阅内含的主动 Agent，是分发/采用信号；要看的是付费转化、留存、主动任务带来的用量成本（inference COGS）和 Enterprise 私有 beta 的扩量。没有收入/留存/毛利数据，只作采用信号，不构成投资建议。",
+      "legacy": {
+        "title": "Claude Duet 转正：主动 Agent 开放 150+ 国家",
+        "summaryZh": "Anthropic 2026-12-10 宣布 Claude Duet 结束研究预览、无 waitlist，面向 150+ 国家/地区的 Pro/Max/Ultra/Team 订阅开放。",
+        "whyZh": "Anthropic 官方 2026-12-10：主动式 Agent Claude Duet 从 research preview 进入 GA；可检查邮箱/日历/Slack 主动领任务；Pro/Max/Ultra/Team 订阅内含；无收入/留存数据，只作采用信号。"
+      }
     }
   ],
   "products": [
