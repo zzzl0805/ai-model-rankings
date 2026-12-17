@@ -5,19 +5,24 @@
     <view class="topline"><view><text class="type">{{event.kindLabel}}</text><text class="claim">{{event.claimLabel}}</text></view><text class="date">{{event.dateText}}</text></view>
     <text class="title">{{event.headline}}</text>
     <text wx:if="{{event.subtitle}}" class="subtitle">{{event.subtitle}}</text>
-    <text class="summary">{{event.whyText}}</text>
     <view class="tags"><text wx:for="{{event.tags}}" wx:key="*this" class="tag">{{item}}</text></view>
-    <view class="chips"><text wx:for="{{event.chips}}" wx:for-item="c" wx:key="key" class="chip">{{c.text}}</text></view>
 
-    <view wx:if="{{event.whyFrontier}}" class="section">
-      <text class="section-label">前沿说明</text>
-      <text class="section-body">为什么是前沿：{{event.whyFrontier}}</text>
-      <text class="section-body">新在哪里：{{event.whatsNew}}</text>
-      <text class="section-body">独特之处：{{event.unique}}</text>
+    <view class="section">
+      <text class="section-label">30 秒看懂</text>
+      <text wx:if="{{event.what}}" class="section-body">是什么：{{event.what}}</text>
+      <text wx:if="{{event.whatsNew}}" class="section-body">新在哪：{{event.whatsNew}}</text>
+      <text wx:if="{{event.unique}}" class="section-body">独特在哪：{{event.unique}}</text>
+      <text wx:if="{{event.whyFrontier}}" class="section-body">为什么是前沿：{{event.whyFrontier}}</text>
     </view>
 
-    <text wx:if="{{event.actionText}}" class="section-body" style="margin-top:8rpx;">下一步：{{event.actionText}}</text>
-    <text wx:if="{{event.skipIf}}" class="section-body" style="margin-top:8rpx;">可跳过：{{event.skipIf}}</text>
+    <view class="section">
+      <text class="section-label">怎么试 / 注意</text>
+      <text wx:if="{{event.howToTry}}" class="section-body">怎么试：{{event.howToTry}}</text>
+      <text wx:if="{{event.actionText}}" class="section-body">下一步：{{event.actionText}}</text>
+      <text wx:if="{{event.limits}}" class="section-body">限制：{{event.limits}}</text>
+      <text wx:if="{{event.env}}" class="section-body">环境：{{event.env}}</text>
+      <text wx:if="{{event.skipIf}}" class="section-body">可跳过：{{event.skipIf}}</text>
+    </view>
 
     <view class="section">
       <text class="section-label">可用性</text>
@@ -29,15 +34,6 @@
       </view>
       <text wx:if="{{event.priceNote}}" class="section-body" style="margin-top:8rpx;">{{event.priceNote}}</text>
       <text wx:if="{{event.cnAvailability && event.cnAvailability.note}}" class="section-body" style="margin-top:8rpx;">{{event.cnAvailability.note}}</text>
-    </view>
-
-    <view wx:if="{{event.cardKind === 'capability'}}" class="section">
-      <text class="section-label">新能力 / 新东西</text>
-      <text class="section-body">{{event.what}}</text>
-      <text wx:if="{{event.howToTry}}" class="section-body">怎么试：{{event.howToTry}}</text>
-      <text wx:if="{{event.limits}}" class="section-body">限制：{{event.limits}}</text>
-      <text wx:if="{{event.env}}" class="section-body">环境：{{event.env}}</text>
-      <text wx:if="{{event.licenseNote}}" class="section-body">许可/说明：{{event.licenseNote}}</text>
     </view>
 
     <view wx:if="{{event.isInvestor && event.marketSignal}}" class="section investor">
@@ -79,12 +75,6 @@
         <text class="section-body">最近推送：{{event.pushedAt}}</text>
         <text class="section-body">仓库：{{event.repoUrl}}</text>
       </block>
-    </view>
-
-    <view class="section">
-      <text class="section-label">为什么重要</text>
-      <text class="section-body">{{event.whyZh}}</text>
-      <text class="disclaimer">{{event.whySignature}}</text>
     </view>
 
     <view class="section">
