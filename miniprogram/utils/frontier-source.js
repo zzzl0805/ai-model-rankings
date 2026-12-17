@@ -25,6 +25,12 @@ function getFrontier() {
   return getCloudFrontier() || seed;
 }
 
+function getDataDate() {
+  var app = getAppSafe();
+  var d = app && app.globalData && app.globalData.cloudRankings && app.globalData.cloudRankings.lastUpdated;
+  return d ? String(d).slice(0, 10) : '';
+}
+
 function getSourceLabel() {
   return getCloudFrontier() ? '云端' : '本地种子';
 }
@@ -66,6 +72,7 @@ module.exports = {
   validFrontier: validFrontier,
   getFrontier: getFrontier,
   getSourceLabel: getSourceLabel,
+  getDataDate: getDataDate,
   getCloudState: getCloudState,
   findEvent: findEvent,
   findProduct: findProduct

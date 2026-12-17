@@ -5,6 +5,7 @@ var source = require('../../utils/frontier-source.js');
 Page({
   data: {
     updated: '',
+    contentUpdated: '',
     events: [],
     products: [],
     filteredEvents: [],
@@ -42,7 +43,8 @@ Page({
     });
     var products = f.products || [];
     this.setData({
-      updated: f.updated || '',
+      updated: source.getDataDate() || f.updated || '',
+      contentUpdated: f.updated || '',
       presets: f.presets || [],
       lenses: f.lenses || [],
       events: events,
