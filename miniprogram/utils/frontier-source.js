@@ -21,8 +21,17 @@ function getCloudFrontier() {
   return validFrontier(f) ? f : null;
 }
 
+function pickNewer() {
+  var cloud = getCloudFrontier();
+  if (!cloud) return { data: seed, source: '本版' };
+  var cr = String(cloud.frontierRevision || '');
+  var sr = String(seed.frontierRevision || '');
+  if (sr && cr && sr > cr) return { data: seed, source: '本版' };
+  return { data: cloud, source: '云端' };
+}
+
 function getFrontier() {
-  return getCloudFrontier() || seed;
+  return pickNewer().data;
 }
 
 function getDataDate() {
@@ -32,7 +41,7 @@ function getDataDate() {
 }
 
 function getSourceLabel() {
-  return getCloudFrontier() ? '云端' : '本地种子';
+  return pickNewer().source;
 }
 
 function getCloudState() {

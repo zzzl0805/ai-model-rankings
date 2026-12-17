@@ -1,18 +1,18 @@
 <view class="page">
   <view class="masthead" style="padding-top:{{statusBarHeight}}px;">
     <view class="mh-row" style="padding-right:{{menuRight}}px;">
-      <text class="wordmark">前沿雷达</text>
+      <text class="wordmark">前沿</text>
       <text class="mh-date">{{updated}}</text>
     </view>
     <view class="mh-sub-row" style="padding-right:{{menuRight}}px;">
-      <text class="mh-sub">AI 前沿 · 公开来源 · {{sourceLabel}}{{contentUpdated ? ' · 内容核验 ' + contentUpdated : ''}}</text>
-      <text class="mh-weekly" bindtap="openWeekly">{{eventCount}} 条已收录 →</text>
+      <text class="mh-sub">公开来源{{contentUpdated ? ' · 内容核验 ' + contentUpdated : ''}}</text>
+      <text class="mh-weekly" bindtap="openWeekly">周报</text>
     </view>
   </view>
 
   <view class="searchbar" bindtap="openSearch">
-    <icon type="search" size="13" color="#6B7280" />
-    <text class="search-placeholder">搜模型、产品、能力（视频/Agent/推理/开源）</text>
+    <icon type="search" size="13" color="#8C8679" />
+    <text class="search-placeholder">搜模型、产品、能力</text>
   </view>
 
   <view class="seg-row">
@@ -42,10 +42,13 @@
       </view>
       <text class="title">{{item.headline}}</text>
       <text wx:if="{{item.subtitle}}" class="subtitle">{{item.subtitle}}</text>
-      <view class="chips">
-        <text wx:for="{{item.chips}}" wx:for-item="c" wx:key="key" class="chip">{{c.text}}</text>
+      <view class="notes">
+        <view class="note" wx:for="{{item.chips}}" wx:for-item="c" wx:for-index="ci" wx:key="key">
+          <text class="note-k">{{ci === 0 ? '新在哪' : '独特在哪'}}</text>
+          <text class="note-v">{{c.text}}</text>
+        </view>
       </view>
-      <view class="meta"><text>{{item.verifyLabel}} {{item.verifyDate}} · {{item.sourceName}}</text><text>详情 →</text></view>
+      <view class="meta"><text>{{item.verifyLabel}} {{item.verifyDate}} · {{item.sourceName}}</text><text class="go">›</text></view>
     </view>
   </view>
 
@@ -59,7 +62,7 @@
       </view>
       <text class="p-arrow">›</text>
     </view>
-    <view class="lib-more" bindtap="openLibrary">查看完整产品库（60+）→</view>
+    <view class="lib-more" bindtap="openLibrary">查看完整产品库（60+）</view>
   </view>
 
   <view class="foot">

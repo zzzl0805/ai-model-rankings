@@ -31,7 +31,7 @@
   <!-- 今日概览 -->
   <view wx:if="{{overview && !searchText}}" class="overview">
     <view class="ov-head">
-      <text class="ov-label">今日概览</text>
+      <text class="ov-label">今日榜首</text>
       <view class="ov-head-right">
         <text class="ov-sub">{{activeCategoryName}} · {{activeDimensionName}}</text>
         <view class="ov-share" bindtap="onGeneratePoster">

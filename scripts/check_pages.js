@@ -181,6 +181,7 @@ function attachErrorListeners(instance) {
 }
 
 async function main() {
+  const appConfig = JSON.parse(fs.readFileSync(APP_JSON, 'utf8'));
   const loaded = loadPageList();
   pagesMeta = loaded.pages;
   console.log('page manifest: ' + loaded.pages.length + ' pages from app.json');
@@ -226,6 +227,7 @@ async function main() {
   mp = instance;
   attachErrorListeners(instance);
   console.log('automator launched');
+  try { await withTimeout(instance.reLaunch('/pages/index/index'), PAGE_TIMEOUT_MS, 'reset index'); await new Promise(function (r) { setTimeout(r, 1200); }); } catch (e) {}
 
   for (let i = 0; i < loaded.pages.length; i++) {
     const page = loaded.pages[i];
@@ -234,11 +236,21 @@ async function main() {
       return shutdown(1);
     }
     currentPage = page.route;
-    const handle = await withTimeout(instance.reLaunch(page.route), PAGE_TIMEOUT_MS, 'reLaunch ' + page.route);
-    if (!handle) throw new Error('reLaunch returned no page: ' + page.route);
-    const actual = String(handle.path || '').replace(/^\/+/, '');
+    const tabPages = new Set((((appConfig || {}).tabBar || {}).list || []).map(function (x) { return String(x.pagePath || '').replace(/^\/+/, ''); }));
+    const routeKey = String(page.route || '').replace(/^\/+/, '');
+    const navName = tabPages.has(routeKey) ? 'switchTab' : 'reLaunch';
+    const nav = instance[navName].bind(instance);
+    let handle = null;
+    let actual = '';
+    for (let attempt = 0; attempt < 4; attempt++) {
+      handle = await withTimeout(nav(page.route), PAGE_TIMEOUT_MS, navName + ' ' + page.route);
+      actual = String((handle && handle.path) || '').replace(/^\/+/, '');
+      if (handle && actual === page.file) break;
+      await new Promise(function (r) { setTimeout(r, 700); });
+    }
+    if (!handle) throw new Error(navName + ' returned no page: ' + page.route);
     if (actual !== page.file) {
-      throw new Error('reLaunch mismatch: ' + page.route + ' -> ' + actual);
+      throw new Error(navName + ' mismatch: ' + page.route + ' -> ' + actual);
     }
     if (typeof handle.waitFor === 'function') {
       await handle.waitFor(PAGE_SETTLE_MS);

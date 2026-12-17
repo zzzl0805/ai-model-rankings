@@ -2,12 +2,14 @@
   <view wx:if="{{tombstone}}" class="empty">{{tombstone}}</view>
   <view wx:elif="{{notFound}}" class="empty">事件不存在</view>
   <block wx:else>
-    <view class="topline"><view><text class="type">{{event.kindLabel}}</text><text class="claim">{{event.claimLabel}}</text></view><text class="date">{{event.dateText}}</text></view>
-    <text class="title">{{event.headline}}</text>
-    <text wx:if="{{event.subtitle}}" class="subtitle">{{event.subtitle}}</text>
-    <view class="tags"><text wx:for="{{event.tags}}" wx:key="*this" class="tag">{{item}}</text></view>
+    <view class="hero">
+      <view class="topline"><view><text class="type">{{event.kindLabel}}</text><text class="claim">{{event.claimLabel}}</text></view><text class="date">{{event.dateText}}</text></view>
+      <text class="title">{{event.headline}}</text>
+      <text wx:if="{{event.subtitle}}" class="subtitle">{{event.subtitle}}</text>
+      <view class="tags"><text wx:for="{{event.tags}}" wx:key="*this" class="tag">{{item}}</text></view>
+    </view>
 
-    <view class="section">
+    <view class="section key-section">
       <text class="section-label">30 秒看懂</text>
       <text wx:if="{{event.what}}" class="section-body">是什么：{{event.what}}</text>
       <text wx:if="{{event.whatsNew}}" class="section-body">新在哪：{{event.whatsNew}}</text>

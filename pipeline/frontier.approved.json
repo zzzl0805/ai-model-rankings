@@ -1,12 +1,12 @@
 {
   "schemaVersion": "2.0.1e",
-  "contentVersion": "2026-12-17.2",
-  "contentHash": "4f520bb8819ca4fa879b636744608b47658c95e4b7cd31792cfb9169a13d06c1",
+  "contentVersion": "2026-12-17.3",
+  "contentHash": "0e14ec8c2534f96627f285c562ca07c09d9c5149f87c2bab6af1bc8dd49b378a",
   "hashAlgorithm": "sha256-canonical-json-v1",
   "enabled": true,
   "updated": "2026-12-17",
-  "revision": "2026-12-17T11:30:00+00:00",
-  "frontierRevision": "2.0.1e:2026-12-17.2:4f520bb8819c",
+  "revision": "2026-12-17T14:30:00+00:00",
+  "frontierRevision": "2.0.1e:2026-12-17.3:0e14ec8c2534",
   "contentReviewedAt": "2026-12-17",
   "contentReviewedBy": "editor-v2.1 + latest-slate-2026-12-17",
   "research": {
@@ -155,7 +155,7 @@
       "whySignature": "编辑：AI 辅助整理 · 人工核对来源 / 2026-12-17",
       "lensCopy": {
         "generalist": {
-          "headline": "AI 写 1600 行 C++，做出 30 秒视频",
+          "headline": "GPT-6.3 Astra：AI 写 1600 行 C++，做出 30 秒视频",
           "why": "OpenAI 2026-12-11 发布；独立复现显示它能用代码生成 30 秒视频/3D；这不是专用视频模型，而是 LLM 的 coding/agent 能力。",
           "action": "看官方 release notes + 独立复现；试 30 秒动画/3D",
           "skipIf": "只想用现成模板、不写代码/Blender"
@@ -163,7 +163,8 @@
         "lens": {
           "generalist.why": "OpenAI 2026-12-11 发布；独立复现用它写了 1600+ 行代码，做出 30 秒动画。",
           "generalist.action": "看官方说明；试一个 30 秒动画/3D 小任务",
-          "generalist.skipIf": "只想套模板、不写代码/Blender"
+          "generalist.skipIf": "只想套模板、不写代码/Blender",
+          "headline": "GPT-6.3 Astra：AI 写 1600 行 C++，做出 30 秒视频"
         }
       },
       "what": "写代码驱动 Blender/3D/动画来生成视频；也能直接理解音频和视频。",
@@ -279,7 +280,7 @@
       "whySignature": "编辑：AI 辅助整理 · 人工核对来源 / 2026-12-17",
       "lensCopy": {
         "generalist": {
-          "headline": "说句话，AI 替你操作电脑",
+          "headline": "OpenAI Skydive：说句话，AI 替你操作电脑",
           "why": "OpenAI 2026-12-14 发布；官方称比旧 computer use 快 10×+，OSWorld 2.1 任务约 2 分钟 vs 11 分钟；基于 GPT-6.1 Terra。",
           "action": "看官方公告；Pro/Business Premium 在 ChatGPT macOS 桌面端试",
           "skipIf": "不用 macOS/不想让 AI 操作桌面"
@@ -287,7 +288,8 @@
         "lens": {
           "generalist.why": "OpenAI 2026-12-14 发布；官方称比旧 computer use 快 10 倍以上，OSWorld 任务约 2 分钟（旧版 11 分钟）。",
           "generalist.action": "看官方演示；在 ChatGPT macOS 桌面端试",
-          "generalist.skipIf": "不用 macOS / 不想让 AI 操作桌面"
+          "generalist.skipIf": "不用 macOS / 不想让 AI 操作桌面",
+          "headline": "OpenAI Skydive：说句话，AI 替你操作电脑"
         }
       },
       "what": "在 macOS 上实时看屏，用语音/文字控制鼠标和键盘；可随时打断、接管。",
@@ -385,7 +387,7 @@
       "whySignature": "编辑：AI 辅助整理 · 人工核对来源 / 2026-12-17",
       "lensCopy": {
         "engineer": {
-          "headline": "边看边听边说，还能随时打断",
+          "headline": "Gemini Live Duplex 1：边看边听边说，还能随时打断",
           "why": "Google 2026-12-16 发布；Duplex 1 全双工实时音视频对话，说话时仍看屏/摄像头；Live 1 GA 覆盖 70+ 语言/2000+ 音色。",
           "action": "看 Google 官方博客；Google AI Studio / Live Interactions API 试",
           "skipIf": "只需要纯文本/离线批处理，不做实时语音 Agent"
@@ -393,7 +395,8 @@
         "lens": {
           "engineer.why": "Google 2026-12-16 发布；Duplex 1 能同时看/听/说；Live 1 支持 70+ 语言、2000+ 音色。",
           "engineer.action": "看 Google 官方博客；在 AI Studio / Live API 试",
-          "engineer.skipIf": "只做文本/离线批处理"
+          "engineer.skipIf": "只做文本/离线批处理",
+          "headline": "Gemini Live Duplex 1：边看边听边说，还能随时打断"
         }
       },
       "what": "全双工语音模型：边看摄像头/屏幕、边听、边说；Live 1 是正式版实时语音模型。",
@@ -491,7 +494,7 @@
       "whySignature": "编辑：AI 辅助整理 · 人工核对来源 / 2026-12-17",
       "lensCopy": {
         "engineer": {
-          "headline": "开源 Agent 自己看屏操作电脑",
+          "headline": "DeepSeek V4.1 Flash 1214：开源 Agent 自己看屏操作电脑",
           "why": "DeepSeek 2026-12-14：V4.1-Flash-1214 强化长时 Agent/CUA/3D 重建；权重开源（HF/ModelScope），API 不变。",
           "action": "DeepSeek Web/App/API；HF/ModelScope 权重；Harness",
           "skipIf": "不做 agent/自部署，只需要通用聊天"
@@ -499,7 +502,8 @@
         "lens": {
           "engineer.why": "DeepSeek 2026-12-14 发布；强化长时任务、电脑操作和 3D 重建；权重开源，API 不变。",
           "engineer.action": "看官方更新；用 API 或下载权重试",
-          "engineer.skipIf": "不做 Agent/自部署，只需通用聊天"
+          "engineer.skipIf": "不做 Agent/自部署，只需通用聊天",
+          "headline": "DeepSeek V4.1 Flash 1214：开源 Agent 自己看屏操作电脑"
         }
       },
       "what": "长时 Agent、电脑操作（读屏/后台操作）和 3D 场景重建；权重开源。",
@@ -597,7 +601,7 @@
       "whySignature": "编辑：AI 辅助整理 · 人工核对来源 / 2026-12-17",
       "lensCopy": {
         "investor": {
-          "headline": "主动 Agent 转正：150+ 国家，Pro 起不加价",
+          "headline": "Claude Duet：主动 Agent 转正，150+ 国家，Pro 起不加价",
           "why": "Anthropic 2026-12-10：Claude Duet 结束研究预览、无 waitlist；Pro/Max/Ultra/Team 订阅内含；150+ 国家/地区；企业仍私有 beta。",
           "action": "看 Anthropic changelog；关注付费转化/留存/用量成本",
           "skipIf": "只做模型 benchmark，不看分发/采用"
@@ -605,7 +609,8 @@
         "lens": {
           "investor.why": "Anthropic 2026-12-10：主动 Agent 转正，150+ 国家，无需 waitlist，订阅内含。",
           "investor.action": "看 Anthropic 官方更新；关注付费转化/留存/用量",
-          "investor.skipIf": "只看模型跑分，不看分发/采用"
+          "investor.skipIf": "只看模型跑分，不看分发/采用",
+          "headline": "Claude Duet：主动 Agent 转正，150+ 国家，Pro 起不加价"
         }
       },
       "what": "主动 Agent：检查邮箱/日历/Slack，主动接任务；在云端电脑/浏览器上运行。",
