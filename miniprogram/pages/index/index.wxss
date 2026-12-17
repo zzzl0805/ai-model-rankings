@@ -304,3 +304,35 @@ page { background: #F7F4EC; color: #14181F; }
 .load-more { background: transparent; border: none; border-top: 1rpx solid #E6DFCF; border-radius: 0; color: #8A6420; margin: 0 28rpx; }
 .more-sheet, .sheet { background: #FFFDF8; }
 .more-chip { background: #FFFDF8; border-color: #E6DFCF; border-radius: 999rpx; color: #3F3B35; }
+
+/* v2.2.1 modern data product */
+page { background: #F4F6FA; color: #0F172A; font-family: -apple-system, "PingFang SC", "Helvetica Neue", Arial, sans-serif; }
+.masthead { background: #FFFFFF; color: #0F172A; border-bottom: 1rpx solid #E5EAF2; }
+.wordmark { font-family: -apple-system, "PingFang SC", "Helvetica Neue", Arial, sans-serif; font-size: 24px; font-weight: 700; letter-spacing: 0; color: #0F172A; }
+.masthead-date, .masthead-sub { color: #64748B; letter-spacing: 0; }
+.filter-bar { background: #FFFFFF; border-bottom: 1rpx solid #E5EAF2; }
+.search-box { background: #F8FAFC; border: 1rpx solid #E5EAF2; border-radius: 10rpx; }
+.more-trigger { color: #2563EB; }
+.overview { background: #0F172A; border-bottom: 4rpx solid #2563EB; border-radius: 20rpx; }
+.ov-head > .ov-label, .ov-label { color: #93C5FD; letter-spacing: 0; }
+.ov-value { font-family: -apple-system, "PingFang SC", "Helvetica Neue", Arial, sans-serif; font-size: 26px; font-weight: 700; letter-spacing: -0.5rpx; }
+.ov-item .ov-value { font-family: -apple-system, "PingFang SC", "Helvetica Neue", Arial, sans-serif; font-size: 17px; font-weight: 700; color: #FFFFFF; }
+.ov-note { color: rgba(255,255,255,.7); }
+.scene-strip { background: #FFFFFF; border-bottom: 1rpx solid #E5EAF2; }
+.scene-strip-link { color: #334155; }
+.col-head { color: #94A3B8; letter-spacing: 0; }
+.list { background: transparent; border: none; border-radius: 0; }
+.row { background: transparent; border-bottom: 1rpx solid #E5EAF2; }
+.row-top { background: #FFFFFF; border: 1rpx solid #E5EAF2; border-left: 4rpx solid #2563EB; border-radius: 12rpx; padding: 18rpx 16rpx; margin: 8rpx 0; box-shadow: 0 2rpx 8rpx rgba(15,23,42,.035); }
+.row-top:first-child { background: #F3F7FF; box-shadow: none; border-left: 4rpx solid #2563EB; }
+.rank { font-family: -apple-system, "PingFang SC", "Helvetica Neue", Arial, sans-serif; font-size: 15px; font-weight: 500; color: #94A3B8; }
+.row-top .rank, .row-top:first-child .rank { color: #2563EB; font-weight: 700; font-size: 17px; }
+.model-name { font-family: -apple-system, "PingFang SC", "Helvetica Neue", Arial, sans-serif; font-size: 15px; font-weight: 600; color: #0F172A; }
+.row-top:first-child .model-name { font-size: 16px; }
+.row-meta { color: #64748B; }
+.elo { font-family: -apple-system, "PingFang SC", "Helvetica Neue", Arial, sans-serif; font-size: 17px; font-weight: 700; color: #0F172A; font-feature-settings: 'tnum'; }
+.row-top:first-child .elo { font-size: 19px; }
+.price { color: #64748B; }
+.load-more { color: #2563EB; border-top-color: #E5EAF2; }
+.more-sheet, .sheet { background: #FFFFFF; }
+.more-chip { background: #F8FAFC; border-color: #E5EAF2; color: #0F172A; border-radius: 10rpx; }

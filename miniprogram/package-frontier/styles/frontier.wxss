@@ -72,3 +72,20 @@ page { background: #F7F4EC; }
 .btn { background: #171B22; border-radius: 999rpx; box-shadow: none; }
 .btn.ghost { background: transparent; color: #8A6420; border-color: #D9C08B; }
 .foot-note { color: #A39D90; }
+
+/* v2.2.1 modern data product */
+page { background: #F4F6FA; color: #0F172A; font-family: -apple-system, "PingFang SC", "Helvetica Neue", Arial, sans-serif; }
+.hero { background: #0F172A; border-bottom: 4rpx solid #2563EB; border-radius: 20rpx; box-shadow: none; }
+.hero .title { font-family: -apple-system, "PingFang SC", "Helvetica Neue", Arial, sans-serif; font-size: 20px; font-weight: 700; letter-spacing: 0; }
+.hero .type { color: #93C5FD; letter-spacing: 0; }
+.section { background: #FFFFFF; border: 1rpx solid #E5EAF2; box-shadow: none; border-radius: 16rpx; }
+.section-label { color: #2563EB; letter-spacing: 0; border-left: 3rpx solid #2563EB; }
+.section-body { color: #334155; }
+.key-section { background: #FFFFFF; border-color: #E5EAF2; }
+.key-section .section-body + .section-body { border-top-color: #EDF1F6; }
+.investor { background: #F8FAFC; border-color: #E5EAF2; }
+.investor .section-label { color: #2563EB; }
+.investor .section-body { color: #334155; }
+.btn { background: #2563EB; border-radius: 12rpx; box-shadow: none; }
+.btn.ghost { background: #FFFFFF; color: #0F172A; border-color: #E5EAF2; }
+.foot-note { color: #94A3B8; }
