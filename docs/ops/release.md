@@ -185,6 +185,7 @@ cli cloud functions deploy --env cloud1-d7g5tmh916383e8b5 \
 | v1.18.1 | 2026-12-09 上传（体验版，不提审） | 首页视觉精修：编辑型字号/密度/图标/面层级；列头对齐、对比度、热区、recommend counts；雷达页同套视觉；45 页；主包 1.5MB / 分包 52.2KB |
 | v2.0.0-walk1 | 2026-12-14 上传（体验版，不提审） | 4-tab Walking Skeleton：前沿/排行/选型/我的；5 事件+5 产品；三视角；事件/产品/搜索/周摘要；50 页；主包 1.5MB / 前沿分包 14.6KB / 雷达分包 52.2KB |
 | v2.0.0-walk2 | 2026-12-14 上传（体验版，不提审） | **排行第一 tab**；前沿第二；前沿标识「体验版种子/非正式发布」；50 页；主包 1.5MB |
+| v2.1.5 | 2026-12-17 上传（体验版，不提审） | 重新上传体验版：前沿云端自动更新链路已验证（12-17 云端 frontier 5/15；syncRankingsHourly 每小时触发）；50 页；主包约 1.6MB |
 | v2.1.4 | 2026-12-16 上传（体验版，不提审） | 自动同步兜底：云端数据落后今天时客户端触发 syncRankings 后重拉；syncRankings 优先 @data 分支并校验 5 条 frontier；CI 增加日期 tag purge；云端 pointer frontier 已恢复 2.0.1e:2026-12-15.2:dd17cd6f640a |
 | v2.1.3 | 2026-12-16 上传（体验版，不提审） | 前沿卡片短标题 + 独立副标题 + 一句话价值；GPT-6.3 1600 行 C++/Gemini Omni 一句话改视频/Gemini 4 Carbon 一队 Agent/MiniMax 2.74T 国产芯片/Claude Fable 1000+ Agent 8 天；50 页；主包 1.6MB；早间健康检查宽限 09:00 前允许昨日数据 |
 | v2.1.1 | 2026-12-14 上传（体验版，不提审） | 修复 v2.1.0 Post-review blocker：validFrontier 接受 5 条/拒绝旧 9 条；whySignature seed；产品 USD/CNY quote；详情 secondary 来源/价格待核；工程师 capability 详情空段；云函数 syncRankings/getRankings/uploadRankings 已部署；Post-review pass |
