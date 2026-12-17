@@ -42,12 +42,13 @@ const DATA_URL = DATA_URLS[0];
 
 // 轮流尝试各镜像，直到拿到【完整且可解析】的数据或超出时间预算
 // 实测镜像会间歇性返回截断文件（HTTP 200 但只有一半），所以必须校验 JSON
-async function downloadWithRetry(budgetMs) {
+async function downloadWithRetry(budgetMs, urls) {
+  const list = (urls && urls.length) ? urls : DATA_URLS;
   const start = Date.now();
   let lastErr = null;
   let i = 0;
   while (Date.now() - start < budgetMs) {
-    const url = DATA_URLS[i % DATA_URLS.length];
+    const url = list[i % list.length];
     try {
       const text = await withTimeout(fetchUrl(url), 12000, '下载');
       if (!text || text.length < 200000) throw new Error('内容过短: ' + (text ? text.length : 0) + ' 字节');
@@ -70,7 +71,7 @@ async function downloadWithRetry(budgetMs) {
 // 兼容 Node16：无全局 fetch，用 https 拉取（支持一次 3xx 重定向）
 function fetchUrl(url) {
   return new Promise((resolve, reject) => {
-    const req = https.get(url, (res) => {
+    const req = https.get(url, { headers: { 'User-Agent': 'ai-model-rankings-sync/1.0' } }, (res) => {
       if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) {
         fetchUrl(res.headers.location).then(resolve, reject);
         return;
@@ -172,7 +173,18 @@ exports.main = async (event, context) => {
 
   try {
     // 1. 拉取最新数据（多镜像 + 重试；已内含 JSON 完整性校验）
-    const downloaded = await downloadWithRetry(40000);
+    let downloadUrls = DATA_URLS;
+    try {
+      const apiText = await withTimeout(fetchUrl('https://api.github.com/repos/zzzl0805/ai-model-rankings/branches/data'), 5000, 'GitHub API');
+      const sha = (JSON.parse(apiText).commit || {}).sha || '';
+      if (/^[0-9a-f]{40}$/.test(sha)) {
+        downloadUrls = [
+          'https://cdn.jsdelivr.net/gh/zzzl0805/ai-model-rankings@' + sha + '/rankings.json',
+          'https://fastly.jsdelivr.net/gh/zzzl0805/ai-model-rankings@' + sha + '/rankings.json',
+        ].concat(DATA_URLS);
+      }
+    } catch (e) {}
+    const downloaded = await downloadWithRetry(40000, downloadUrls);
     const parsed = downloaded.parsed;
     if (!downloaded.text || !parsed) return { code: -1, msg: '拉取为空' };
     let text = downloaded.text;
