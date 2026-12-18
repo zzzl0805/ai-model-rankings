@@ -1,10 +1,10 @@
 <!-- pages/index/index.wxml — v1.7 编辑型数据终端 -->
 <view class="page">
   <!-- 纸白 masthead -->
-  <view class="masthead" style="padding-top:{{statusBarHeight + 6}}px;">
+  <view class="masthead" style="padding-top:{{statusBarHeight}}px;">
     <view class="masthead-row" style="padding-right:{{menuRight}}px;">
       <text class="wordmark">AI 模型排行</text>
-      <text class="masthead-date">构建 {{lastUpdated}}</text>
+      <text class="masthead-date">更新于 {{lastUpdated}}</text>
     </view>
     <text class="masthead-sub" style="padding-right:{{menuRight}}px;">LMArena 人类盲测</text>
   </view>
