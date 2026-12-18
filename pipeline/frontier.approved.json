@@ -1,12 +1,12 @@
 {
   "schemaVersion": "2.0.1e",
-  "contentVersion": "2026-12-17.4",
-  "contentHash": "a213b779dc7cfea2bc19d07cf8313c35aaa22bd47f044b91d3c386393b2a61ed",
+  "contentVersion": "2026-12-17.5",
+  "contentHash": "8cb383f0f8c30110cdae4f6f864876d830ebc334818bfb1cc0630a0f8f31b2c7",
   "hashAlgorithm": "sha256-canonical-json-v1",
   "enabled": true,
   "updated": "2026-12-17",
-  "revision": "2026-12-17T16:00:00+00:00",
-  "frontierRevision": "2.0.1e:2026-12-17.4:a213b779dc7c",
+  "revision": "2026-12-17T17:00:00+00:00",
+  "frontierRevision": "2.0.1e:2026-12-17.5:8cb383f0f8c3",
   "contentReviewedAt": "2026-12-17",
   "contentReviewedBy": "editor-v2.1 + latest-slate-2026-12-17",
   "research": {
@@ -150,7 +150,7 @@
       "verificationLevel": "primary",
       "claimType": "fact",
       "title": "OpenAI Astra：AI 写代码做视频",
-      "summaryZh": "GPT-6.3 Astra 是通用模型：写代码驱动 Blender/3D 生成视频，也能直接理解音频和视频。",
+      "summaryZh": "OpenAI Astra 是通用模型：写代码驱动 Blender/3D 生成视频，也能直接理解音频和视频。",
       "whyZh": "OpenAI 2026-12-11 发布；独立复现用它写了 1600+ 行代码，做出 30 秒动画。",
       "whySignature": "编辑：AI 辅助整理 · 人工核对来源 / 2026-12-17",
       "lensCopy": {
@@ -159,21 +159,15 @@
           "why": "OpenAI 2026-12-11 发布；独立复现显示它能用代码生成 30 秒视频/3D；这不是专用视频模型，而是 LLM 的 coding/agent 能力。",
           "action": "看官方 release notes + 独立复现；试 30 秒动画/3D",
           "skipIf": "只想用现成模板、不写代码/Blender"
-        },
-        "lens": {
-          "generalist.why": "OpenAI 2026-12-11 发布；独立复现用它写了 1600+ 行代码，做出 30 秒动画。",
-          "generalist.action": "看官方说明；试一个 30 秒动画/3D 小任务",
-          "generalist.skipIf": "只想套模板、不写代码/Blender",
-          "headline": "OpenAI Astra：AI 写 1600 行 C++，做出 30 秒视频"
         }
       },
       "what": "写代码驱动 Blender/3D/动画来生成视频；也能直接理解音频和视频。",
-      "howToTry": "ChatGPT、Codex 或 API 试；API 约 $8/百万输入、$40/百万输出（媒体口径）。",
+      "howToTry": "OpenAI、OpenAI 或 API 试；API 约 $8/百万输入、$40/百万输出（媒体口径）。",
       "limits": "不是专用视频模型；视频/3D 是代码+工具生成；国内需海外网络/支付。",
-      "env": "ChatGPT/Codex/API；persistent mode（媒体口径）",
+      "env": "OpenAI API；persistent mode（媒体口径）",
       "licenseNote": "闭源 API；视频/3D 为独立复现/媒体演示",
       "tags": [
-        "GPT-6.3",
+        "OpenAI Astra",
         "视频",
         "3D"
       ],
@@ -231,29 +225,23 @@
           "url": "https://simonwillison.net/2026/dec/13/astra-is-a-beast/",
           "publishedAt": "2026-12-13",
           "quote": "It used 1,635 lines of C++, 660 of Python, and 158 of JavaScript."
-        },
-        {
-          "name": "SiliconANGLE",
-          "url": "https://siliconangle.com/2026/12/11/openai-launches-flagship-gpt-6-3-model-with-efficiency-video-processing-improvements/",
-          "publishedAt": "2026-12-11",
-          "quote": "The API and Codex are receiving a new “persistent mode.”… GPT-6.3 Astra analyzes clips’ audio directly… $8 for 1 million input tokens and $40 per 1 million output tokens."
         }
       ],
       "relatedProductIds": [
         "prod_gpt63"
       ],
       "legacy": {
-        "title": "GPT-6.3 Astra：LLM 用代码生成视频/3D，不是视频模型",
-        "summaryZh": "GPT-6.3 Astra 是通用 LLM；可写 C++/Python/JS 驱动 Blender/3D/动画生成视频，原生理解音频/视频。",
+        "title": "OpenAI Astra：LLM 用代码生成视频/3D，不是视频模型",
+        "summaryZh": "OpenAI Astra 是通用 LLM；可写 C++/Python/JS 驱动 Blender/3D/动画生成视频，原生理解音频/视频。",
         "whyZh": "OpenAI 2026-12-11 发布；独立复现显示它能用代码生成 30 秒视频/3D；这不是专用视频模型，而是 LLM 的 coding/agent 能力。"
       },
       "whyFrontier": "视频生成不再只能靠专用视频模型：通用 LLM 会写代码、调 3D 工具来做动画。",
-      "whatsNew": "以前要专用视频模型直接出画面；现在 GPT-6.3 写 C++/Python/JS 驱动 Blender 生成。",
+      "whatsNew": "以前要专用视频模型直接出画面；现在 OpenAI Astra 写 C++/Python/JS 驱动 Blender 生成。",
       "unique": "产出是可修改、可复现的代码和 3D 资产，不只是视频像素。",
-      "valueLine": "独立复现：GPT-6.3 用代码/Blender 生成动画，不是专用视频模型",
+      "valueLine": "独立复现：OpenAI Astra 用代码/Blender 生成动画，不是专用视频模型",
       "shortNew": "专用视频模型→LLM 写代码/3D",
       "shortUnique": "代码+3D 可编辑/复现",
-      "subtitle": "GPT-6.3 不只会聊天：它写代码驱动 Blender，做出可编辑的 30 秒动画"
+      "subtitle": "OpenAI Astra 不只会聊天：它写代码驱动 Blender，做出可编辑的 30 秒动画"
     },
     {
       "id": "evt_openai_skydive",
@@ -281,21 +269,15 @@
       "lensCopy": {
         "generalist": {
           "headline": "OpenAI Skydive：说句话，AI 替你操作电脑",
-          "why": "OpenAI 2026-12-14 发布；官方称比旧 computer use 快 10×+，OSWorld 2.1 任务约 2 分钟 vs 11 分钟；基于 GPT-6.1 Terra。",
-          "action": "看官方公告；Pro/Business Premium 在 ChatGPT macOS 桌面端试",
+          "why": "OpenAI 2026-12-14 发布；官方称比旧 computer use 快 10×+，OSWorld 2.1 任务约 2 分钟 vs 11 分钟；基于 OpenAI Terra。",
+          "action": "看官方公告；Pro/Business Premium 在 OpenAI 桌面端试",
           "skipIf": "不用 macOS/不想让 AI 操作桌面"
-        },
-        "lens": {
-          "generalist.why": "OpenAI 2026-12-14 发布；官方称比旧 computer use 快 10 倍以上，OSWorld 任务约 2 分钟（旧版 11 分钟）。",
-          "generalist.action": "看官方演示；在 ChatGPT macOS 桌面端试",
-          "generalist.skipIf": "不用 macOS / 不想让 AI 操作桌面",
-          "headline": "OpenAI Skydive：说句话，AI 替你操作电脑"
         }
       },
       "what": "在 macOS 上实时看屏，用语音/文字控制鼠标和键盘；可随时打断、接管。",
-      "howToTry": "ChatGPT macOS 桌面端；Pro（部分区域除外）或 Business Premium；共享 ChatGPT/Codex 用量。",
+      "howToTry": "OpenAI 桌面端；Pro（部分区域除外）或 Business Premium；共享 OpenAI 用量。",
       "limits": "仅 macOS；需 Pro/Business Premium；要等应用/网页响应；国内需海外网络/订阅。",
-      "env": "ChatGPT desktop for macOS; GPT-6.1 Terra; Pro / Business Premium",
+      "env": "OpenAI desktop for macOS; OpenAI Terra; Pro / Business Premium",
       "licenseNote": "闭源；订阅内含，无独立 API 定价；原始屏幕/音频不保存（安全触发除外）",
       "tags": [
         "OpenAI",
@@ -355,7 +337,7 @@
         "prod_gpt63"
       ],
       "whyFrontier": "电脑操作从“截图→思考→点击”变成实时看屏、边说边做，延迟大幅下降。",
-      "whatsNew": "以前要等模型看截图再点；Skydive 把屏幕画面和声音持续交给 GPT-6.1 Terra，边看边做。",
+      "whatsNew": "以前要等模型看截图再点；Skydive 把屏幕画面和声音持续交给 OpenAI Terra，边看边做。",
       "unique": "语音直接控制电脑；可随时打断、抢回鼠标；原始屏幕/麦克风音视频不保存（安全触发除外）。",
       "valueLine": "macOS 实时看屏/点击/输入；官方称比旧 computer use 快 10×+；Pro 起",
       "subtitle": "在 macOS 上实时看屏、点鼠标、打字；官方称比旧版 computer use 快 10 倍以上",
@@ -391,12 +373,6 @@
           "why": "Google 2026-12-16 发布；Duplex 1 全双工实时音视频对话，说话时仍看屏/摄像头；Live 1 GA 覆盖 70+ 语言/2000+ 音色。",
           "action": "看 Google 官方博客；Google AI Studio / Live Interactions API 试",
           "skipIf": "只需要纯文本/离线批处理，不做实时语音 Agent"
-        },
-        "lens": {
-          "engineer.why": "Google 2026-12-16 发布；Duplex 1 能同时看/听/说；Live 1 支持 70+ 语言、2000+ 音色。",
-          "engineer.action": "看 Google 官方博客；在 AI Studio / Live API 试",
-          "engineer.skipIf": "只做文本/离线批处理",
-          "headline": "Gemini Live Duplex 1：边看边听边说，还能随时打断"
         }
       },
       "what": "全双工语音模型：边看摄像头/屏幕、边听、边说；Live 1 是正式版实时语音模型。",
@@ -498,12 +474,6 @@
           "why": "DeepSeek 2026-12-14：V4.1-Flash-1214 强化长时 Agent/CUA/3D 重建；权重开源（HF/ModelScope），API 不变。",
           "action": "DeepSeek Web/App/API；HF/ModelScope 权重；Harness",
           "skipIf": "不做 agent/自部署，只需要通用聊天"
-        },
-        "lens": {
-          "engineer.why": "DeepSeek 2026-12-14 发布；强化长时任务、电脑操作和 3D 重建；权重开源，API 不变。",
-          "engineer.action": "看官方更新；用 API 或下载权重试",
-          "engineer.skipIf": "不做 Agent/自部署，只需通用聊天",
-          "headline": "DeepSeek V4.1 Flash 1214：开源 Agent 自己看屏操作电脑"
         }
       },
       "what": "长时 Agent、电脑操作（读屏/后台操作）和 3D 场景重建；权重开源。",
@@ -570,7 +540,7 @@
       ],
       "whyFrontier": "开源模型也能做长时 Agent 和电脑操作，团队可以自己部署，不必只用闭源 API。",
       "whatsNew": "以前 Flash 偏通用对话；1214 强化长时任务、并行工具调用、读屏/后台操作电脑和 3D 场景重建。",
-      "unique": "权重开源；可在 DeepSeek Harness、Codex、Claude Code 等框架里用；API 调用名不变。",
+      "unique": "权重开源；可在 DeepSeek Harness、Claude Code 等框架里用；API 调用名不变。",
       "valueLine": "DeepSeek 2026-12-14：Agent/CUA 升级，权重开源，API 不变",
       "subtitle": "DeepSeek 新 Flash：能读屏、操作电脑、从视频重建 3D 场景；权重开源",
       "shortNew": "长时 Agent+CUA+开源权重",
@@ -605,12 +575,6 @@
           "why": "Anthropic 2026-12-10：Claude Duet 结束研究预览、无 waitlist；Pro/Max/Ultra/Team 订阅内含；150+ 国家/地区；企业仍私有 beta。",
           "action": "看 Anthropic changelog；关注付费转化/留存/用量成本",
           "skipIf": "只做模型 benchmark，不看分发/采用"
-        },
-        "lens": {
-          "investor.why": "Anthropic 2026-12-10：主动 Agent 转正，150+ 国家，无需 waitlist，订阅内含。",
-          "investor.action": "看 Anthropic 官方更新；关注付费转化/留存/用量",
-          "investor.skipIf": "只看模型跑分，不看分发/采用",
-          "headline": "Claude Duet：主动 Agent 转正，150+ 国家，Pro 起不加价"
         }
       },
       "what": "主动 Agent：检查邮箱/日历/Slack，主动接任务；在云端电脑/浏览器上运行。",
@@ -1393,9 +1357,9 @@
       "id": "prod_gpt63",
       "entityType": "product",
       "entityId": "snapshot:gpt-6-3-astra-max",
-      "name": "GPT-6.3 Astra",
-      "displayName": "GPT-6.3 Astra",
-      "snapshotName": "GPT-6.3 Astra (Max)",
+      "name": "OpenAI Astra",
+      "displayName": "OpenAI Astra",
+      "snapshotName": "OpenAI Astra (Max)",
       "vendor": "OpenAI",
       "type": "model",
       "category": "model",
@@ -1440,7 +1404,7 @@
         "obligations": "",
         "generatedContentRights": "unknown"
       },
-      "introZh": "GPT-6.3 Astra (Max)；数据快照，非官方核实。",
+      "introZh": "OpenAI Astra (Max)；数据快照，非官方核实。",
       "capabilities": [],
       "snapshotAt": "2026-12-14",
       "evidenceSource": {
@@ -1450,8 +1414,8 @@
         "snapshotAt": "2026-12-14"
       },
       "legacy": {
-        "title": "GPT-6.3 Astra",
-        "summaryZh": "GPT-6.3 Astra (Max) 数据快照"
+        "title": "OpenAI Astra",
+        "summaryZh": "OpenAI Astra (Max) 数据快照"
       }
     },
     {
