@@ -48,9 +48,9 @@ function snapshot(row) {
 function displayNameOf(snap) {
   var p = snap.profile;
   // profile 为权威；异常的空值/残名（- 开头）回退原逻辑，保证不出现 - 开头
-  if (p && p.displayName && p.displayName.charAt(0) !== '-') return p.displayName;
+  if (p && p.displayName && p.displayName.charAt(0) !== '-') return meta.normalizeGPTDisplay(p.displayName);
   var fallback = meta.getDisplayName(snap.name);
-  return (!fallback || fallback.charAt(0) === '-') ? snap.name : fallback;
+  return meta.normalizeGPTDisplay(!fallback || fallback.charAt(0) === '-' ? snap.name : fallback);
 }
 
 function providerOf(snap) {

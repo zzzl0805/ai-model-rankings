@@ -26,7 +26,11 @@ var NAME_MAP = {
   'ernie-5': '文心 ERNIE 5', 'hunyuan': '混元', 'mimo-v2': 'MiMo v2', 'minimax': 'MiniMax',
 };
 
-function getDisplayName(name) {
+function normalizeGPTDisplay(name) {
+  return String(name || '').replace(/\bGPT\b/g, 'OpenAI');
+}
+
+function getDisplayNameRaw(name) {
   if (!name) return '';
   // 精确匹配
   for (var key in NAME_MAP) {
@@ -42,6 +46,10 @@ function getDisplayName(name) {
   // 清理残留 provider
   var cleaned = name.replace(/Anthropic|Google|OpenAI|Meta|Moonshot|Z\.ai|Xiaomi|MiniMax|Tencent|Baidu|Bytedance/g, '').trim();
   return (!cleaned || cleaned.charAt(0) === '-') ? name : cleaned;
+}
+
+function getDisplayName(name) {
+  return normalizeGPTDisplay(getDisplayNameRaw(name));
 }
 
 function getProviderCN(name) {
@@ -165,6 +173,7 @@ function getReview(name, elo, price) {
 }
 
 module.exports = {
+  normalizeGPTDisplay: normalizeGPTDisplay,
   getDisplayName: getDisplayName,
   getProviderCN: getProviderCN,
   getConfidence: getConfidence,
