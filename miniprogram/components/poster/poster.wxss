@@ -1,7 +1,10 @@
 .poster-canvas {
   position: fixed;
-  left: -2000px;
+  left: 0;
   top: 0;
   width: 540px;
   height: 720px;
+  opacity: 0;
+  pointer-events: none;
+  z-index: -1;
 }

@@ -95,7 +95,10 @@ Component({
   methods: {
     generate: function (opts, cb) {
       var that = this;
-      if (this.data.generating) return;
+      if (this.data.generating) {
+        cb && cb('正在生成，请稍候');
+        return;
+      }
       opts = opts || {};
       var key = this.posterKey(opts);
       if (this._lastPoster && this._lastPoster.key === key && Date.now() - this._lastPoster.at < 5 * 60 * 1000) {
@@ -103,23 +106,29 @@ Component({
         return;
       }
       this.setData({ generating: true });
-
-      this.createSelectorQuery()
-        .select('#poster-canvas')
-        .fields({ node: true })
-        .exec(function (res) {
-          var canvas = res && res[0] && res[0].node;
-          if (!canvas) {
-            that.setData({ generating: false });
-            cb && cb('canvas 初始化失败');
-            return;
-          }
-          that.draw(canvas, opts, function (err, path) {
-            that.setData({ generating: false });
-            if (!err && path) that._lastPoster = { key: key, path: path, at: Date.now() };
-            cb && cb(err, path);
+      var finished = false;
+      var finish = function (err, path) {
+        if (finished) return;
+        finished = true;
+        if (that._genTimer) { clearTimeout(that._genTimer); that._genTimer = null; }
+        that.setData({ generating: false });
+        if (!err && path) that._lastPoster = { key: key, path: path, at: Date.now() };
+        cb && cb(err, path);
+      };
+      // Android 上离屏 canvas / 导出偶发不回调，给硬超时，避免页面一直卡在“生成中”
+      this._genTimer = setTimeout(function () { finish('生成超时，请重试'); }, 9000);
+      try {
+        this.createSelectorQuery()
+          .select('#poster-canvas')
+          .fields({ node: true, size: true })
+          .exec(function (res) {
+            var canvas = res && res[0] && res[0].node;
+            if (!canvas) { finish('canvas 初始化失败'); return; }
+            try {
+              that.draw(canvas, opts, function (err, path) { finish(err, path); });
+            } catch (e) { finish((e && e.message) || '绘制失败'); }
           });
-        });
+      } catch (e) { finish((e && e.message) || '生成失败'); }
     },
 
     posterKey: function (opts) {
@@ -222,9 +231,12 @@ Component({
       var paint = opts.layout === 'detail' ? this.paintDetail
         : (opts.layout === 'compare' ? this.paintCompare : this.paint);
 
-      this.loadQr(canvas, function (qrImage) {
-        paint.call(that, canvas, ctx, opts, qrImage, cb);
-      });
+      try {
+        this.loadQr(canvas, function (qrImage) {
+          try { paint.call(that, canvas, ctx, opts, qrImage, cb); }
+          catch (e) { cb && cb((e && e.message) || '绘制失败'); }
+        });
+      } catch (e) { cb && cb((e && e.message) || '绘制失败'); }
     },
 
     paint: function (canvas, ctx, opts, qrImage, cb) {
@@ -365,19 +377,21 @@ Component({
     },
 
     exportCanvas: function (canvas, cb) {
-      wx.canvasToTempFilePath({
-        canvas: canvas,
-        x: 0,
-        y: 0,
-        width: W,
-        height: H,
-        destWidth: W,
-        destHeight: H,
-        fileType: 'jpg',
-        quality: 0.92,
-        success: function (res) { cb && cb(null, res.tempFilePath); },
-        fail: function (err) { cb && cb(err.errMsg || '导出图片失败'); },
-      }, this);
+      try {
+        wx.canvasToTempFilePath({
+          canvas: canvas,
+          x: 0,
+          y: 0,
+          width: W,
+          height: H,
+          destWidth: W,
+          destHeight: H,
+          fileType: 'jpg',
+          quality: 0.92,
+          success: function (res) { cb && cb(null, res.tempFilePath); },
+          fail: function (err) { cb && cb((err && err.errMsg) || '导出图片失败'); },
+        }, this);
+      } catch (e) { cb && cb((e && e.message) || '导出图片失败'); }
     },
 
     // 页脚：二维码 or 文字引导（三种版式共用）

@@ -331,6 +331,13 @@ Page({
     }
 
     this.setData({ generatingPoster: true });
+    if (this._posterTimer) clearTimeout(this._posterTimer);
+    this._posterTimer = setTimeout(function () {
+      if (that.data.generatingPoster) {
+        that.setData({ generatingPoster: false });
+        wx.showToast({ title: '生成超时，请重试', icon: 'none' });
+      }
+    }, 11000);
     poster.generate({
       title: title,
       subtitle: subtitle,
@@ -340,6 +347,7 @@ Page({
       qrPage: qrPage,
       qrScene: qrScene,
     }, function (err, path) {
+      if (that._posterTimer) { clearTimeout(that._posterTimer); that._posterTimer = null; }
       that.setData({ generatingPoster: false });
       if (err) {
         console.error('[Index] poster error:', err);
