@@ -1,12 +1,12 @@
 {
   "schemaVersion": "2.0.1e",
-  "contentVersion": "2026-12-17.3",
-  "contentHash": "0e14ec8c2534f96627f285c562ca07c09d9c5149f87c2bab6af1bc8dd49b378a",
+  "contentVersion": "2026-12-17.4",
+  "contentHash": "a213b779dc7cfea2bc19d07cf8313c35aaa22bd47f044b91d3c386393b2a61ed",
   "hashAlgorithm": "sha256-canonical-json-v1",
   "enabled": true,
   "updated": "2026-12-17",
-  "revision": "2026-12-17T14:30:00+00:00",
-  "frontierRevision": "2.0.1e:2026-12-17.3:0e14ec8c2534",
+  "revision": "2026-12-17T16:00:00+00:00",
+  "frontierRevision": "2.0.1e:2026-12-17.4:a213b779dc7c",
   "contentReviewedAt": "2026-12-17",
   "contentReviewedBy": "editor-v2.1 + latest-slate-2026-12-17",
   "research": {
@@ -149,13 +149,13 @@
       "contentStatus": "verified",
       "verificationLevel": "primary",
       "claimType": "fact",
-      "title": "GPT-6.3 Astra：AI 写代码做视频",
+      "title": "OpenAI Astra：AI 写代码做视频",
       "summaryZh": "GPT-6.3 Astra 是通用模型：写代码驱动 Blender/3D 生成视频，也能直接理解音频和视频。",
       "whyZh": "OpenAI 2026-12-11 发布；独立复现用它写了 1600+ 行代码，做出 30 秒动画。",
       "whySignature": "编辑：AI 辅助整理 · 人工核对来源 / 2026-12-17",
       "lensCopy": {
         "generalist": {
-          "headline": "GPT-6.3 Astra：AI 写 1600 行 C++，做出 30 秒视频",
+          "headline": "OpenAI Astra：AI 写 1600 行 C++，做出 30 秒视频",
           "why": "OpenAI 2026-12-11 发布；独立复现显示它能用代码生成 30 秒视频/3D；这不是专用视频模型，而是 LLM 的 coding/agent 能力。",
           "action": "看官方 release notes + 独立复现；试 30 秒动画/3D",
           "skipIf": "只想用现成模板、不写代码/Blender"
@@ -164,7 +164,7 @@
           "generalist.why": "OpenAI 2026-12-11 发布；独立复现用它写了 1600+ 行代码，做出 30 秒动画。",
           "generalist.action": "看官方说明；试一个 30 秒动画/3D 小任务",
           "generalist.skipIf": "只想套模板、不写代码/Blender",
-          "headline": "GPT-6.3 Astra：AI 写 1600 行 C++，做出 30 秒视频"
+          "headline": "OpenAI Astra：AI 写 1600 行 C++，做出 30 秒视频"
         }
       },
       "what": "写代码驱动 Blender/3D/动画来生成视频；也能直接理解音频和视频。",
