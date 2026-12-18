@@ -1,0 +1,9 @@
+{
+  "name": "subscription",
+  "version": "1.0.0",
+  "description": "订阅偏好与渠道授权",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

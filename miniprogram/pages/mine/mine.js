@@ -4,6 +4,7 @@ var rankings = localRankings;
 var priceDisplay = require('../../utils/price-display.js');
 var identity = require('../../utils/identity.js');
 var store = require('../../utils/store.js');
+var subscription = require('../../utils/subscription.js');
 
 var DIM_NAMES = { overall: '综合', coding: '编程', math: '数学', writing: '写作', hardprompts: '难题', instruction: '指令', expert: '专家', multiturn: '长对话' };
 
@@ -75,6 +76,18 @@ Page({
     groups: [],
     calcHistory: [],
     stats: { favCount: 0, groupCount: 0, calcCount: 0 },
+    subTopics: [],
+    subChannels: [],
+    subChannelMap: { email: false, wechat: false },
+    subEmail: '',
+    subEmailVerified: false,
+    subEmailConfigured: false,
+    subEmailCode: '',
+    subCodeSent: false,
+    subWechatQuota: 0,
+    subWechatTemplateId: '',
+    subPreferredChannel: 'email',
+    subStatus: '加载中',
   },
 
   onLoad: function () {
@@ -91,6 +104,7 @@ Page({
 
   onShow: function () {
     this.refresh();
+    this.loadSubscription();
   },
 
   // 云端数据晚到：立即重算排名/价格变化
@@ -181,6 +195,129 @@ Page({
       groups: groups,
       calcHistory: calcHistory,
       stats: { favCount: favorites.length, groupCount: groups.length, calcCount: calcHistory.length },
+    });
+  },
+
+  loadSubscription: function () {
+    var that = this;
+    subscription.load().then(function (r) {
+      var p = r.prefs || subscription.emptyPrefs();
+      that.applySubPrefs(p, r.config || {});
+    }).catch(function () {
+      that.setData({ subStatus: '未同步' });
+    });
+  },
+
+  applySubPrefs: function (prefs, config) {
+    prefs = prefs || subscription.emptyPrefs();
+    config = config || {};
+    var topics = (prefs.topics || []);
+    var channels = (prefs.channels || []);
+    var channelMap = { email: channels.indexOf('email') >= 0, wechat: channels.indexOf('wechat') >= 0 };
+    var subTopics = subscription.TOPICS.map(function (t) { return { id: t.id, label: t.label, on: topics.indexOf(t.id) >= 0 }; });
+    var subChannels = subscription.CHANNELS.map(function (c) { return { id: c.id, label: c.label, on: channels.indexOf(c.id) >= 0 }; });
+    this._subPrefs = { topics: topics.slice(), channels: channels.slice(), preferredChannel: prefs.preferredChannel || 'email', email: prefs.email || '' };
+    this.setData({
+      subTopics: subTopics,
+      subChannels: subChannels,
+      subChannelMap: channelMap,
+      subEmail: prefs.email || '',
+      subEmailVerified: !!prefs.emailVerified,
+      subEmailConfigured: !!config.emailConfigured,
+      subWechatQuota: prefs.wechatQuota || 0,
+      subWechatTemplateId: config.wechatTemplateId || '',
+      subPreferredChannel: prefs.preferredChannel || 'email',
+      subStatus: (topics.length ? '已订阅 ' + topics.length + ' 项' : '未订阅'),
+    });
+  },
+
+  _syncSubPrefsFromData: function () {
+    var topics = this.data.subTopics.filter(function (t) { return t.on; }).map(function (t) { return t.id; });
+    var channels = this.data.subChannels.filter(function (c) { return c.on; }).map(function (c) { return c.id; });
+    this._subPrefs = {
+      topics: topics,
+      channels: channels,
+      preferredChannel: this.data.subPreferredChannel,
+      email: this.data.subEmail,
+    };
+    this.setData({
+      subChannelMap: { email: channels.indexOf('email') >= 0, wechat: channels.indexOf('wechat') >= 0 },
+      subStatus: topics.length ? '已订阅 ' + topics.length + ' 项' : '未订阅',
+    });
+  },
+
+  onToggleTopic: function (e) {
+    var id = e.currentTarget.dataset.id;
+    var arr = this.data.subTopics.map(function (t) { return Object.assign({}, t, { on: t.id === id ? !t.on : t.on }); });
+    this.setData({ subTopics: arr });
+    this._syncSubPrefsFromData();
+  },
+
+  onToggleChannel: function (e) {
+    var id = e.currentTarget.dataset.id;
+    var arr = this.data.subChannels.map(function (c) { return Object.assign({}, c, { on: c.id === id ? !c.on : c.on }); });
+    this.setData({ subChannels: arr });
+    this._syncSubPrefsFromData();
+  },
+
+  onEmailInput: function (e) { this.setData({ subEmail: e.detail.value || '', subCodeSent: false }); },
+  onEmailCodeInput: function (e) { this.setData({ subEmailCode: e.detail.value || '' }); },
+  onSetPreferred: function (e) { this.setData({ subPreferredChannel: e.currentTarget.dataset.v === 'wechat' ? 'wechat' : 'email' }); },
+
+  onSaveSubscription: function () {
+    var that = this;
+    var prefs = this._subPrefs || { topics: [], channels: [], preferredChannel: this.data.subPreferredChannel, email: this.data.subEmail };
+    prefs = Object.assign({}, prefs, { preferredChannel: this.data.subPreferredChannel, email: this.data.subEmail });
+    subscription.save(prefs).then(function (data) {
+      that.applySubPrefs(data, { emailConfigured: that.data.subEmailConfigured, wechatTemplateId: that.data.subWechatTemplateId });
+      wx.showToast({ title: '已保存', icon: 'success' });
+    }).catch(function (err) {
+      wx.showToast({ title: '保存失败：' + (err.message || '请重试'), icon: 'none' });
+    });
+  },
+
+  onSendEmailCode: function () {
+    var that = this;
+    var email = (this.data.subEmail || '').trim();
+    if (!email) return wx.showToast({ title: '请先填写邮箱', icon: 'none' });
+    subscription.save({ topics: (this._subPrefs || {}).topics || [], channels: (this._subPrefs || {}).channels || [], preferredChannel: this.data.subPreferredChannel, email: email }).then(function () {
+      return subscription.requestEmailVerify(email);
+    }).then(function () {
+      that.setData({ subCodeSent: true });
+      wx.showToast({ title: '验证码已发送', icon: 'none' });
+    }).catch(function (err) {
+      wx.showToast({ title: err.message || '发送失败', icon: 'none' });
+    });
+  },
+
+  onVerifyEmail: function () {
+    var that = this;
+    subscription.verifyEmail(this.data.subEmailCode).then(function (data) {
+      that.applySubPrefs(data, { emailConfigured: that.data.subEmailConfigured, wechatTemplateId: that.data.subWechatTemplateId });
+      wx.showToast({ title: '邮箱已验证', icon: 'success' });
+    }).catch(function (err) {
+      wx.showToast({ title: err.message || '验证失败', icon: 'none' });
+    });
+  },
+
+  onGrantWechat: function () {
+    var that = this;
+    var tmpl = this.data.subWechatTemplateId;
+    if (!tmpl) return wx.showToast({ title: '微信提醒待配置模板', icon: 'none' });
+    if (!wx.requestSubscribeMessage) return wx.showToast({ title: '当前版本不支持订阅消息', icon: 'none' });
+    wx.requestSubscribeMessage({
+      tmplIds: [tmpl],
+      success: function (res) {
+        if (res[tmpl] === 'accept') {
+          subscription.grantWechat().then(function (data) {
+            that.applySubPrefs(data, { emailConfigured: that.data.subEmailConfigured, wechatTemplateId: tmpl });
+            wx.showToast({ title: '已开启 1 次提醒', icon: 'success' });
+          }).catch(function (err) { wx.showToast({ title: '记录失败：' + (err.message || ''), icon: 'none' }); });
+        } else {
+          wx.showToast({ title: '未授权，无法发送微信提醒', icon: 'none' });
+        }
+      },
+      fail: function () { wx.showToast({ title: '授权失败', icon: 'none' }); },
     });
   },
 

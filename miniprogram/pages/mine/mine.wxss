@@ -104,3 +104,21 @@ page { background: #F5F7FA; }
 .header-sub { color: rgba(255,255,255,0.75); }
 .list, .empty { border: 1rpx solid #E5EAF2; }
 .section-title { color: #0F172A; }
+
+/* v2.2 subscription settings */
+.sub-card { background: #FFFFFF; border: 1rpx solid #E5EAF2; border-radius: 16rpx; padding: 22rpx 20rpx; }
+.sub-label { display: block; margin: 18rpx 0 10rpx; font-size: 11px; color: #64748B; letter-spacing: 0; }
+.sub-label:first-child { margin-top: 0; }
+.sub-chips { display: flex; flex-wrap: wrap; gap: 10rpx; }
+.sub-chip { padding: 8rpx 14rpx; border: 1rpx solid #E2E8F0; border-radius: 999rpx; font-size: 11px; color: #475569; background: #FFFFFF; }
+.sub-chip.on { color: #FFFFFF; background: #2563EB; border-color: #2563EB; }
+.sub-email-row, .sub-code-row, .sub-pref-row { display: flex; align-items: center; gap: 10rpx; margin-top: 14rpx; }
+.sub-input { flex: 1; height: 36px; line-height: 36px; padding: 0 14rpx; background: #F8FAFC; border: 1rpx solid #E5EAF2; border-radius: 10rpx; font-size: 12px; color: #0F172A; }
+.sub-mini-btn { flex-shrink: 0; padding: 0 16rpx; height: 36px; line-height: 36px; border-radius: 10rpx; background: #EAF1FF; color: #2563EB; font-size: 11px; font-weight: 600; }
+.sub-note { display: block; margin-top: 10rpx; font-size: 10px; line-height: 1.6; color: #94A3B8; }
+.sub-prefs { display: flex; gap: 10rpx; }
+.sub-pref { padding: 4rpx 12rpx; border-radius: 999rpx; border: 1rpx solid #E2E8F0; font-size: 10px; color: #64748B; }
+.sub-pref.on { color: #2563EB; border-color: #BFD4FF; background: #EAF1FF; }
+.sub-actions { margin-top: 16rpx; }
+.sub-btn { display: inline-block; padding: 0 18rpx; height: 36px; line-height: 36px; border-radius: 10rpx; background: #0F172A; color: #FFFFFF; font-size: 11px; font-weight: 600; }
+.sub-save { height: 42px; line-height: 42px; text-align: center; border-radius: 12rpx; background: #2563EB; color: #FFFFFF; font-size: 13px; font-weight: 600; }

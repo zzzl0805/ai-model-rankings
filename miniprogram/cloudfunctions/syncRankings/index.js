@@ -1,3 +1,12 @@
+// Node 16 compatibility for newer wx-server-sdk dependencies
+try {
+  if (typeof globalThis.WritableStream === 'undefined') {
+    var __sw = require('stream/web');
+    globalThis.WritableStream = __sw.WritableStream;
+    globalThis.ReadableStream = __sw.ReadableStream;
+    globalThis.TransformStream = __sw.TransformStream;
+  }
+} catch (e) {}
 // 云函数 syncRankings：每日定时从 GitHub Pages 拉取最新排行数据，
 // 上传到云存储 rankings/rankings.json，并更新数据库指针（_id='current'）。
 //

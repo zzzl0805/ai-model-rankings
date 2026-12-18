@@ -174,3 +174,9 @@ page { background: #F4F6FA; color: #0F172A; font-family: -apple-system, "PingFan
 .lib-more { color: #2563EB; border-top: 1rpx solid #E5EAF2; }
 .foot { color: #94A3B8; }
 .foot::before { background: #2563EB; }
+
+/* v2.2 subscription filter */
+.sub-row { display: flex; align-items: center; gap: 12rpx; padding: 6rpx 28rpx 0; }
+.sub-toggle { padding: 6rpx 16rpx; border: 1rpx solid #E2E8F0; border-radius: 999rpx; font-size: 10px; color: #64748B; background: #FFFFFF; }
+.sub-toggle.on { color: #2563EB; border-color: #BFD4FF; background: #EAF1FF; }
+.sub-tip { font-size: 10px; color: #94A3B8; }

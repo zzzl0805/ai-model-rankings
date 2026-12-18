@@ -1,3 +1,12 @@
+// Node 16 compatibility for newer wx-server-sdk dependencies
+try {
+  if (typeof globalThis.WritableStream === 'undefined') {
+    var __sw = require('stream/web');
+    globalThis.WritableStream = __sw.WritableStream;
+    globalThis.ReadableStream = __sw.ReadableStream;
+    globalThis.TransformStream = __sw.TransformStream;
+  }
+} catch (e) {}
 // 云函数 getRankings：返回云端数据文件的指针（云存储 fileID + 更新时间）
 // 实际数据文件由小程序端 wx.cloud.downloadFile 拉取，绕开 1MB 返回限制
 const cloud = require('wx-server-sdk');

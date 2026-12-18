@@ -1,6 +1,7 @@
 'use strict';
 var rules = require('../../utils/frontier-rules.js');
 var source = require('../../utils/frontier-source.js');
+var subscription = require('../../utils/subscription.js');
 
 Page({
   data: {
@@ -19,6 +20,8 @@ Page({
     eventCount: 0,
     productCount: 0,
     sourceLabel: '本地种子',
+    onlySubscribed: false,
+    subscribedLenses: [],
     investorEmpty: false,
     statusBarHeight: 20,
     menuRight: 110
@@ -34,8 +37,24 @@ Page({
     } catch (e) {}
     this.load();
   },
-  onShow: function () { this.load(); },
-  onCloudDataReady: function () { this.load(); },
+  onShow: function () { this.load(); this.loadSubscription(); },
+  onCloudDataReady: function () { this.load(); this.loadSubscription(); },
+  loadSubscription: function () {
+    var that = this;
+    subscription.load().then(function (r) {
+      var topics = (r.prefs && r.prefs.topics) || [];
+      var lenses = [];
+      if (topics.indexOf('frontier_generalist') >= 0) lenses.push('generalist');
+      if (topics.indexOf('frontier_engineer') >= 0) lenses.push('engineer');
+      if (topics.indexOf('frontier_investor') >= 0) lenses.push('investor');
+      that.setData({ subscribedLenses: lenses });
+      that.apply();
+    }).catch(function () {});
+  },
+  onToggleOnlySubscribed: function () {
+    this.setData({ onlySubscribed: !this.data.onlySubscribed });
+    this.apply();
+  },
   load: function () {
     var f = source.getFrontier();
     var events = (f.events || []).filter(function (e) {
@@ -56,11 +75,18 @@ Page({
     this.apply();
   },
   apply: function () {
+    var that = this;
     var view = this.data.view;
     var preset = this.data.preset;
     var q = (this.data.query || '').trim().toLowerCase();
     var lenses = this.data.lenses;
     var events = this.data.events.filter(function (e) {
+      if (that.data.onlySubscribed) {
+        var allowed = that.data.subscribedLenses || [];
+        if (!allowed.length) return false;
+        var hit = (e.audience || []).some(function (a) { return allowed.indexOf(a) >= 0; });
+        if (!hit) return false;
+      }
       if (!rules.visibleInLens(e, view, preset, 'feed', lenses)) return false;
       if (!q) return true;
       var copy = (e.lensCopy && (e.lensCopy[view] || {})) || {};

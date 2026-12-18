@@ -7,6 +7,42 @@
     <text class="header-sub">收藏 {{stats.favCount}} · 对比组 {{stats.groupCount}} · 记录 {{stats.calcCount}}</text>
   </view>
 
+
+  <!-- 订阅设置 -->
+  <view class="section">
+    <view class="section-head">
+      <text class="section-title">订阅设置</text>
+      <text class="section-hint">{{subStatus}}</text>
+    </view>
+    <view class="sub-card">
+      <text class="sub-label">订阅主题（可多选）</text>
+      <view class="sub-chips">
+        <view wx:for="{{subTopics}}" wx:key="id" class="sub-chip {{item.on ? 'on' : ''}}" data-id="{{item.id}}" bindtap="onToggleTopic">{{item.label}}</view>
+      </view>
+      <text class="sub-label">接收渠道（可多选）</text>
+      <view class="sub-chips">
+        <view wx:for="{{subChannels}}" wx:key="id" class="sub-chip {{item.on ? 'on' : ''}}" data-id="{{item.id}}" bindtap="onToggleChannel">{{item.label}}</view>
+      </view>
+      <view wx:if="{{subChannelMap.email}}" class="sub-email-row">
+        <input class="sub-input" placeholder="邮箱地址" value="{{subEmail}}" bindinput="onEmailInput" />
+        <view class="sub-mini-btn" bindtap="onSendEmailCode">{{subEmailVerified ? '已验证' : '发验证码'}}</view>
+      </view>
+      <view wx:if="{{subChannelMap.email && subEmail && !subEmailVerified && subCodeSent}}" class="sub-code-row">
+        <input class="sub-input" placeholder="输入邮箱验证码" value="{{subEmailCode}}" bindinput="onEmailCodeInput" />
+        <view class="sub-mini-btn" bindtap="onVerifyEmail">验证</view>
+      </view>
+      <text wx:if="{{subChannelMap.email && subEmail && !subEmailVerified}}" class="sub-note">{{subEmailConfigured ? '邮箱需验证后才能接收推送' : '邮箱发送服务未配置，暂不能验证/推送'}}</text>
+      <text wx:if="{{subChannelMap.wechat}}" class="sub-note">微信提醒为一次性授权：每次点「更新时提醒我」可收到 1 条，当前剩余 {{subWechatQuota}} 条。</text>
+      <view wx:if="{{subChannelMap.wechat}}" class="sub-actions">
+        <view class="sub-btn" bindtap="onGrantWechat">{{subWechatTemplateId ? '更新时提醒我（1 次）' : '微信提醒待配置模板'}}</view>
+      </view>
+      <view class="sub-actions">
+        <view class="sub-save" bindtap="onSaveSubscription">保存订阅</view>
+      </view>
+      <text class="sub-note">每个渠道每天最多 1 条；两个都选就都发。可随时取消。</text>
+    </view>
+  </view>
+
   <!-- 收藏 -->
   <view class="section">
     <view class="section-head">

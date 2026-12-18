@@ -1,3 +1,12 @@
+// Node 16 compatibility for newer wx-server-sdk dependencies
+try {
+  if (typeof globalThis.WritableStream === 'undefined') {
+    var __sw = require('stream/web');
+    globalThis.WritableStream = __sw.WritableStream;
+    globalThis.ReadableStream = __sw.ReadableStream;
+    globalThis.TransformStream = __sw.TransformStream;
+  }
+} catch (e) {}
 // 云函数 uploadRankings：保存云端数据文件的指针（fileID + 更新时间）
 // 实际数据文件由小程序端 wx.cloud.uploadFile 上传到云存储
 const cloud = require('wx-server-sdk');

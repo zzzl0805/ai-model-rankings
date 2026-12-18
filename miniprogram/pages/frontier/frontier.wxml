@@ -32,6 +32,11 @@
     <view wx:for="{{presets}}" wx:key="id" class="cat {{preset === item.id ? 'on' : ''}}" data-id="{{item.id}}" bindtap="setPreset">{{item.name}}</view>
   </scroll-view>
 
+  <view class="sub-row">
+    <view class="sub-toggle {{onlySubscribed ? 'on' : ''}}" bindtap="onToggleOnlySubscribed">{{onlySubscribed ? '只看我订阅的' : '只看订阅'}}</view>
+    <text wx:if="{{onlySubscribed && !subscribedLenses.length}}" class="sub-tip">还没有订阅视角，去「我的」设置</text>
+  </view>
+
   <view wx:if="{{segment === 'feed'}}" class="feed">
     <view wx:if="{{investorEmpty}}" class="empty">暂无合格市场信号；本版不展示投资卡，不构成投资建议</view>
     <view wx:elif="{{!filteredEvents.length}}" class="empty">暂无已回源内容</view>
