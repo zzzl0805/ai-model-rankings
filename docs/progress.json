@@ -79,13 +79,6 @@
       "version": "v2.3.0"
     },
     {
-      "id": "unsubscribe",
-      "area": "推送",
-      "title": "邮件一键退订",
-      "status": "pending",
-      "detail": "当前退订仍引导去小程序设置"
-    },
-    {
       "id": "review",
       "area": "发布",
       "title": "正式提审并发布",
@@ -107,11 +100,6 @@
       "id": "search-data",
       "title": "观察搜一搜搜索词与收录",
       "detail": "看后台搜索词/曝光，补有搜索无页面的词"
-    },
-    {
-      "id": "unsubscribe",
-      "title": "补邮件一键退订",
-      "detail": "邮件 footer 加退订入口"
     },
     {
       "id": "review",
@@ -204,6 +192,13 @@
       "id": "url-link",
       "title": "邮件深链",
       "detail": "个人主体不支持 URL Link，邮件 CTA 目前是文字提示"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "email-unsubscribe",
+      "title": "邮件一键退订不做",
+      "detail": "按用户决定不做；邮件底部保留「在 我的 → 订阅设置 关闭邮箱渠道」的说明"
     }
   ]
 }
