@@ -1,0 +1,22 @@
+<view class="page">
+  <view class="hero">
+    <text class="hero-title">AI视频模型排行</text>
+    <text class="hero-sub">按文生视频排名 · LMArena 人类盲测</text>
+    <text class="hero-desc">看主流文生视频模型在 LMArena 文生视频盲测中的排名与价格，按生成能力做初筛。</text>
+  </view>
+  <board id="board" category="text-to-video" dim="overall" limit="{{20}}" />
+  <view class="scene-body">
+    <text class="scene-p">文生视频榜只反映同一提示词下的人类偏好，不等于镜头控制、角色一致性或商用授权。</text>
+    <text class="scene-p">选型时同时看时长、分辨率、音频/口型、参考一致性和单价；建议用你的真实脚本做小样本对比。</text>
+  </view>
+  <view class="scene-links">
+    <text class="scene-links-label">相关场景</text>
+    <view class="scene-links-row">
+      <navigator class="scene-link" url="/pages/board-coding/board-coding">AI编程模型排行</navigator>
+      <navigator class="scene-link" url="/pages/scene-vision/scene-vision">AI视觉理解模型排行</navigator>
+      <navigator class="scene-link" url="/pages/methodology/methodology">评分方法论</navigator>
+    </view>
+  </view>
+  <navigator class="more-link" open-type="switchTab" url="/pages/index/index">查看完整榜单 →</navigator>
+  <view class="page-foot"><text>数据来自 LMArena 人类盲测；名次为同榜点估计，不构成选型结论。</text></view>
+</view>

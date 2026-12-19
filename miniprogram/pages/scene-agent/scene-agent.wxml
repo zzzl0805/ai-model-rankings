@@ -1,0 +1,22 @@
+<view class="page">
+  <view class="hero">
+    <text class="hero-title">AI Agent 模型排行</text>
+    <text class="hero-sub">按 Agent 任务表现排名 · LMArena 人类盲测</text>
+    <text class="hero-desc">看模型在 Agent/工具调用与多步任务中的排名与价格，结合工程成本做选型。</text>
+  </view>
+  <board id="board" category="agent" dim="overall" limit="{{20}}" />
+  <view class="scene-body">
+    <text class="scene-p">Agent 榜衡量多步任务/工具调用场景下的人类偏好，不等于真实生产环境稳定性。</text>
+    <text class="scene-p">选型时同时看失败恢复、工具生态、延迟、上下文和 API 成本；建议用真实任务做小样本评测。</text>
+  </view>
+  <view class="scene-links">
+    <text class="scene-links-label">相关场景</text>
+    <view class="scene-links-row">
+      <navigator class="scene-link" url="/pages/board-coding/board-coding">AI编程模型排行</navigator>
+      <navigator class="scene-link" url="/pages/scene-writing/scene-writing">AI写作模型排行</navigator>
+      <navigator class="scene-link" url="/pages/methodology/methodology">评分方法论</navigator>
+    </view>
+  </view>
+  <navigator class="more-link" open-type="switchTab" url="/pages/index/index">查看完整榜单 →</navigator>
+  <view class="page-foot"><text>数据来自 LMArena 人类盲测；名次为同榜点估计，不构成选型结论。</text></view>
+</view>

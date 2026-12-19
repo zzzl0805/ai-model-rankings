@@ -1,0 +1,205 @@
+{
+  "project": "AI模型排行",
+  "currentVersion": "v2.3.0",
+  "stage": "体验版 v2.3.0 已上传",
+  "formalRelease": "v2.2.3 已发布",
+  "updatedAt": "2026-12-19",
+  "summary": "搜一搜落地页关键词已更新：新增 GPT-6.3/GLM-5.4/Qwen4/Kimi K3.1/Claude 4.6/4.7/DeepSeek 1214 等模型页 + 视频/Agent 场景页；下一步验证搜索词并补邮件退订。",
+  "tasks": [
+    {
+      "id": "frontier",
+      "area": "内容",
+      "title": "前沿 5 条最新事件",
+      "status": "done",
+      "version": "v2.1.7",
+      "detail": "GPT-6.3 Astra / OpenAI Skydive / Gemini Live Duplex 1 / DeepSeek V4.1 Flash 1214 / Claude Duet"
+    },
+    {
+      "id": "poster",
+      "area": "体验",
+      "title": "生成图片安卓无响应修复",
+      "status": "done",
+      "version": "v2.1.17",
+      "detail": "Canvas 透明层 + 9s/11s 超时兜底 + 错误回调"
+    },
+    {
+      "id": "subscription",
+      "area": "订阅",
+      "title": "订阅 MVP",
+      "status": "done",
+      "version": "v2.2.0",
+      "detail": "主题/渠道多选、邮箱验证、微信一次性提醒、前沿只看订阅"
+    },
+    {
+      "id": "subscription-ui",
+      "area": "订阅",
+      "title": "订阅区极简暗色 UI",
+      "status": "done",
+      "version": "v2.2.2",
+      "detail": "紧凑深色摘要头 + 白色设置区 + 明确保存态"
+    },
+    {
+      "id": "email",
+      "area": "推送",
+      "title": "邮箱订阅",
+      "status": "done",
+      "version": "v2.2.0",
+      "detail": "pulsestudio.cn / Resend Verified / HTML 邮件 / 验证码"
+    },
+    {
+      "id": "wechat",
+      "area": "推送",
+      "title": "微信一次性提醒",
+      "status": "done",
+      "version": "v2.2.0",
+      "detail": "模板资讯更新提醒 / WX_TEMPLATE_ID / dispatch 发送"
+    },
+    {
+      "id": "loop",
+      "area": "订阅",
+      "title": "提醒续订循环",
+      "status": "done",
+      "version": "v2.2.3",
+      "detail": "额度用完时前沿页显示继续提醒我（1 次）"
+    },
+    {
+      "id": "cloud",
+      "area": "工程",
+      "title": "云函数 Node16 修复",
+      "status": "done",
+      "version": "v2.2.0",
+      "detail": "getRankings / syncRankings / subscription / uploadRankings 全部可用"
+    },
+    {
+      "id": "search",
+      "area": "引流",
+      "title": "搜一搜落地页关键词更新",
+      "status": "done",
+      "detail": "新增 10 个模型页（GPT-6.3/GLM-5.4/Qwen4/Kimi K3.1/Claude 4.6/4.7/DeepSeek 1214 等）+ 视频/Agent 场景页；62 页通过",
+      "version": "v2.3.0"
+    },
+    {
+      "id": "unsubscribe",
+      "area": "推送",
+      "title": "邮件一键退订",
+      "status": "pending",
+      "detail": "当前退订仍引导去小程序设置"
+    },
+    {
+      "id": "review",
+      "area": "发布",
+      "title": "正式提审并发布",
+      "status": "done",
+      "detail": "已按用户确认完成提审并发布"
+    },
+    {
+      "id": "orca-progress",
+      "area": "工具",
+      "title": "Orca 进度看板插件",
+      "status": "done",
+      "version": "v0.1.0",
+      "detail": "本地 worker-panel：读取 docs/progress.json，展示进度/阻塞/下一步；已在 Orca 侧边栏加载"
+    }
+  ],
+  "blockers": [],
+  "next": [
+    {
+      "id": "search-data",
+      "title": "验证搜一搜搜索词与收录",
+      "detail": "看后台搜索词/曝光，补有搜索无页面的词"
+    },
+    {
+      "id": "generator",
+      "title": "落地页改数据驱动",
+      "detail": "从最新榜单自动出候选，不再手写名单"
+    },
+    {
+      "id": "unsubscribe",
+      "title": "补邮件一键退订",
+      "detail": "邮件 footer 加退订入口"
+    },
+    {
+      "id": "review",
+      "title": "新版本提审/发布",
+      "detail": "确认审核口径后提交 v2.3.0"
+    }
+  ],
+  "currentVersionFeatures": [
+    "31 个模型落地页",
+    "新增 AI视频/AI Agent 排行",
+    "刷新新模型关键词",
+    "62 页全量通过"
+  ],
+  "nextVersion": {
+    "version": "v2.3.1",
+    "title": "搜索词验证 + 邮件退订",
+    "detail": "看后台搜索词/收录；补一键退订"
+  },
+  "versions": [
+    {
+      "version": "v2.3.0",
+      "title": "搜一搜落地页关键词更新",
+      "status": "体验版已上传",
+      "notes": [
+        "新增 GPT-6.3/GLM-5.4/Qwen4/Kimi K3.1/Claude 4.6/4.7/DeepSeek 1214 等模型页",
+        "新增 AI视频模型排行 / AI Agent 模型排行",
+        "62 页 0 error"
+      ]
+    },
+    {
+      "version": "v2.2.3",
+      "title": "提醒续订循环",
+      "status": "体验版已上传",
+      "notes": [
+        "前沿页续订条",
+        "微信 quota 循环",
+        "miniprogramState=trial"
+      ]
+    },
+    {
+      "version": "v2.2.2",
+      "title": "订阅区极简暗色 UI",
+      "status": "体验版已上传",
+      "notes": [
+        "暗色只留顶部摘要",
+        "白色设置区",
+        "去掉冗余文案"
+      ]
+    },
+    {
+      "version": "v2.2.0",
+      "title": "订阅 MVP + 推送",
+      "status": "体验版已上传",
+      "notes": [
+        "订阅设置",
+        "邮箱/微信提醒",
+        "HTML 邮件",
+        "dispatch"
+      ]
+    },
+    {
+      "version": "v2.1.17",
+      "title": "生成图片修复",
+      "status": "体验版已上传",
+      "notes": [
+        "安卓 Canvas 修复",
+        "超时兜底"
+      ]
+    },
+    {
+      "version": "v2.1.7",
+      "title": "前沿 5 条最新事件",
+      "status": "体验版已上传",
+      "notes": [
+        "GPT-6.3 / Skydive / Gemini Live / DeepSeek / Claude Duet"
+      ]
+    }
+  ],
+  "limitations": [
+    {
+      "id": "url-link",
+      "title": "邮件深链",
+      "detail": "个人主体不支持 URL Link，邮件 CTA 目前是文字提示"
+    }
+  ]
+}

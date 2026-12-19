@@ -73,3 +73,16 @@ wx.cloud.callFunction({ name: 'searchSubmit', data: { type: 'formal' } })
 - `searchSubmit` 返回 `scopeDataErrmsg` 为空。
 - 搜一搜后台能看到搜索词/曝光；收录通常有 1–4 周延迟。
 - 目标：6–10 周从 39 UV 到 500（自然搜索，无公众号）。
+
+
+## 6. v2.3.0 落地页刷新（2026-12-19）
+
+- 模型页从 21 个扩到 31 个，新增/替换：
+  - OpenAI Astra / GPT-6.3 Astra（标题按合规口径）
+  - GLM-5.4、Qwen4-Max、Kimi K3.1 Pro
+  - Claude Fable 5、Claude Opus 4.6/4.7、Gemini 4 Hydrogen
+  - DeepSeek V4.1 Flash 20261214
+  - Muse Video 2、OpenAI Image 2.6 Sunburst
+- 新增场景页：`AI视频模型排行`、`AI Agent 模型排行`
+- 总页数：50 → 62；`check_pages` 62/62 通过
+- 注意：`landing-pages.json` 仍是手工名单；下一步改数据驱动候选，避免再次过期

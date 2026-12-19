@@ -42,7 +42,19 @@
     "pages/budget/budget",
     "pages/model-hunyuan-4/model-hunyuan-4",
     "pages/scene-writing/scene-writing",
-    "pages/scene-vision/scene-vision"
+    "pages/scene-vision/scene-vision",
+    "pages/model-gpt-6-3-astra/model-gpt-6-3-astra",
+    "pages/model-gemini-4-hydrogen/model-gemini-4-hydrogen",
+    "pages/model-claude-fable-5/model-claude-fable-5",
+    "pages/model-claude-opus-4-6/model-claude-opus-4-6",
+    "pages/model-claude-opus-4-7/model-claude-opus-4-7",
+    "pages/model-kimi-k3-1-pro/model-kimi-k3-1-pro",
+    "pages/model-qwen4-max/model-qwen4-max",
+    "pages/model-glm-5-4/model-glm-5-4",
+    "pages/model-muse-video-2/model-muse-video-2",
+    "pages/model-gpt-image-2-6/model-gpt-image-2-6",
+    "pages/scene-video/scene-video",
+    "pages/scene-agent/scene-agent"
   ],
   "subpackages": [
     {

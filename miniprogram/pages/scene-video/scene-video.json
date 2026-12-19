@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "AI视频模型排行",
+  "usingComponents": {
+    "board": "/components/board/board"
+  }
+}
