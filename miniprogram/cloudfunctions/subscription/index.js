@@ -77,7 +77,8 @@ function sendMail(to, subject, text) {
 async function getDoc(openid) {
   try {
     const r = await db.collection('subscriptions').doc(openid).get();
-    return r && r.data ? r.data : null;
+    if (r && r.data) { const d = Object.assign({}, r.data); delete d._id; delete d._openid; return d; }
+    return null;
   } catch (e) {
     if (e.errCode === -502003 || String(e.message || '').indexOf('not exist') >= 0) {
       try { await db.createCollection('subscriptions'); } catch (e2) {}
