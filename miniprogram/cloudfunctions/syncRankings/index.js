@@ -286,6 +286,22 @@ exports.main = async (event, context) => {
     await updatePointer(up.fileID, lastUpdated, radarRevision, radarUpdated,
       cur ? cur.radarDisabled === true : false, frontierRevision, frontierContentHash);
 
+    // 前沿内容版本变化时，触发一次订阅推送（邮箱 + 微信一次性消息，按用户订阅渠道）
+    try {
+      if (frontierRevision && (!cur || cur.frontierRevision !== frontierRevision)) {
+        await cloud.callFunction({
+          name: 'subscription',
+          data: {
+            action: 'dispatch',
+            revision: frontierRevision,
+            title: '前沿雷达已更新',
+            summary: '前沿内容已更新，点击查看',
+            date: lastUpdated,
+          },
+        });
+      }
+    } catch (e) {}
+
     return { code: 0, msg: '同步成功', lastUpdated: lastUpdated, fileID: up.fileID,
              radarRevision: radarRevision, radarUpdated: radarUpdated,
              frontierRevision: frontierRevision, frontierContentHash: frontierContentHash, frontierDebug: frontierDebug };

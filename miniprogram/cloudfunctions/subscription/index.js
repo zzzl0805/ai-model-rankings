@@ -196,6 +196,57 @@ exports.main = async (event) => {
     return { code: 0, data: publicPrefs(data) };
   }
 
+  if (action === 'dispatch') {
+    const revision = String(event.revision || '');
+    if (!revision) return { code: -2, msg: 'missing revision' };
+    const title = String(event.title || '前沿雷达已更新');
+    const summary = String(event.summary || '前沿内容已更新，点击查看');
+    const dateText = String(event.date || new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10));
+    const today = new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10);
+    const tmpl = process.env.WX_TEMPLATE_ID || '';
+    let docs = { data: [] };
+    try { docs = await db.collection('subscriptions').limit(100).get(); } catch (e) {}
+    let sentEmail = 0, sentWechat = 0, skipped = 0, errors = [];
+    for (const raw of (docs.data || [])) {
+      const openid = raw._id;
+      if (!openid) continue;
+      const d = Object.assign({}, raw);
+      delete d._id; delete d._openid;
+      if (d.lastDispatchRevision === revision) { skipped++; continue; }
+      let did = false;
+      if (Array.isArray(d.channels) && d.channels.indexOf('email') >= 0 && d.emailVerified && d.email && d.lastEmailDate !== today) {
+        try {
+          await sendMail(d.email, '[AI模型排行] 前沿更新 · ' + dateText, title + '\n\n' + summary + '\n\n打开小程序「AI模型排行」查看完整前沿。');
+          d.lastEmailDate = today; sentEmail++; did = true;
+        } catch (e) { errors.push('email:' + (e.message || e)); }
+      }
+      if (Array.isArray(d.channels) && d.channels.indexOf('wechat') >= 0 && (d.wechatQuota || 0) > 0 && d.lastWechatDate !== today && tmpl) {
+        try {
+          await cloud.openapi.subscribeMessage.send({
+            touser: openid,
+            templateId: tmpl,
+            page: 'pages/frontier/frontier',
+            data: {
+              thing6: { value: title.slice(0, 20) },
+              date4: { value: dateText },
+              thing8: { value: summary.slice(0, 20) },
+            },
+            miniprogramState: process.env.MINIPROGRAM_STATE || 'formal',
+            lang: 'zh_CN',
+          });
+          d.wechatQuota = Math.max(0, (d.wechatQuota || 0) - 1); d.lastWechatDate = today; sentWechat++; did = true;
+        } catch (e) {
+          const msg = (e && (e.errMsg || e.message)) || String(e);
+          if (String(msg).indexOf('43101') >= 0) d.wechatQuota = 0;
+          errors.push('wechat:' + msg.slice(0, 120));
+        }
+      }
+      if (did) d.lastDispatchRevision = revision;
+      if (did || errors.length) await setDoc(openid, d);
+    }
+    return { code: 0, revision: revision, sentEmail: sentEmail, sentWechat: sentWechat, skipped: skipped, errors: errors.slice(0, 5) };
+  }
+
   return { code: -1, msg: 'unknown action' };
   } catch (e) {
     return { code: -9, msg: (e && (e.stack || e.message)) || String(e) };
