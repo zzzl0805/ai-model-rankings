@@ -289,14 +289,20 @@ exports.main = async (event, context) => {
     // 前沿内容版本变化时，触发一次订阅推送（邮箱 + 微信一次性消息，按用户订阅渠道）
     try {
       if (frontierRevision && (!cur || cur.frontierRevision !== frontierRevision)) {
+        const eventItems = ((parsed.frontier && parsed.frontier.events) || []).slice(0, 5).map(function (e) {
+          const lens = (e.audience && e.audience[0]) || 'generalist';
+          const copy = (e.lensCopy && e.lensCopy[lens]) || {};
+          return { title: copy.headline || e.title || '', subtitle: e.subtitle || e.summaryZh || '', date: e.publishedAt || '' };
+        });
         await cloud.callFunction({
           name: 'subscription',
           data: {
             action: 'dispatch',
             revision: frontierRevision,
             title: '前沿雷达已更新',
-            summary: '前沿内容已更新，点击查看',
+            summary: '本周前沿内容已更新，点击查看',
             date: lastUpdated,
+            items: eventItems,
           },
         });
       }

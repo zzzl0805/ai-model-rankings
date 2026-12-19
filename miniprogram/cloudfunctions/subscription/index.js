@@ -42,14 +42,16 @@ function cleanEmail(s) {
 function mailConfigured() {
   return !!(process.env.RESEND_API_KEY && process.env.EMAIL_FROM);
 }
-function sendMail(to, subject, text) {
+function sendMail(to, subject, text, html) {
   return new Promise(function (resolve, reject) {
-    const body = JSON.stringify({
+    const payload = {
       from: process.env.EMAIL_FROM,
       to: [to],
       subject: subject,
       text: text,
-    });
+    };
+    if (html) payload.html = html;
+    const body = JSON.stringify(payload);
     const req = https.request({
       host: 'api.resend.com',
       path: '/emails',
@@ -106,6 +108,35 @@ function publicPrefs(doc) {
     emailVerified: !!d.emailVerified,
     wechatQuota: d.wechatQuota || 0,
   };
+}
+
+
+function escHtml(s) {
+  return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function buildFrontierEmail(opts) {
+  const title = escHtml(opts.title || '前沿雷达已更新');
+  const summary = escHtml(opts.summary || '前沿内容已更新');
+  const date = escHtml(opts.date || '');
+  const items = Array.isArray(opts.items) ? opts.items.slice(0, 5) : [];
+  const itemsHtml = items.length ? items.map(function (it, i) {
+    const n = (i + 1) < 10 ? '0' + (i + 1) : String(i + 1);
+    return '<tr><td style="width:42px;vertical-align:top;padding:0 12px 18px 0;font:600 12px -apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;color:#64748b;">' + n + '</td><td style="padding:0 0 18px 0;border-bottom:1px solid #edf1f6;"><div style="font:600 15px/1.5 -apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;color:#0f172a;">' + escHtml(it.title || '') + '</div><div style="margin-top:4px;font:400 13px/1.6 -apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;color:#64748b;">' + escHtml(it.subtitle || '') + '</div></td></tr>';
+  }).join('') : '';
+  const listHtml = itemsHtml ? '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse;margin-top:8px;">' + itemsHtml + '</table>' : '';
+  return '<!doctype html><html><body style="margin:0;padding:0;background:#f4f6fa;">' +
+    '<div style="max-width:600px;margin:0 auto;padding:24px 12px;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif;">' +
+    '<div style="background:#0f172a;border-radius:14px 14px 0 0;padding:24px 24px 20px;color:#ffffff;">' +
+    '<div style="font-size:11px;letter-spacing:1.2px;color:#93c5fd;font-weight:600;">FRONTIER RADAR</div>' +
+    '<div style="margin-top:8px;font-size:22px;line-height:1.35;font-weight:700;color:#ffffff;">' + title + '</div>' +
+    '<div style="margin-top:8px;font-size:13px;line-height:1.6;color:rgba(255,255,255,.68);">' + summary + '<span style="margin-left:8px;color:rgba(255,255,255,.45);">' + date + '</span></div>' +
+    '</div>' +
+    '<div style="background:#ffffff;border-radius:0 0 14px 14px;padding:24px 24px 22px;border:1px solid #e5eaf2;border-top:none;">' +
+    listHtml +
+    '<div style="margin-top:20px;padding:12px 16px;background:#f8fafc;border:1px solid #e5eaf2;border-radius:10px;font-size:12px;line-height:1.6;color:#475569;">打开小程序「AI模型排行」查看完整前沿内容。</div>' +
+    '<div style="margin-top:18px;font-size:11px;line-height:1.6;color:#94a3b8;">你收到这封邮件，是因为你在 AI模型排行 订阅了前沿更新。如需取消，请在「我的 → 订阅设置」中关闭邮箱渠道。</div>' +
+    '</div></div></body></html>';
 }
 
 exports.main = async (event) => {
@@ -216,7 +247,9 @@ exports.main = async (event) => {
       let did = false;
       if (Array.isArray(d.channels) && d.channels.indexOf('email') >= 0 && d.emailVerified && d.email && d.lastEmailDate !== today) {
         try {
-          await sendMail(d.email, '[AI模型排行] 前沿更新 · ' + dateText, title + '\n\n' + summary + '\n\n打开小程序「AI模型排行」查看完整前沿。');
+          const mailText = title + '\n\n' + summary + '\n\n打开小程序「AI模型排行」查看完整前沿。';
+          const mailHtml = buildFrontierEmail({ title: title, summary: summary, date: dateText, items: event.items || [] });
+          await sendMail(d.email, '[AI模型排行] 前沿雷达 · ' + dateText + ' 更新', mailText, mailHtml);
           d.lastEmailDate = today; sentEmail++; did = true;
         } catch (e) { errors.push('email:' + (e.message || e)); }
       }
