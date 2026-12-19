@@ -185,6 +185,7 @@ cli cloud functions deploy --env cloud1-d7g5tmh916383e8b5 \
 | v1.18.1 | 2026-12-09 上传（体验版，不提审） | 首页视觉精修：编辑型字号/密度/图标/面层级；列头对齐、对比度、热区、recommend counts；雷达页同套视觉；45 页；主包 1.5MB / 分包 52.2KB |
 | v2.0.0-walk1 | 2026-12-14 上传（体验版，不提审） | 4-tab Walking Skeleton：前沿/排行/选型/我的；5 事件+5 产品；三视角；事件/产品/搜索/周摘要；50 页；主包 1.5MB / 前沿分包 14.6KB / 雷达分包 52.2KB |
 | v2.0.0-walk2 | 2026-12-14 上传（体验版，不提审） | **排行第一 tab**；前沿第二；前沿标识「体验版种子/非正式发布」；50 页；主包 1.5MB |
+| v2.3.1 | 2026-12-19 上传（体验版，不提审） | 落地页数据驱动：generate_landing_pages.py 从最新 rankings 按 pinned + topN + rising 自动选模型（31 个）；输出 landing-pages.generated.json；app 73 页；check_pages 73/73 |
 | v2.3.0 | 2026-12-19 上传（体验版，不提审） | 搜一搜落地页关键词更新：模型页 21→31（新增 OpenAI Astra/GPT-6.3、GLM-5.4、Qwen4-Max、Kimi K3.1、Claude Fable 5/Opus 4.6/4.7、Gemini 4 Hydrogen、DeepSeek 1214、Muse Video 2、OpenAI Image 2.6）；新增 AI视频/AI Agent 场景页；总页数 62；check_pages 62/62 |
 | v2.2.3 | 2026-12-19 上传（体验版，不提审） | 前沿页新增微信提醒续订条：有额度显示「微信提醒已开启·剩余 N 次」；额度用尽显示「微信提醒已送达 + 继续提醒我（1 次）」；点击授权后额度 +1，形成通知→点开→续订循环；微信消息 miniprogramState 暂设 trial |
 | v2.2.2 | 2026-12-19 上传（体验版，不提审） | 订阅区再设计：暗色只保留顶部紧凑摘要条 + 白色设置区；去掉金色/大片黑底/冗余「已保存到云端」文案；摘要改「已选 N 个主题 · 邮箱 + 微信」；持久保存态只在按钮和顶部状态 |

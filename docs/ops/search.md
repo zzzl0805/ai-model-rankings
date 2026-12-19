@@ -85,4 +85,4 @@ wx.cloud.callFunction({ name: 'searchSubmit', data: { type: 'formal' } })
   - Muse Video 2、OpenAI Image 2.6 Sunburst
 - 新增场景页：`AI视频模型排行`、`AI Agent 模型排行`
 - 总页数：50 → 62；`check_pages` 62/62 通过
-- 注意：`landing-pages.json` 仍是手工名单；下一步改数据驱动候选，避免再次过期
+- v2.3.1 已改为数据驱动：`generate_landing_pages.py --data <latest rankings>` 按 `modelRules`（pinned + topN + rising）自动选模型，生成 `landing-pages.generated.json`；不再手工维护模型名单。

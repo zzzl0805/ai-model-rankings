@@ -54,7 +54,18 @@
     "pages/model-muse-video-2/model-muse-video-2",
     "pages/model-gpt-image-2-6/model-gpt-image-2-6",
     "pages/scene-video/scene-video",
-    "pages/scene-agent/scene-agent"
+    "pages/scene-agent/scene-agent",
+    "pages/model-claude-fable-5-1/model-claude-fable-5-1",
+    "pages/model-gemini-helium/model-gemini-helium",
+    "pages/model-muse-spark-1-2/model-muse-spark-1-2",
+    "pages/model-muse-spark-1-1/model-muse-spark-1-1",
+    "pages/model-gemini-3-7-flash/model-gemini-3-7-flash",
+    "pages/model-gpt-6-2-astra/model-gpt-6-2-astra",
+    "pages/model-gpt-6-astra/model-gpt-6-astra",
+    "pages/model-gemini-omni-1-2-flash/model-gemini-omni-1-2-flash",
+    "pages/model-gemini-omni-1-1-flash/model-gemini-omni-1-1-flash",
+    "pages/model-gemini-omni-flash/model-gemini-omni-flash",
+    "pages/model-kling-4-0-20261103/model-kling-4-0-20261103"
   ],
   "subpackages": [
     {
