@@ -10,6 +10,15 @@
     </view>
   </view>
 
+  <view wx:if="{{wechatReminderEnabled && wechatTemplateId}}" class="reminder-bar {{wechatQuota > 0 ? 'on' : ''}}">
+    <view class="reminder-copy">
+      <text class="reminder-title">{{wechatQuota > 0 ? '微信提醒已开启' : '微信提醒已送达'}}</text>
+      <text class="reminder-sub">{{wechatQuota > 0 ? '剩余 ' + wechatQuota + ' 次' : '点一下，继续接收下次前沿更新'}}</text>
+    </view>
+    <view wx:if="{{wechatQuota === 0}}" class="reminder-btn {{wechatReminderBusy ? 'busy' : ''}}" bindtap="onGrantWechat">{{wechatReminderBusy ? '授权中…' : '继续提醒我（1 次）'}}</view>
+    <text wx:else class="reminder-quota">已开启</text>
+  </view>
+
   <view class="searchbar" bindtap="openSearch">
     <icon type="search" size="13" color="#8C8679" />
     <text class="search-placeholder">搜模型、产品、能力</text>

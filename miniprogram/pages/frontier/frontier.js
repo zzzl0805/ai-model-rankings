@@ -22,6 +22,10 @@ Page({
     sourceLabel: '本地种子',
     onlySubscribed: false,
     subscribedLenses: [],
+    wechatReminderEnabled: false,
+    wechatQuota: 0,
+    wechatTemplateId: '',
+    wechatReminderBusy: false,
     investorEmpty: false,
     statusBarHeight: 20,
     menuRight: 110
@@ -47,10 +51,47 @@ Page({
       if (topics.indexOf('frontier_generalist') >= 0) lenses.push('generalist');
       if (topics.indexOf('frontier_engineer') >= 0) lenses.push('engineer');
       if (topics.indexOf('frontier_investor') >= 0) lenses.push('investor');
-      that.setData({ subscribedLenses: lenses });
+      var channels = (r.prefs && r.prefs.channels) || [];
+      var cfg = r.config || {};
+      that.setData({
+        subscribedLenses: lenses,
+        wechatReminderEnabled: channels.indexOf('wechat') >= 0,
+        wechatQuota: (r.prefs && r.prefs.wechatQuota) || 0,
+        wechatTemplateId: cfg.wechatTemplateId || '',
+      });
       that.apply();
     }).catch(function () {});
   },
+  onGrantWechat: function () {
+    var that = this;
+    if (this.data.wechatReminderBusy) return;
+    var tmpl = this.data.wechatTemplateId;
+    if (!tmpl) return wx.showToast({ title: '微信提醒暂不可用', icon: 'none' });
+    if (!wx.requestSubscribeMessage) return wx.showToast({ title: '当前版本不支持订阅消息', icon: 'none' });
+    this.setData({ wechatReminderBusy: true });
+    wx.requestSubscribeMessage({
+      tmplIds: [tmpl],
+      success: function (res) {
+        if (res[tmpl] === 'accept') {
+          subscription.grantWechat().then(function (data) {
+            that.setData({ wechatReminderBusy: false, wechatQuota: (data && data.wechatQuota) || 0 });
+            wx.showToast({ title: '已开启 1 次提醒', icon: 'success' });
+          }).catch(function () {
+            that.setData({ wechatReminderBusy: false });
+            wx.showToast({ title: '记录失败，请重试', icon: 'none' });
+          });
+        } else {
+          that.setData({ wechatReminderBusy: false });
+          wx.showToast({ title: '未授权，无法继续提醒', icon: 'none' });
+        }
+      },
+      fail: function () {
+        that.setData({ wechatReminderBusy: false });
+        wx.showToast({ title: '授权失败', icon: 'none' });
+      },
+    });
+  },
+
   onToggleOnlySubscribed: function () {
     this.setData({ onlySubscribed: !this.data.onlySubscribed });
     this.apply();
