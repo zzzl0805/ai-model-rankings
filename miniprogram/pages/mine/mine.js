@@ -80,8 +80,8 @@ function buildSubSummary(topics, channels) {
   var cLabels = [];
   (subscription.TOPICS || []).forEach(function (t) { if (topics.indexOf(t.id) >= 0) tLabels.push(t.label); });
   (subscription.CHANNELS || []).forEach(function (c) { if (channels.indexOf(c.id) >= 0) cLabels.push(c.label); });
-  var left = tLabels.length ? tLabels.join(' · ') : '未选择主题';
-  var right = cLabels.length ? cLabels.join(' + ') : '未选择渠道';
+  var left = tLabels.length === 0 ? '未选主题' : (tLabels.length <= 2 ? tLabels.join(' · ') : '已选 ' + tLabels.length + ' 个主题');
+  var right = cLabels.length ? cLabels.join(' + ') : '未选渠道';
   return left + '  ·  ' + right;
 }
 
