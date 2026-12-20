@@ -1,0 +1,40 @@
+{
+  "version": "v2.6.0-r1",
+  "promptVersion": "v2.6.0-p1",
+  "schemaVersion": "1.0",
+  "limits": {
+    "requestBytes": 16000,
+    "responseBytes": 307200,
+    "maxTokens": 1500,
+    "timeoutMs": 30000,
+    "themes": 10,
+    "opportunities": 12,
+    "experiments": 3,
+    "notes": 8,
+    "risks": 8,
+    "title": 60,
+    "detail": 300,
+    "summary": 500,
+    "shortText": 60,
+    "actions": 15,
+    "pages": 40,
+    "trimPages": 20,
+    "trimActions": 10,
+    "sources": 10
+  },
+  "enums": {
+    "status": ["ok", "disabled", "skipped", "degraded", "blocked"],
+    "intent": ["price", "compare", "usage", "scenario", "anxiety", "lifestyle", "other"],
+    "opportunityType": ["content_gap", "title_ctr", "new_page", "internal_link", "product_feature", "source_weight"],
+    "expectedImpact": ["high", "medium", "low"],
+    "action": ["create_page", "rewrite_title", "observe_search_gap", "monitor", "observe"],
+    "reason": ["no_page_for_query", "no_page_low_demand", "title_not_covering_query", "high_impressions_low_ctr", "covered", "other"],
+    "domain": ["ranking_funnel", "search_intent", "content_gap", "distribution", "strategy_weight", "product_feature"]
+  },
+  "bannedPhrases": [
+    "顶级", "唯一", "首选", "独家", "国家级", "全网第一", "全网唯一", "100%", "第一品牌", "排名第一",
+    "最便宜", "最低价", "最佳", "最强", "最好", "No.1", "No 1", "number one", "best", "top"
+  ],
+  "bannedSingle": ["第一", "最"],
+  "bannedSingleExceptions": ["最近", "最终", "最后", "最初", "最新", "最前", "最先", "最起码", "第一人称", "第一时间"]
+}

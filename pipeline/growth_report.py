@@ -12,7 +12,7 @@ def load(p, d=None):
     except Exception: return d
 
 
-def build(search_daily, actions_doc, signals_doc):
+def build(search_daily, actions_doc, signals_doc, proposal_doc=None):
     entries = (search_daily or {}).get("entries") or []
     ordered = sorted(entries, key=lambda x: x.get("date") or "")
     latest = ordered[-1] if ordered else None
@@ -84,6 +84,15 @@ def build(search_daily, actions_doc, signals_doc):
     if not top:
         lines.append("- 无动作（等待搜一搜搜索词数据或新热词信号）")
     lines.append("")
+    prop = proposal_doc if isinstance(proposal_doc, dict) and proposal_doc.get("status") == "ok" and proposal_doc.get("internalOnly") is True and proposal_doc.get("displayTextAllowed") is False else None
+    if prop:
+        lines.append("")
+        lines.append("## LLM 策略建议（只读，不自动执行）")
+        lines.append("- AI 生成 · 只读参考 · 非执行指令 · 不可直接上屏 · proposalId `%s`" % str(prop.get("proposalId") or ""))
+        lines.append("- 摘要：%s" % str(prop.get("summaryZh") or "").replace("<", "&lt;").replace(">", "&gt;").replace("|", "\\|"))
+        for t in (prop.get("themes") or [])[:10]:
+            lines.append("- 主题：%s（%s）" % (str(t.get("name") or "").replace("<", "&lt;").replace(">", "&gt;"), str(t.get("intent") or "")))
+    lines.append("")
     lines.append("## 说明")
     lines.append("- 候选邮件默认不发（全自动监测）；只有系统异常才告警。")
     lines.append("- 自动动作：已有页面标题/描述由 trendScan 写 landing_overrides；补页/改标题由 workflow 自动提交 main，仍需随版本发布/平台审核。")
@@ -98,7 +107,7 @@ def main():
     ap.add_argument("--out-md", default="")
     ap.add_argument("--out-json", default="")
     args = ap.parse_args()
-    rep, md = build(load(args.search_daily, {}), load(args.actions, {}), load(args.signals, {}) if args.signals else {})
+    rep, md = build(load(args.search_daily, {}), load(args.actions, {}), load(args.signals, {}) if args.signals else {}, load(os.path.join(ROOT, "pipeline", "growth", "strategy-proposal.json"), {}))
     if args.out_md:
         os.makedirs(os.path.dirname(os.path.abspath(args.out_md)), exist_ok=True)
         open(args.out_md, "w", encoding="utf-8").write(md)

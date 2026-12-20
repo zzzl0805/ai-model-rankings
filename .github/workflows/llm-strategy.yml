@@ -1,0 +1,80 @@
+name: 策略分析（v2.6）
+
+# 每周一 10:00 北京时间；只读策略建议；默认关闭（LLM_ENABLED != 1 时零调用）
+on:
+  schedule:
+    - cron: '0 2 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: llm-strategy
+  cancel-in-progress: false
+
+jobs:
+  strategy:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 安装依赖
+        run: pip install 'httpx>=0.27.0'
+
+      - name: 取最新 signals 聚合报告
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          git clone --quiet --depth 1 --branch signals "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$RUNNER_TEMP/signals_repo"
+          cp "$RUNNER_TEMP/signals_repo/growth-report.json" "$RUNNER_TEMP/report.json"
+          cp "$RUNNER_TEMP/signals_repo/growth-actions.json" "$RUNNER_TEMP/actions.json"
+
+      - name: 构造安全 DTO
+        run: |
+          set -euo pipefail
+          python3 pipeline/strategy_input.py \
+            --report "$RUNNER_TEMP/report.json" \
+            --actions "$RUNNER_TEMP/actions.json" \
+            --search-daily pipeline/growth/search-daily.json \
+            --landing pipeline/landing-pages.generated.json \
+            --policy pipeline/growth/policy.json \
+            --outcomes pipeline/growth/outcomes.json \
+            --previous pipeline/growth/strategy-proposal.json \
+            --out pipeline/growth/strategy-input.json
+
+      - name: 生成只读策略建议（默认关闭）
+        continue-on-error: true
+        env:
+          LLM_ENABLED: ${{ vars.LLM_ENABLED }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_BASE_URL: ${{ vars.LLM_BASE_URL }}
+          LLM_MODEL: ${{ vars.LLM_MODEL }}
+          LLM_ALLOWED_HOSTS: ${{ vars.LLM_ALLOWED_HOSTS }}
+          LLM_ALLOWED_MODELS: ${{ vars.LLM_ALLOWED_MODELS }}
+        run: |
+          set -euo pipefail
+          python3 pipeline/llm_strategy.py
+
+      - name: 提交只读建议（仅 ok 时）
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          FILES="pipeline/growth/strategy-proposal.json docs/ops/strategy-proposal.md docs/ops/strategy-proposals"
+          if [ -n "$(git status --porcelain -- $FILES 2>/dev/null)" ]; then
+            git add $FILES
+            git -c user.name="github-actions[bot]" -c user.email="github-actions[bot]@users.noreply.github.com" commit -q -m "strategy: weekly read-only proposal [skip-data]"
+            git pull -q --rebase origin main || true
+            git push -q origin HEAD:main
+            echo "strategy proposal committed"
+          else
+            echo "no strategy proposal changes"
+          fi
