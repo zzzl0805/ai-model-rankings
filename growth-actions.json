@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-20T14:20:12Z",
+  "generatedAt": "2026-12-20T14:45:49Z",
   "searchDate": "2026-12-20",
   "searchStatus": "no_data",
   "uv": null,
@@ -23,9 +23,9 @@
         "title": "Claude Fable 5.2 排名与价格"
       },
       "evidence": [
-        "external: score=30.0 sources=['hn', 'news']"
+        "external: score=25.0 sources=['hn', 'news']"
       ],
-      "externalScore": 30.0,
+      "externalScore": 25.0,
       "impressions": null,
       "ctr": null
     },
@@ -46,9 +46,9 @@
         "title": "OpenAI-6.3 Astra 排名与价格"
       },
       "evidence": [
-        "external: score=42.0 sources=['github', 'hn', 'news']"
+        "external: score=40.0 sources=['cn_media', 'github', 'hn', 'news']"
       ],
-      "externalScore": 42.0,
+      "externalScore": 40.0,
       "impressions": null,
       "ctr": null
     }
