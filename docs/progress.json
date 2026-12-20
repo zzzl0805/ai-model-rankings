@@ -4,7 +4,7 @@
   "stage": "v2.5.1 云函数/Workflow 已上线（自动内链随 v2.5.0 体验版待提审）",
   "formalRelease": "v2.2.3 已发布",
   "updatedAt": "2026-12-21",
-  "summary": "v2.6 LLM 策略分析层已实现（只读建议、默认关闭）：安全 DTO + 单次调用 + 严格校验 + 每周一 workflow + growth-report 只读展示；v2.5 飞轮继续运行。",
+  "summary": "新增前沿自动发现：每日 09:10 从榜单变化+热词自动生成前沿 auto 事件与产品快照（快照来源、可过 check_frontier），自动提交 main 并随每日数据下发；v2.6 LLM 策略分析默认关闭可配置 DeepSeek。",
   "tasks": [
     {
       "id": "frontier",
@@ -169,14 +169,14 @@
   "blockers": [],
   "next": [
     {
-      "id": "llm-config",
-      "title": "配置 LLM 策略分析（可选）",
-      "detail": "在 GitHub repo vars/secrets 配置 LLM_ENABLED=1、LLM_API_KEY、LLM_BASE_URL、LLM_MODEL、LLM_ALLOWED_HOSTS、LLM_ALLOWED_MODELS；先确认供应商条款/跨境"
+      "id": "verify-frontier-auto",
+      "title": "验证前沿自动发现",
+      "detail": "手动触发 frontier-auto.yml 验证基线；有新模型上榜时自动更新事件/产品并同步云端"
     },
     {
-      "id": "weekly-review",
-      "title": "每周看策略建议与搜一搜数据",
-      "detail": "搜一搜搜索词出数后写入 search-daily；每周一看 strategy-proposal.md"
+      "id": "llm-strategy-run",
+      "title": "验证 DeepSeek 策略建议",
+      "detail": "GitHub vars/secrets 已配置；手动触发 llm-strategy.yml 检查 proposal 提交"
     }
   ],
   "currentVersionFeatures": [
