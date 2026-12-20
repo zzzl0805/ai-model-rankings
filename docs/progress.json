@@ -1,10 +1,10 @@
 {
   "project": "AI模型排行",
-  "currentVersion": "v2.4.1",
-  "stage": "v2.4.1 审核中；v2.4.2 自动闭环代码已就绪（待上传）",
+  "currentVersion": "v2.4.2",
+  "stage": "v2.4.2 体验版已上传（待提审）；v2.4.1 审核中",
   "formalRelease": "v2.2.3 已发布",
   "updatedAt": "2026-12-20",
-  "summary": "热词监测自动闭环：监测→候选→自动写 landing_overrides→落地页/详情页自动改标题与描述；候选不发决策邮件；v2.4.2 客户端读取 override 待 v2.4.1 审核后上传。",
+  "summary": "v2.4.2 上传：自动闭环客户端（云端 landingOverrides→落地页/详情页自动改标题描述）；v2.5 数据飞轮方案已改为每日迭代。",
   "tasks": [
     {
       "id": "frontier",
@@ -116,11 +116,21 @@
     "落地页配置自动生成"
   ],
   "nextVersion": {
-    "version": "v2.4.1",
-    "title": "应用内搜索聚合（待隐私门禁）",
-    "detail": "隐私页+微信隐私指引更新后再做 searchSignal；或补 Google News/GDELT 源"
+    "version": "v2.5",
+    "title": "增长数据飞轮（每日多信号迭代）",
+    "detail": "每日搜一搜快照 + 外部热词 + 应用内搜索/零结果 → 机会评分 → 自动补页/改标题/内链 → 每日度量"
   },
   "versions": [
+    {
+      "version": "v2.4.2",
+      "title": "热词监测自动闭环客户端",
+      "status": "体验版已上传",
+      "notes": [
+        "landingOverrides 自动改落地页/详情页标题描述",
+        "静态标题同步 OpenAI-6.3 Astra",
+        "73 页 0 error"
+      ]
+    },
     {
       "version": "v2.3.1",
       "title": "落地页数据驱动",
@@ -208,5 +218,24 @@
       "title": "热词候选不发决策邮件",
       "detail": "按用户要求全自动监测，管理员不需要逐条决策；候选写入 search_candidates，只有系统读取失败告警邮件。"
     }
-  ]
+  ],
+  "goals": {
+    "northStar": "微信搜一搜自然搜索 UV",
+    "stages": [
+      {
+        "label": "0→100 UV",
+        "done": false
+      },
+      {
+        "label": "100→500 UV",
+        "done": false
+      },
+      {
+        "label": "500+ UV 广告收入",
+        "done": false
+      }
+    ],
+    "currentUV": 33,
+    "note": "不靠主动推广，靠搜索+内容数据飞轮"
+  }
 }
