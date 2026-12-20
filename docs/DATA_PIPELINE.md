@@ -180,6 +180,7 @@ dist/rankings.json.radar            {contentHash, revision, stale, enabled, item
 ```
 GitHub Actions 每小时（trend-signals.yml）
   ├─ HF Hub / HN Algolia / GitHub Search（需 GITHUB_TOKEN）/ Google News RSS / OpenRouter（仅发现）+ HF trending 发现
+  ├─ 国内：百度热搜（仅 AI/模型相关词，低权重；非正式接口失败隔离）+ 量子位 RSS（国内 AI 媒体）
   ├─ data 分支 rankings.json → 榜单 diff（唯一实现在 fetch_trend_signals.py）
   ├─ 读上一版 signals 分支 signals-state.json（合并 7 日基线）
   └─ 推 signals 分支 + 不可变 tag sig-YYYYMMDD-HH（北京整点）+ purge jsDelivr
@@ -190,12 +191,13 @@ GitHub Actions 每小时（trend-signals.yml）
 ```
 
 - 只采公开数据，不采集/不存储任何用户搜索词；应用内搜索聚合顺延 v2.4.1。
-- 权重：榜单 25 / HF 25 / HN 20 / GitHub 20 / News 10；Google News RSS 只统计近 24h 条目数（不存标题/正文），≥2 条 60 分、≥5 条 100 分；HF 未命中 watchlist 的 trending 模型进入 observing（最多 5）。
+- 权重：榜单 20 / HF 20 / HN 15 / GitHub 15 / 海外 News 10 / 国内媒体 cn_media 10 / 百度热搜 baidu_hot 10；Google News RSS 只统计近 24h 条目数（不存标题/正文），≥2 条 60 分、≥5 条 100 分；HF 未命中 watchlist 的 trending 模型进入 observing（最多 5）。
 - watchlist = `data.text.overall` 前 6 名模型；厂商名不作查询词；canonicalKey 归一在 Python 与 `trendScan/logic.js` 共用同一组测试向量（`pipeline/fixtures/v2.4.0/normalize_vectors.json`）。
-- 预算：单请求 8s；源预算 HF 12s / HN 45s / GitHub 45s / News 45s / OpenRouter 12s；全局 180s；workflow 8 分钟。
+- 预算：单请求 8s；源预算 HF 12s / HN 45s / GitHub 45s / News 45s / cn_media 10s / baidu_hot 10s / OpenRouter 12s；全局 200s；workflow 8 分钟。
 - state ≤300KB 确定性裁剪：保留 top20；依次删最旧日数据、seenRepos、openrouterIds、all 尾部。
 - 候选提醒默认不发管理员邮件（全自动监测，不需要人工决策）；`TREND_CANDIDATE_EMAILS=1` 才发候选提醒；连续读取失败等系统告警仍发（`TREND_EMAIL_ENABLED=1`）。
 - 部署：`trendScan` 需 `action:'init'` 建集合、`action:'probe'` 验证三域名；env：`ADMIN_ALERT_EMAIL`、`TREND_EMAIL_ENABLED=1`、`TREND_ALERT_KILL`（应急停）、复用 `RESEND_API_KEY`/`EMAIL_FROM`。集合权限设仅云函数/管理端可读写。
 - 验证：`python3 scripts/check_trend_signals.py`、`node scripts/check_trend_logic.js`、`python3 pipeline/fetch_trend_signals.py --fixture pipeline/fixtures/v2.4.0 --dry-run`。
+- 自动内链：落地页模型页自动追加同类热门模型链接（最多 8 条，按榜单名次排序）。
 - 自动闭环（v2.4.2）：`trendScan` 处理候选后自动写入 `landing_overrides`（slug → 标题/描述，GPT→OpenAI 清洗）；`getRankings` 返回 `landingOverrides`；客户端 `app.js` 存入 globalData，落地页与详情页读取覆盖标题/描述，无需人工决策即可自动改页面。新模型详情页随云端 rankings 自动出现；新静态落地页仍需生成并随版本发布。
 - 回滚：`TREND_ALERT_KILL=1` 停邮件；停 workflow/timer；不影响主数据链路。

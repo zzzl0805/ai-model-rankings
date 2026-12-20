@@ -39,15 +39,15 @@ def sig(source, sub, key="m"):
 # 2. scoring boundaries
 c = fts.build_scored([sig("hf", 50)])
 check("hf 50 alone not candidate", len(c) == 0)
-c = fts.build_scored([sig("ranking_diff", 100), sig("hf", 100), sig("news", 100)])
-check("exact 60 candidate", len(c) == 1 and c[0]["scoreNum"] == 6000 and abs(c[0]["score"] - 60.0) < 1e-9, str(c))
+c = fts.build_scored([sig("ranking_diff", 100), sig("hf", 100), sig("hn", 100), sig("news", 100)])
+check("exact 65 candidate", len(c) == 1 and c[0]["scoreNum"] == 6500, str(c))
 c = fts.build_scored([sig("ranking_diff", 100), sig("hf", 100)])
-check("2 sources candidate even <60", len(c) == 1 and c[0]["scoreNum"] == 5000, str(c))
+check("2 sources candidate even <60", len(c) == 1 and c[0]["scoreNum"] == 4000, str(c))
 c = fts.build_scored([sig("hf", 60), sig("hn", 60)])
-check("2 sources over threshold", len(c) == 1 and c[0]["scoreNum"] == 2700, str(c))
+check("2 sources over threshold", len(c) == 1 and c[0]["scoreNum"] == 2100, str(c))
 c = fts.build_scored([sig("ranking_diff", 100), sig("hf", 50)])
 check("ranking100+hf50 <60 and one source", len(c) == 0)
-check("score cap <=100", fts.build_scored([sig(x, 100) for x in ("ranking_diff", "hf", "hn", "github", "news")])[0]["scoreNum"] == 10000)
+check("score cap <=100", fts.build_scored([sig(x, 100) for x in ("ranking_diff", "hf", "hn", "github", "news", "cn_media", "baidu_hot")])[0]["scoreNum"] == 10000)
 
 # 2b. HF sub-score thresholds via fixture items
 def hf_sub(delta):
@@ -159,6 +159,23 @@ env = {"hf": {"items": [{"id": "x/gpt63", "trendingScore": 100}, {"id": "org/new
 obs = fts.collect_hf_discovery(env, [{"name": "GPT-6.3", "key": "gpt63"}], 1000000)
 check("hf discovery skips watchlist", len(obs) == 1 and obs[0]["canonicalKey"] == "newmodel" and obs[0]["source"] == "hf", str(obs))
 
+
+# 7c. Domestic sources
+baidu = {"data": {"cards": [{"content": [{"word": "GPT-6.3 Astra 发布", "index": 2}, {"word": "某地降温", "index": 3}, {"word": "国产大模型 新突破", "index": 10}]}]}}
+s, e, obs = fts.collect_baidu_hot({"baidu_hot": baidu}, [{"name": "GPT-6.3 Astra", "key": "gpt63astra"}], 1000000)
+check("baidu watchlist match", len(s) == 1 and s[0]["subScore"] == 80 and s[0]["source"] == "baidu_hot", str(s))
+check("baidu domestic AI observing", len(obs) == 1 and "大模型" in obs[0]["query"], str(obs))
+s, e, obs = fts.collect_baidu_hot({"baidu_hot": {"__timeout": True}}, [{"name": "GPT-6.3 Astra", "key": "gpt63astra"}], 1000000)
+check("baidu timeout error", s == [] and e and e[0]["code"] == "timeout")
+import email.utils, time as _t2
+now2 = _t2.time()
+def rss2(n):
+    items = "".join("<item><pubDate>%s</pubDate><title>GPT-6.3 Astra 新模型</title><description>x</description></item>" % email.utils.formatdate(now2 - 3600, usegmt=True) for _ in range(n))
+    return "<rss><channel>" + items + "</channel></rss>"
+for n, expect in [(1, 60), (2, 80), (3, 100)]:
+    s, e = fts.collect_cn_media({"cn_media": rss2(n)}, [{"name": "GPT-6.3 Astra", "key": "gpt63astra"}], int(now2))
+    check("cn_media %d" % n, (s[0]["subScore"] if s else 0) == expect, str(s))
+
 # 8. CLI fixture
 out = tempfile.mktemp(suffix=".json")
 st = tempfile.mktemp(suffix=".json")
@@ -168,7 +185,7 @@ check("fixture cli exits 0", res.returncode == 0, res.stderr[:200])
 doc = json.load(open(out, encoding="utf-8"))
 check("fixture observedAt fixed", doc["observedAt"].startswith("2026-12-20T10:00:00"), doc["observedAt"])
 check("fixture candidates", len(doc["candidates"]) == 2, str(len(doc["candidates"])))
-check("fixture top candidate", doc["candidates"][0]["canonicalKey"] == "gpt63astra" and doc["candidates"][0]["scoreNum"] == 8000, str(doc["candidates"][0]["scoreNum"]))
+check("fixture top candidate", doc["candidates"][0]["canonicalKey"] == "gpt63astra" and doc["candidates"][0]["scoreNum"] == 6200, str(doc["candidates"][0]["scoreNum"]))
 check("fixture observing", len(doc["observing"]) == 1 and doc["observing"][0]["canonicalKey"] == "newmodelx")
 for p in (out, st):
     try:

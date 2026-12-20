@@ -13,7 +13,7 @@ const FETCH_TIMEOUT_MS = 5000;
 const FETCH_TOTAL_MS = 20000;
 const BJ_OFFSET = 8 * 3600 * 1000;
 const VENDORS = ['openai', 'google', 'anthropic', 'alibaba', 'meta', 'xai', 'mistral', 'microsoft', 'bytedance', 'tencent', 'baidu', 'moonshot', 'zhipu', 'z-ai', 'spacexai'];
-const URL_HOSTS = ['huggingface.co', 'news.ycombinator.com', 'github.com', 'openrouter.ai', 'cdn.jsdelivr.net', 'news.google.com'];
+const URL_HOSTS = ['huggingface.co', 'news.ycombinator.com', 'github.com', 'openrouter.ai', 'cdn.jsdelivr.net', 'news.google.com', 'www.baidu.com', 'www.qbitai.com'];
 
 function sha1_40(s) {
   return crypto.createHash('sha1').update(String(s), 'utf8').digest('hex').slice(0, 40);
@@ -119,7 +119,7 @@ function validateCandidate(c) {
   let hasSafeUrl = false;
   for (const s of c.signals) {
     if (!s || typeof s !== 'object') return { ok: false, reason: 'bad_signal' };
-    if (!['ranking_diff', 'hf', 'hn', 'github', 'news'].includes(s.source)) return { ok: false, reason: 'bad_source' };
+    if (!['ranking_diff', 'hf', 'hn', 'github', 'news', 'cn_media', 'baidu_hot'].includes(s.source)) return { ok: false, reason: 'bad_source' };
     const sub = Math.max(0, Math.min(100, Math.round(Number(s.subScore) || 0)));
     const url = isAllowedUrl(s.url) ? s.url : '';
     if (url) hasSafeUrl = true;
@@ -148,9 +148,9 @@ function validateObserving(o) {
   const q = String(o.query || '').slice(0, 80);
   const key = canonicalKey(q);
   if (!q || !key) return null;
-  const src = ['openrouter', 'hf'].includes(o.source) ? o.source : 'openrouter';
+  const src = ['openrouter', 'hf', 'baidu_hot'].includes(o.source) ? o.source : 'openrouter';
   if (isAllowedUrl(o.url) === false && o.url) return null;
-  const fallback = src === 'hf' ? 'https://huggingface.co/' : 'https://openrouter.ai/';
+  const fallback = src === 'hf' ? 'https://huggingface.co/' : (src === 'baidu_hot' ? 'https://www.baidu.com/' : 'https://openrouter.ai/');
   return { query: q, canonicalKey: key, source: src, at: String(o.at || '').slice(0, 40), url: isAllowedUrl(o.url) ? o.url : fallback };
 }
 function escHtml(s) {

@@ -38,9 +38,9 @@ VENDORS = [
 ]
 # 每请求总超时 8s（含 DNS/连接/读取/重定向）；源预算为硬上限
 REQUEST_TIMEOUT = 8.0
-SOURCE_BUDGET = {"hf": 12.0, "hn": 45.0, "github": 45.0, "news": 45.0, "openrouter": 12.0}
-GLOBAL_BUDGET = 180.0
-WEIGHTS = {"ranking_diff": 25, "hf": 25, "hn": 20, "github": 20, "news": 10}
+SOURCE_BUDGET = {"hf": 12.0, "hn": 45.0, "github": 45.0, "news": 45.0, "cn_media": 10.0, "baidu_hot": 10.0, "openrouter": 12.0}
+GLOBAL_BUDGET = 200.0
+WEIGHTS = {"ranking_diff": 20, "hf": 20, "hn": 15, "github": 15, "news": 10, "cn_media": 10, "baidu_hot": 10}
 AUTO_EMAIL = None  # 邮件不在 pipeline 发送
 
 
@@ -318,6 +318,101 @@ def collect_news(env, watchlist, now, clock, deadline):
                 "at": bj_dt(clock.now()).isoformat(timespec="seconds"), "url": _news_url(w["name"]),
             })
     return signals, errors, skipped
+
+
+
+DOMESTIC_AI_RE = re.compile(r"(AI|人工智能|大模型|模型|智能体|Agent|OpenAI|GPT|ChatGPT|Claude|Gemini|DeepSeek|深度求索|通义|千问|Qwen|豆包|Kimi|月之暗面|智谱|GLM|文心|混元|元宝|即梦|可灵|秘塔|Sora|机器人|算力|芯片|英伟达|NVIDIA|华为|昇腾|寒武纪)", re.I)
+
+
+def collect_baidu_hot(env, watchlist, now):
+    """百度热搜（公开网页接口，非正式 API）：仅保留 AI/模型相关词；失败写 sourceErrors。"""
+    signals, errors, observing = [], [], []
+    data = env.get("baidu_hot")
+    if data is None:
+        return signals, errors, observing
+    if isinstance(data, dict) and data.get("__timeout"):
+        return signals, [{"source": "baidu_hot", "code": "timeout", "message": "request timeout",
+                          "at": bj_dt(now).isoformat(timespec="seconds")}], observing
+    at = bj_dt(now).isoformat(timespec="seconds")
+    try:
+        cards = (data.get("data") or {}).get("cards") or []
+        items = []
+        for c in cards[:1]:
+            items = c.get("content") or []
+    except Exception:
+        errors.append({"source": "baidu_hot", "code": "bad_json", "message": "parse failed", "at": at})
+        return signals, errors, observing
+    wkeys = [w["key"] for w in watchlist]
+    for it in items[:50]:
+        word = str(it.get("word") or it.get("query") or "").strip()
+        if not word:
+            continue
+        cw = canonical_key(word)
+        rank = int(it.get("index") or 0) + 1
+        matched = None
+        for w in watchlist:
+            if w["key"] and (w["key"] in cw or cw in w["key"]):
+                matched = w
+                break
+        if matched:
+            sub = 80 if rank <= 10 else (60 if rank <= 30 else 0)
+            if sub > 0:
+                import urllib.parse
+                url = "https://www.baidu.com/s?" + urllib.parse.urlencode({"wd": word})
+                signals.append({
+                    "query": matched["name"], "canonicalKey": matched["key"], "source": "baidu_hot",
+                    "metric": "baidu_hot_rank", "value": rank, "subScore": sub, "at": at, "url": url,
+                })
+        elif DOMESTIC_AI_RE.search(word):
+            if len(observing) < 5:
+                import urllib.parse
+                url = "https://www.baidu.com/s?" + urllib.parse.urlencode({"wd": word})
+                observing.append({
+                    "query": word, "canonicalKey": cw, "source": "baidu_hot", "metric": "baidu_hot_rank",
+                    "value": rank, "subScore": 0, "at": at, "url": url,
+                })
+    return signals, errors, observing
+
+
+def collect_cn_media(env, watchlist, now):
+    """国内 AI 媒体 RSS（量子位）：只统计近 24h 命中 watchlist 的条目数，不存标题正文。"""
+    import xml.etree.ElementTree as ET
+    from email.utils import parsedate_to_datetime
+    signals, errors = [], []
+    xml = env.get("cn_media")
+    if not xml:
+        return signals, errors
+    if xml == "__timeout":
+        return signals, [{"source": "cn_media", "code": "timeout", "message": "request timeout",
+                          "at": bj_dt(now).isoformat(timespec="seconds")}]
+    at = bj_dt(now).isoformat(timespec="seconds")
+    try:
+        root = ET.fromstring(xml)
+    except Exception:
+        return signals, [{"source": "cn_media", "code": "bad_xml", "message": "parse failed", "at": at}]
+    texts = []
+    for item in root.iter("item"):
+        pd = item.findtext("pubDate") or ""
+        try:
+            dt = parsedate_to_datetime(pd)
+            if dt.tzinfo is None:
+                dt = dt.replace(tzinfo=timezone.utc)
+            if now - dt.timestamp() > 86400 or now - dt.timestamp() < -3600:
+                continue
+        except Exception:
+            continue
+        blob = " ".join([item.findtext("title") or "", item.findtext("description") or ""])
+        texts.append(canonical_key(blob))
+    for w in watchlist:
+        n = sum(1 for t in texts if w["key"] and (w["key"] in t or (len(w["key"]) >= 6 and canonical_key(w["name"]) in t)))
+        sub = 100 if n >= 3 else (80 if n >= 2 else (60 if n >= 1 else 0))
+        if sub > 0:
+            signals.append({
+                "query": w["name"], "canonicalKey": w["key"], "source": "cn_media",
+                "metric": "qbitai_items_24h", "value": n, "subScore": sub, "at": at,
+                "url": "https://www.qbitai.com/",
+            })
+    return signals, errors
 
 
 def _hn_url(term, now):
@@ -660,6 +755,13 @@ def run_pipeline(now, env, watchlist, rankings, prev_state, token, state_require
     all_signals += gh_sig
     errors += gh_err
     skipped += gh_sk
+    # 国内：百度热搜 + 量子位 RSS
+    bd_sig, bd_err, bd_obs = collect_baidu_hot(env, watchlist, now)
+    all_signals += bd_sig
+    errors += bd_err
+    cm_sig, cm_err = collect_cn_media(env, watchlist, now)
+    all_signals += cm_sig
+    errors += cm_err
     # Google News RSS
     news_sig, news_err, news_sk = collect_news(env, watchlist, now, clock, budget_for("news"))
     all_signals += news_sig
@@ -702,11 +804,11 @@ def run_pipeline(now, env, watchlist, rankings, prev_state, token, state_require
         "schemaVersion": VERSION,
         "observedAt": at,
         "watchlist": [w["name"] for w in watchlist],
-        "sources": ["hf", "hn", "github", "news", "openrouter", "ranking_diff"],
+        "sources": ["hf", "hn", "github", "news", "cn_media", "baidu_hot", "openrouter", "ranking_diff"],
         "sourceErrors": errors[:30],
         "coverage": {"queried": [w["name"] for w in watchlist], "skipped": skipped[:30]},
         "candidates": candidates,
-        "observing": (or_obs + hf_obs)[:MAX_OBSERVING],
+        "observing": (or_obs + hf_obs + bd_obs)[:MAX_OBSERVING],
     }
     return doc, new_state
 
@@ -763,6 +865,32 @@ def build_live_env(watchlist, token, now):
             else:
                 err("github", ec or "network", "GitHub request failed")
     env["github"] = gh
+
+    # 百度热搜
+    try:
+        import httpx
+        r = httpx.get("https://top.baidu.com/api/board?tab=realtime", headers={"User-Agent": "Mozilla/5.0"}, timeout=8, follow_redirects=True)
+        if r.status_code == 200:
+            env["baidu_hot"] = r.json()
+        else:
+            err("baidu_hot", "http_%s" % r.status_code, "Baidu hot request failed")
+    except Exception as e:
+        env["baidu_hot"] = {"__timeout": True} if "timeout" in type(e).__name__.lower() else None
+        if env["baidu_hot"] is None:
+            err("baidu_hot", "network", "Baidu hot request failed")
+
+    # 国内 AI 媒体 RSS（量子位）
+    try:
+        import httpx
+        r = httpx.get("https://www.qbitai.com/feed", headers={"User-Agent": UA}, timeout=8, follow_redirects=True)
+        if r.status_code == 200:
+            env["cn_media"] = r.text
+        else:
+            err("cn_media", "http_%s" % r.status_code, "Qbitai RSS request failed")
+    except Exception as e:
+        env["cn_media"] = "__timeout" if "timeout" in type(e).__name__.lower() else ""
+        if not env["cn_media"]:
+            err("cn_media", "network", "Qbitai RSS request failed")
 
     # Google News RSS
     news = {}

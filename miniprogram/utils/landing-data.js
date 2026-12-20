@@ -129,8 +129,30 @@ function modelData(name, slug) {
         path: p || ('/pages/detail/detail?name=' + encodeURIComponent(m.rankingName || m.displayName)),
       });
     });
-    links = links.slice(0, 6);
   }
+  // 自动内链：同类热门模型（按榜单名次），最多补到 6 条
+  if (links.length < 6) {
+    var seenPath = {};
+    links.forEach(function (l) { seenPath[l.path] = 1; });
+    var selfPath = 'pages/model-' + (slug || '') + '/model-' + (slug || '');
+    var peers = [];
+    (cfg.models || []).forEach(function (pm) {
+      var p = MODEL_PAGE[pm.name];
+      if (!p || p === selfPath || seenPath[p]) return;
+      var hit = findRow(data, pm.name);
+      var row = hit ? hit.row : null;
+      var rank = row ? (row.rank || 0) : 0;
+      var total = hit ? (((data[hit.catId] || {}).overall) || []).length : 0;
+      peers.push({
+        label: meta.normalizeGPTDisplay(pm.title ? pm.title.replace(/ 排名与价格$/, '') : pm.name),
+        meta: rank ? ('#' + rank + ' / ' + total) : '',
+        path: p, rank: rank || 9999,
+      });
+    });
+    peers.sort(function (a, b) { return a.rank - b.rank; });
+    peers.slice(0, 4).forEach(function (p) { links.push({ label: p.label, meta: p.meta, path: p.path }); });
+  }
+  links = links.slice(0, 8);
 
   var description = displayName + ' 是 ' + provider + ' 的模型' +
     (family ? '，属于 ' + meta.normalizeGPTDisplay(family.nameZh || family.name) : '') +
@@ -156,7 +178,7 @@ function modelData(name, slug) {
     ranks: ranks,
     specs: specs,
     links: links,
-    linkTitle: meta.normalizeGPTDisplay(family ? (family.nameZh || family.name) + ' 其他版本' : '相关模型'),
+    linkTitle: meta.normalizeGPTDisplay(family ? (family.nameZh || family.name) + ' 其他版本与相关模型' : '相关模型'),
     detailName: row ? row.name : name,
     familyPath: familyPath,
     updated: rankings.lastUpdated || '',
