@@ -8,7 +8,7 @@
   <view class="scene-body">
     <text class="scene-p">写作榜测的是文本组织、表达和说服力的盲测偏好；它不等同于中文文案能力，也不验证事实正确性。</text>
     <text class="scene-p">选型时先确认任务是长文、短文还是创意写作，再结合上下文、价格和模型档案判断；名次接近时不要过度解读，最好用你的真实任务试一次。</text>
-    <text class="scene-p">覆盖 Claude、GPT、Gemini、Kimi、Qwen、GLM、DeepSeek 等主流文本模型。</text>
+    <text class="scene-p">覆盖 Claude、OpenAI、Gemini、Kimi、Qwen、GLM、DeepSeek 等主流文本模型。</text>
     <text class="scene-p">这份榜单适合做初筛：先看哪些模型稳定出现在前列，再进入模型详情比较上下文、许可证和 API 价格。不要只凭一次排名变化下结论，写作风格和中文语感最好用自己的样本验证。</text>
     <text class="scene-p">如果你的场景是中文长文，建议把模型输出和人工编辑成本一起算；英文写作偏好不等于中文成稿质量。</text>
     <text class="scene-p">名次只是初筛，最终以你的任务实测为准。</text>

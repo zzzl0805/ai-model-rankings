@@ -68,8 +68,8 @@ function modelData(name) {
   var cm = catalog.findModel(name);
   var company = catalog.companyOf(cm);
   var family = catalog.familyOf(cm);
-  var displayName = cm ? cm.displayName : meta.getDisplayName(name);
-  var provider = company ? (company.nameZh || company.name) : meta.getProviderDisplay((row && row.provider) || '', name);
+  var displayName = meta.normalizeGPTDisplay(cm ? cm.displayName : meta.getDisplayName(name));
+  var provider = meta.normalizeGPTDisplay(company ? (company.nameZh || company.name) : meta.getProviderDisplay((row && row.provider) || '', name));
 
   var catNames = {};
   (rankings.categories || []).forEach(function (c) { catNames[c.id] = c.name; });
@@ -99,7 +99,7 @@ function modelData(name) {
   var price = row ? priceText(row, hit && hit.catId) : (cm && cm.price ? priceDisplay.formatPrice(cm.price, '').text : '暂无公开价');
   var score = row ? (row.elo ? Math.round(row.elo * 10) / 10 : '-') : '-';
 
-  var summary = (cm && cm.summary) || '';
+  var summary = meta.normalizeGPTDisplay((cm && cm.summary) || '');
   if (!summary) summary = provider + '的 ' + displayName + (primary ? '，当前在' + primary.name + '榜第 ' + primary.rank + ' / ' + primary.total : '') + '。';
 
   var specs = [];
@@ -108,7 +108,6 @@ function modelData(name) {
     if (cm.license) specs.push({ label: '许可证', value: cm.license.replace(/\s*license$/i, ' 许可') });
     if (cm.modalities && cm.modalities.input && cm.modalities.input.length) specs.push({ label: '输入', value: catalog.modalityText(cm.modalities.input) });
     if (cm.modalities && cm.modalities.output && cm.modalities.output.length) specs.push({ label: '输出', value: catalog.modalityText(cm.modalities.output) });
-    if (cm.apiModelIds && cm.apiModelIds[0]) specs.push({ label: 'API ID', value: cm.apiModelIds[0] });
   }
 
   var familyPath = family ? FAMILY_PAGE[family.id] : '';
@@ -118,7 +117,7 @@ function modelData(name) {
       if (m.id === cm.id) return;
       var p = MODEL_PAGE[m.rankingName] || MODEL_PAGE_BASE[baseName(m.rankingName || m.displayName)] || '';
       links.push({
-        label: m.displayName,
+        label: meta.normalizeGPTDisplay(m.displayName),
         meta: m.primaryRank ? ('#' + m.primaryRank + ' / ' + m.primaryTotal) : '',
         path: p || ('/pages/detail/detail?name=' + encodeURIComponent(m.rankingName || m.displayName)),
       });
@@ -127,17 +126,17 @@ function modelData(name) {
   }
 
   var description = displayName + ' 是 ' + provider + ' 的模型' +
-    (family ? '，属于 ' + (family.nameZh || family.name) : '') +
+    (family ? '，属于 ' + meta.normalizeGPTDisplay(family.nameZh || family.name) : '') +
     '。本页提供它在 LMArena 榜单中的最新排名、API 价格、上下文与关键规格。';
 
   return {
     kind: 'model',
     title: displayName + ' 排名与价格',
     heroTitle: displayName,
-    subtitle: provider + (family ? ' · ' + (family.nameZh || family.name) : ''),
+    subtitle: meta.normalizeGPTDisplay(provider + (family ? ' · ' + (family.nameZh || family.name) : '')),
     description: description,
     summary: summary,
-    strengths: (cm && cm.strengths) || [],
+    strengths: ((cm && cm.strengths) || []).map(function (x) { return meta.normalizeGPTDisplay(x); }),
     stats: [
       { label: '主榜名次', value: primary ? '#' + primary.rank + ' / ' + primary.total : '—' },
       { label: '上下文', value: context || '—' },
@@ -147,12 +146,12 @@ function modelData(name) {
     ranks: ranks,
     specs: specs,
     links: links,
-    linkTitle: family ? (family.nameZh || family.name) + ' 其他版本' : '相关模型',
+    linkTitle: meta.normalizeGPTDisplay(family ? (family.nameZh || family.name) + ' 其他版本' : '相关模型'),
     detailName: row ? row.name : name,
     familyPath: familyPath,
     updated: rankings.lastUpdated || '',
     sourceNote: cm ? '档案核对于 ' + (cm.verifiedAt || '') : '',
-    shareTitle: displayName + (primary ? ' 在' + primary.name + '榜第' + primary.rank : '') + '｜AI模型排行',
+    shareTitle: meta.normalizeGPTDisplay(displayName + (primary ? ' 在' + primary.name + '榜第' + primary.rank : '') + '｜AI模型排行'),
   };
 }
 
@@ -173,10 +172,10 @@ function familyData(familyId) {
     var row = hit ? hit.row : null;
     var rank = row ? (row.rank || 0) : 0;
     var total = hit ? (((data[hit.catId] || {}).overall) || []).length : 0;
-    if (rank && (!best || rank < best.rank)) best = { rank: rank, total: total, name: m.displayName };
+    if (rank && (!best || rank < best.rank)) best = { rank: rank, total: total, name: meta.normalizeGPTDisplay(m.displayName) };
     var p = MODEL_PAGE[name] || MODEL_PAGE_BASE[baseName(name)] || '';
     links.push({
-      label: m.displayName,
+      label: meta.normalizeGPTDisplay(m.displayName),
       meta: rank ? ('#' + rank + ' / ' + total + ' · ' + priceText(row || {}, hit && hit.catId)) : '暂无排名',
       path: p || ('/pages/detail/detail?name=' + encodeURIComponent(name)),
     });
@@ -185,11 +184,11 @@ function familyData(familyId) {
   var company = catalog.companyOf(fam.modelIds && fam.modelIds.length ? catalog.findModelById(fam.modelIds[0]) : null);
   return {
     kind: 'family',
-    title: (fam.nameZh || fam.name) + ' 模型排行',
-    heroTitle: (fam.nameZh || fam.name),
-    subtitle: company ? (company.nameZh || company.name) + ' · ' + members.length + ' 个版本' : members.length + ' 个版本',
-    description: fam.description || ((fam.nameZh || fam.name) + ' 系列模型的排名、价格与版本对比。'),
-    summary: fam.description || '',
+    title: meta.normalizeGPTDisplay((fam.nameZh || fam.name) + ' 模型排行'),
+    heroTitle: meta.normalizeGPTDisplay(fam.nameZh || fam.name),
+    subtitle: meta.normalizeGPTDisplay(company ? (company.nameZh || company.name) + ' · ' + members.length + ' 个版本' : members.length + ' 个版本'),
+    description: meta.normalizeGPTDisplay(fam.description || ((fam.nameZh || fam.name) + ' 系列模型的排名、价格与版本对比。')),
+    summary: meta.normalizeGPTDisplay(fam.description || ''),
     strengths: [],
     stats: [
       { label: '系列版本', value: String(members.length) },
@@ -203,7 +202,7 @@ function familyData(familyId) {
     detailName: '',
     updated: rankings.lastUpdated || '',
     sourceNote: '数据来自 LMArena 与公开档案',
-    shareTitle: (fam.nameZh || fam.name) + ' 模型排行｜AI模型排行',
+    shareTitle: meta.normalizeGPTDisplay((fam.nameZh || fam.name) + ' 模型排行｜AI模型排行'),
   };
 }
 

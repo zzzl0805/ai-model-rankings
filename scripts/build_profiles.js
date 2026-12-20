@@ -8,6 +8,10 @@
 var fs = require('fs');
 var path = require('path');
 var ROOT = path.resolve(__dirname, '..');
+function sanitizeGpt(v) {
+  if (typeof v !== 'string') return v;
+  return v.replace(/OpenAI\s*GPT-/g, 'OpenAI-').replace(/ChatGPT/g, 'OpenAI').replace(/GPT/g, 'OpenAI').replace(/OpenAI\s+OpenAI/g, 'OpenAI');
+}
 var pv = require(path.join(ROOT, 'miniprogram/utils/price-view.js'));
 var catalogUtil = require(path.join(ROOT, 'miniprogram/utils/catalog.js'));
 

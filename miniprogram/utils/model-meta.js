@@ -26,8 +26,40 @@ var NAME_MAP = {
   'ernie-5': '文心 ERNIE 5', 'hunyuan': '混元', 'mimo-v2': 'MiMo v2', 'minimax': 'MiniMax',
 };
 
+// 所有可见文案统一去 GPT：ChatGPT/GPT-6/OpenAI GPT-6 → OpenAI / OpenAI-6；不改 id/URL/API 字段
 function normalizeGPTDisplay(name) {
-  return String(name || '').replace(/\bGPT\b/g, 'OpenAI');
+  var s = String(name == null ? '' : name);
+  s = s.replace(/OpenAI\s*GPT-/gi, 'OpenAI-');
+  s = s.replace(/OpenAI\s+GPT\b/gi, 'OpenAI');
+  s = s.replace(/ChatGPT/gi, 'OpenAI');
+  s = s.replace(/GPT/gi, 'OpenAI');
+  s = s.replace(/OpenAI\s+OpenAI/gi, 'OpenAI');
+  s = s.replace(/OpenAI-OpenAI/gi, 'OpenAI');
+  return s;
+}
+
+// 递归清洗页面可见对象的字符串字段（跳过 id/url/路径等非展示字段）
+var GPT_SKIP_KEYS = {
+  url: 1, sourceUrl: 1, sources: 1, docsUrl: 1, id: 1, entityId: 1, refId: 1,
+  relatedProductIds: 1, productIds: 1, modelIds: 1, familyId: 1, companyId: 1,
+  providerId: 1, providerRaw: 1, profileId: 1, slug: 1, path: 1, href: 1,
+  legacyAliases: 1, aliases: 1, rankingName: 1, apiModelIds: 1, fullName: 1,
+  owner: 1, repo: 1, image: 1, icon: 1, avatar: 1
+};
+function sanitizeVisible(obj, depth) {
+  depth = depth || 0;
+  if (depth > 8) return obj;
+  if (typeof obj === 'string') return normalizeGPTDisplay(obj);
+  if (Array.isArray(obj)) return obj.map(function (x) { return sanitizeVisible(x, depth + 1); });
+  if (obj && typeof obj === 'object') {
+    var out = {};
+    for (var k in obj) {
+      if (!Object.prototype.hasOwnProperty.call(obj, k)) continue;
+      out[k] = GPT_SKIP_KEYS[k] ? obj[k] : sanitizeVisible(obj[k], depth + 1);
+    }
+    return out;
+  }
+  return obj;
 }
 
 function getDisplayNameRaw(name) {
@@ -174,6 +206,7 @@ function getReview(name, elo, price) {
 
 module.exports = {
   normalizeGPTDisplay: normalizeGPTDisplay,
+  sanitizeVisible: sanitizeVisible,
   getDisplayName: getDisplayName,
   getProviderCN: getProviderCN,
   getConfidence: getConfidence,

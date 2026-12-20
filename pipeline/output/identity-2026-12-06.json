@@ -1093,7 +1093,7 @@
       "providerName": "OpenAI",
       "isDomestic": false,
       "domesticBasis": "none",
-      "displayName": "GPT-6 Sol (Max)",
+      "displayName": "OpenAI-6 Sol (Max)",
       "profileId": "",
       "identityStatus": "fallback",
       "recognized": true
@@ -1198,7 +1198,7 @@
       "providerName": "OpenAI",
       "isDomestic": false,
       "domesticBasis": "none",
-      "displayName": "GPT-5.1 (High)",
+      "displayName": "OpenAI-5.1 (High)",
       "profileId": "",
       "identityStatus": "fallback",
       "recognized": true
@@ -1258,7 +1258,7 @@
       "providerName": "OpenAI",
       "isDomestic": false,
       "domesticBasis": "none",
-      "displayName": "GPT-5.6 Luna (xHigh)",
+      "displayName": "OpenAI-5.6 Luna (xHigh)",
       "profileId": "",
       "identityStatus": "fallback",
       "recognized": true
@@ -1288,7 +1288,7 @@
       "providerName": "OpenAI",
       "isDomestic": false,
       "domesticBasis": "none",
-      "displayName": "GPT-5.3 Chat",
+      "displayName": "OpenAI-5.3 Chat",
       "profileId": "",
       "identityStatus": "fallback",
       "recognized": true
@@ -1408,7 +1408,7 @@
       "providerName": "OpenAI",
       "isDomestic": false,
       "domesticBasis": "none",
-      "displayName": "GPT-5.4 mini (High)",
+      "displayName": "OpenAI-5.4 mini (High)",
       "profileId": "",
       "identityStatus": "fallback",
       "recognized": true
@@ -1453,7 +1453,7 @@
       "providerName": "OpenAI",
       "isDomestic": false,
       "domesticBasis": "none",
-      "displayName": "GPT-4.5 Preview (2025-02-27)",
+      "displayName": "OpenAI-4.5 Preview (2025-02-27)",
       "profileId": "",
       "identityStatus": "fallback",
       "recognized": true
@@ -1498,7 +1498,7 @@
       "providerName": "OpenAI",
       "isDomestic": false,
       "domesticBasis": "none",
-      "displayName": "GPT-6 Luna (Max)",
+      "displayName": "OpenAI-6 Luna (Max)",
       "profileId": "",
       "identityStatus": "fallback",
       "recognized": true
@@ -1528,7 +1528,7 @@
       "providerName": "OpenAI",
       "isDomestic": false,
       "domesticBasis": "none",
-      "displayName": "ChatGPT-4o Latest (20250326)",
+      "displayName": "OpenAI-4o Latest (20250326)",
       "profileId": "",
       "identityStatus": "fallback",
       "recognized": true
@@ -1603,7 +1603,7 @@
       "providerName": "OpenAI",
       "isDomestic": false,
       "domesticBasis": "none",
-      "displayName": "GPT-5.1",
+      "displayName": "OpenAI-5.1",
       "profileId": "",
       "identityStatus": "fallback",
       "recognized": true
@@ -1633,7 +1633,7 @@
       "providerName": "OpenAI",
       "isDomestic": false,
       "domesticBasis": "none",
-      "displayName": "GPT-5.2 (High)",
+      "displayName": "OpenAI-5.2 (High)",
       "profileId": "",
       "identityStatus": "fallback",
       "recognized": true
@@ -1678,7 +1678,7 @@
       "providerName": "OpenAI",
       "isDomestic": false,
       "domesticBasis": "none",
-      "displayName": "GPT-5.2",
+      "displayName": "OpenAI-5.2",
       "profileId": "",
       "identityStatus": "fallback",
       "recognized": true
@@ -1708,7 +1708,7 @@
       "providerName": "OpenAI",
       "isDomestic": false,
       "domesticBasis": "none",
-      "displayName": "GPT-5 (High)",
+      "displayName": "OpenAI-5 (High)",
       "profileId": "",
       "identityStatus": "fallback",
       "recognized": true
@@ -1903,7 +1903,7 @@
       "providerName": "OpenAI",
       "isDomestic": false,
       "domesticBasis": "none",
-      "displayName": "GPT-5 Chat",
+      "displayName": "OpenAI-5 Chat",
       "profileId": "",
       "identityStatus": "fallback",
       "recognized": true
@@ -2293,7 +2293,7 @@
       "providerName": "OpenAI",
       "isDomestic": false,
       "domesticBasis": "none",
-      "displayName": "GPT-4.1 (2025-04-14)",
+      "displayName": "OpenAI-4.1 (2025-04-14)",
       "profileId": "",
       "identityStatus": "fallback",
       "recognized": true
@@ -2578,7 +2578,7 @@
       "providerName": "OpenAI",
       "isDomestic": false,
       "domesticBasis": "none",
-      "displayName": "GPT-5.4 nano (High)",
+      "displayName": "OpenAI-5.4 nano (High)",
       "profileId": "",
       "identityStatus": "fallback",
       "recognized": true
@@ -2818,7 +2818,7 @@
       "providerName": "OpenAI",
       "isDomestic": false,
       "domesticBasis": "none",
-      "displayName": "GPT-5 mini (High)",
+      "displayName": "OpenAI-5 mini (High)",
       "profileId": "",
       "identityStatus": "fallback",
       "recognized": true
@@ -2968,7 +2968,7 @@
       "providerName": "OpenAI",
       "isDomestic": false,
       "domesticBasis": "none",
-      "displayName": "GPT-4.1 mini (2025-04-14)",
+      "displayName": "OpenAI-4.1 mini (2025-04-14)",
       "profileId": "",
       "identityStatus": "fallback",
       "recognized": true
@@ -3414,7 +3414,7 @@
       "providerName": "OpenAI",
       "isDomestic": false,
       "domesticBasis": "none",
-      "displayName": "gpt-oss-120b",
+      "displayName": "OpenAI-oss-120b",
       "profileId": "",
       "identityStatus": "fallback",
       "recognized": true
@@ -3549,7 +3549,7 @@
       "providerName": "OpenAI",
       "isDomestic": false,
       "domesticBasis": "none",
-      "displayName": "GPT-4o (2024-05-13)",
+      "displayName": "OpenAI-4o (2024-05-13)",
       "profileId": "",
       "identityStatus": "fallback",
       "recognized": true
@@ -3714,7 +3714,7 @@
       "providerName": "OpenAI",
       "isDomestic": false,
       "domesticBasis": "none",
-      "displayName": "GPT-5 nano (High)",
+      "displayName": "OpenAI-5 nano (High)",
       "profileId": "",
       "identityStatus": "fallback",
       "recognized": true
@@ -3774,7 +3774,7 @@
       "providerName": "OpenAI",
       "isDomestic": false,
       "domesticBasis": "none",
-      "displayName": "GPT-4o (2024-08-06)",
+      "displayName": "OpenAI-4o (2024-08-06)",
       "profileId": "",
       "identityStatus": "fallback",
       "recognized": true
@@ -3967,7 +3967,7 @@
       "providerName": "OpenAI",
       "isDomestic": false,
       "domesticBasis": "none",
-      "displayName": "GPT-4 Turbo (2024-04-09)",
+      "displayName": "OpenAI-4 Turbo (2024-04-09)",
       "profileId": "",
       "identityStatus": "fallback",
       "recognized": true
@@ -4042,7 +4042,7 @@
       "providerName": "OpenAI",
       "isDomestic": false,
       "domesticBasis": "none",
-      "displayName": "GPT-4.1 nano (2025-04-14)",
+      "displayName": "OpenAI-4.1 nano (2025-04-14)",
       "profileId": "",
       "identityStatus": "fallback",
       "recognized": true
@@ -4162,7 +4162,7 @@
       "providerName": "OpenAI",
       "isDomestic": false,
       "domesticBasis": "none",
-      "displayName": "GPT-4o mini (2024-07-18)",
+      "displayName": "OpenAI-4o mini (2024-07-18)",
       "profileId": "",
       "identityStatus": "fallback",
       "recognized": true
@@ -4177,7 +4177,7 @@
       "providerName": "OpenAI",
       "isDomestic": false,
       "domesticBasis": "none",
-      "displayName": "gpt-oss-20b",
+      "displayName": "OpenAI-oss-20b",
       "profileId": "",
       "identityStatus": "fallback",
       "recognized": true
@@ -4250,7 +4250,7 @@
       "providerName": "OpenAI",
       "isDomestic": false,
       "domesticBasis": "none",
-      "displayName": "GPT-4 Turbo Preview (0125)",
+      "displayName": "OpenAI-4 Turbo Preview (0125)",
       "profileId": "",
       "identityStatus": "fallback",
       "recognized": true
@@ -4265,7 +4265,7 @@
       "providerName": "OpenAI",
       "isDomestic": false,
       "domesticBasis": "none",
-      "displayName": "GPT-4 Turbo Preview (1106)",
+      "displayName": "OpenAI-4 Turbo Preview (1106)",
       "profileId": "",
       "identityStatus": "fallback",
       "recognized": true
@@ -4604,7 +4604,7 @@
       "providerName": "OpenAI",
       "isDomestic": false,
       "domesticBasis": "none",
-      "displayName": "GPT-4 (0314)",
+      "displayName": "OpenAI-4 (0314)",
       "profileId": "",
       "identityStatus": "fallback",
       "recognized": true
@@ -4767,7 +4767,7 @@
       "providerName": "OpenAI",
       "isDomestic": false,
       "domesticBasis": "none",
-      "displayName": "GPT-4 (0613)",
+      "displayName": "OpenAI-4 (0613)",
       "profileId": "",
       "identityStatus": "fallback",
       "recognized": true
@@ -5179,7 +5179,7 @@
       "providerName": "OpenAI",
       "isDomestic": false,
       "domesticBasis": "none",
-      "displayName": "GPT-3.5 Turbo (0125)",
+      "displayName": "OpenAI-3.5 Turbo (0125)",
       "profileId": "",
       "identityStatus": "fallback",
       "recognized": true
@@ -5325,7 +5325,7 @@
       "providerName": "OpenAI",
       "isDomestic": false,
       "domesticBasis": "none",
-      "displayName": "GPT-3.5 Turbo (1106)",
+      "displayName": "OpenAI-3.5 Turbo (1106)",
       "profileId": "",
       "identityStatus": "fallback",
       "recognized": true
@@ -6190,7 +6190,7 @@
       "providerName": "未知厂商",
       "isDomestic": false,
       "domesticBasis": "none",
-      "displayName": "GPT4All 13B Snoozy",
+      "displayName": "OpenAI4All 13B Snoozy",
       "profileId": "",
       "identityStatus": "unknown",
       "recognized": false
@@ -6712,7 +6712,7 @@
       "providerName": "OpenAI",
       "isDomestic": false,
       "domesticBasis": "none",
-      "displayName": "GPT-5.6 Luna (xHigh, Codex Harness)",
+      "displayName": "OpenAI-5.6 Luna (xHigh, Codex Harness)",
       "profileId": "",
       "identityStatus": "fallback",
       "recognized": true
@@ -6862,7 +6862,7 @@
       "providerName": "OpenAI",
       "isDomestic": false,
       "domesticBasis": "none",
-      "displayName": "GPT-5 (Medium)",
+      "displayName": "OpenAI-5 (Medium)",
       "profileId": "",
       "identityStatus": "fallback",
       "recognized": true
@@ -6877,7 +6877,7 @@
       "providerName": "OpenAI",
       "isDomestic": false,
       "domesticBasis": "none",
-      "displayName": "GPT-5.3-Codex (Codex Harness)",
+      "displayName": "OpenAI-5.3-Codex (Codex Harness)",
       "profileId": "",
       "identityStatus": "fallback",
       "recognized": true
@@ -6892,7 +6892,7 @@
       "providerName": "OpenAI",
       "isDomestic": false,
       "domesticBasis": "none",
-      "displayName": "GPT-5.1 (Medium)",
+      "displayName": "OpenAI-5.1 (Medium)",
       "profileId": "",
       "identityStatus": "fallback",
       "recognized": true
@@ -6922,7 +6922,7 @@
       "providerName": "OpenAI",
       "isDomestic": false,
       "domesticBasis": "none",
-      "displayName": "GPT-5.2-Codex",
+      "displayName": "OpenAI-5.2-Codex",
       "profileId": "",
       "identityStatus": "fallback",
       "recognized": true
@@ -6937,7 +6937,7 @@
       "providerName": "OpenAI",
       "isDomestic": false,
       "domesticBasis": "none",
-      "displayName": "GPT-5.1-Codex",
+      "displayName": "OpenAI-5.1-Codex",
       "profileId": "",
       "identityStatus": "fallback",
       "recognized": true
@@ -6982,7 +6982,7 @@
       "providerName": "OpenAI",
       "isDomestic": false,
       "domesticBasis": "none",
-      "displayName": "GPT-5.1-Codex-Mini",
+      "displayName": "OpenAI-5.1-Codex-Mini",
       "profileId": "",
       "identityStatus": "fallback",
       "recognized": true
@@ -7567,7 +7567,7 @@
       "providerName": "OpenAI",
       "isDomestic": false,
       "domesticBasis": "none",
-      "displayName": "GPT-5.2 (Search)",
+      "displayName": "OpenAI-5.2 (Search)",
       "profileId": "",
       "identityStatus": "fallback",
       "recognized": true
@@ -7582,7 +7582,7 @@
       "providerName": "OpenAI",
       "isDomestic": false,
       "domesticBasis": "none",
-      "displayName": "GPT-5.1 (Search)",
+      "displayName": "OpenAI-5.1 (Search)",
       "profileId": "",
       "identityStatus": "fallback",
       "recognized": true
@@ -7657,7 +7657,7 @@
       "providerName": "OpenAI",
       "isDomestic": false,
       "domesticBasis": "none",
-      "displayName": "GPT-5.2 (Search, Non-Reasoning)",
+      "displayName": "OpenAI-5.2 (Search, Non-Reasoning)",
       "profileId": "",
       "identityStatus": "fallback",
       "recognized": true
@@ -7792,7 +7792,7 @@
       "providerName": "OpenAI",
       "isDomestic": false,
       "domesticBasis": "none",
-      "displayName": "GPT-5 (Search)",
+      "displayName": "OpenAI-5 (Search)",
       "profileId": "",
       "identityStatus": "fallback",
       "recognized": true
@@ -7852,7 +7852,7 @@
       "providerName": "OpenAI",
       "isDomestic": false,
       "domesticBasis": "none",
-      "displayName": "GPT-4o (Search)",
+      "displayName": "OpenAI-4o (Search)",
       "profileId": "",
       "identityStatus": "fallback",
       "recognized": true
@@ -7942,7 +7942,7 @@
       "providerName": "OpenAI",
       "isDomestic": false,
       "domesticBasis": "none",
-      "displayName": "GPT-5.5 (xHigh)",
+      "displayName": "OpenAI-5.5 (xHigh)",
       "profileId": "",
       "identityStatus": "fallback",
       "recognized": true
@@ -7957,7 +7957,7 @@
       "providerName": "OpenAI",
       "isDomestic": false,
       "domesticBasis": "none",
-      "displayName": "GPT-6 Luna (Medium)",
+      "displayName": "OpenAI-6 Luna (Medium)",
       "profileId": "",
       "identityStatus": "fallback",
       "recognized": true
@@ -7972,7 +7972,7 @@
       "providerName": "OpenAI",
       "isDomestic": false,
       "domesticBasis": "none",
-      "displayName": "GPT-6 Luna (Low)",
+      "displayName": "OpenAI-6 Luna (Low)",
       "profileId": "",
       "identityStatus": "fallback",
       "recognized": true
@@ -8343,7 +8343,7 @@
       "providerName": "OpenAI",
       "isDomestic": false,
       "domesticBasis": "none",
-      "displayName": "GPT-Image-1.5 (High Fidelity)",
+      "displayName": "OpenAI-Image-1.5 (High Fidelity)",
       "profileId": "",
       "identityStatus": "fallback",
       "recognized": true
@@ -8853,7 +8853,7 @@
       "providerName": "OpenAI",
       "isDomestic": false,
       "domesticBasis": "none",
-      "displayName": "GPT-Image-1",
+      "displayName": "OpenAI-Image-1",
       "profileId": "",
       "identityStatus": "fallback",
       "recognized": true
@@ -8913,7 +8913,7 @@
       "providerName": "OpenAI",
       "isDomestic": false,
       "domesticBasis": "none",
-      "displayName": "GPT-Image-1 mini",
+      "displayName": "OpenAI-Image-1 mini",
       "profileId": "",
       "identityStatus": "fallback",
       "recognized": true
@@ -9393,7 +9393,7 @@
       "providerName": "OpenAI",
       "isDomestic": false,
       "domesticBasis": "none",
-      "displayName": "ChatGPT Image Latest (High Fidelity, 20251216)",
+      "displayName": "OpenAI Image Latest (High Fidelity, 20251216)",
       "profileId": "",
       "identityStatus": "fallback",
       "recognized": true

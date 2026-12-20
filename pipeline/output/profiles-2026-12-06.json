@@ -2954,7 +2954,7 @@
     },
     {
       "name": "GPT-6 Sol (Max)",
-      "displayName": "GPT-6 Sol (Max)",
+      "displayName": "OpenAI-6 Sol (Max)",
       "providerRaw": "Openai",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -3200,7 +3200,7 @@
     },
     {
       "name": "GPT-5.1 (High)",
-      "displayName": "GPT-5.1 (High)",
+      "displayName": "OpenAI-5.1 (High)",
       "providerRaw": "Openai",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -3335,7 +3335,7 @@
     },
     {
       "name": "GPT-5.6 Luna (xHigh)",
-      "displayName": "GPT-5.6 Luna (xHigh)",
+      "displayName": "OpenAI-5.6 Luna (xHigh)",
       "providerRaw": "Openai",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -3401,7 +3401,7 @@
     },
     {
       "name": "GPT-5.3 Chat",
-      "displayName": "GPT-5.3 Chat",
+      "displayName": "OpenAI-5.3 Chat",
       "providerRaw": "Openai",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -3688,7 +3688,7 @@
     },
     {
       "name": "GPT-5.4 mini (High)",
-      "displayName": "GPT-5.4 mini (High)",
+      "displayName": "OpenAI-5.4 mini (High)",
       "providerRaw": "Openai",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -3787,7 +3787,7 @@
     },
     {
       "name": "GPT-4.5 Preview (2025-02-27)",
-      "displayName": "GPT-4.5 Preview (2025-02-27)",
+      "displayName": "OpenAI-4.5 Preview (2025-02-27)",
       "providerRaw": "Openai",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -3886,7 +3886,7 @@
     },
     {
       "name": "GPT-6 Luna (Max)",
-      "displayName": "GPT-6 Luna (Max)",
+      "displayName": "OpenAI-6 Luna (Max)",
       "providerRaw": "Openai",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -3952,7 +3952,7 @@
     },
     {
       "name": "ChatGPT-4o Latest (20250326)",
-      "displayName": "ChatGPT-4o Latest (20250326)",
+      "displayName": "OpenAI-4o Latest (20250326)",
       "providerRaw": "Openai",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -4117,7 +4117,7 @@
     },
     {
       "name": "GPT-5.1",
-      "displayName": "GPT-5.1",
+      "displayName": "OpenAI-5.1",
       "providerRaw": "Openai",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -4183,7 +4183,7 @@
     },
     {
       "name": "GPT-5.2 (High)",
-      "displayName": "GPT-5.2 (High)",
+      "displayName": "OpenAI-5.2 (High)",
       "providerRaw": "Openai",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -4282,7 +4282,7 @@
     },
     {
       "name": "GPT-5.2",
-      "displayName": "GPT-5.2",
+      "displayName": "OpenAI-5.2",
       "providerRaw": "Openai",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -4348,7 +4348,7 @@
     },
     {
       "name": "GPT-5 (High)",
-      "displayName": "GPT-5 (High)",
+      "displayName": "OpenAI-5 (High)",
       "providerRaw": "Openai",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -4785,7 +4785,7 @@
     },
     {
       "name": "GPT-5 Chat",
-      "displayName": "GPT-5 Chat",
+      "displayName": "OpenAI-5 Chat",
       "providerRaw": "Openai",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -5646,7 +5646,7 @@
     },
     {
       "name": "GPT-4.1 (2025-04-14)",
-      "displayName": "GPT-4.1 (2025-04-14)",
+      "displayName": "OpenAI-4.1 (2025-04-14)",
       "providerRaw": "Openai",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -6273,7 +6273,7 @@
     },
     {
       "name": "GPT-5.4 nano (High)",
-      "displayName": "GPT-5.4 nano (High)",
+      "displayName": "OpenAI-5.4 nano (High)",
       "providerRaw": "Openai",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -6801,7 +6801,7 @@
     },
     {
       "name": "GPT-5 mini (High)",
-      "displayName": "GPT-5 mini (High)",
+      "displayName": "OpenAI-5 mini (High)",
       "providerRaw": "Openai",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -7131,7 +7131,7 @@
     },
     {
       "name": "GPT-4.1 mini (2025-04-14)",
-      "displayName": "GPT-4.1 mini (2025-04-14)",
+      "displayName": "OpenAI-4.1 mini (2025-04-14)",
       "providerRaw": "Openai",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -8121,7 +8121,7 @@
     },
     {
       "name": "gpt-oss-120b",
-      "displayName": "gpt-oss-120b",
+      "displayName": "OpenAI-oss-120b",
       "providerRaw": "Openai",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -8418,7 +8418,7 @@
     },
     {
       "name": "GPT-4o (2024-05-13)",
-      "displayName": "GPT-4o (2024-05-13)",
+      "displayName": "OpenAI-4o (2024-05-13)",
       "providerRaw": "Openai",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -8781,7 +8781,7 @@
     },
     {
       "name": "GPT-5 nano (High)",
-      "displayName": "GPT-5 nano (High)",
+      "displayName": "OpenAI-5 nano (High)",
       "providerRaw": "Openai",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -8913,7 +8913,7 @@
     },
     {
       "name": "GPT-4o (2024-08-06)",
-      "displayName": "GPT-4o (2024-08-06)",
+      "displayName": "OpenAI-4o (2024-08-06)",
       "providerRaw": "Openai",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -9342,7 +9342,7 @@
     },
     {
       "name": "GPT-4 Turbo (2024-04-09)",
-      "displayName": "GPT-4 Turbo (2024-04-09)",
+      "displayName": "OpenAI-4 Turbo (2024-04-09)",
       "providerRaw": "Openai",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -9507,7 +9507,7 @@
     },
     {
       "name": "GPT-4.1 nano (2025-04-14)",
-      "displayName": "GPT-4.1 nano (2025-04-14)",
+      "displayName": "OpenAI-4.1 nano (2025-04-14)",
       "providerRaw": "Openai",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -9771,7 +9771,7 @@
     },
     {
       "name": "GPT-4o mini (2024-07-18)",
-      "displayName": "GPT-4o mini (2024-07-18)",
+      "displayName": "OpenAI-4o mini (2024-07-18)",
       "providerRaw": "Openai",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -9804,7 +9804,7 @@
     },
     {
       "name": "gpt-oss-20b",
-      "displayName": "gpt-oss-20b",
+      "displayName": "OpenAI-oss-20b",
       "providerRaw": "Openai",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -9969,7 +9969,7 @@
     },
     {
       "name": "GPT-4 Turbo Preview (0125)",
-      "displayName": "GPT-4 Turbo Preview (0125)",
+      "displayName": "OpenAI-4 Turbo Preview (0125)",
       "providerRaw": "Openai",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -10002,7 +10002,7 @@
     },
     {
       "name": "GPT-4 Turbo Preview (1106)",
-      "displayName": "GPT-4 Turbo Preview (1106)",
+      "displayName": "OpenAI-4 Turbo Preview (1106)",
       "providerRaw": "Openai",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -10761,7 +10761,7 @@
     },
     {
       "name": "GPT-4 (0314)",
-      "displayName": "GPT-4 (0314)",
+      "displayName": "OpenAI-4 (0314)",
       "providerRaw": "Openai",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -11124,7 +11124,7 @@
     },
     {
       "name": "GPT-4 (0613)",
-      "displayName": "GPT-4 (0613)",
+      "displayName": "OpenAI-4 (0613)",
       "providerRaw": "Openai",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -12048,7 +12048,7 @@
     },
     {
       "name": "GPT-3.5 Turbo (0125)",
-      "displayName": "GPT-3.5 Turbo (0125)",
+      "displayName": "OpenAI-3.5 Turbo (0125)",
       "providerRaw": "Openai",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -12378,7 +12378,7 @@
     },
     {
       "name": "GPT-3.5 Turbo (1106)",
-      "displayName": "GPT-3.5 Turbo (1106)",
+      "displayName": "OpenAI-3.5 Turbo (1106)",
       "providerRaw": "Openai",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -14391,7 +14391,7 @@
     },
     {
       "name": "GPT4All 13B Snoozy",
-      "displayName": "GPT4All 13B Snoozy",
+      "displayName": "OpenAI4All 13B Snoozy",
       "providerRaw": "",
       "providerId": "unknown",
       "providerName": "未知厂商",
@@ -15652,7 +15652,7 @@
     },
     {
       "name": "GPT-5.6 Luna (xHigh, Codex Harness)",
-      "displayName": "GPT-5.6 Luna (xHigh, Codex Harness)",
+      "displayName": "OpenAI-5.6 Luna (xHigh, Codex Harness)",
       "providerRaw": "Openai",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -16027,7 +16027,7 @@
     },
     {
       "name": "GPT-5 (Medium)",
-      "displayName": "GPT-5 (Medium)",
+      "displayName": "OpenAI-5 (Medium)",
       "providerRaw": "Openai",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -16060,7 +16060,7 @@
     },
     {
       "name": "GPT-5.3-Codex (Codex Harness)",
-      "displayName": "GPT-5.3-Codex (Codex Harness)",
+      "displayName": "OpenAI-5.3-Codex (Codex Harness)",
       "providerRaw": "Openai",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -16093,7 +16093,7 @@
     },
     {
       "name": "GPT-5.1 (Medium)",
-      "displayName": "GPT-5.1 (Medium)",
+      "displayName": "OpenAI-5.1 (Medium)",
       "providerRaw": "Openai",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -16159,7 +16159,7 @@
     },
     {
       "name": "GPT-5.2-Codex",
-      "displayName": "GPT-5.2-Codex",
+      "displayName": "OpenAI-5.2-Codex",
       "providerRaw": "Openai",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -16192,7 +16192,7 @@
     },
     {
       "name": "GPT-5.1-Codex",
-      "displayName": "GPT-5.1-Codex",
+      "displayName": "OpenAI-5.1-Codex",
       "providerRaw": "Openai",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -16291,7 +16291,7 @@
     },
     {
       "name": "GPT-5.1-Codex-Mini",
-      "displayName": "GPT-5.1-Codex-Mini",
+      "displayName": "OpenAI-5.1-Codex-Mini",
       "providerRaw": "Openai",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -17629,7 +17629,7 @@
     },
     {
       "name": "GPT-5.2 (Search)",
-      "displayName": "GPT-5.2 (Search)",
+      "displayName": "OpenAI-5.2 (Search)",
       "providerRaw": "Openai",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -17662,7 +17662,7 @@
     },
     {
       "name": "GPT-5.1 (Search)",
-      "displayName": "GPT-5.1 (Search)",
+      "displayName": "OpenAI-5.1 (Search)",
       "providerRaw": "Openai",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -17856,7 +17856,7 @@
     },
     {
       "name": "GPT-5.2 (Search, Non-Reasoning)",
-      "displayName": "GPT-5.2 (Search, Non-Reasoning)",
+      "displayName": "OpenAI-5.2 (Search, Non-Reasoning)",
       "providerRaw": "Openai",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -18153,7 +18153,7 @@
     },
     {
       "name": "GPT-5 (Search)",
-      "displayName": "GPT-5 (Search)",
+      "displayName": "OpenAI-5 (Search)",
       "providerRaw": "Openai",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -18285,7 +18285,7 @@
     },
     {
       "name": "GPT-4o (Search)",
-      "displayName": "GPT-4o (Search)",
+      "displayName": "OpenAI-4o (Search)",
       "providerRaw": "Openai",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -18510,7 +18510,7 @@
     },
     {
       "name": "GPT-5.5 (xHigh)",
-      "displayName": "GPT-5.5 (xHigh)",
+      "displayName": "OpenAI-5.5 (xHigh)",
       "providerRaw": "Openai",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -18543,7 +18543,7 @@
     },
     {
       "name": "GPT-6 Luna (Medium)",
-      "displayName": "GPT-6 Luna (Medium)",
+      "displayName": "OpenAI-6 Luna (Medium)",
       "providerRaw": "Openai",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -18576,7 +18576,7 @@
     },
     {
       "name": "GPT-6 Luna (Low)",
-      "displayName": "GPT-6 Luna (Low)",
+      "displayName": "OpenAI-6 Luna (Low)",
       "providerRaw": "Openai",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -19440,7 +19440,7 @@
     },
     {
       "name": "GPT-Image-1.5 (High Fidelity)",
-      "displayName": "GPT-Image-1.5 (High Fidelity)",
+      "displayName": "OpenAI-Image-1.5 (High Fidelity)",
       "providerRaw": "Openai",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -20562,7 +20562,7 @@
     },
     {
       "name": "GPT-Image-1",
-      "displayName": "GPT-Image-1",
+      "displayName": "OpenAI-Image-1",
       "providerRaw": "Openai",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -20694,7 +20694,7 @@
     },
     {
       "name": "GPT-Image-1 mini",
-      "displayName": "GPT-Image-1 mini",
+      "displayName": "OpenAI-Image-1 mini",
       "providerRaw": "Openai",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -21750,7 +21750,7 @@
     },
     {
       "name": "ChatGPT Image Latest (High Fidelity, 20251216)",
-      "displayName": "ChatGPT Image Latest (High Fidelity, 20251216)",
+      "displayName": "OpenAI Image Latest (High Fidelity, 20251216)",
       "providerRaw": "Openai",
       "providerId": "openai",
       "providerName": "OpenAI",

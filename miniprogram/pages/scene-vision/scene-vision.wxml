@@ -8,7 +8,7 @@
   <view class="scene-body">
     <text class="scene-p">视觉理解榜混合 OCR、图表、截图和自然图像理解，综合分数不代表单一 OCR 或表格抽取能力；画图生成请看画图榜，不是本页。</text>
     <text class="scene-p">如果任务是票据、表格或截图，优先看对应场景的实测；同时比较输入模态、上下文和价格，避免把综合排名当成单一能力。</text>
-    <text class="scene-p">覆盖 Gemini、GPT、Claude、Qwen、Kimi、GLM、混元等视觉模型。</text>
+    <text class="scene-p">覆盖 Gemini、OpenAI、Claude、Qwen、Kimi、GLM、混元等视觉模型。</text>
     <text class="scene-p">视觉理解也不只有 OCR：图表读取、界面截图、票据字段和自然图像是不同任务；如果业务只关心其中一种，应该优先做针对性测试，而不是用综合榜直接选型。</text>
     <text class="scene-p">此外，隐私与数据合规也要确认：上传图片是否用于训练、是否支持本地或专有部署，往往比分数更影响企业选择。</text>
     <text class="scene-p">最终以真实图片样本的实测为准。请结合实测。</text>

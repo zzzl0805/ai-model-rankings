@@ -2,33 +2,63 @@
 // 数据由 pipeline/build_catalog.py 生成，随小程序包发布。
 
 var catalog = require('../data/model-catalog.js');
+var meta = require('./model-meta.js');
 
 function baseName(name) {
   return String(name || '').replace(/\s*\([^)]*\)\s*$/, '').trim();
 }
 
+// 可见对象统一去 GPT（保留 id/url/apiModelIds/rankingName 等匹配键）
+function sanitizeModel(m) {
+  if (!m) return null;
+  var c = {};
+  for (var k in m) { if (Object.prototype.hasOwnProperty.call(m, k)) c[k] = m[k]; }
+  ['displayName', 'summary', 'specNote'].forEach(function (f) { if (c[f]) c[f] = meta.normalizeGPTDisplay(c[f]); });
+  ['strengths', 'bestFor', 'limitations'].forEach(function (f) {
+    if (Array.isArray(c[f])) c[f] = c[f].map(function (x) { return meta.normalizeGPTDisplay(x); });
+  });
+  if (c.company) c.company = meta.sanitizeVisible(c.company);
+  if (c.family) c.family = meta.sanitizeVisible(c.family);
+  return c;
+}
+function sanitizeCompany(c) {
+  if (!c) return null;
+  var o = {};
+  for (var k in c) { if (Object.prototype.hasOwnProperty.call(c, k)) o[k] = c[k]; }
+  ['name', 'nameZh', 'summary'].forEach(function (f) { if (o[f]) o[f] = meta.normalizeGPTDisplay(o[f]); });
+  return o;
+}
+function sanitizeFamily(f) {
+  if (!f) return null;
+  var o = {};
+  for (var k in f) { if (Object.prototype.hasOwnProperty.call(f, k)) o[k] = f[k]; }
+  ['name', 'nameZh', 'description'].forEach(function (ff) { if (o[ff]) o[ff] = meta.normalizeGPTDisplay(o[ff]); });
+  if (Array.isArray(o.categories)) o.categories = o.categories.map(function (x) { return meta.normalizeGPTDisplay(x); });
+  return o;
+}
+
 function findModel(name) {
   if (!name) return null;
   var id = catalog.aliases[name] || catalog.aliases[baseName(name)];
-  return id ? (catalog.models[id] || null) : null;
+  return id ? sanitizeModel(catalog.models[id] || null) : null;
 }
 
 function findModelById(id) {
-  return id ? (catalog.models[id] || null) : null;
+  return id ? sanitizeModel(catalog.models[id] || null) : null;
 }
 
 function companyOf(model) {
-  return model && model.companyId ? (catalog.companies[model.companyId] || null) : null;
+  return model && model.companyId ? sanitizeCompany(catalog.companies[model.companyId] || null) : null;
 }
 
 function familyOf(model) {
-  return model && model.familyId ? (catalog.families[model.familyId] || null) : null;
+  return model && model.familyId ? sanitizeFamily(catalog.families[model.familyId] || null) : null;
 }
 
 function familyModels(familyId) {
   var fam = familyId ? catalog.families[familyId] : null;
   if (!fam || !fam.modelIds) return [];
-  return fam.modelIds.map(function (id) { return catalog.models[id]; }).filter(Boolean);
+  return fam.modelIds.map(function (id) { return sanitizeModel(catalog.models[id]); }).filter(Boolean);
 }
 
 function eventsForModel(model) {
@@ -39,7 +69,8 @@ function eventsForModel(model) {
   }
   return (catalog.events || []).filter(function (e) { return ids[e.refId]; })
     .sort(function (a, b) { return a.date < b.date ? 1 : -1; })
-    .slice(0, 8);
+    .slice(0, 8)
+    .map(function (e) { return meta.sanitizeVisible(e); });
 }
 
 function formatTokens(n) {
@@ -80,4 +111,7 @@ module.exports = {
   formatTokens: formatTokens,
   modalityText: modalityText,
   parseContext: parseContext,
+  sanitizeModel: sanitizeModel,
+  sanitizeFamily: sanitizeFamily,
+  sanitizeCompany: sanitizeCompany,
 };

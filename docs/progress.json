@@ -1,10 +1,10 @@
 {
   "project": "AI模型排行",
-  "currentVersion": "v2.4.0",
-  "stage": "v2.4.0 已上线（云函数/Workflow；无需重传小程序）",
+  "currentVersion": "v2.4.1",
+  "stage": "v2.4.1 体验版已上传（待重新提审）",
   "formalRelease": "v2.2.3 已发布",
   "updatedAt": "2026-12-20",
-  "summary": "v2.4.0 热词监测外部信号已上线：Actions 每小时采集 + 榜单 diff + trendScan 候选/管理员邮件；真实 smoke 通过。",
+  "summary": "审核驳回已修复：可见 GPT 全部替换为 OpenAI（详情/落地页/系列页/场景页/雷达/热链），上传 v2.4.1，待重新提审。",
   "tasks": [
     {
       "id": "frontier",
@@ -105,14 +105,9 @@
   "blockers": [],
   "next": [
     {
-      "id": "privacy-gate",
-      "title": "v2.4.1 应用内搜索聚合前置门禁",
-      "detail": "隐私页 + 微信隐私保护指引更新后再做 searchSignal"
-    },
-    {
-      "id": "more-sources",
-      "title": "v2.4.1 外部源扩展评估",
-      "detail": "Google News RSS/GDELT/LMArena 数据集/热搜（单独评审条款与预算）"
+      "id": "resubmit",
+      "title": "重新提审 v2.4.1",
+      "detail": "在公众平台把 v2.4.1 设为体验版/提交审核"
     }
   ],
   "currentVersionFeatures": [

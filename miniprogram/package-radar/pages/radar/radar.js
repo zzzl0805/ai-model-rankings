@@ -2,14 +2,15 @@
 'use strict';
 
 var util = require('../../utils/radar.js');
+var meta = require('../../../utils/model-meta.js');
 
 function decorate(items, categories) {
   return (items || []).map(function (it) {
     return {
       id: it.id,
-      fullName: it.fullName,
+      fullName: meta.normalizeGPTDisplay(it.fullName),
       owner: it.owner,
-      name: it.name,
+      name: meta.normalizeGPTDisplay(it.name),
       url: it.url,
       stars: it.stars,
       forks: it.forks,
@@ -18,9 +19,9 @@ function decorate(items, categories) {
       pushedText: util.formatDate(it.pushedAt),
       createdText: util.formatDate(it.createdAt),
       category: it.category,
-      categoryName: util.categoryName(categories, it.category),
-      noteZh: it.noteZh,
-      introText: it.introZh || it.noteZh || '',
+      categoryName: meta.normalizeGPTDisplay(util.categoryName(categories, it.category)),
+      noteZh: meta.normalizeGPTDisplay(it.noteZh),
+      introText: meta.normalizeGPTDisplay(it.introZh || it.noteZh || ''),
       starText: util.formatStars(it.stars),
       forkText: util.formatStars(it.forks),
     };
@@ -100,7 +101,9 @@ Page({
 
   applySource: function (source, radar) {
     if (!radar || !Array.isArray(radar.items)) return;
-    var categories = radar.categories || this.data.categories || [];
+    var categories = (radar.categories || this.data.categories || []).map(function (c) {
+      return Object.assign({}, c, { name: meta.normalizeGPTDisplay(c.name), desc: meta.normalizeGPTDisplay(c.desc) });
+    });
     var items = decorate(radar.items, categories);
     var stale = util.isRadarStale(radar);
     var updated = radar.updated || '';

@@ -12,7 +12,7 @@
         <block wx:for="{{compareSlots}}" wx:key="id">
           <view wx:if="{{item.type==='model'}}" class="slot slot-filled">
             <view class="slot-info">
-              <text class="slot-name">{{item.name}}</text>
+              <text class="slot-name">{{item.displayName || item.name}}</text>
               <text class="slot-provider">{{item.provider}}</text>
             </view>
             <view class="slot-remove" data-name="{{item.name}}" bindtap="removeModel">
@@ -59,7 +59,7 @@
             <view class="tr tr-header">
               <view class="td td-label">指标</view>
               <view wx:for="{{models}}" wx:for-item="m" wx:key="name" class="td td-header">
-                <text>{{m.name}}</text>
+                <text>{{m.displayName || m.name}}</text>
               </view>
             </view>
             <view wx:for="{{item.rows}}" wx:for-item="row" wx:key="key" class="tr">

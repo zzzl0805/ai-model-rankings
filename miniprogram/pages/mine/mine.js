@@ -3,6 +3,7 @@ var localRankings = require('../../data/rankings.js');
 var rankings = localRankings;
 var priceDisplay = require('../../utils/price-display.js');
 var identity = require('../../utils/identity.js');
+var meta = require('../../utils/model-meta.js');
 var store = require('../../utils/store.js');
 var subscription = require('../../utils/subscription.js');
 
@@ -204,7 +205,7 @@ Page({
       return {
         key: r.model + '@' + r.at,
         model: r.model,
-        displayName: r.displayName || identity.displayName({ name: r.model }),
+        displayName: meta.normalizeGPTDisplay(r.displayName || identity.displayName({ name: r.model })),
         inputText: fmtTokens(r.inputTokens),
         outputText: fmtTokens(r.outputTokens),
         costCNY: fmtMoney(r.costCNY),

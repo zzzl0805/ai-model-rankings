@@ -186,6 +186,7 @@ cli cloud functions deploy --env cloud1-d7g5tmh916383e8b5 \
 | v2.0.0-walk1 | 2026-12-14 上传（体验版，不提审） | 4-tab Walking Skeleton：前沿/排行/选型/我的；5 事件+5 产品；三视角；事件/产品/搜索/周摘要；50 页；主包 1.5MB / 前沿分包 14.6KB / 雷达分包 52.2KB |
 | v2.0.0-walk2 | 2026-12-14 上传（体验版，不提审） | **排行第一 tab**；前沿第二；前沿标识「体验版种子/非正式发布」；50 页；主包 1.5MB |
 | v2.4.0 | 2026-12-20 云函数/Workflow 上线（无需重传小程序） | 热词监测（外部公开信号）：trend-signals.yml 每小时采集 HF/HN/GitHub/OpenRouter + 榜单 diff → signals 分支/整点 tag → trendScan（唯一写 search_candidates，30 分钟 timer，管理员邮件）；不采集任何用户数据；probe 三域名 ok；真实 smoke 产出 signals 且 trendScan 读到 tag、写入候选并发送 1 封测试邮件 |
+| v2.4.1 | 2026-12-20 上传（体验版，待重新提审） | 审核驳回修复：全量 GPT→OpenAI（详情/落地页/系列页/场景页/雷达/搜索热链/导航标题/定位文案）；隐藏 API ID（含 gpt 字样）；前沿提醒条去掉“微信”字样；identity/profiles 产物同步；check_pages 73/73、release.sh 全门禁通过 |
 | v2.3.1 | 2026-12-19 上传（体验版，不提审） | 落地页数据驱动：generate_landing_pages.py 从最新 rankings 按 pinned + topN + rising 自动选模型（31 个）；输出 landing-pages.generated.json；app 73 页；check_pages 73/73 |
 | v2.3.0 | 2026-12-19 上传（体验版，不提审） | 搜一搜落地页关键词更新：模型页 21→31（新增 OpenAI Astra/GPT-6.3、GLM-5.4、Qwen4-Max、Kimi K3.1、Claude Fable 5/Opus 4.6/4.7、Gemini 4 Hydrogen、DeepSeek 1214、Muse Video 2、OpenAI Image 2.6）；新增 AI视频/AI Agent 场景页；总页数 62；check_pages 62/62 |
 | v2.2.3 | 2026-12-19 上传（体验版，不提审） | 前沿页新增微信提醒续订条：有额度显示「微信提醒已开启·剩余 N 次」；额度用尽显示「微信提醒已送达 + 继续提醒我（1 次）」；点击授权后额度 +1，形成通知→点开→续订循环；微信消息 miniprogramState 暂设 trial |

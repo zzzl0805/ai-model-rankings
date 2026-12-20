@@ -1,6 +1,6 @@
 {
   "source": "/tmp/latest_rankings.json",
-  "lastUpdated": "2026-12-19",
+  "lastUpdated": "2026-12-20",
   "modelCount": 31,
   "models": [
     {
@@ -126,7 +126,7 @@
     {
       "name": "GPT-6.2 Astra (Max)",
       "slug": "gpt-6-2-astra",
-      "title": "GPT-6.2 Astra 排名与价格"
+      "title": "OpenAI-6.2 Astra 排名与价格"
     },
     {
       "name": "Claude Sonnet 5.5 (xHigh)",
@@ -136,7 +136,7 @@
     {
       "name": "GPT-6 Astra (Max)",
       "slug": "gpt-6-astra",
-      "title": "GPT-6 Astra 排名与价格"
+      "title": "OpenAI-6 Astra 排名与价格"
     },
     {
       "name": "Gemini Omni 1.2 Flash",

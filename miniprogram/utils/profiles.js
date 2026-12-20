@@ -2,6 +2,7 @@
 // 数据由 scripts/build_profile_data.js 从 C0 profiles 生成（compact omit-null）。
 // get(name) 负责把缺失字段归一化回 null；页面不得改写返回对象。
 var data = require('../data/profiles.js');
+var meta = require('./model-meta.js');
 
 var ITEM_FIELDS = [
   'name', 'displayName', 'providerRaw', 'providerId', 'providerName', 'isDomestic',

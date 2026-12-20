@@ -114,7 +114,7 @@ Page({
     var baseTitle = function (n) { return String(n || '').replace(/\s*\([^)]*\)\s*$/, ''); };
     that.setData({
       hotLinks: (landingConfig.models || []).map(function (m) {
-        return { label: baseTitle(m.name), path: '/pages/model-' + m.slug + '/model-' + m.slug };
+        return { label: meta.normalizeGPTDisplay(baseTitle(m.name)), path: '/pages/model-' + m.slug + '/model-' + m.slug };
       }),
       familyLinks: (landingConfig.families || []).slice(0, 8).map(function (f) {
         return { label: f.title.replace(' 模型排行', '').replace(' 系列排行', ''), path: '/pages/family-' + f.slug + '/family-' + f.slug };

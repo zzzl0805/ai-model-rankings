@@ -459,7 +459,7 @@ Page({
     }
 
     var slots = models.map(function (m) {
-      return { id: 'model-' + m.name, type: 'model', name: m.name, provider: meta.getProviderDisplay(m.providerRaw || '', m.name) };
+      return { id: 'model-' + m.name, type: 'model', name: m.name, displayName: m.displayName || meta.getDisplayName(m.name), provider: meta.getProviderDisplay(m.providerRaw || '', m.name) };
     });
     if (slots.length < 3) slots.push({ id: 'add', type: 'add' });
 

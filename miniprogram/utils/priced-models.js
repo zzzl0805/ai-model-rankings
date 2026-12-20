@@ -64,7 +64,7 @@ function build() {
       var cm = catalog.findModel(m.name);
       models.push({
         name: m.name,
-        displayName: cm ? cm.displayName : m.name,
+        displayName: meta.normalizeGPTDisplay(cm ? cm.displayName : m.name),
         provider: meta.getProviderDisplay(m.provider, m.name),
         inputPrice: p.input || 0,
         outputPrice: p.output || 0,
@@ -268,7 +268,7 @@ function costValueItem(row, index, total, anchorElo, catalogArg, scene) {
   var wr = anchorElo === null ? null : winRate(anchorElo, elo);
   return {
     name: row.name,
-    displayName: row.name,
+    displayName: meta.normalizeGPTDisplay((cm && cm.displayName) || row.name),
     provider: row.provider || '',
     familyId: (cm && cm.familyId) || '',
     elo: elo,

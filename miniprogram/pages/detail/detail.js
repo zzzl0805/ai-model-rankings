@@ -16,7 +16,7 @@ var VISUAL_CATS = { 'text-to-image': 1, 'image-edit': 1, 'text-to-video': 1, 'im
 function findCatalogExact(name) {
   var catalog = catalogUtil.catalog || {};
   var id = name ? ((catalog.aliases || {})[name] || '') : '';
-  return id ? ((catalog.models || {})[id] || null) : null;
+  return id ? catalogUtil.sanitizeModel((catalog.models || {})[id] || null) : null;
 }
 
 // 许可证：catalog 里 “未公开” 不直接上屏（C1 禁止“许可证 未公开”），按缺失显示“未核验”。
@@ -247,19 +247,19 @@ Page({
     }
     var hasRichContent = !!richModel;
 
-    var displayName = (profile && profile.displayName) || meta.getDisplayName(name);
+    var displayName = meta.normalizeGPTDisplay((profile && profile.displayName) || meta.getDisplayName(name));
     var vm = String(name || '').match(/\(([^)]+)\)\s*$/);
     var variantLabel = vm ? vm[1] : '';
     var providerName = (profile && profile.providerName) || meta.getProviderDisplay(rawProvider, name);
 
     // profile 只提供 company/family 身份；company 必须 companyId 命中 catalog。
     var companyId = profile && profile.companyId;
-    var company = companyId ? ((catalogUtil.catalog.companies || {})[companyId] || null) : null;
-    var companyName = company ? (company.nameZh || company.name) : '';
+    var company = companyId ? catalogUtil.companyOf({ companyId: companyId }) : null;
+    var companyName = company ? meta.normalizeGPTDisplay(company.nameZh || company.name) : '';
     var showCompany = !!companyName && companyName !== providerName;
     var familyId = profile && profile.familyId;
-    var family = familyId ? ((catalogUtil.catalog.families || {})[familyId] || null) : null;
-    var familyName = family ? (family.nameZh || family.name) : ((profile && profile.familyName) || '');
+    var family = familyId ? catalogUtil.familyOf({ familyId: familyId }) : null;
+    var familyName = meta.normalizeGPTDisplay(family ? (family.nameZh || family.name) : ((profile && profile.familyName) || ''));
 
     // 价格口径：live rankings 优先；仅 live 无价时用 profile.price 兜底。
     // profile.price 是展示用 view-model（无 input/inputCNY/output/outputCNY），
@@ -370,7 +370,7 @@ Page({
     var bestFor = [];
     var limitations = [];
     if (hasRichContent) {
-      summary = richModel.summary || (profile && profile.summary) || '暂无详细介绍';
+      summary = meta.normalizeGPTDisplay((richModel && richModel.summary) || (profile && profile.summary) || '暂无详细介绍');
       strengths = richModel.strengths || [];
       bestFor = richModel.bestFor || [];
       limitations = richModel.limitations || [];
@@ -427,7 +427,7 @@ Page({
         familyVariants.push({
           id: m.id,
           name: m.rankingName || m.displayName,
-          displayName: m.displayName,
+          displayName: meta.normalizeGPTDisplay(m.displayName || m.rankingName),
           releaseDate: m.releaseDate || '',
           rankText: live ? ('#' + live.rank + ' / ' + live.total) : '',
         });

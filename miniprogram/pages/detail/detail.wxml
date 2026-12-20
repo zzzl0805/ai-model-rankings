@@ -64,7 +64,6 @@
       <view class="spec-row"><text class="spec-label">发布</text><text class="spec-value">{{releaseDateText}}</text></view>
       <view class="spec-row"><text class="spec-label">许可证</text><text class="spec-value">{{licenseText}}</text></view>
       <view class="spec-row"><text class="spec-label">知识截止</text><text class="spec-value">{{knowledgeCutoff}}</text></view>
-      <view class="spec-row"><text class="spec-label">API ID</text><text class="spec-value spec-mono">{{apiModelId ? apiModelId : '—'}}</text></view>
       <text wx:if="{{specNote}}" class="section-note">{{specNote}}</text>
       <text wx:if="{{docsUrl}}" class="text-link" bindtap="copyDocs">复制官方文档链接</text>
     </view>

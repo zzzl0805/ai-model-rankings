@@ -10,6 +10,12 @@ ROOT = Path(__file__).resolve().parent.parent
 CONF = json.loads((ROOT / 'pipeline' / 'landing-pages.json').read_text(encoding='utf-8'))
 MP = ROOT / 'miniprogram'
 
+def sanitize_gpt(s):
+    s = str(s or '')
+    s = s.replace('OpenAI GPT-', 'OpenAI-').replace('ChatGPT', 'OpenAI').replace('GPT', 'OpenAI')
+    import re as _re
+    return _re.sub(r'OpenAI\s+OpenAI', 'OpenAI', s)
+
 def base_name(name):
     return re.sub(r'\s*\([^()]*\)\s*$', '', str(name)).strip()
 
@@ -48,7 +54,7 @@ def build_models(conf, rankings):
         if not name or base_name(name).lower() in seen:
             return
         seen.add(base_name(name).lower())
-        selected.append({'name': name, 'slug': slug or slugify(name), 'title': title or (base_name(name) + ' 排名与价格')})
+        selected.append({'name': name, 'slug': slug or slugify(name), 'title': sanitize_gpt(title) if title else sanitize_gpt(base_name(name) + ' 排名与价格')})
     for m in rules.get('pinned', []):
         add(m.get('name'), m.get('slug'), m.get('title'))
     data = rankings.get('data') or {}
@@ -98,17 +104,22 @@ for m in MODELS:
     write_page(path, m['title'], js_body)
 
 for f in CONF['families']:
+    f['title'] = sanitize_gpt(f.get('title') or '') if not f.get('title', '').startswith('OpenAI') else f['title']
+for f in CONF['families']:
     slug = f['slug']
     path = f'pages/family-{slug}/family-{slug}'
     js_body = ("var create = require('../../utils/landing-page.js');\n"
                "Page(create({ kind: 'family', familyId: " + json.dumps(f['id']) + ", slug: " + json.dumps(slug) + " }));\n")
-    write_page(path, f['title'], js_body)
+    write_page(path, sanitize_gpt(f['title']), js_body)
 
 # scene generation
 for sc in CONF.get('scenes', []):
     if sc.get('generate') is False:
         continue
     slug = sc['slug']
+    for _k in ('title', 'navTitle', 'subtitle', 'heroDesc'):
+        if sc.get(_k): sc[_k] = sanitize_gpt(sc[_k])
+    sc['paragraphs'] = [sanitize_gpt(x) for x in (sc.get('paragraphs') or [])]
     folder = MP / 'pages' / ('scene-' + slug)
     folder.mkdir(parents=True, exist_ok=True)
     base = 'scene-' + slug

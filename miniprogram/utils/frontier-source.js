@@ -1,5 +1,6 @@
 'use strict';
 var seed = require('../data/frontier.js');
+var meta = require('./model-meta.js');
 
 function getAppSafe() {
   try { return getApp(); } catch (e) { return null; }
@@ -31,7 +32,7 @@ function pickNewer() {
 }
 
 function getFrontier() {
-  return pickNewer().data;
+  return meta.sanitizeVisible(pickNewer().data);
 }
 
 function getDataDate() {
