@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "1.0",
+  "generatedAt": "2026-12-20T14:20:12Z",
+  "searchDate": "2026-12-20",
+  "searchStatus": "no_data",
+  "uv": null,
+  "indexedPages": null,
+  "actions": [
+    {
+      "query": "Claude Fable 5.2",
+      "canonicalKey": "claudefable52",
+      "action": "monitor",
+      "reason": "covered",
+      "autoApplicable": false,
+      "priority": 10,
+      "sources": [
+        "external"
+      ],
+      "page": {
+        "kind": "model",
+        "name": "Claude Fable 5.2",
+        "slug": "claude-fable-5-2",
+        "title": "Claude Fable 5.2 排名与价格"
+      },
+      "evidence": [
+        "external: score=30.0 sources=['hn', 'news']"
+      ],
+      "externalScore": 30.0,
+      "impressions": null,
+      "ctr": null
+    },
+    {
+      "query": "GPT-6.3 Astra",
+      "canonicalKey": "gpt63astra",
+      "action": "monitor",
+      "reason": "covered",
+      "autoApplicable": false,
+      "priority": 10,
+      "sources": [
+        "external"
+      ],
+      "page": {
+        "kind": "model",
+        "name": "GPT-6.3 Astra",
+        "slug": "gpt-6-3-astra",
+        "title": "OpenAI-6.3 Astra 排名与价格"
+      },
+      "evidence": [
+        "external: score=42.0 sources=['github', 'hn', 'news']"
+      ],
+      "externalScore": 42.0,
+      "impressions": null,
+      "ctr": null
+    }
+  ]
+}
