@@ -1,10 +1,10 @@
 {
   "project": "AI模型排行",
-  "currentVersion": "v2.3.1",
-  "stage": "体验版 v2.3.1 已上传",
+  "currentVersion": "v2.4.0",
+  "stage": "v2.4.0 开发中（云函数已部署，待 smoke）",
   "formalRelease": "v2.2.3 已发布",
-  "updatedAt": "2026-12-19",
-  "summary": "落地页已改为数据驱动：从最新榜单自动选 31 个模型页；当前重点：观察搜一搜收录与搜索词。",
+  "updatedAt": "2026-12-20",
+  "summary": "v2.4.0 已实现并部署 trendScan：公开信号采集 + 榜单 diff + 管理员邮件；待 Actions 真实 smoke 与开启邮件。",
   "tasks": [
     {
       "id": "frontier",
@@ -92,19 +92,27 @@
       "status": "done",
       "version": "v0.1.0",
       "detail": "本地 worker-panel：读取 docs/progress.json，展示进度/阻塞/下一步；已在 Orca 侧边栏加载"
+    },
+    {
+      "id": "search-observe",
+      "area": "引流",
+      "title": "热词监测与落地页迭代",
+      "status": "doing",
+      "version": "v2.4.0",
+      "detail": "纯外部公开信号（HF/HN/GitHub/OpenRouter）+ 榜单 diff + trendScan 管理员邮件；应用内顺延 v2.4.1"
     }
   ],
   "blockers": [],
   "next": [
     {
-      "id": "search-data",
-      "title": "观察搜一搜搜索词与收录",
-      "detail": "看后台搜索词/曝光，补有搜索无页面的词"
+      "id": "smoke",
+      "title": "Actions 真实 smoke + 验证候选写入",
+      "detail": "手动触发 trend-signals.yml，检查 signals 分支/tag、trendScan 读数与候选；确认后开启 TREND_EMAIL_ENABLED=1"
     },
     {
-      "id": "review",
-      "title": "新版本提审/发布",
-      "detail": "确认审核口径后提交 v2.3.1"
+      "id": "privacy-gate",
+      "title": "v2.4.1 应用内搜索前置门禁",
+      "detail": "更新隐私页与微信隐私保护指引、PII 双端过滤、90 天清理"
     }
   ],
   "currentVersionFeatures": [
@@ -113,9 +121,9 @@
     "落地页配置自动生成"
   ],
   "nextVersion": {
-    "version": "v2.3.2",
-    "title": "搜索词验证与迭代",
-    "detail": "看后台搜索词/曝光，补有搜索无页面的词"
+    "version": "v2.4.1",
+    "title": "应用内搜索聚合（待隐私门禁）",
+    "detail": "隐私页+微信隐私指引更新后再做 searchSignal；或补 Google News/GDELT 源"
   },
   "versions": [
     {

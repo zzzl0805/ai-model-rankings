@@ -1,0 +1,407 @@
+{
+ "now": 1797732000,
+ "watchlist_rankings": {
+  "lastUpdated": "2026-12-20",
+  "data": {
+   "text": {
+    "overall": [
+     {
+      "rank": 1,
+      "name": "GPT-6.3 Astra (Max)"
+     },
+     {
+      "rank": 2,
+      "name": "Gemini 4 Carbon (High)"
+     },
+     {
+      "rank": 3,
+      "name": "Claude Duet"
+     },
+     {
+      "rank": 4,
+      "name": "DeepSeek V4.1 Flash"
+     },
+     {
+      "rank": 5,
+      "name": "GLM-5.4 (Max)"
+     },
+     {
+      "rank": 6,
+      "name": "Qwen4-Max (xHigh)"
+     },
+     {
+      "rank": 7,
+      "name": "Old Model"
+     }
+    ]
+   },
+   "webdev": {
+    "overall": [
+     {
+      "rank": 1,
+      "name": "GPT-6.3 Astra (Max)"
+     },
+     {
+      "rank": 2,
+      "name": "Gemini 4 Carbon (High)"
+     },
+     {
+      "rank": 3,
+      "name": "Claude Duet"
+     },
+     {
+      "rank": 4,
+      "name": "DeepSeek V4.1 Flash"
+     },
+     {
+      "rank": 5,
+      "name": "GLM-5.4 (Max)"
+     }
+    ]
+   },
+   "vision": {
+    "overall": [
+     {
+      "rank": 1,
+      "name": "GPT-6.3 Astra (Max)"
+     },
+     {
+      "rank": 2,
+      "name": "Gemini 4 Carbon (High)"
+     },
+     {
+      "rank": 3,
+      "name": "Claude Duet"
+     }
+    ]
+   },
+   "document": {
+    "overall": [
+     {
+      "rank": 1,
+      "name": "GPT-6.3 Astra (Max)"
+     },
+     {
+      "rank": 2,
+      "name": "Gemini 4 Carbon (High)"
+     },
+     {
+      "rank": 3,
+      "name": "Claude Duet"
+     }
+    ]
+   },
+   "search": {
+    "overall": [
+     {
+      "rank": 1,
+      "name": "GPT-6.3 Astra (Max)"
+     },
+     {
+      "rank": 2,
+      "name": "Gemini 4 Carbon (High)"
+     },
+     {
+      "rank": 3,
+      "name": "Claude Duet"
+     }
+    ]
+   },
+   "agent": {
+    "overall": [
+     {
+      "rank": 1,
+      "name": "GPT-6.3 Astra (Max)"
+     },
+     {
+      "rank": 2,
+      "name": "Gemini 4 Carbon (High)"
+     },
+     {
+      "rank": 3,
+      "name": "Claude Duet"
+     }
+    ]
+   }
+  }
+ },
+ "rankings": {
+  "lastUpdated": "2026-12-20",
+  "data": {
+   "text": {
+    "overall": [
+     {
+      "rank": 1,
+      "name": "GPT-6.3 Astra (Max)"
+     },
+     {
+      "rank": 2,
+      "name": "Gemini 4 Carbon (High)"
+     },
+     {
+      "rank": 3,
+      "name": "Claude Duet"
+     },
+     {
+      "rank": 4,
+      "name": "DeepSeek V4.1 Flash"
+     },
+     {
+      "rank": 5,
+      "name": "GLM-5.4 (Max)"
+     },
+     {
+      "rank": 6,
+      "name": "Qwen4-Max (xHigh)"
+     },
+     {
+      "rank": 7,
+      "name": "Old Model"
+     }
+    ]
+   },
+   "webdev": {
+    "overall": [
+     {
+      "rank": 1,
+      "name": "GPT-6.3 Astra (Max)"
+     },
+     {
+      "rank": 2,
+      "name": "Gemini 4 Carbon (High)"
+     },
+     {
+      "rank": 3,
+      "name": "Claude Duet"
+     },
+     {
+      "rank": 4,
+      "name": "DeepSeek V4.1 Flash"
+     },
+     {
+      "rank": 5,
+      "name": "GLM-5.4 (Max)"
+     }
+    ]
+   },
+   "vision": {
+    "overall": [
+     {
+      "rank": 1,
+      "name": "GPT-6.3 Astra (Max)"
+     },
+     {
+      "rank": 2,
+      "name": "Gemini 4 Carbon (High)"
+     },
+     {
+      "rank": 3,
+      "name": "Claude Duet"
+     }
+    ]
+   },
+   "document": {
+    "overall": [
+     {
+      "rank": 1,
+      "name": "GPT-6.3 Astra (Max)"
+     },
+     {
+      "rank": 2,
+      "name": "Gemini 4 Carbon (High)"
+     },
+     {
+      "rank": 3,
+      "name": "Claude Duet"
+     }
+    ]
+   },
+   "search": {
+    "overall": [
+     {
+      "rank": 1,
+      "name": "GPT-6.3 Astra (Max)"
+     },
+     {
+      "rank": 2,
+      "name": "Gemini 4 Carbon (High)"
+     },
+     {
+      "rank": 3,
+      "name": "Claude Duet"
+     }
+    ]
+   },
+   "agent": {
+    "overall": [
+     {
+      "rank": 1,
+      "name": "GPT-6.3 Astra (Max)"
+     },
+     {
+      "rank": 2,
+      "name": "Gemini 4 Carbon (High)"
+     },
+     {
+      "rank": 3,
+      "name": "Claude Duet"
+     }
+    ]
+   }
+  }
+ },
+ "prev_state": {
+  "schemaVersion": "1.0",
+  "hf": {
+   "gpt63astra": {
+    "lastValue": 100,
+    "days": {
+     "2026-12-19": 100
+    }
+   }
+  },
+  "rankingsSnapshot": {
+   "text": {
+    "top20": [
+     {
+      "canonicalKey": "oldmodel",
+      "rank": 1
+     }
+    ],
+    "all": [
+     "oldmodel"
+    ],
+    "ranks": {
+     "oldmodel": 1
+    }
+   },
+   "webdev": {
+    "top20": [
+     {
+      "canonicalKey": "oldmodel",
+      "rank": 1
+     }
+    ],
+    "all": [
+     "oldmodel"
+    ],
+    "ranks": {
+     "oldmodel": 1
+    }
+   },
+   "vision": {
+    "top20": [
+     {
+      "canonicalKey": "oldmodel",
+      "rank": 1
+     }
+    ],
+    "all": [
+     "oldmodel"
+    ],
+    "ranks": {
+     "oldmodel": 1
+    }
+   },
+   "document": {
+    "top20": [
+     {
+      "canonicalKey": "oldmodel",
+      "rank": 1
+     }
+    ],
+    "all": [
+     "oldmodel"
+    ],
+    "ranks": {
+     "oldmodel": 1
+    }
+   },
+   "search": {
+    "top20": [
+     {
+      "canonicalKey": "oldmodel",
+      "rank": 1
+     }
+    ],
+    "all": [
+     "oldmodel"
+    ],
+    "ranks": {
+     "oldmodel": 1
+    }
+   },
+   "agent": {
+    "top20": [
+     {
+      "canonicalKey": "oldmodel",
+      "rank": 1
+     }
+    ],
+    "all": [
+     "oldmodel"
+    ],
+    "ranks": {
+     "oldmodel": 1
+    }
+   }
+  },
+  "openrouterIds": [
+   "old/model"
+  ]
+ },
+ "github_token": true,
+ "env": {
+  "hf": {
+   "items": [
+    {
+     "id": "openai/gpt-6.3-astra",
+     "trendingScore": 350
+    }
+   ]
+  },
+  "hn": {
+   "gpt63astra": {
+    "nbHits": 3,
+    "hits": [
+     {
+      "objectID": "1",
+      "points": 320
+     }
+    ]
+   },
+   "claudeduet": {
+    "nbHits": 2,
+    "hits": [
+     {
+      "objectID": "2",
+      "points": 120
+     }
+    ]
+   }
+  },
+  "github": {
+   "gpt63astra": {
+    "items": [
+     {
+      "name": "gpt-6.3-astra-demo",
+      "full_name": "x/gpt-6.3-astra-demo",
+      "description": "GPT-6.3 Astra",
+      "stargazers_count": 120,
+      "html_url": "https://github.com/x/gpt-6.3-astra-demo"
+     }
+    ]
+   }
+  },
+  "openrouter": {
+   "data": [
+    {
+     "id": "old/model"
+    },
+    {
+     "id": "new/model-x"
+    }
+   ]
+  }
+ }
+}

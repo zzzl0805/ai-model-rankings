@@ -1,0 +1,16 @@
+{
+  "vectors": [
+    ["GPT-6.3 Astra (Max)", "gpt63astra"],
+    ["OpenAI GPT-6.3 Astra", "gpt63astra"],
+    ["  DeepSeek  V3.2 ", "deepseekv32"],
+    ["DeepSeek-V3.2", "deepseekv32"],
+    ["Anthropic Claude 4.6", "claude46"],
+    ["Claude Duet", "claudeduet"],
+    ["Gemini 4 Carbon (High)", "gemini4carbon"],
+    ["Qwen4-Max (xHigh)", "qwen4max"],
+    ["GLM-5.4 (Max)", "glm54"],
+    ["ＧＰＴ－６．３　Ａｓｔｒａ", "gpt63astra"],
+    ["Kimi K3.1 Pro", "kimik31pro"],
+    ["openai/gpt-6.3-astra", "gpt63astra"]
+  ]
+}

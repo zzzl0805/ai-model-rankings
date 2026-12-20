@@ -1,0 +1,108 @@
+name: 热词信号采集
+
+# v2.4.0：每小时采集公开信号（HF / HN / GitHub / OpenRouter）+ 榜单 diff
+# 只写 signals 分支与 sig-YYYYMMDD-HH（北京整点）tag，不碰 main / data 分支，不发邮件。
+on:
+  schedule:
+    - cron: '0 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: trend-signals
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      TZ: Asia/Shanghai
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 安装依赖
+        run: pip install 'httpx>=0.27.0'
+
+      - name: 拉取 data 分支 rankings 与 signals 分支上一版 state
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          git -c advice.detachedHead=false clone --quiet --depth 1 --branch data "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" data_repo
+          test -s data_repo/rankings.json
+          if git ls-remote --heads "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" signals | grep -q signals; then
+            git clone --quiet --depth 1 --branch signals "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" signals_repo
+            test -s signals_repo/signals-state.json || { echo "::error::signals 分支存在但缺少 signals-state.json，拒绝覆盖"; exit 1; }
+            echo "FIRST_RUN=0" >> "$GITHUB_ENV"
+          else
+            mkdir -p signals_repo
+            echo "FIRST_RUN=1" >> "$GITHUB_ENV"
+          fi
+
+      - name: 采集与评分
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          CP=data_repo/rankings.json
+          ST=signals_repo/signals-state.json
+          if [ "${FIRST_RUN}" = "1" ]; then
+            python3 pipeline/fetch_trend_signals.py --rankings "$CP" --state "$ST" --state-out "$ST" --out signals_repo/trend-signals.json --first-run
+          else
+            python3 pipeline/fetch_trend_signals.py --rankings "$CP" --state "$ST" --state-out "$ST" --out signals_repo/trend-signals.json
+          fi
+          python3 - <<'PY'
+          import json
+          d=json.load(open('signals_repo/trend-signals.json',encoding='utf-8'))
+          s=json.load(open('signals_repo/signals-state.json',encoding='utf-8'))
+          assert d.get('schemaVersion')=='1.0' and d.get('observedAt'), 'bad signals'
+          assert s.get('schemaVersion')=='1.0', 'bad state'
+          assert isinstance(d.get('candidates'), list) and isinstance(d.get('sourceErrors'), list)
+          print('candidates=%d observing=%d errors=%d' % (len(d['candidates']), len(d.get('observing',[])), len(d['sourceErrors'])))
+          PY
+
+      - name: 推送到 signals 分支与整点 tag
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          TAG="sig-$(date +%Y%m%d-%H)"
+          cd signals_repo
+          if [ "${FIRST_RUN}" = "1" ]; then
+            git init -q
+            git checkout -q -b signals
+            git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          else
+            git remote set-url origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          fi
+          git add trend-signals.json signals-state.json
+          git -c user.name="github-actions[bot]" -c user.email="github-actions[bot]@users.noreply.github.com" commit -q -m "signals: ${TAG}"
+          git tag -f "$TAG" >/dev/null
+          git push -q --force --atomic origin signals "refs/tags/${TAG}"
+          echo "TAG=${TAG}" >> "$GITHUB_ENV"
+
+      - name: 刷新并校验 jsDelivr
+        run: |
+          set -euo pipefail
+          sleep 20
+          for i in 1 2; do
+            curl -s --max-time 20 "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@${TAG}/trend-signals.json" >/dev/null || true
+            curl -s --max-time 20 "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@signals/trend-signals.json" >/dev/null || true
+            sleep 5
+          done
+          for i in 1 2 3; do
+            out=$(curl -s --max-time 30 "https://cdn.jsdelivr.net/gh/${GITHUB_REPOSITORY}@${TAG}/trend-signals.json" | head -c 200 || true)
+            echo "CDN: ${out}"
+            case "$out" in
+              *"schemaVersion"*) echo "jsDelivr OK"; exit 0 ;;
+            esac
+            sleep 10
+          done
+          echo "::warning::jsDelivr 暂未读到新 tag（trendScan 会按 2h 新鲜度校验并跳过旧数据）"
