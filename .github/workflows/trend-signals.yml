@@ -35,14 +35,14 @@ jobs:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          git -c advice.detachedHead=false clone --quiet --depth 1 --branch data "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" data_repo
-          test -s data_repo/rankings.json
+          git -c advice.detachedHead=false clone --quiet --depth 1 --branch data "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$RUNNER_TEMP/data_repo"
+          test -s $RUNNER_TEMP/data_repo/rankings.json
           if git ls-remote --heads "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" signals | grep -q signals; then
-            git clone --quiet --depth 1 --branch signals "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" signals_repo
-            test -s signals_repo/signals-state.json || { echo "::error::signals 分支存在但缺少 signals-state.json，拒绝覆盖"; exit 1; }
+            git clone --quiet --depth 1 --branch signals "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$RUNNER_TEMP/signals_repo"
+            test -s $RUNNER_TEMP/signals_repo/signals-state.json || { echo "::error::signals 分支存在但缺少 signals-state.json，拒绝覆盖"; exit 1; }
             echo "FIRST_RUN=0" >> "$GITHUB_ENV"
           else
-            mkdir -p signals_repo
+            mkdir -p "$RUNNER_TEMP/signals_repo"
             echo "FIRST_RUN=1" >> "$GITHUB_ENV"
           fi
 
@@ -51,17 +51,17 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          CP=data_repo/rankings.json
-          ST=signals_repo/signals-state.json
+          CP=$RUNNER_TEMP/data_repo/rankings.json
+          ST=$RUNNER_TEMP/signals_repo/signals-state.json
           if [ "${FIRST_RUN}" = "1" ]; then
-            python3 pipeline/fetch_trend_signals.py --rankings "$CP" --state "$ST" --state-out "$ST" --out signals_repo/trend-signals.json --first-run
+            python3 pipeline/fetch_trend_signals.py --rankings "$CP" --state "$ST" --state-out "$ST" --out $RUNNER_TEMP/signals_repo/trend-signals.json --first-run
           else
-            python3 pipeline/fetch_trend_signals.py --rankings "$CP" --state "$ST" --state-out "$ST" --out signals_repo/trend-signals.json
+            python3 pipeline/fetch_trend_signals.py --rankings "$CP" --state "$ST" --state-out "$ST" --out $RUNNER_TEMP/signals_repo/trend-signals.json
           fi
-          python3 - <<'PY'
+          python3 - <<PY
           import json
-          d=json.load(open('signals_repo/trend-signals.json',encoding='utf-8'))
-          s=json.load(open('signals_repo/signals-state.json',encoding='utf-8'))
+          d=json.load(open('$RUNNER_TEMP/signals_repo/trend-signals.json',encoding='utf-8'))
+          s=json.load(open('$RUNNER_TEMP/signals_repo/signals-state.json',encoding='utf-8'))
           assert d.get('schemaVersion')=='1.0' and d.get('observedAt'), 'bad signals'
           assert s.get('schemaVersion')=='1.0', 'bad state'
           assert isinstance(d.get('candidates'), list) and isinstance(d.get('sourceErrors'), list)
@@ -71,10 +71,10 @@ jobs:
       - name: 生成增长动作队列（每日数据飞轮）
         run: |
           set -euo pipefail
-          python3 pipeline/growth_plan.py --signals signals_repo/trend-signals.json --search-daily pipeline/growth/search-daily.json --out signals_repo/growth-actions.json
-          python3 - <<'PY'
+          python3 pipeline/growth_plan.py --signals $RUNNER_TEMP/signals_repo/trend-signals.json --search-daily pipeline/growth/search-daily.json --out $RUNNER_TEMP/signals_repo/growth-actions.json
+          python3 - <<PY
           import json
-          d=json.load(open('signals_repo/growth-actions.json',encoding='utf-8'))
+          d=json.load(open('$RUNNER_TEMP/signals_repo/growth-actions.json',encoding='utf-8'))
           print('growth actions=%d searchStatus=%s' % (len(d.get('actions',[])), d.get('searchStatus')))
           PY
 
@@ -84,9 +84,9 @@ jobs:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          python3 pipeline/apply_growth_plan.py --actions signals_repo/growth-actions.json --rankings data_repo/rankings.json
-          if [ -n "$(git status --porcelain)" ]; then
-            git add -A
+          python3 pipeline/apply_growth_plan.py --actions $RUNNER_TEMP/signals_repo/growth-actions.json --rankings $RUNNER_TEMP/data_repo/rankings.json
+          if [ -n "$(git status --porcelain -- pipeline miniprogram/app.json miniprogram/pages miniprogram/utils scripts/check_pages.js)" ]; then
+            git add pipeline miniprogram/app.json miniprogram/pages miniprogram/utils scripts/check_pages.js
             git -c user.name="github-actions[bot]" -c user.email="github-actions[bot]@users.noreply.github.com" commit -q -m "auto-growth: apply landing actions [skip-data]"
             git pull -q --rebase origin main || true
             git push -q origin HEAD:main
@@ -101,7 +101,7 @@ jobs:
         run: |
           set -euo pipefail
           TAG="sig-$(date +%Y%m%d-%H)"
-          cd signals_repo
+          cd "$RUNNER_TEMP/signals_repo"
           if [ "${FIRST_RUN}" = "1" ]; then
             git init -q
             git checkout -q -b signals
