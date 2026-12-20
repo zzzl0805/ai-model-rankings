@@ -556,10 +556,18 @@ Page({
       loading: false,
     });
 
-    var shareTitle = displayName + (primaryRank ? ' ' + (primaryCatId === 'text' ? '综合' : primaryCatName) + '第' + primaryRank + '名' : '') + '｜AI模型排行';
+    var ovTitle = '';
+    try {
+      var app = getApp();
+      var slug = String(displayName || '').replace(/\s*\([^)]*\)\s*$/, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+      var ov = (app && app.globalData && app.globalData.landingOverrides && app.globalData.landingOverrides[slug]) || null;
+      if (ov && ov.title) ovTitle = meta.normalizeGPTDisplay(ov.title);
+    } catch (e) {}
+    var pageTitle = ovTitle || (displayName + ' 排名与价格');
+    var shareTitle = (ovTitle ? ovTitle.replace(/ 排名与价格$/, '') : displayName) + (primaryRank ? ' ' + (primaryCatId === 'text' ? '综合' : primaryCatName) + '第' + primaryRank + '名' : '') + '｜AI模型排行';
     that.setData({ shareTitle: shareTitle });
     try {
-      wx.setNavigationBarTitle({ title: displayName + ' 排名与价格' });
+      wx.setNavigationBarTitle({ title: pageTitle });
     } catch (e) {}
   },
 

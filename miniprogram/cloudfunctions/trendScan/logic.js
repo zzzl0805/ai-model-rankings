@@ -36,6 +36,37 @@ function canonicalKey(s) {
   }
   return s.replace(/[^a-z0-9\u4e00-\u9fff]+/g, '');
 }
+function sanitizeGpt(s) {
+  let x = String(s == null ? '' : s);
+  x = x.replace(/OpenAI\s*GPT-/gi, 'OpenAI-');
+  x = x.replace(/OpenAI\s+GPT\b/gi, 'OpenAI');
+  x = x.replace(/ChatGPT/gi, 'OpenAI');
+  x = x.replace(/GPT/gi, 'OpenAI');
+  x = x.replace(/OpenAI\s+OpenAI/gi, 'OpenAI').replace(/OpenAI-OpenAI/gi, 'OpenAI');
+  return x;
+}
+function slugify(name) {
+  return baseName(name).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+}
+function buildLandingOverride(c) {
+  if (!c || c.status !== 'new') return null;
+  const key = canonicalKey(c.query);
+  if (!key || key !== String(c.canonicalKey || '')) return null;
+  const rawBase = baseName(c.query);
+  const display = sanitizeGpt(rawBase).slice(0, 60);
+  const slug = slugify(rawBase);
+  if (!display || !slug) return null;
+  return {
+    slug,
+    canonicalKey: key,
+    query: display,
+    title: display + ' 排名与价格',
+    description: display + ' 的最新排名、API 价格、上下文与关键规格。',
+    score: Number(c.scoreNum) / 100,
+    source: 'trend',
+    updatedAt: new Date(),
+  };
+}
 function sha1Hex(s) {
   return crypto.createHash('sha1').update(String(s), 'utf8').digest('hex').slice(0, 40);
 }
@@ -184,7 +215,7 @@ function isDigestEligible(c, nowSec, ctx) {
 module.exports = {
   VERSION, MAX_DAILY, MAX_OBSERVING, HIGH_NUM, CAND_NUM, COOLDOWN_7D_MS, HIGH_COOLDOWN_MS,
   FETCH_TIMEOUT_MS, FETCH_TOTAL_MS, URL_HOSTS,
-  sha1_40, sha1Hex, baseName, canonicalKey, bjDate, bjHour, sigTag, tagCandidates,
+  sha1_40, sha1Hex, baseName, canonicalKey, sanitizeGpt, slugify, buildLandingOverride, bjDate, bjHour, sigTag, tagCandidates,
   isAllowedUrl, validateCandidate, validateObserving, escHtml, safeSubject, validSingleEmail,
   buildEmail, isHighEligible, isDigestEligible,
 };

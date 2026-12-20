@@ -60,7 +60,14 @@ function priceText(row, categoryId) {
   return pd.text + (pd.unit || '');
 }
 
-function modelData(name) {
+function getOverrides() {
+  try {
+    var app = getApp();
+    return (app && app.globalData && app.globalData.landingOverrides) || {};
+  } catch (e) { return {}; }
+}
+
+function modelData(name, slug) {
   var rankings = getRankings();
   var data = rankings.data || {};
   var hit = findRow(data, name);
@@ -129,12 +136,15 @@ function modelData(name) {
     (family ? '，属于 ' + meta.normalizeGPTDisplay(family.nameZh || family.name) : '') +
     '。本页提供它在 LMArena 榜单中的最新排名、API 价格、上下文与关键规格。';
 
+  var override = getOverrides()[slug || ''] || null;
+  var ovTitle = override && override.title ? meta.normalizeGPTDisplay(override.title) : '';
+  var ovDesc = override && override.description ? meta.normalizeGPTDisplay(override.description) : '';
   return {
     kind: 'model',
-    title: displayName + ' 排名与价格',
+    title: ovTitle || (displayName + ' 排名与价格'),
     heroTitle: displayName,
     subtitle: meta.normalizeGPTDisplay(provider + (family ? ' · ' + (family.nameZh || family.name) : '')),
-    description: description,
+    description: ovDesc || description,
     summary: summary,
     strengths: ((cm && cm.strengths) || []).map(function (x) { return meta.normalizeGPTDisplay(x); }),
     stats: [
@@ -151,7 +161,7 @@ function modelData(name) {
     familyPath: familyPath,
     updated: rankings.lastUpdated || '',
     sourceNote: cm ? '档案核对于 ' + (cm.verifiedAt || '') : '',
-    shareTitle: meta.normalizeGPTDisplay(displayName + (primary ? ' 在' + primary.name + '榜第' + primary.rank : '') + '｜AI模型排行'),
+    shareTitle: meta.normalizeGPTDisplay((ovTitle || displayName) + (primary ? ' 在' + primary.name + '榜第' + primary.rank : '') + '｜AI模型排行'),
   };
 }
 

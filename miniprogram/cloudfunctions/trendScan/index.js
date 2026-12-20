@@ -18,7 +18,7 @@ cloud.init({ env: cloud.DYNAMIC_CURRENT_ENV });
 const db = cloud.database();
 const _ = db.command;
 
-const COLL = { cand: 'search_candidates', scan: 'trend_scan_state', alert: 'trend_alert_state' };
+const COLL = { cand: 'search_candidates', scan: 'trend_scan_state', alert: 'trend_alert_state', overrides: 'landing_overrides' };
 const REPO = 'zzzl0805/ai-model-rankings';
 const DOMAINS = ['cdn.jsdelivr.net', 'fastly.jsdelivr.net', 'gcore.jsdelivr.net'];
 const LOCK_MS = 10 * 60 * 1000;
@@ -389,6 +389,21 @@ async function sendAlerts(nowMs, nowSec) {
   return { sent };
 }
 
+async function applyLandingOverrides(doc, nowMs) {
+  let applied = 0;
+  for (const raw of (doc.candidates || []).slice(0, 20)) {
+    const v = L.validateCandidate(raw);
+    if (!v.ok) continue;
+    const ov = L.buildLandingOverride(v.data);
+    if (!ov) continue;
+    try {
+      await setDoc(COLL.overrides, ov.slug, ov);
+      applied++;
+    } catch (e) { logErr('override_write', e.message); }
+  }
+  return applied;
+}
+
 async function cleanup(nowSec) {
   const oldDate = L.bjDate(nowSec - 180 * 86400);
   try {
@@ -467,6 +482,7 @@ exports.main = async (event) => {
     }
 
     const result = await processCandidates(fetched.doc, nowMs, nowSec);
+    const overrides = await applyLandingOverrides(fetched.doc, nowMs);
     const alert = await sendAlerts(nowMs, nowSec);
     await cleanup(nowSec);
 
@@ -480,7 +496,7 @@ exports.main = async (event) => {
     await setDoc(COLL.scan, 'scan', next);
     return {
       code: 0, tag: fetched.tag, domain: fetched.domain, attempts: fetched.attempts,
-      observedAt: fetched.doc.observedAt, ...result, alert,
+      observedAt: fetched.doc.observedAt, ...result, overrides, alert,
     };
   } catch (e) {
     logErr('fatal', e && e.message);

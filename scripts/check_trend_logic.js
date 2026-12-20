@@ -69,5 +69,12 @@ ok('digest before 9', !L.isDigestEligible(good, t08, { today: '2026-12-20' }));
 ok('digest skips high alerted', !L.isDigestEligible(Object.assign({}, good, { highAlerted: true }), t10, { today: '2026-12-20' }));
 ok('digest skips sent today', !L.isDigestEligible(Object.assign({}, good, { digestDate: '2026-12-20' }), t10, { today: '2026-12-20' }));
 
+
+// auto landing override
+const ov = L.buildLandingOverride(Object.assign({}, good, { query: 'GPT-6.3 Astra', canonicalKey: 'gpt63astra', scoreNum: 8000 }));
+ok('override title OpenAI', ov && ov.title === 'OpenAI-6.3 Astra 排名与价格', JSON.stringify(ov));
+ok('override slug', ov && ov.slug === 'gpt-6-3-astra', ov && ov.slug);
+ok('override bad canonical skipped', L.buildLandingOverride(Object.assign({}, good, { canonicalKey: 'wrong' })) === null);
+
 if (fail) { console.log('FAILED', fail); process.exit(1); }
 console.log('ALL OK');

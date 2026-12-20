@@ -28,8 +28,18 @@ exports.main = async (event, context) => {
     if (!file || !file.tempFileURL) {
       return { code: -1, msg: '生成下载链接失败: ' + (file && file.status ? file.status : '') };
     }
+    let landingOverrides = {};
+    try {
+      const ov = await db.collection('landing_overrides').limit(100).get();
+      (ov.data || []).forEach(function (x) {
+        if (x && x.slug && x.title) {
+          landingOverrides[x.slug] = { title: x.title, description: x.description || '', updatedAt: x.updatedAt || null };
+        }
+      });
+    } catch (e) {}
     return {
       code: 0,
+      landingOverrides: landingOverrides,
       url: file.tempFileURL,
       fileID: doc.fileID, // 兼容旧客户端
       updateTime: doc.updateTime,

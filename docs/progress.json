@@ -1,10 +1,10 @@
 {
   "project": "AI模型排行",
   "currentVersion": "v2.4.1",
-  "stage": "v2.4.1 体验版已上传（待重新提审）",
+  "stage": "v2.4.1 审核中；v2.4.2 自动闭环代码已就绪（待上传）",
   "formalRelease": "v2.2.3 已发布",
   "updatedAt": "2026-12-20",
-  "summary": "v2.4 热词监测全自动记录（外部 HF/HN/GitHub/News/OpenRouter + 榜单 diff + HF 发现）；候选不再发决策邮件，仅系统异常告警。v2.4.1 待审核。",
+  "summary": "热词监测自动闭环：监测→候选→自动写 landing_overrides→落地页/详情页自动改标题与描述；候选不发决策邮件；v2.4.2 客户端读取 override 待 v2.4.1 审核后上传。",
   "tasks": [
     {
       "id": "frontier",
@@ -105,9 +105,9 @@
   "blockers": [],
   "next": [
     {
-      "id": "resubmit",
-      "title": "重新提审 v2.4.1",
-      "detail": "在公众平台把 v2.4.1 设为体验版/提交审核"
+      "id": "upload-242",
+      "title": "审核通过后上传 v2.4.2",
+      "detail": "客户端读取 landingOverrides，自动改落地页/详情页标题描述；已用真实候选验证 gpt-6-3-astra 覆盖生效"
     }
   ],
   "currentVersionFeatures": [

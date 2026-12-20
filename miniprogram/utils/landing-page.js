@@ -19,7 +19,7 @@ function create(cfg) {
     refresh: function () {
       var landing = cfg.kind === 'family'
         ? landingData.familyData(cfg.familyId)
-        : landingData.modelData(cfg.name);
+        : landingData.modelData(cfg.name, cfg.slug);
       this.setData({ landing: landing, loading: false });
       try { wx.setNavigationBarTitle({ title: landing.title }); } catch (e) {}
     },

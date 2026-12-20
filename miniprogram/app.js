@@ -47,6 +47,7 @@ App({
       name: 'getRankings',
       success: function (res) {
         if (res.result && res.result.code === 0) {
+          that.globalData.landingOverrides = res.result.landingOverrides || {};
           that.maybeSyncStale(res.result.lastUpdated);
           if (res.result.url) {
             that.downloadCloudData(res.result.url); // 新方案：签名链接
