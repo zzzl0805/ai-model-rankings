@@ -1,10 +1,10 @@
 {
   "project": "AI模型排行",
-  "currentVersion": "v2.4.2",
-  "stage": "v2.4.2 体验版已上传（待提审）；v2.4.1 审核中",
+  "currentVersion": "v2.5.0",
+  "stage": "v2.5.0 体验版已上传（待提审）",
   "formalRelease": "v2.2.3 已发布",
   "updatedAt": "2026-12-20",
-  "summary": "v2.5 闭环已上线并验证：每小时 signals 产出 growth-actions.json；自动补页/改标题自动提交；搜一搜每日快照已录入 12-19 核心数据（UV 3）。",
+  "summary": "v2.5 闭环上线：国内输入源（百度热搜+量子位）+ 自动内链 + growth-actions + 自动补页/改标题；v2.5.0 已上传。",
   "tasks": [
     {
       "id": "frontier",
@@ -121,6 +121,17 @@
     "detail": "每日搜一搜快照 + 外部热词 + 应用内搜索/零结果 → 机会评分 → 自动补页/改标题/内链 → 每日度量"
   },
   "versions": [
+    {
+      "version": "v2.5.0",
+      "title": "增长闭环：国内源 + 自动内链",
+      "status": "体验版已上传",
+      "notes": [
+        "百度热搜 AI 词（低权重）",
+        "量子位 RSS cn_media",
+        "模型页自动互链同类热门（最多 8 条）",
+        "73 页 0 error"
+      ]
+    },
     {
       "version": "v2.4.2",
       "title": "热词监测自动闭环客户端",
