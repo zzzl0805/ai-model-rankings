@@ -4,7 +4,7 @@
   "stage": "v2.5.0 体验版已上传（待提审）",
   "formalRelease": "v2.2.3 已发布",
   "updatedAt": "2026-12-20",
-  "summary": "v2.5 闭环上线：国内输入源（百度热搜+量子位）+ 自动内链 + growth-actions + 自动补页/改标题；v2.5.0 已上传。",
+  "summary": "v2.5 白盒飞轮：搜一搜搜索词接入评分（需求分+外部热度分+动作加分，带 why 解释）；每小时输出 growth-report.md；国内源与自动内链已上线；v2.5.0 体验版待提审。",
   "tasks": [
     {
       "id": "frontier",
@@ -105,9 +105,9 @@
   "blockers": [],
   "next": [
     {
-      "id": "growth-loop",
-      "title": "v2.5 每日数据飞轮",
-      "detail": "已完成 search-daily schema + growth_plan.py + 测试；下一步接每日搜一搜快照、国内输入源、自动补页/内链"
+      "id": "weekly-calibration",
+      "title": "每周权重校准 + 搜一搜搜索词每日录入",
+      "detail": "根据曝光/CTR/UV 效果调整 search/external 权重；每天填 search-daily.json"
     }
   ],
   "currentVersionFeatures": [

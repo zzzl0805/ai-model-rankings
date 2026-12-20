@@ -33,12 +33,16 @@ ok("covered title monitor", d["actions"][0]["action"] == "monitor", str(d["actio
 # 4 search high impressions low CTR on existing page -> rewrite_title
 sd = {"entries": [{"date": "2026-12-20", "status": "ok", "uv": 60, "queries": [{"query": "OpenAI-6.3 Astra", "impressions": 200, "clicks": 1}]}]}
 d = gp.build_actions(sd, {}, lp)
-ok("low ctr rewrite_title", d["actions"][0]["action"] == "rewrite_title" and d["actions"][0]["reason"] == "high_impressions_low_ctr", str(d["actions"][0]))
+ok("low ctr rewrite_title", d["actions"][0]["action"] == "rewrite_title" and d["actions"][0]["reason"] == "high_impressions_low_ctr" and d["actions"][0]["score"]["searchDemand"] == 70, str(d["actions"][0]))
 
 # 5 search no page -> observe gap (not auto create)
-sd2 = {"entries": [{"date": "2026-12-20", "status": "ok", "queries": [{"query": "Foo 模型", "impressions": 30, "clicks": 2}]}]}
+sd2 = {"entries": [{"date": "2026-12-20", "status": "ok", "queries": [{"query": "Foo 模型", "impressions": 5, "clicks": 1}]}]}
 d = gp.build_actions(sd2, {}, lp)
 ok("search gap observe not auto", d["actions"][0]["action"] == "observe_search_gap" and d["actions"][0]["autoApplicable"] is False, str(d["actions"][0]))
+# 5b. search impressions >=20 no page -> auto create_page (apply 需有榜单数据才真正建页)
+sd2b = {"entries": [{"date": "2026-12-20", "status": "ok", "queries": [{"query": "Foo 模型", "impressions": 30, "clicks": 2}]}]}
+d = gp.build_actions(sd2b, {}, lp)
+ok("search gap >=20 auto create_page", d["actions"][0]["action"] == "create_page" and d["actions"][0]["autoApplicable"] is True and len(d["actions"][0]["why"]) == 3, str(d["actions"][0]))
 
 # 6 date filter uses <= today
 sd3 = {"entries": [{"date": "2026-12-21", "status": "ok", "queries": [{"query": "Future", "impressions": 100, "clicks": 1}]}]}

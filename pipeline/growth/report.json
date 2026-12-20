@@ -1,0 +1,87 @@
+{
+  "generatedAt": "2026-12-20T14:59:17Z",
+  "goal": {
+    "northStar": "微信搜一搜自然搜索 UV",
+    "stages": [
+      "0→100 UV",
+      "100→500 UV",
+      "500+ UV 广告收入"
+    ]
+  },
+  "metrics": {
+    "date": "2026-12-19",
+    "dataDate": "2026-12-19",
+    "searchDate": "2026-12-20",
+    "uv": 3,
+    "opens": 10,
+    "cumulativeUsers": 82,
+    "newUsers": 2,
+    "searchStatus": "no_data",
+    "indexedPages": null
+  },
+  "inputs": {
+    "signalsObservedAt": "2026-12-20T10:00:00+08:00",
+    "sources": [
+      "hf",
+      "hn",
+      "github",
+      "openrouter",
+      "ranking_diff"
+    ],
+    "sourceErrors": [],
+    "candidates": 2,
+    "observing": 1,
+    "searchQueries": 0
+  },
+  "scoring": "搜一搜需求分（曝光档位 0/20/40/60/80/100，CTR≥8% +10 / <2% -10；无数据 0）+ 外部热度分（候选分 0-100），两路都有等权平均；动作加分 create_page +20 / rewrite_title +10；priority 0-100。",
+  "actions": {
+    "total": 2,
+    "byAction": {
+      "create_page": 1,
+      "monitor": 1
+    },
+    "top": [
+      {
+        "query": "Claude Duet",
+        "canonicalKey": "claudeduet",
+        "action": "create_page",
+        "reason": "no_page_for_query",
+        "autoApplicable": true,
+        "priority": 80,
+        "sources": [
+          "external"
+        ],
+        "page": null,
+        "evidence": [
+          "external: score=36.0 sources=['hn', 'ranking_diff']"
+        ],
+        "externalScore": 36.0,
+        "impressions": null,
+        "ctr": null
+      },
+      {
+        "query": "GPT-6.3 Astra",
+        "canonicalKey": "gpt63astra",
+        "action": "monitor",
+        "reason": "covered",
+        "autoApplicable": false,
+        "priority": 10,
+        "sources": [
+          "external"
+        ],
+        "page": {
+          "kind": "model",
+          "name": "GPT-6.3 Astra",
+          "slug": "gpt-6-3-astra",
+          "title": "OpenAI-6.3 Astra 排名与价格"
+        },
+        "evidence": [
+          "external: score=88.0 sources=['github', 'hf', 'hn', 'ranking_diff']"
+        ],
+        "externalScore": 88.0,
+        "impressions": null,
+        "ctr": null
+      }
+    ]
+  }
+}

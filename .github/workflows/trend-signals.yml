@@ -78,6 +78,11 @@ jobs:
           print('growth actions=%d searchStatus=%s' % (len(d.get('actions',[])), d.get('searchStatus')))
           PY
 
+      - name: 生成白盒增长日报
+        run: |
+          set -euo pipefail
+          python3 pipeline/growth_report.py --search-daily pipeline/growth/search-daily.json --actions "$RUNNER_TEMP/signals_repo/growth-actions.json" --signals "$RUNNER_TEMP/signals_repo/trend-signals.json" --out-md "$RUNNER_TEMP/signals_repo/growth-report.md" --out-json "$RUNNER_TEMP/signals_repo/growth-report.json"
+
       - name: 自动执行增长动作（补页 / 改标题）
         continue-on-error: true
         env:
@@ -109,7 +114,7 @@ jobs:
           else
             git remote set-url origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           fi
-          git add trend-signals.json signals-state.json growth-actions.json
+          git add trend-signals.json signals-state.json growth-actions.json growth-report.md growth-report.json
           git -c user.name="github-actions[bot]" -c user.email="github-actions[bot]@users.noreply.github.com" commit -q -m "signals: ${TAG}"
           git tag -f "$TAG" >/dev/null
           git push -q --force --atomic origin signals "refs/tags/${TAG}"

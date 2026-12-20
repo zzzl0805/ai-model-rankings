@@ -121,6 +121,41 @@ def build_actions(search_daily, signals_doc, landing_path, today=None):
         if "external" not in s["sources"]:
             s["sources"].append("external")
 
+    def search_demand_score(sq):
+        if not sq:
+            return 0
+        imp = sq.get("impressions")
+        ctr = sq.get("ctr")
+        if not isinstance(imp, (int, float)):
+            return 0
+        if imp >= 500:
+            base = 100
+        elif imp >= 200:
+            base = 80
+        elif imp >= 50:
+            base = 60
+        elif imp >= 10:
+            base = 40
+        elif imp > 0:
+            base = 20
+        else:
+            base = 0
+        if isinstance(ctr, (int, float)):
+            if ctr >= 0.08:
+                base += 10
+            elif ctr < 0.02:
+                base -= 10
+        return max(0, min(100, base))
+
+    def external_demand_score(ex):
+        if not ex:
+            return 0
+        if isinstance(ex.get("score"), (int, float)):
+            return max(0, min(100, round(float(ex["score"]))))
+        if isinstance(ex.get("scoreNum"), (int, float)):
+            return max(0, min(100, round(float(ex["scoreNum"]) / 100.0)))
+        return 0
+
     actions = []
     for key, m in merged.items():
         page = pages.get(key) or pages.get(canonical_key(sanitize_gpt(m["query"])))
@@ -129,13 +164,23 @@ def build_actions(search_daily, signals_doc, landing_path, today=None):
         if m["search"]:
             imp = m["search"]["impressions"]
             ctr = m["search"]["ctr"]
-            demand.append("search_daily: impressions=%s ctr=%s" % (imp, ctr))
+            demand.append("search_daily: impressions=%s clicks=%s ctr=%s" % (imp, m["search"]["clicks"], ctr))
         if m["external"]:
             demand.append("external: score=%s sources=%s" % (m["external"].get("score"), sorted({x.get("source") for x in m["external"].get("signals", [])})))
+        s_score = search_demand_score(m["search"])
+        e_score = external_demand_score(m["external"])
+        vals = [v for v in (s_score, e_score) if v > 0]
+        combined = round(sum(vals) / len(vals), 1) if vals else 0  # 两路都有时等权平均，缺失路不拉低
+        imp = m["search"]["impressions"] if m["search"] else None
         if not page:
-            action = "create_page" if m["external"] else "observe_search_gap"
-            reason = "no_page_for_query"
-            auto = bool(m["external"])
+            if m["external"] or (isinstance(imp, (int, float)) and imp >= 20):
+                action = "create_page"
+                reason = "no_page_for_query"
+                auto = True
+            else:
+                action = "observe_search_gap"
+                reason = "no_page_low_demand"
+                auto = False
         else:
             title = page.get("title") or ""
             if not title_covers(title, qtext) and (m["search"] or m["external"]):
@@ -150,23 +195,19 @@ def build_actions(search_daily, signals_doc, landing_path, today=None):
                 action = "monitor"
                 reason = "covered"
                 auto = False
-        priority = 0
-        if action == "create_page":
-            priority = 80
-        elif action == "rewrite_title":
-            priority = 70 if m["search"] else 50
-        elif action == "observe_search_gap":
-            priority = 40
-        else:
-            priority = 10
-        if m["search"] and isinstance(m["search"]["impressions"], (int, float)):
-            priority += min(20, int(m["search"]["impressions"] / 10))
+        action_boost = 20 if action == "create_page" else (10 if action == "rewrite_title" else 0)
+        priority = min(100, int(round(combined + action_boost)))
+        why = []
+        why.append("搜一搜需求分 %d（曝光=%s, CTR=%s）" % (s_score, imp, m["search"]["ctr"] if m["search"] else None))
+        why.append("外部热度分 %d（候选分=%s）" % (e_score, m["external"].get("score") if m["external"] else None))
+        why.append("动作=%s，原因=%s，自动可执行=%s" % (action, reason, str(auto).lower()))
         actions.append({
             "query": qtext, "canonicalKey": key, "action": action, "reason": reason,
             "autoApplicable": auto, "priority": priority, "sources": m["sources"],
-            "page": page or None, "evidence": demand,
+            "page": page or None, "evidence": demand, "why": why,
+            "score": {"searchDemand": s_score, "externalDemand": e_score, "combined": combined, "actionBoost": action_boost},
             "externalScore": m["external"].get("score") if m["external"] else None,
-            "impressions": m["search"]["impressions"] if m["search"] else None,
+            "impressions": imp,
             "ctr": m["search"]["ctr"] if m["search"] else None,
         })
     actions.sort(key=lambda x: (-x["priority"], x["canonicalKey"]))
