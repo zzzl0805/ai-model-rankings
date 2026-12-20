@@ -1,10 +1,10 @@
 {
   "project": "AI模型排行",
-  "currentVersion": "v2.5.0",
-  "stage": "v2.5.0 体验版已上传（待提审）；v2.5 白盒飞轮运行中",
+  "currentVersion": "v2.5.1",
+  "stage": "v2.5.1 云函数/Workflow 已上线（自动内链随 v2.5.0 体验版待提审）",
   "formalRelease": "v2.2.3 已发布",
   "updatedAt": "2026-12-20",
-  "summary": "数据飞轮已跑通：国内外信号采集→搜一搜/外部评分→growth-actions/growth-report→自动改标题/补页；v2.5.0 待提审；下一步搜一搜每日录入、动作效果回写、策略周校准、LLM 语义增强（v2.6）。",
+  "summary": "效果回写 + 每日策略校准已接入 workflow（±5%/天、样本不足保持原值）；增长飞轮白盒可观测；功能树已加入进度插件。",
   "tasks": [
     {
       "id": "frontier",
@@ -137,17 +137,17 @@
       "id": "outcome-loop",
       "area": "增长",
       "title": "动作效果回写",
-      "status": "pending",
-      "version": "v2.5.x",
-      "detail": "为每个自动动作记录 before/after 曝光/CTR/UV，输出保留/回滚建议"
+      "status": "done",
+      "version": "v2.5.1",
+      "detail": "growth_outcomes.py 记录自动动作并计算 before/after 效果；写入 outcomes.json"
     },
     {
       "id": "policy-calibration",
       "area": "增长",
       "title": "每日策略权重校准（白盒，±5%/天）",
-      "status": "pending",
-      "version": "v2.5.x",
-      "detail": "每日按滚动 7 天效果平滑调权；样本不足保持原值；每周只做结构复盘"
+      "status": "done",
+      "version": "v2.5.1",
+      "detail": "growth_calibrate.py 每日按滚动效果 ±5% 调 actionBoosts；样本不足保持原值；diff 写报告"
     },
     {
       "id": "llm-layer",
@@ -171,27 +171,17 @@
     {
       "id": "search-daily",
       "title": "每天录入搜一搜搜索词/曝光/CTR",
-      "detail": "pipeline/growth/search-daily.json；出数后 growth_plan 自动评分并改标题"
+      "detail": "pipeline/growth/search-daily.json；出数后自动评分与动作"
     },
     {
-      "id": "outcome-loop",
-      "title": "动作效果回写",
-      "detail": "记录每次自动动作前后的曝光/点击/UV，判断有效/无效"
-    },
-    {
-      "id": "policy-calibration",
-      "title": "每日策略校准（白盒）",
-      "detail": "每天滚动 7 天效果 → 小幅平滑调权（±5%/天）→ diff 写报告，可回滚"
+      "id": "verify-policy",
+      "title": "验证每日校准在真实数据下的表现",
+      "detail": "outcomes→policy-diff 出数后检查是否合理"
     },
     {
       "id": "llm-spec",
       "title": "v2.6 LLM 语义增强层方案",
       "detail": "词聚类/意图/标题候选/周报摘要；先评审再实现"
-    },
-    {
-      "id": "upload",
-      "title": "v2.5.0 提审发布",
-      "detail": "体验版已上传，待平台审核"
     }
   ],
   "currentVersionFeatures": [
@@ -334,5 +324,308 @@
     "currentUV": 3,
     "note": "2026-12-19 微信后台：访问人数 3、打开 10、累计用户 82；不靠主动推广，靠搜索+内容数据飞轮",
     "cumulativeUsers": 82
+  },
+  "featureTree": {
+    "updatedAt": "2026-12-20",
+    "modules": [
+      {
+        "id": "ranking",
+        "title": "排行与榜单",
+        "oneLiner": "看什么模型最强、多少钱",
+        "status": "live",
+        "children": [
+          {
+            "title": "首页多类目排行",
+            "desc": "文本/WebDev/视觉/Agent 等 12 类，Elo/价格/上下文/涨跌",
+            "version": "v1.0"
+          },
+          {
+            "title": "国产/海外切换",
+            "desc": "按厂商注册地筛选与重排",
+            "version": "v1.1"
+          },
+          {
+            "title": "榜单海报",
+            "desc": "Canvas 生成榜单图片并保存相册",
+            "version": "v1.9"
+          },
+          {
+            "title": "模型详情",
+            "desc": "排名、价格、档案、同系列、竞品、收藏/对比",
+            "version": "v1.4/v1.15"
+          }
+        ]
+      },
+      {
+        "id": "catalog",
+        "title": "模型档案与价格",
+        "oneLiner": "每个模型的结构化事实",
+        "status": "live",
+        "children": [
+          {
+            "title": "模型档案（rich/basic）",
+            "desc": "定位、优势、限制、上下文、模态、许可、发布",
+            "version": "v1.4/v1.15"
+          },
+          {
+            "title": "价格视图",
+            "desc": "美元/人民币折算、代理价标识、价格来源",
+            "version": "v1.15"
+          },
+          {
+            "title": "价格与榜单数据每日更新",
+            "desc": "Actions→data 分支→jsDelivr→syncRankings→云存储",
+            "version": "v1.0+"
+          }
+        ]
+      },
+      {
+        "id": "frontier",
+        "title": "前沿内容",
+        "oneLiner": "最近发生了什么、为什么重要",
+        "status": "live",
+        "children": [
+          {
+            "title": "5 条严格前沿事件",
+            "desc": "公开来源可回源，三视角文案",
+            "version": "v2.1.7"
+          },
+          {
+            "title": "产品库",
+            "desc": "15 个产品目录与详情",
+            "version": "v2.0"
+          },
+          {
+            "title": "周报",
+            "desc": "每周摘要页",
+            "version": "v2.0"
+          },
+          {
+            "title": "提醒条",
+            "desc": "前沿页提示是否开启提醒与剩余次数",
+            "version": "v2.2.3"
+          }
+        ]
+      },
+      {
+        "id": "tools",
+        "title": "选型工具",
+        "oneLiner": "按场景/预算/成本选模型",
+        "status": "live",
+        "children": [
+          {
+            "title": "场景推荐",
+            "desc": "编程/写作/视觉等推荐",
+            "version": "v1.x"
+          },
+          {
+            "title": "预算选型",
+            "desc": "按预算筛模型",
+            "version": "v1.16"
+          },
+          {
+            "title": "成本计算器",
+            "desc": "按 token 用量估算月费",
+            "version": "v1.x"
+          },
+          {
+            "title": "对比页",
+            "desc": "最多 3 个模型多维对比 + 生成图",
+            "version": "v1.x"
+          }
+        ]
+      },
+      {
+        "id": "search",
+        "title": "搜索与落地页（增长入口）",
+        "oneLiner": "靠被搜到带来的自然流量",
+        "status": "live",
+        "children": [
+          {
+            "title": "固定落地页 73 页",
+            "desc": "模型/系列/场景页，搜一搜收录入口",
+            "version": "v2.3.1"
+          },
+          {
+            "title": "landing_overrides 自动标题/描述",
+            "desc": "热词候选自动写覆盖，客户端读取生效",
+            "version": "v2.4.2"
+          },
+          {
+            "title": "自动内链",
+            "desc": "模型页自动互链同类热门（最多 8 条）",
+            "version": "v2.5.0"
+          },
+          {
+            "title": "GPT→OpenAI 可见文案清洗",
+            "desc": "详情/落地页/雷达/前沿统一清洗",
+            "version": "v2.4.1"
+          }
+        ]
+      },
+      {
+        "id": "radar",
+        "title": "开源雷达",
+        "oneLiner": "60 个开源项目目录",
+        "status": "live",
+        "children": [
+          {
+            "title": "开源项目库",
+            "desc": "5 类×12 项目，Star/语言/许可/最近推送",
+            "version": "v1.17"
+          },
+          {
+            "title": "每日数据刷新",
+            "desc": "approved 内容真值 + 每日数字字段",
+            "version": "v1.18"
+          }
+        ]
+      },
+      {
+        "id": "subscribe",
+        "title": "订阅与推送",
+        "oneLiner": "更新时通知用户",
+        "status": "live",
+        "children": [
+          {
+            "title": "主题/渠道多选",
+            "desc": "前沿/排行/周报 × 邮箱/微信",
+            "version": "v2.2.0"
+          },
+          {
+            "title": "邮箱验证 + Resend 邮件",
+            "desc": "验证码校验；前沿更新 HTML 邮件",
+            "version": "v2.2.0"
+          },
+          {
+            "title": "一次性微信提醒",
+            "desc": "额度递增；每日同渠道最多 1 条",
+            "version": "v2.2.0/v2.2.3"
+          }
+        ]
+      },
+      {
+        "id": "growth",
+        "title": "热词监测与增长飞轮",
+        "oneLiner": "监测→评分→自动改页面→看效果",
+        "status": "live",
+        "children": [
+          {
+            "title": "海外信号采集",
+            "desc": "HF/HN/GitHub/Google News/OpenRouter + 榜单 diff",
+            "version": "v2.4.0"
+          },
+          {
+            "title": "国内信号采集",
+            "desc": "百度热搜（AI 词）+ 量子位 RSS",
+            "version": "v2.5.0"
+          },
+          {
+            "title": "growth-actions 每日动作队列",
+            "desc": "搜一搜需求分+外部热度分+动作加分",
+            "version": "v2.5.0"
+          },
+          {
+            "title": "自动补页/改标题",
+            "desc": "apply_growth_plan 自动提交 main",
+            "version": "v2.5.0"
+          },
+          {
+            "title": "效果回写 + 每日策略校准",
+            "desc": "before/after；±5%/天；样本不足保持原值",
+            "version": "v2.5.1"
+          },
+          {
+            "title": "白盒增长日报",
+            "desc": "growth-report.md/json 每小时产出",
+            "version": "v2.5.0"
+          }
+        ]
+      },
+      {
+        "id": "mine",
+        "title": "我的",
+        "oneLiner": "本地资产与偏好",
+        "status": "live",
+        "children": [
+          {
+            "title": "收藏",
+            "desc": "本地保存模型",
+            "version": "v1.3"
+          },
+          {
+            "title": "对比组",
+            "desc": "保存/载入对比组合",
+            "version": "v1.3"
+          },
+          {
+            "title": "计算记录",
+            "desc": "最近成本计算",
+            "version": "v1.3"
+          },
+          {
+            "title": "订阅设置",
+            "desc": "主题/渠道/邮箱/微信额度",
+            "version": "v2.2.0"
+          }
+        ]
+      },
+      {
+        "id": "infra",
+        "title": "云函数与数据管道",
+        "oneLiner": "让数据自动流动的后台",
+        "status": "live",
+        "children": [
+          {
+            "title": "GitHub Actions 每日数据",
+            "desc": "抓取榜单/价格→data 分支/tag→jsDelivr",
+            "version": "v1.0+"
+          },
+          {
+            "title": "云函数 getRankings",
+            "desc": "返回数据签名链接与前端开关/覆盖",
+            "version": "v1.0+"
+          },
+          {
+            "title": "云函数 syncRankings",
+            "desc": "每小时拉数据→云存储→更新指针",
+            "version": "v1.0+"
+          },
+          {
+            "title": "云函数 trendScan",
+            "desc": "30 分钟扫描热词→候选/overrides/告警",
+            "version": "v2.4.0"
+          },
+          {
+            "title": "云函数 subscription",
+            "desc": "订阅保存/验证/推送 dispatch",
+            "version": "v2.2.0"
+          }
+        ]
+      },
+      {
+        "id": "compliance",
+        "title": "平台与合规",
+        "oneLiner": "能过审、不出事的底线",
+        "status": "live",
+        "children": [
+          {
+            "title": "个人主体限制",
+            "desc": "无 URL Link、无长期订阅、无 submitPages",
+            "version": "v2.0"
+          },
+          {
+            "title": "隐私与最小化",
+            "desc": "仅本地数据/公开数据；不采集用户搜索词",
+            "version": "v2.4.0"
+          },
+          {
+            "title": "文案规范",
+            "desc": "GPT 可见文案→OpenAI；不下载/不推广 ChatGPT 服务",
+            "version": "v2.4.1"
+          }
+        ]
+      }
+    ]
   }
 }

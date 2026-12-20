@@ -1,0 +1,9 @@
+{
+  "schemaVersion": "1.0",
+  "updatedAt": "2026-12-20",
+  "blend": {"search": 0.5, "external": 0.5},
+  "actionBoosts": {"create_page": 20, "rewrite_title": 10},
+  "thresholds": {"create_page_search_impressions": 20, "low_ctr_min_impressions": 50, "low_ctr_threshold": 0.02},
+  "limits": {"maxDailyChangeRatio": 0.05, "minSamplesForCalibration": 5},
+  "history": []
+}

@@ -71,7 +71,18 @@ def title_covers(title, query):
     return q in t or t in q
 
 
-def build_actions(search_daily, signals_doc, landing_path, today=None):
+def load_policy(path=None):
+    return load_json(path or os.path.join(PIPE, 'growth', 'policy.json')) or {}
+
+
+def build_actions(search_daily, signals_doc, landing_path, today=None, policy=None):
+    policy = policy if policy is not None else load_policy()
+    blend = policy.get('blend') or {'search': 0.5, 'external': 0.5}
+    boosts = policy.get('actionBoosts') or {'create_page': 20, 'rewrite_title': 10}
+    thr = policy.get('thresholds') or {}
+    create_imp = int(thr.get('create_page_search_impressions') or 20)
+    low_min = int(thr.get('low_ctr_min_impressions') or 50)
+    low_ctr = float(thr.get('low_ctr_threshold') or 0.02)
     pages, conf = load_pages(landing_path)
     entries = (search_daily or {}).get("entries") or []
     latest = None
@@ -169,11 +180,13 @@ def build_actions(search_daily, signals_doc, landing_path, today=None):
             demand.append("external: score=%s sources=%s" % (m["external"].get("score"), sorted({x.get("source") for x in m["external"].get("signals", [])})))
         s_score = search_demand_score(m["search"])
         e_score = external_demand_score(m["external"])
-        vals = [v for v in (s_score, e_score) if v > 0]
-        combined = round(sum(vals) / len(vals), 1) if vals else 0  # 两路都有时等权平均，缺失路不拉低
+        if s_score > 0 and e_score > 0:
+            combined = round(s_score * float(blend.get('search', 0.5)) + e_score * float(blend.get('external', 0.5)), 1)
+        else:
+            combined = round(s_score or e_score, 1)  # 缺失一路不拉低
         imp = m["search"]["impressions"] if m["search"] else None
         if not page:
-            if m["external"] or (isinstance(imp, (int, float)) and imp >= 20):
+            if m["external"] or (isinstance(imp, (int, float)) and imp >= create_imp):
                 action = "create_page"
                 reason = "no_page_for_query"
                 auto = True
@@ -187,7 +200,7 @@ def build_actions(search_daily, signals_doc, landing_path, today=None):
                 action = "rewrite_title"
                 reason = "title_not_covering_query"
                 auto = True
-            elif m["search"] and isinstance(m["search"]["ctr"], (int, float)) and m["search"]["impressions"] and m["search"]["impressions"] >= 50 and m["search"]["ctr"] < 0.02:
+            elif m["search"] and isinstance(m["search"]["ctr"], (int, float)) and m["search"]["impressions"] and m["search"]["impressions"] >= low_min and m["search"]["ctr"] < low_ctr:
                 action = "rewrite_title"
                 reason = "high_impressions_low_ctr"
                 auto = True
@@ -195,10 +208,11 @@ def build_actions(search_daily, signals_doc, landing_path, today=None):
                 action = "monitor"
                 reason = "covered"
                 auto = False
-        action_boost = 20 if action == "create_page" else (10 if action == "rewrite_title" else 0)
+        action_boost = int(boosts.get(action, 0)) if action in boosts else 0
         priority = min(100, int(round(combined + action_boost)))
         why = []
         why.append("搜一搜需求分 %d（曝光=%s, CTR=%s）" % (s_score, imp, m["search"]["ctr"] if m["search"] else None))
+        why.append("混合权重 search=%s external=%s，动作加分=%d" % (blend.get("search"), blend.get("external"), action_boost))
         why.append("外部热度分 %d（候选分=%s）" % (e_score, m["external"].get("score") if m["external"] else None))
         why.append("动作=%s，原因=%s，自动可执行=%s" % (action, reason, str(auto).lower()))
         actions.append({
@@ -229,8 +243,9 @@ def main():
     ap.add_argument("--landing", default=os.path.join(PIPE, "landing-pages.json"))
     ap.add_argument("--out", default=os.path.join(PIPE, "growth", "actions.json"))
     ap.add_argument("--today", default="")
+    ap.add_argument("--policy", default=os.path.join(PIPE, "growth", "policy.json"))
     args = ap.parse_args()
-    out = build_actions(load_json(args.search_daily), load_json(args.signals) if args.signals else {}, args.landing, args.today or None)
+    out = build_actions(load_json(args.search_daily), load_json(args.signals) if args.signals else {}, args.landing, args.today or None, load_json(args.policy) or {})
     tmp = args.out + ".tmp"
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
     with open(tmp, "w", encoding="utf-8") as f:

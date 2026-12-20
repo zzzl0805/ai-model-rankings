@@ -83,6 +83,23 @@ jobs:
           set -euo pipefail
           python3 pipeline/growth_report.py --search-daily pipeline/growth/search-daily.json --actions "$RUNNER_TEMP/signals_repo/growth-actions.json" --signals "$RUNNER_TEMP/signals_repo/trend-signals.json" --out-md "$RUNNER_TEMP/signals_repo/growth-report.md" --out-json "$RUNNER_TEMP/signals_repo/growth-report.json"
 
+      - name: 效果回写与每日策略校准
+        run: |
+          set -euo pipefail
+          OUT="$RUNNER_TEMP/signals_repo/outcomes.json"
+          python3 pipeline/growth_outcomes.py --actions "$RUNNER_TEMP/signals_repo/growth-actions.json" --search-daily pipeline/growth/search-daily.json --outcomes "$OUT" --date "$(date +%F)"
+          python3 pipeline/growth_calibrate.py --policy pipeline/growth/policy.json --outcomes "$OUT" --out-policy "$RUNNER_TEMP/signals_repo/policy-proposed.json" --out-diff "$RUNNER_TEMP/signals_repo/policy-diff.json"
+          python3 - <<PY
+          import json
+          d=json.load(open('$RUNNER_TEMP/signals_repo/policy-diff.json',encoding='utf-8'))
+          if d.get('changed'):
+              p=json.load(open('$RUNNER_TEMP/signals_repo/policy-proposed.json',encoding='utf-8'))
+              json.dump(p,open('pipeline/growth/policy.json','w',encoding='utf-8'),ensure_ascii=False,indent=2)
+              print('policy calibrated:', d['diffs'])
+          else:
+              print('policy unchanged:', d.get('samples'))
+          PY
+
       - name: 自动执行增长动作（补页 / 改标题）
         continue-on-error: true
         env:
@@ -90,8 +107,8 @@ jobs:
         run: |
           set -euo pipefail
           python3 pipeline/apply_growth_plan.py --actions $RUNNER_TEMP/signals_repo/growth-actions.json --rankings $RUNNER_TEMP/data_repo/rankings.json
-          if [ -n "$(git status --porcelain -- pipeline miniprogram/app.json miniprogram/pages miniprogram/utils scripts/check_pages.js)" ]; then
-            git add pipeline miniprogram/app.json miniprogram/pages miniprogram/utils scripts/check_pages.js
+          if [ -n "$(git status --porcelain -- pipeline/growth/policy.json pipeline/landing-pages.json pipeline/landing-pages.generated.json miniprogram/app.json miniprogram/pages miniprogram/utils scripts/check_pages.js)" ]; then
+            git add pipeline/growth/policy.json pipeline/landing-pages.json pipeline/landing-pages.generated.json miniprogram/app.json miniprogram/pages miniprogram/utils scripts/check_pages.js
             git -c user.name="github-actions[bot]" -c user.email="github-actions[bot]@users.noreply.github.com" commit -q -m "auto-growth: apply landing actions [skip-data]"
             git pull -q --rebase origin main || true
             git push -q origin HEAD:main
@@ -114,7 +131,7 @@ jobs:
           else
             git remote set-url origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           fi
-          git add trend-signals.json signals-state.json growth-actions.json growth-report.md growth-report.json
+          git add trend-signals.json signals-state.json growth-actions.json growth-report.md growth-report.json outcomes.json policy-proposed.json policy-diff.json
           git -c user.name="github-actions[bot]" -c user.email="github-actions[bot]@users.noreply.github.com" commit -q -m "signals: ${TAG}"
           git tag -f "$TAG" >/dev/null
           git push -q --force --atomic origin signals "refs/tags/${TAG}"

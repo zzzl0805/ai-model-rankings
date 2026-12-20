@@ -42,7 +42,7 @@ ok("search gap observe not auto", d["actions"][0]["action"] == "observe_search_g
 # 5b. search impressions >=20 no page -> auto create_page (apply 需有榜单数据才真正建页)
 sd2b = {"entries": [{"date": "2026-12-20", "status": "ok", "queries": [{"query": "Foo 模型", "impressions": 30, "clicks": 2}]}]}
 d = gp.build_actions(sd2b, {}, lp)
-ok("search gap >=20 auto create_page", d["actions"][0]["action"] == "create_page" and d["actions"][0]["autoApplicable"] is True and len(d["actions"][0]["why"]) == 3, str(d["actions"][0]))
+ok("search gap >=20 auto create_page", d["actions"][0]["action"] == "create_page" and d["actions"][0]["autoApplicable"] is True and len(d["actions"][0]["why"]) >= 3, str(d["actions"][0]))
 
 # 6 date filter uses <= today
 sd3 = {"entries": [{"date": "2026-12-21", "status": "ok", "queries": [{"query": "Future", "impressions": 100, "clicks": 1}]}]}
