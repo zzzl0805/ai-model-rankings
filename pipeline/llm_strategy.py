@@ -38,6 +38,7 @@ def collect_numbers(obj, skip_prev=True):
         elif isinstance(o, dict):
             for k, v in o.items(): walk(v, path + "/" + str(k))
         elif isinstance(o, list):
+            nums.add(round(float(len(o)), 6))
             for i, v in enumerate(o): walk(v, path + "/" + str(i))
     walk(obj)
     return nums
