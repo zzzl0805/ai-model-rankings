@@ -144,10 +144,10 @@
     {
       "id": "policy-calibration",
       "area": "增长",
-      "title": "策略权重周校准（白盒）",
+      "title": "每日策略权重校准（白盒，±5%/天）",
       "status": "pending",
       "version": "v2.5.x",
-      "detail": "基于 7 天效果小幅调整 search/external/action 权重；带上限、可回滚、报告记录"
+      "detail": "每日按滚动 7 天效果平滑调权；样本不足保持原值；每周只做结构复盘"
     },
     {
       "id": "llm-layer",
@@ -180,8 +180,8 @@
     },
     {
       "id": "policy-calibration",
-      "title": "每周策略校准（白盒）",
-      "detail": "7 天效果 → 小幅调权重/阈值 → 报告记录，可回滚"
+      "title": "每日策略校准（白盒）",
+      "detail": "每天滚动 7 天效果 → 小幅平滑调权（±5%/天）→ diff 写报告，可回滚"
     },
     {
       "id": "llm-spec",
@@ -195,14 +195,15 @@
     }
   ],
   "currentVersionFeatures": [
-    "数据驱动模型候选（31）",
-    "73 页全量通过",
-    "落地页配置自动生成"
+    "国内外信号采集与评分",
+    "growth-actions 白盒日报",
+    "自动改标题/补页/内链",
+    "73 页 0 error"
   ],
   "nextVersion": {
-    "version": "v2.5",
-    "title": "增长数据飞轮（每日多信号迭代）",
-    "detail": "每日搜一搜快照 + 外部热词 + 应用内搜索/零结果 → 机会评分 → 自动补页/改标题/内链 → 每日度量"
+    "version": "v2.6",
+    "title": "LLM 语义增强层（方案评审）",
+    "detail": "词聚类/意图分类/标题候选/周报摘要；白盒可回退，先评审再实现"
   },
   "versions": [
     {
