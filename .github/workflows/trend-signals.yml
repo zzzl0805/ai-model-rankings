@@ -68,6 +68,33 @@ jobs:
           print('candidates=%d observing=%d errors=%d' % (len(d['candidates']), len(d.get('observing',[])), len(d['sourceErrors'])))
           PY
 
+      - name: 生成增长动作队列（每日数据飞轮）
+        run: |
+          set -euo pipefail
+          python3 pipeline/growth_plan.py --signals signals_repo/trend-signals.json --search-daily pipeline/growth/search-daily.json --out signals_repo/growth-actions.json
+          python3 - <<'PY'
+          import json
+          d=json.load(open('signals_repo/growth-actions.json',encoding='utf-8'))
+          print('growth actions=%d searchStatus=%s' % (len(d.get('actions',[])), d.get('searchStatus')))
+          PY
+
+      - name: 自动执行增长动作（补页 / 改标题）
+        continue-on-error: true
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          python3 pipeline/apply_growth_plan.py --actions signals_repo/growth-actions.json --rankings data_repo/rankings.json
+          if [ -n "$(git status --porcelain)" ]; then
+            git add -A
+            git -c user.name="github-actions[bot]" -c user.email="github-actions[bot]@users.noreply.github.com" commit -q -m "auto-growth: apply landing actions [skip-data]"
+            git pull -q --rebase origin main || true
+            git push -q origin HEAD:main
+            echo "auto-growth changes pushed to main"
+          else
+            echo "auto-growth: no landing changes"
+          fi
+
       - name: 推送到 signals 分支与整点 tag
         env:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -82,7 +109,7 @@ jobs:
           else
             git remote set-url origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           fi
-          git add trend-signals.json signals-state.json
+          git add trend-signals.json signals-state.json growth-actions.json
           git -c user.name="github-actions[bot]" -c user.email="github-actions[bot]@users.noreply.github.com" commit -q -m "signals: ${TAG}"
           git tag -f "$TAG" >/dev/null
           git push -q --force --atomic origin signals "refs/tags/${TAG}"

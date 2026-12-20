@@ -27,7 +27,8 @@ const APP_JSON = path.join(MP_ROOT, 'app.json');
 const CLI = process.env.WECHAT_CLI || '/Applications/wechatwebdevtools.app/Contents/MacOS/cli';
 const COUNT_FILE = process.env.CHECK_PAGES_COUNT_FILE || '';
 
-const EXPECTED_PAGES = 73;
+const GEN = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'pipeline', 'landing-pages.generated.json'), 'utf8'));
+const EXPECTED_PAGES = 42 + (GEN.modelCount || 31);
 const PAGE_EXTS = ['.js', '.json', '.wxml', '.wxss'];
 const LAUNCH_TIMEOUT_MS = 60 * 1000;
 const PAGE_TIMEOUT_MS = 20 * 1000;

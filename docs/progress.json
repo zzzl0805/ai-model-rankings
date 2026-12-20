@@ -4,7 +4,7 @@
   "stage": "v2.4.2 体验版已上传（待提审）；v2.4.1 审核中",
   "formalRelease": "v2.2.3 已发布",
   "updatedAt": "2026-12-20",
-  "summary": "v2.4.2 已上传（自动改页面客户端）；v2.5 每日数据飞轮开始实现：search-daily.json + growth_plan.py（内外信号→每日动作队列）+ 测试通过。",
+  "summary": "v2.5 每日数据飞轮上线：每小时 trend-signals 生成 growth-actions.json；自动执行 autoApplicable 补页/改标题并提交 main；搜一搜每日快照 schema 就绪。",
   "tasks": [
     {
       "id": "frontier",
