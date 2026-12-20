@@ -1,10 +1,10 @@
 {
   "project": "AI模型排行",
   "currentVersion": "v2.4.0",
-  "stage": "v2.4.0 开发中（云函数已部署，待 smoke）",
+  "stage": "v2.4.0 已上线（云函数/Workflow；无需重传小程序）",
   "formalRelease": "v2.2.3 已发布",
   "updatedAt": "2026-12-20",
-  "summary": "v2.4.0 已实现并部署 trendScan：公开信号采集 + 榜单 diff + 管理员邮件；待 Actions 真实 smoke 与开启邮件。",
+  "summary": "v2.4.0 热词监测外部信号已上线：Actions 每小时采集 + 榜单 diff + trendScan 候选/管理员邮件；真实 smoke 通过。",
   "tasks": [
     {
       "id": "frontier",
@@ -97,22 +97,22 @@
       "id": "search-observe",
       "area": "引流",
       "title": "热词监测与落地页迭代",
-      "status": "doing",
+      "status": "done",
       "version": "v2.4.0",
-      "detail": "纯外部公开信号（HF/HN/GitHub/OpenRouter）+ 榜单 diff + trendScan 管理员邮件；应用内顺延 v2.4.1"
+      "detail": "公开信号 HF/HN/GitHub/OpenRouter + 榜单 diff → signals 分支/tag → trendScan 候选与管理邮件；不采集用户数据；smoke 通过；应用内顺延 v2.4.1"
     }
   ],
   "blockers": [],
   "next": [
     {
-      "id": "smoke",
-      "title": "Actions 真实 smoke + 验证候选写入",
-      "detail": "手动触发 trend-signals.yml，检查 signals 分支/tag、trendScan 读数与候选；确认后开启 TREND_EMAIL_ENABLED=1"
+      "id": "privacy-gate",
+      "title": "v2.4.1 应用内搜索聚合前置门禁",
+      "detail": "隐私页 + 微信隐私保护指引更新后再做 searchSignal"
     },
     {
-      "id": "privacy-gate",
-      "title": "v2.4.1 应用内搜索前置门禁",
-      "detail": "更新隐私页与微信隐私保护指引、PII 双端过滤、90 天清理"
+      "id": "more-sources",
+      "title": "v2.4.1 外部源扩展评估",
+      "detail": "Google News RSS/GDELT/LMArena 数据集/热搜（单独评审条款与预算）"
     }
   ],
   "currentVersionFeatures": [

@@ -62,9 +62,9 @@ function httpsGetText(url, timeoutMs) {
   });
 }
 
-async function fetchSignals(nowSec) {
+async function fetchSignals(nowSec, tagOverride) {
   const start = Date.now();
-  const tags = L.tagCandidates(nowSec, 2 * 3600);
+  const tags = tagOverride ? [tagOverride].concat(L.tagCandidates(nowSec, 2 * 3600).filter((t) => t !== tagOverride)) : L.tagCandidates(nowSec, 2 * 3600);
   let attempts = 0;
   for (const tag of tags) {
     for (const domain of DOMAINS) {
@@ -410,7 +410,8 @@ exports.main = async (event) => {
   try {
     if (!(await claimLock(nowMs, runId))) return { code: 0, skipped: 'locked' };
 
-    const fetched = await fetchSignals(nowSec);
+    const tagOverride = event && typeof event.tag === 'string' && /^sig-\d{8}-\d{2}$/.test(event.tag) ? event.tag : '';
+    const fetched = await fetchSignals(nowSec, tagOverride);
     const scanDoc = await getDoc(COLL.scan, 'scan') || {};
     if (fetched.error) {
       const nextFail = (scanDoc.consecutiveFetchFailures || 0) + 1;
