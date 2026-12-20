@@ -109,6 +109,9 @@ async function getDoc(name, id) {
 }
 
 async function setDoc(name, id, data) {
+  data = Object.assign({}, data);
+  delete data._id;
+  delete data._openid;
   try {
     await db.collection(name).doc(id).set({ data });
   } catch (e) {
@@ -125,9 +128,9 @@ async function claimLock(nowMs, runId) {
       const r = await t.collection(COLL.scan).doc('scan').get();
       const d = (r && r.data) || {};
       if (d.lockUntil && d.lockUntil > nowMs) return { ok: false };
-      await t.collection(COLL.scan).doc('scan').set({
-        data: Object.assign({}, d, { _id: undefined, lockUntil: nowMs + LOCK_MS, lockRunId: runId, updatedAt: new Date(nowMs) }),
-      });
+      const next = Object.assign({}, d, { lockUntil: nowMs + LOCK_MS, lockRunId: runId, updatedAt: new Date(nowMs) });
+      delete next._id;
+      await t.collection(COLL.scan).doc('scan').set({ data: next });
       return { ok: true };
     });
     return !!(res && res.ok);
@@ -420,10 +423,11 @@ exports.main = async (event) => {
       await releaseLock(runId);
       const alert = await sendAlerts(nowMs, nowSec);
       const scanAfter = await getDoc(COLL.scan, 'scan') || {};
-      // sendAlerts 可能重置 nothing; 保留失败计数
-      await setDoc(COLL.scan, 'scan', Object.assign({}, scanAfter, {
+      const nextAfter = Object.assign({}, scanAfter, {
         consecutiveFetchFailures: nextFail, lastError: fetched.error, lockUntil: 0, lockRunId: '', updatedAt: new Date(nowMs),
-      }));
+      });
+      delete nextAfter._id;
+      await setDoc(COLL.scan, 'scan', nextAfter);
       return { code: 0, fetchError: fetched.error, attempts: fetched.attempts, consecutiveFetchFailures: nextFail, alert };
     }
 
