@@ -34,8 +34,8 @@ jobs:
         run: |
           set -euo pipefail
           git clone --quiet --depth 1 --branch signals "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$RUNNER_TEMP/signals_repo"
-          cp "$RUNNER_TEMP/signals_repo/growth-report.json" "$RUNNER_TEMP/report.json"
-          cp "$RUNNER_TEMP/signals_repo/growth-actions.json" "$RUNNER_TEMP/actions.json"
+          if [ -f "$RUNNER_TEMP/signals_repo/growth-report.json" ]; then cp "$RUNNER_TEMP/signals_repo/growth-report.json" "$RUNNER_TEMP/report.json"; else echo '{}' > "$RUNNER_TEMP/report.json"; fi
+          if [ -f "$RUNNER_TEMP/signals_repo/growth-actions.json" ]; then cp "$RUNNER_TEMP/signals_repo/growth-actions.json" "$RUNNER_TEMP/actions.json"; else echo '{}' > "$RUNNER_TEMP/actions.json"; fi
 
       - name: 构造安全 DTO
         run: |
