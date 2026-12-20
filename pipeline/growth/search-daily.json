@@ -3,6 +3,17 @@
   "note": "每日微信搜一搜后台快照：搜索词/曝光/点击/CTR/收录页数/UV。无 API，人工或浏览器每日填一条；后台显示延时/无数据时 status=no_data，不伪造 0。",
   "entries": [
     {
+      "date": "2026-12-19",
+      "status": "no_data",
+      "uv": 3,
+      "opens": 10,
+      "cumulativeUsers": 82,
+      "newUsers": 2,
+      "indexedPages": null,
+      "note": "微信后台核心数据（2026-12-19）：累计用户 82、访问人数 3、打开次数 10、新增 2；搜一搜搜索词/曝光/收录计数暂无数据",
+      "queries": []
+    },
+    {
       "date": "2026-12-20",
       "status": "no_data",
       "uv": null,

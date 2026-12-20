@@ -4,7 +4,7 @@
   "stage": "v2.4.2 体验版已上传（待提审）；v2.4.1 审核中",
   "formalRelease": "v2.2.3 已发布",
   "updatedAt": "2026-12-20",
-  "summary": "v2.5 每日数据飞轮上线：每小时 trend-signals 生成 growth-actions.json；自动执行 autoApplicable 补页/改标题并提交 main；搜一搜每日快照 schema 就绪。",
+  "summary": "v2.5 闭环已上线并验证：每小时 signals 产出 growth-actions.json；自动补页/改标题自动提交；搜一搜每日快照已录入 12-19 核心数据（UV 3）。",
   "tasks": [
     {
       "id": "frontier",
@@ -235,7 +235,8 @@
         "done": false
       }
     ],
-    "currentUV": 33,
-    "note": "不靠主动推广，靠搜索+内容数据飞轮"
+    "currentUV": 3,
+    "note": "2026-12-19 微信后台：访问人数 3、打开 10、累计用户 82；不靠主动推广，靠搜索+内容数据飞轮",
+    "cumulativeUsers": 82
   }
 }
