@@ -153,9 +153,9 @@
       "id": "llm-layer",
       "area": "增长",
       "title": "LLM 语义增强层（方案评审）",
-      "status": "pending",
+      "status": "blocked",
       "version": "v2.6",
-      "detail": "词聚类/意图分类/标题候选/周报摘要；严格 JSON schema + 规则校验 + 可关闭回退，不进入核心评分与自动发布"
+      "detail": "方案 6 轮评审仍被数据/工程 blocker 阻断（外部 LLM 状态机/预算/缓存复杂）；建议改为确定性语义层 + LLM 离线评估"
     },
     {
       "id": "ads-eval",
