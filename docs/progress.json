@@ -1,10 +1,10 @@
 {
   "project": "AI模型排行",
   "currentVersion": "v2.5.0",
-  "stage": "v2.5.0 体验版已上传（待提审）",
+  "stage": "v2.5.0 体验版已上传（待提审）；v2.5 白盒飞轮运行中",
   "formalRelease": "v2.2.3 已发布",
   "updatedAt": "2026-12-20",
-  "summary": "v2.5 白盒飞轮：搜一搜搜索词接入评分（需求分+外部热度分+动作加分，带 why 解释）；每小时输出 growth-report.md；国内源与自动内链已上线；v2.5.0 体验版待提审。",
+  "summary": "数据飞轮已跑通：国内外信号采集→搜一搜/外部评分→growth-actions/growth-report→自动改标题/补页；v2.5.0 待提审；下一步搜一搜每日录入、动作效果回写、策略周校准、LLM 语义增强（v2.6）。",
   "tasks": [
     {
       "id": "frontier",
@@ -100,14 +100,98 @@
       "status": "done",
       "version": "v2.4.0",
       "detail": "公开信号 HF/HN/GitHub/OpenRouter + 榜单 diff → signals 分支/tag → trendScan 候选与管理邮件；不采集用户数据；smoke 通过；应用内顺延 v2.4.1"
+    },
+    {
+      "id": "growth-loop",
+      "area": "增长",
+      "title": "v2.5 每日数据飞轮",
+      "status": "done",
+      "version": "v2.5.0",
+      "detail": "国内外信号→搜一搜需求分+外部热度分→growth-actions→自动补页/改标题/内链→growth-report 白盒日报"
+    },
+    {
+      "id": "domestic-sources",
+      "area": "增长",
+      "title": "国内输入源",
+      "status": "done",
+      "version": "v2.5.0",
+      "detail": "百度热搜（AI 词，低权重）+ 量子位 RSS；失败隔离；真实 Actions 跑通"
+    },
+    {
+      "id": "auto-internal-links",
+      "area": "增长",
+      "title": "自动内链",
+      "status": "done",
+      "version": "v2.5.0",
+      "detail": "模型页自动互链同类热门（最多 8 条），GPT→OpenAI 清洗"
+    },
+    {
+      "id": "search-daily",
+      "area": "增长",
+      "title": "搜一搜每日快照录入",
+      "status": "doing",
+      "version": "v2.5.x",
+      "detail": "每天把搜一搜搜索词/曝光/点击/收录写入 pipeline/growth/search-daily.json；后台暂 no_data，出数后立即进入评分"
+    },
+    {
+      "id": "outcome-loop",
+      "area": "增长",
+      "title": "动作效果回写",
+      "status": "pending",
+      "version": "v2.5.x",
+      "detail": "为每个自动动作记录 before/after 曝光/CTR/UV，输出保留/回滚建议"
+    },
+    {
+      "id": "policy-calibration",
+      "area": "增长",
+      "title": "策略权重周校准（白盒）",
+      "status": "pending",
+      "version": "v2.5.x",
+      "detail": "基于 7 天效果小幅调整 search/external/action 权重；带上限、可回滚、报告记录"
+    },
+    {
+      "id": "llm-layer",
+      "area": "增长",
+      "title": "LLM 语义增强层（方案评审）",
+      "status": "pending",
+      "version": "v2.6",
+      "detail": "词聚类/意图分类/标题候选/周报摘要；严格 JSON schema + 规则校验 + 可关闭回退，不进入核心评分与自动发布"
+    },
+    {
+      "id": "ads-eval",
+      "area": "变现",
+      "title": "广告收入评估",
+      "status": "pending",
+      "version": "500 UV 后",
+      "detail": "查流量主开通条件与广告位规范；达标后再做小流量测试"
     }
   ],
   "blockers": [],
   "next": [
     {
-      "id": "weekly-calibration",
-      "title": "每周权重校准 + 搜一搜搜索词每日录入",
-      "detail": "根据曝光/CTR/UV 效果调整 search/external 权重；每天填 search-daily.json"
+      "id": "search-daily",
+      "title": "每天录入搜一搜搜索词/曝光/CTR",
+      "detail": "pipeline/growth/search-daily.json；出数后 growth_plan 自动评分并改标题"
+    },
+    {
+      "id": "outcome-loop",
+      "title": "动作效果回写",
+      "detail": "记录每次自动动作前后的曝光/点击/UV，判断有效/无效"
+    },
+    {
+      "id": "policy-calibration",
+      "title": "每周策略校准（白盒）",
+      "detail": "7 天效果 → 小幅调权重/阈值 → 报告记录，可回滚"
+    },
+    {
+      "id": "llm-spec",
+      "title": "v2.6 LLM 语义增强层方案",
+      "detail": "词聚类/意图/标题候选/周报摘要；先评审再实现"
+    },
+    {
+      "id": "upload",
+      "title": "v2.5.0 提审发布",
+      "detail": "体验版已上传，待平台审核"
     }
   ],
   "currentVersionFeatures": [
