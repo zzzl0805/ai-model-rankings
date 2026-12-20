@@ -4,7 +4,7 @@
   "stage": "v2.4.2 体验版已上传（待提审）；v2.4.1 审核中",
   "formalRelease": "v2.2.3 已发布",
   "updatedAt": "2026-12-20",
-  "summary": "v2.4.2 上传：自动闭环客户端（云端 landingOverrides→落地页/详情页自动改标题描述）；v2.5 数据飞轮方案已改为每日迭代。",
+  "summary": "v2.4.2 已上传（自动改页面客户端）；v2.5 每日数据飞轮开始实现：search-daily.json + growth_plan.py（内外信号→每日动作队列）+ 测试通过。",
   "tasks": [
     {
       "id": "frontier",
@@ -105,9 +105,9 @@
   "blockers": [],
   "next": [
     {
-      "id": "upload-242",
-      "title": "审核通过后上传 v2.4.2",
-      "detail": "客户端读取 landingOverrides，自动改落地页/详情页标题描述；已用真实候选验证 gpt-6-3-astra 覆盖生效"
+      "id": "growth-loop",
+      "title": "v2.5 每日数据飞轮",
+      "detail": "已完成 search-daily schema + growth_plan.py + 测试；下一步接每日搜一搜快照、国内输入源、自动补页/内链"
     }
   ],
   "currentVersionFeatures": [

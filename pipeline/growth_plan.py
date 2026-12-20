@@ -1,0 +1,202 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""v2.5 增长飞轮：合并每日搜一搜快照 + 外部热词 + 站内搜索(可选) → 每日动作队列。
+
+不造数据、不自动发布；输出 growth/actions.json 供自动执行与复盘使用。
+"""
+import argparse
+import json
+import os
+import re
+import sys
+import unicodedata
+from datetime import datetime
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PIPE = os.path.join(ROOT, "pipeline")
+sys.path.insert(0, PIPE)
+try:
+    from fetch_trend_signals import canonical_key, base_name
+except Exception:
+    def base_name(name):
+        return re.sub(r"\s*\([^()]*\)\s*$", "", str(name or "")).strip()
+    def canonical_key(s):
+        s = unicodedata.normalize("NFKC", str(s or "")).lower().strip()
+        s = re.sub(r"\s*\([^()]*\)\s*$", "", s).strip()
+        return re.sub(r"[^a-z0-9一-鿿]+", "", s)
+
+
+def load_json(path, default=None):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:
+        return default
+
+
+def load_pages(landing_path):
+    conf = load_json(landing_path) or {}
+    gen = load_json(os.path.join(os.path.dirname(os.path.abspath(landing_path)), "landing-pages.generated.json")) or {}
+    pages = {}
+    for m in (conf.get("modelRules", {}).get("pinned") or []) + (conf.get("models") or []) + (gen.get("models") or []):
+        name = m.get("name")
+        if not name:
+            continue
+        key = canonical_key(name)
+        info = {"kind": "model", "name": base_name(name), "slug": m.get("slug", ""), "title": m.get("title", "")}
+        pages[key] = info
+        skey = canonical_key(sanitize_gpt(name))
+        if skey:
+            pages.setdefault(skey, info)
+    for f in conf.get("families") or []:
+        key = canonical_key(f.get("id") or f.get("slug") or "")
+        pages.setdefault(key, {"kind": "family", "name": f.get("title", ""), "slug": f.get("slug", ""), "title": f.get("title", "")})
+    for sc in conf.get("scenes") or []:
+        for kw in [sc.get("title", "")] + (sc.get("paragraphs") or []):
+            pass
+        pages["scene:" + canonical_key(sc.get("slug", ""))] = {"kind": "scene", "name": sc.get("title", ""), "slug": sc.get("slug", ""), "title": sc.get("title", "")}
+    return pages, conf
+
+
+def sanitize_gpt(s):
+    s = str(s or "").replace("OpenAI GPT-", "OpenAI-").replace("ChatGPT", "OpenAI").replace("GPT", "OpenAI")
+    return re.sub(r"OpenAI\s+OpenAI", "OpenAI", s)
+
+
+def title_covers(title, query):
+    t = canonical_key(title)
+    q = canonical_key(sanitize_gpt(query))
+    if not t or not q:
+        return False
+    return q in t or t in q
+
+
+def build_actions(search_daily, signals_doc, landing_path, today=None):
+    pages, conf = load_pages(landing_path)
+    entries = (search_daily or {}).get("entries") or []
+    latest = None
+    if entries:
+        # 取 <= today 的最新一条（按日期字符串）
+        ds = sorted([e for e in entries if e.get("date") and (not today or e["date"] <= today)], key=lambda x: x["date"])
+        latest = ds[-1] if ds else None
+    search_queries = []
+    if latest and latest.get("status") != "no_data":
+        for q in latest.get("queries") or []:
+            query = str(q.get("query") or "").strip()
+            if not query:
+                continue
+            imp = q.get("impressions")
+            clicks = q.get("clicks")
+            ctr = q.get("ctr")
+            if ctr is None and isinstance(imp, (int, float)) and imp > 0 and isinstance(clicks, (int, float)):
+                ctr = round(clicks / imp, 4)
+            search_queries.append({"query": query, "key": canonical_key(query), "impressions": imp, "clicks": clicks,
+                                   "ctr": ctr, "pageSlug": q.get("pageSlug") or "", "source": "search_daily"})
+
+    # 外部候选（signals_doc.candidates）
+    ext = []
+    for c in (signals_doc or {}).get("candidates") or []:
+        if not isinstance(c, dict) or not c.get("query"):
+            continue
+        ext.append({"query": c["query"], "key": canonical_key(c.get("canonicalKey") or c["query"]),
+                    "score": c.get("score"), "scoreNum": c.get("scoreNum"), "signals": c.get("signals") or [],
+                    "evidence": c.get("evidence") or [], "source": "external"})
+
+    # 合并
+    merged = {}
+    def slot(key, query):
+        return merged.setdefault(key, {"query": query, "key": key, "search": None, "external": None, "sources": []})
+    for q in search_queries:
+        if not q["key"]:
+            continue
+        s = slot(q["key"], q["query"])
+        s["search"] = q
+        if "search_daily" not in s["sources"]:
+            s["sources"].append("search_daily")
+    for e in ext:
+        if not e["key"]:
+            continue
+        s = slot(e["key"], e["query"])
+        s["external"] = e
+        if "external" not in s["sources"]:
+            s["sources"].append("external")
+
+    actions = []
+    for key, m in merged.items():
+        page = pages.get(key) or pages.get(canonical_key(sanitize_gpt(m["query"])))
+        qtext = m["query"]
+        demand = []
+        if m["search"]:
+            imp = m["search"]["impressions"]
+            ctr = m["search"]["ctr"]
+            demand.append("search_daily: impressions=%s ctr=%s" % (imp, ctr))
+        if m["external"]:
+            demand.append("external: score=%s sources=%s" % (m["external"].get("score"), sorted({x.get("source") for x in m["external"].get("signals", [])})))
+        if not page:
+            action = "create_page" if m["external"] else "observe_search_gap"
+            reason = "no_page_for_query"
+            auto = bool(m["external"])
+        else:
+            title = page.get("title") or ""
+            if not title_covers(title, qtext) and (m["search"] or m["external"]):
+                action = "rewrite_title"
+                reason = "title_not_covering_query"
+                auto = True
+            elif m["search"] and isinstance(m["search"]["ctr"], (int, float)) and m["search"]["impressions"] and m["search"]["impressions"] >= 50 and m["search"]["ctr"] < 0.02:
+                action = "rewrite_title"
+                reason = "high_impressions_low_ctr"
+                auto = True
+            else:
+                action = "monitor"
+                reason = "covered"
+                auto = False
+        priority = 0
+        if action == "create_page":
+            priority = 80
+        elif action == "rewrite_title":
+            priority = 70 if m["search"] else 50
+        elif action == "observe_search_gap":
+            priority = 40
+        else:
+            priority = 10
+        if m["search"] and isinstance(m["search"]["impressions"], (int, float)):
+            priority += min(20, int(m["search"]["impressions"] / 10))
+        actions.append({
+            "query": qtext, "canonicalKey": key, "action": action, "reason": reason,
+            "autoApplicable": auto, "priority": priority, "sources": m["sources"],
+            "page": page or None, "evidence": demand,
+            "externalScore": m["external"].get("score") if m["external"] else None,
+            "impressions": m["search"]["impressions"] if m["search"] else None,
+            "ctr": m["search"]["ctr"] if m["search"] else None,
+        })
+    actions.sort(key=lambda x: (-x["priority"], x["canonicalKey"]))
+    return {
+        "schemaVersion": "1.0",
+        "generatedAt": datetime.utcnow().isoformat(timespec="seconds") + "Z",
+        "searchDate": latest.get("date") if latest else None,
+        "searchStatus": latest.get("status") if latest else "no_data",
+        "uv": latest.get("uv") if latest else None,
+        "indexedPages": latest.get("indexedPages") if latest else None,
+        "actions": actions,
+    }
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--search-daily", default=os.path.join(PIPE, "growth", "search-daily.json"))
+    ap.add_argument("--signals", default="")
+    ap.add_argument("--landing", default=os.path.join(PIPE, "landing-pages.json"))
+    ap.add_argument("--out", default=os.path.join(PIPE, "growth", "actions.json"))
+    ap.add_argument("--today", default="")
+    args = ap.parse_args()
+    out = build_actions(load_json(args.search_daily), load_json(args.signals) if args.signals else {}, args.landing, args.today or None)
+    tmp = args.out + ".tmp"
+    os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, indent=2)
+    os.replace(tmp, args.out)
+    print(json.dumps({"searchDate": out["searchDate"], "searchStatus": out["searchStatus"], "actions": len(out["actions"])}, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()

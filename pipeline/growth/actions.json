@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "1.0",
+  "generatedAt": "2026-12-20T14:16:50Z",
+  "searchDate": "2026-12-20",
+  "searchStatus": "no_data",
+  "uv": null,
+  "indexedPages": null,
+  "actions": [
+    {
+      "query": "Claude Duet",
+      "canonicalKey": "claudeduet",
+      "action": "create_page",
+      "reason": "no_page_for_query",
+      "autoApplicable": true,
+      "priority": 80,
+      "sources": [
+        "external"
+      ],
+      "page": null,
+      "evidence": [
+        "external: score=36.0 sources=['hn', 'ranking_diff']"
+      ],
+      "externalScore": 36.0,
+      "impressions": null,
+      "ctr": null
+    },
+    {
+      "query": "GPT-6.3 Astra",
+      "canonicalKey": "gpt63astra",
+      "action": "monitor",
+      "reason": "covered",
+      "autoApplicable": false,
+      "priority": 10,
+      "sources": [
+        "external"
+      ],
+      "page": {
+        "kind": "model",
+        "name": "GPT-6.3 Astra",
+        "slug": "gpt-6-3-astra",
+        "title": "OpenAI-6.3 Astra 排名与价格"
+      },
+      "evidence": [
+        "external: score=88.0 sources=['github', 'hf', 'hn', 'ranking_diff']"
+      ],
+      "externalScore": 88.0,
+      "impressions": null,
+      "ctr": null
+    }
+  ]
+}

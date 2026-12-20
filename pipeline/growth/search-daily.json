@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "1.0",
+  "note": "每日微信搜一搜后台快照：搜索词/曝光/点击/CTR/收录页数/UV。无 API，人工或浏览器每日填一条；后台显示延时/无数据时 status=no_data，不伪造 0。",
+  "entries": [
+    {
+      "date": "2026-12-20",
+      "status": "no_data",
+      "uv": null,
+      "indexedPages": null,
+      "note": "后台数据日期 2026-12-19，计数显示 - / 暂无数据；页面收录开关已开启",
+      "queries": []
+    }
+  ]
+}
