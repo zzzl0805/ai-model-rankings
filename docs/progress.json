@@ -4,7 +4,7 @@
   "stage": "v2.4.1 体验版已上传（待重新提审）",
   "formalRelease": "v2.2.3 已发布",
   "updatedAt": "2026-12-20",
-  "summary": "审核驳回已修复：可见 GPT 全部替换为 OpenAI（详情/落地页/系列页/场景页/雷达/热链），上传 v2.4.1，待重新提审。",
+  "summary": "v2.4 热词监测全自动记录（外部 HF/HN/GitHub/News/OpenRouter + 榜单 diff + HF 发现）；候选不再发决策邮件，仅系统异常告警。v2.4.1 待审核。",
   "tasks": [
     {
       "id": "frontier",
@@ -202,6 +202,11 @@
       "id": "email-unsubscribe",
       "title": "邮件一键退订不做",
       "detail": "按用户决定不做；邮件底部保留「在 我的 → 订阅设置 关闭邮箱渠道」的说明"
+    },
+    {
+      "id": "no-candidate-email",
+      "title": "热词候选不发决策邮件",
+      "detail": "按用户要求全自动监测，管理员不需要逐条决策；候选写入 search_candidates，只有系统读取失败告警邮件。"
     }
   ]
 }

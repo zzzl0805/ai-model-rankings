@@ -194,6 +194,7 @@ GitHub Actions 每小时（trend-signals.yml）
 - watchlist = `data.text.overall` 前 6 名模型；厂商名不作查询词；canonicalKey 归一在 Python 与 `trendScan/logic.js` 共用同一组测试向量（`pipeline/fixtures/v2.4.0/normalize_vectors.json`）。
 - 预算：单请求 8s；源预算 HF 12s / HN 45s / GitHub 45s / News 45s / OpenRouter 12s；全局 180s；workflow 8 分钟。
 - state ≤300KB 确定性裁剪：保留 top20；依次删最旧日数据、seenRepos、openrouterIds、all 尾部。
+- 候选提醒默认不发管理员邮件（全自动监测，不需要人工决策）；`TREND_CANDIDATE_EMAILS=1` 才发候选提醒；连续读取失败等系统告警仍发（`TREND_EMAIL_ENABLED=1`）。
 - 部署：`trendScan` 需 `action:'init'` 建集合、`action:'probe'` 验证三域名；env：`ADMIN_ALERT_EMAIL`、`TREND_EMAIL_ENABLED=1`、`TREND_ALERT_KILL`（应急停）、复用 `RESEND_API_KEY`/`EMAIL_FROM`。集合权限设仅云函数/管理端可读写。
 - 验证：`python3 scripts/check_trend_signals.py`、`node scripts/check_trend_logic.js`、`python3 pipeline/fetch_trend_signals.py --fixture pipeline/fixtures/v2.4.0 --dry-run`。
 - 回滚：`TREND_ALERT_KILL=1` 停邮件；停 workflow/timer；不影响主数据链路。

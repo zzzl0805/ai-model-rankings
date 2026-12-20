@@ -339,11 +339,13 @@ async function sendAlerts(nowMs, nowSec) {
     }
   }
 
+  // 候选邮件默认不发（全自动监测，不需要管理员逐条决策）；仅显式 TREND_CANDIDATE_EMAILS=1 才发
+  const sendCandidateMail = process.env.TREND_CANDIDATE_EMAILS === '1';
   // 优先级 2：高优先（新候选 score>=80，滚动 3600s，7 天同词不重复）
-  const high = candidates
+  const high = sendCandidateMail && candidates
     .filter((c) => !alertedKeys[c.canonicalKey] && L.isHighEligible(c, nowMs, { lastHighAt: alertState.lastHighAt || 0, today }))
     .sort((a, b) => (b.scoreNum || 0) - (a.scoreNum || 0))[0];
-  if (high && sent < 2) {
+  if (sendCandidateMail && high && sent < 2) {
     if (await claimAlert('high', nowMs)) {
       const em = L.buildEmail('high', [high], { date: today });
       try {
@@ -364,7 +366,7 @@ async function sendAlerts(nowMs, nowSec) {
   }
 
   // 优先级 3：每日汇总（09:00 后，每天 1 封；排除已高优/已发/7天内高优提醒过的词）
-  if (sent < 2 && alertState.lastDigestDate !== today && L.bjHour(nowSec) >= 9) {
+  if (sendCandidateMail && sent < 2 && alertState.lastDigestDate !== today && L.bjHour(nowSec) >= 9) {
     const digest = candidates
       .filter((c) => !alertedKeys[c.canonicalKey] && L.isDigestEligible(c, nowSec, { today }))
       .sort((a, b) => (b.scoreNum || 0) - (a.scoreNum || 0))
