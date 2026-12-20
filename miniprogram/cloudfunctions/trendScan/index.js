@@ -168,8 +168,11 @@ async function sendMail(to, subject, text, html) {
       let data = '';
       res.on('data', (c) => { data += c; });
       res.on('end', () => {
-        if (res.statusCode >= 200 && res.statusCode < 300) resolve({ ok: true });
-        else reject(new Error('mail_http_' + res.statusCode));
+        if (res.statusCode >= 200 && res.statusCode < 300) {
+          let id = '';
+          try { id = JSON.parse(data).id || ''; } catch (e) {}
+          resolve({ ok: true, id });
+        } else reject(new Error('mail_http_' + res.statusCode));
       });
     });
     req.on('error', (e) => reject(new Error('mail_network')));
@@ -326,8 +329,8 @@ async function sendAlerts(nowMs, nowSec) {
     if (await claimAlert('failure', nowMs)) {
       const em = L.buildEmail('failure', [], { date: today });
       try {
-        await sendMail(cfg.to, em.subject, em.text, em.html);
-        await finishAlert('failure', nowMs, { lastFailureAlertDate: today, lastHighAt: alertState.lastHighAt || 0, lastDigestDate: alertState.lastDigestDate || '' }, true);
+        const mr = await sendMail(cfg.to, em.subject, em.text, em.html);
+        await finishAlert('failure', nowMs, { lastFailureAlertDate: today, lastHighAt: alertState.lastHighAt || 0, lastDigestDate: alertState.lastDigestDate || '', lastEmailId: mr.id || '', lastEmailKind: 'failure', lastEmailAt: nowMs }, true);
         sent++;
       } catch (e) {
         await finishAlert('failure', nowMs, { lastHighAt: alertState.lastHighAt || 0, lastDigestDate: alertState.lastDigestDate || '' }, false);
@@ -344,12 +347,12 @@ async function sendAlerts(nowMs, nowSec) {
     if (await claimAlert('high', nowMs)) {
       const em = L.buildEmail('high', [high], { date: today });
       try {
-        await sendMail(cfg.to, em.subject, em.text, em.html);
+        const mr = await sendMail(cfg.to, em.subject, em.text, em.html);
         await updateCandidate(high._id, { highAlerted: true, highAlertedAt: nowMs });
         high.highAlerted = true;
         alertedKeys[high.canonicalKey] = true;
         const st = await getDoc(COLL.alert, 'state') || {};
-        await finishAlert('high', nowMs, { lastHighAt: nowMs, lastDigestDate: st.lastDigestDate || '', lastFailureAlertDate: st.lastFailureAlertDate || '' }, true);
+        await finishAlert('high', nowMs, { lastHighAt: nowMs, lastDigestDate: st.lastDigestDate || '', lastFailureAlertDate: st.lastFailureAlertDate || '', lastEmailId: mr.id || '', lastEmailKind: 'high', lastEmailAt: nowMs }, true);
         sent++;
         alertState.lastHighAt = nowMs;
       } catch (e) {
@@ -369,10 +372,10 @@ async function sendAlerts(nowMs, nowSec) {
     if (digest.length && await claimAlert('digest', nowMs)) {
       const em = L.buildEmail('digest', digest, { date: today });
       try {
-        await sendMail(cfg.to, em.subject, em.text, em.html);
+        const mr = await sendMail(cfg.to, em.subject, em.text, em.html);
         for (const c of digest) await updateCandidate(c._id, { digestDate: today });
         const st = await getDoc(COLL.alert, 'state') || {};
-        await finishAlert('digest', nowMs, { lastDigestDate: today, lastHighAt: st.lastHighAt || 0, lastFailureAlertDate: st.lastFailureAlertDate || '' }, true);
+        await finishAlert('digest', nowMs, { lastDigestDate: today, lastHighAt: st.lastHighAt || 0, lastFailureAlertDate: st.lastFailureAlertDate || '', lastEmailId: mr.id || '', lastEmailKind: 'digest', lastEmailAt: nowMs }, true);
         sent++;
       } catch (e) {
         const st = await getDoc(COLL.alert, 'state') || {};
@@ -400,6 +403,35 @@ exports.main = async (event) => {
   if (action === 'probe') {
     const res = await probeDomains();
     return { code: res.some((x) => x.ok) ? 0 : -1, probe: res };
+  }
+  if (action === 'status') {
+    const scan = await getDoc(COLL.scan, 'scan') || {};
+    const alert = await getDoc(COLL.alert, 'state') || {};
+    const pick = (o, keys) => { const out = {}; keys.forEach((k) => { out[k] = o[k]; }); return out; };
+    return {
+      code: 0,
+      scan: pick(scan, ['lastSuccessAt', 'lastAttemptAt', 'lastTag', 'lastDomain', 'observedAt', 'consecutiveFetchFailures', 'lastError', 'lockUntil']),
+      alert: pick(alert, ['lastHighAt', 'lastDigestDate', 'lastFailureAlertDate', 'lastEmailId', 'lastEmailKind', 'lastEmailAt', 'updatedAt']),
+    };
+  }
+  if (action === 'emailStatus') {
+    const alert = await getDoc(COLL.alert, 'state') || {};
+    if (!alert.lastEmailId) return { code: -1, msg: 'no email id' };
+    const url = 'https://api.resend.com/emails/' + encodeURIComponent(alert.lastEmailId);
+    const raw = await new Promise((resolve, reject) => {
+      const req = https.get(url, { headers: { 'Authorization': 'Bearer ' + process.env.RESEND_API_KEY } }, (res) => {
+        let data = '';
+        res.on('data', (c) => { data += c; });
+        res.on('end', () => resolve({ status: res.statusCode, data }));
+      });
+      req.on('error', reject);
+      req.setTimeout(8000, () => req.destroy(new Error('timeout')));
+    });
+    let info = {};
+    try { info = JSON.parse(raw.data); } catch (e) {}
+    const to = Array.isArray(info.to) ? info.to[0] : info.to;
+    const masked = to ? String(to).replace(/^(.).*(@.*)$/, '$1***$2') : '';
+    return { code: raw.status === 200 ? 0 : -1, http: raw.status, id: alert.lastEmailId, kind: alert.lastEmailKind, last_event: info.last_event || info.error || '', created_at: info.created_at || '', to_masked: masked };
   }
   if (action && action !== 'scan' && action !== 'test') {
     return { code: -2, msg: 'unknown action' };
