@@ -38,9 +38,9 @@ VENDORS = [
 ]
 # 每请求总超时 8s（含 DNS/连接/读取/重定向）；源预算为硬上限
 REQUEST_TIMEOUT = 8.0
-SOURCE_BUDGET = {"hf": 12.0, "hn": 50.0, "github": 50.0, "openrouter": 12.0}
-GLOBAL_BUDGET = 150.0
-WEIGHTS = {"ranking_diff": 30, "hf": 30, "hn": 20, "github": 20}
+SOURCE_BUDGET = {"hf": 12.0, "hn": 45.0, "github": 45.0, "news": 45.0, "openrouter": 12.0}
+GLOBAL_BUDGET = 180.0
+WEIGHTS = {"ranking_diff": 25, "hf": 25, "hn": 20, "github": 20, "news": 10}
 AUTO_EMAIL = None  # 邮件不在 pipeline 发送
 
 
@@ -172,6 +172,7 @@ def _remaining(deadline, clock):
 
 def collect_hf(env, watchlist, prev_state, today, deadline, clock):
     signals, errors = [], []
+    # HF 未命中 watchlist 的 trending 模型作为发现候选（不计分）
     data = env.get("hf")
     if env.get("fail", {}).get("hf"):
         errors.append({"source": "hf", "code": "timeout" if env["fail"]["hf"] == "timeout" else "injected_failure",
@@ -231,6 +232,92 @@ def collect_hf(env, watchlist, prev_state, today, deadline, clock):
                 "at": bj_dt(clock.now()).isoformat(timespec="seconds"), "url": url,
             })
     return signals, errors, new_hf
+
+
+def collect_hf_discovery(env, watchlist, now):
+    out = []
+    data = env.get("hf")
+    items = data if isinstance(data, list) else ((data or {}).get("items") or [])
+    wkeys = {w["key"] for w in watchlist}
+    for it in items:
+        mid = str(it.get("id") or "")
+        if not mid:
+            continue
+        key = canonical_key(mid.split("/")[-1])
+        if not key or any(k in key or key in k for k in wkeys):
+            continue
+        try:
+            score = float(it.get("trendingScore") or 0)
+        except Exception:
+            score = 0
+        if score <= 0:
+            continue
+        out.append({
+            "query": mid, "canonicalKey": key, "source": "hf", "metric": "trending_new",
+            "value": score, "subScore": 0, "at": bj_dt(now).isoformat(timespec="seconds"),
+            "url": "https://huggingface.co/" + mid,
+        })
+        if len(out) >= 5:
+            break
+    return out
+
+
+def _news_url(term):
+    import urllib.parse
+    q = urllib.parse.urlencode({"q": term + " AI", "hl": "zh-CN", "gl": "CN", "ceid": "CN:zh-Hans"})
+    return "https://news.google.com/rss/search?" + q
+
+
+def collect_news(env, watchlist, now, clock, deadline):
+    """Google News RSS：只统计近 24h 条目数，不存标题/正文。"""
+    import xml.etree.ElementTree as ET
+    from email.utils import parsedate_to_datetime
+    signals, errors, skipped = [], [], []
+    if env.get("fail", {}).get("news"):
+        return signals, [{"source": "news", "code": "injected_failure", "message": "injected failure",
+                          "at": bj_dt(clock.now()).isoformat(timespec="seconds")}], skipped
+    resp = env.get("news")
+    if resp is None:
+        return signals, [], skipped
+    for w in watchlist:
+        if _remaining(deadline, clock) <= 0 or env.get("fail", {}).get("news_budget"):
+            skipped.append({"term": w["name"], "source": "news", "reason": "budget"})
+            errors.append({"source": "news", "code": "budget_exceeded", "message": "news budget",
+                           "at": bj_dt(clock.now()).isoformat(timespec="seconds")})
+            break
+        clock.advance(env.get("cost", {}).get("news", 0))
+        xml = resp.get(w["key"]) or resp.get(w["name"])
+        if not xml:
+            continue
+        if xml == "__timeout":
+            errors.append({"source": "news", "code": "timeout", "message": "request timeout",
+                           "at": bj_dt(clock.now()).isoformat(timespec="seconds")})
+            continue
+        try:
+            root = ET.fromstring(xml)
+            n = 0
+            for item in root.iter("item"):
+                pd = item.findtext("pubDate") or ""
+                try:
+                    dt = parsedate_to_datetime(pd)
+                    if dt.tzinfo is None:
+                        dt = dt.replace(tzinfo=timezone.utc)
+                    if now - dt.timestamp() <= 86400 and now - dt.timestamp() >= -3600:
+                        n += 1
+                except Exception:
+                    continue
+        except Exception:
+            errors.append({"source": "news", "code": "bad_xml", "message": "news rss parse failed",
+                           "at": bj_dt(clock.now()).isoformat(timespec="seconds")})
+            continue
+        sub = 100 if n >= 5 else (60 if n >= 2 else 0)
+        if sub > 0:
+            signals.append({
+                "query": w["name"], "canonicalKey": w["key"], "source": "news",
+                "metric": "news_items_24h", "value": n, "subScore": sub,
+                "at": bj_dt(clock.now()).isoformat(timespec="seconds"), "url": _news_url(w["name"]),
+            })
+    return signals, errors, skipped
 
 
 def _hn_url(term, now):
@@ -573,6 +660,13 @@ def run_pipeline(now, env, watchlist, rankings, prev_state, token, state_require
     all_signals += gh_sig
     errors += gh_err
     skipped += gh_sk
+    # Google News RSS
+    news_sig, news_err, news_sk = collect_news(env, watchlist, now, clock, budget_for("news"))
+    all_signals += news_sig
+    errors += news_err
+    skipped += news_sk
+    # HF discovery（未命中 watchlist 的 trending 模型，仅 observing）
+    hf_obs = collect_hf_discovery(env, watchlist, now)
     # OpenRouter
     or_obs, or_err, or_state = collect_openrouter(env, prev_state, now, clock)
     errors += or_err
@@ -608,11 +702,11 @@ def run_pipeline(now, env, watchlist, rankings, prev_state, token, state_require
         "schemaVersion": VERSION,
         "observedAt": at,
         "watchlist": [w["name"] for w in watchlist],
-        "sources": ["hf", "hn", "github", "openrouter", "ranking_diff"],
+        "sources": ["hf", "hn", "github", "news", "openrouter", "ranking_diff"],
         "sourceErrors": errors[:30],
         "coverage": {"queried": [w["name"] for w in watchlist], "skipped": skipped[:30]},
         "candidates": candidates,
-        "observing": or_obs[:MAX_OBSERVING],
+        "observing": (or_obs + hf_obs)[:MAX_OBSERVING],
     }
     return doc, new_state
 
@@ -669,6 +763,27 @@ def build_live_env(watchlist, token, now):
             else:
                 err("github", ec or "network", "GitHub request failed")
     env["github"] = gh
+
+    # Google News RSS
+    news = {}
+    news_start = time.time()
+    for w in watchlist:
+        if time.time() - news_start > SOURCE_BUDGET["news"]:
+            break
+        st, j, ec = 0, None, ""
+        try:
+            import httpx
+            r = httpx.get(_news_url(w["name"]), headers={"User-Agent": UA}, timeout=min(REQUEST_TIMEOUT, max(1.0, SOURCE_BUDGET["news"] - (time.time() - news_start))), follow_redirects=True)
+            if r.status_code == 200:
+                news[w["key"]] = r.text
+            else:
+                err("news", "http_%s" % r.status_code, "News request failed")
+        except Exception as e:
+            if "timeout" in type(e).__name__.lower():
+                news[w["key"]] = "__timeout"
+            else:
+                err("news", "network", "News request failed")
+    env["news"] = news
 
     # OpenRouter
     st, j, ec = http_json("https://openrouter.ai/api/v1/models")

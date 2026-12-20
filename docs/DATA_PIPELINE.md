@@ -179,7 +179,7 @@ dist/rankings.json.radar            {contentHash, revision, stale, enabled, item
 
 ```
 GitHub Actions 每小时（trend-signals.yml）
-  ├─ HF Hub / HN Algolia / GitHub Search（需 GITHUB_TOKEN）/ OpenRouter（仅发现）
+  ├─ HF Hub / HN Algolia / GitHub Search（需 GITHUB_TOKEN）/ Google News RSS / OpenRouter（仅发现）+ HF trending 发现
   ├─ data 分支 rankings.json → 榜单 diff（唯一实现在 fetch_trend_signals.py）
   ├─ 读上一版 signals 分支 signals-state.json（合并 7 日基线）
   └─ 推 signals 分支 + 不可变 tag sig-YYYYMMDD-HH（北京整点）+ purge jsDelivr
@@ -190,8 +190,9 @@ GitHub Actions 每小时（trend-signals.yml）
 ```
 
 - 只采公开数据，不采集/不存储任何用户搜索词；应用内搜索聚合顺延 v2.4.1。
+- 权重：榜单 25 / HF 25 / HN 20 / GitHub 20 / News 10；Google News RSS 只统计近 24h 条目数（不存标题/正文），≥2 条 60 分、≥5 条 100 分；HF 未命中 watchlist 的 trending 模型进入 observing（最多 5）。
 - watchlist = `data.text.overall` 前 6 名模型；厂商名不作查询词；canonicalKey 归一在 Python 与 `trendScan/logic.js` 共用同一组测试向量（`pipeline/fixtures/v2.4.0/normalize_vectors.json`）。
-- 预算：单请求 8s；源预算 HF 12s / HN 50s / GitHub 50s / OpenRouter 12s；workflow 8 分钟。
+- 预算：单请求 8s；源预算 HF 12s / HN 45s / GitHub 45s / News 45s / OpenRouter 12s；全局 180s；workflow 8 分钟。
 - state ≤300KB 确定性裁剪：保留 top20；依次删最旧日数据、seenRepos、openrouterIds、all 尾部。
 - 部署：`trendScan` 需 `action:'init'` 建集合、`action:'probe'` 验证三域名；env：`ADMIN_ALERT_EMAIL`、`TREND_EMAIL_ENABLED=1`、`TREND_ALERT_KILL`（应急停）、复用 `RESEND_API_KEY`/`EMAIL_FROM`。集合权限设仅云函数/管理端可读写。
 - 验证：`python3 scripts/check_trend_signals.py`、`node scripts/check_trend_logic.js`、`python3 pipeline/fetch_trend_signals.py --fixture pipeline/fixtures/v2.4.0 --dry-run`。

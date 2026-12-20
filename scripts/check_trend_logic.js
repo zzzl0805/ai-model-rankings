@@ -22,7 +22,7 @@ ok('bjHour', L.bjHour(now) === 0);
 // URL allowlist
 [
   ['https://github.com/x/y', true], ['https://huggingface.co/openai/x', true],
-  ['https://news.ycombinator.com/item?id=1', true], ['https://openrouter.ai/models', true],
+  ['https://news.ycombinator.com/item?id=1', true], ['https://news.google.com/rss/search?q=x', true], ['https://openrouter.ai/models', true],
   ['https://cdn.jsdelivr.net/gh/a/b@data/rankings.json', true],
   ['http://github.com/x/y', false], ['https://github.com.evil.com/x', false],
   ['https://huggingface.co@evil.com/x', false], ['https://sub.github.com/x', false],
@@ -42,6 +42,8 @@ ok('evil url rejected', L.validateCandidate(Object.assign({}, good, { signals: [
 ok('no evidence rejected', L.validateCandidate(Object.assign({}, good, { evidence: [] })).ok === false);
 ok('bad score rejected', L.validateCandidate(Object.assign({}, good, { scoreNum: 10001 })).ok === false);
 ok('observing validate', L.validateObserving({ query: 'vendor/model-x', url: 'https://openrouter.ai/' }).canonicalKey === 'vendormodelx');
+ok('observing hf', L.validateObserving({ query: 'org/model-y', source: 'hf', url: 'https://huggingface.co/org/model-y' }).source === 'hf');
+ok('news candidate valid', L.validateCandidate(Object.assign({}, good, { signals: [Object.assign({}, good.signals[0], { source: 'news', url: 'https://news.google.com/rss/search?q=x' })] })).ok === true);
 
 // emails / escaping
 const em = L.buildEmail('high', [Object.assign({}, good, { query: '<script>alert(1)</script>' })], { date: '2026-12-20' });

@@ -39,13 +39,15 @@ def sig(source, sub, key="m"):
 # 2. scoring boundaries
 c = fts.build_scored([sig("hf", 50)])
 check("hf 50 alone not candidate", len(c) == 0)
-c = fts.build_scored([sig("ranking_diff", 100), sig("hf", 100)])
+c = fts.build_scored([sig("ranking_diff", 100), sig("hf", 100), sig("news", 100)])
 check("exact 60 candidate", len(c) == 1 and c[0]["scoreNum"] == 6000 and abs(c[0]["score"] - 60.0) < 1e-9, str(c))
+c = fts.build_scored([sig("ranking_diff", 100), sig("hf", 100)])
+check("2 sources candidate even <60", len(c) == 1 and c[0]["scoreNum"] == 5000, str(c))
 c = fts.build_scored([sig("hf", 60), sig("hn", 60)])
-check("2 sources over threshold", len(c) == 1 and c[0]["scoreNum"] == 3000, str(c))
+check("2 sources over threshold", len(c) == 1 and c[0]["scoreNum"] == 2700, str(c))
 c = fts.build_scored([sig("ranking_diff", 100), sig("hf", 50)])
 check("ranking100+hf50 <60 and one source", len(c) == 0)
-check("score cap <=100", fts.build_scored([sig(x, 100) for x in ("ranking_diff", "hf", "hn", "github")])[0]["scoreNum"] == 10000)
+check("score cap <=100", fts.build_scored([sig(x, 100) for x in ("ranking_diff", "hf", "hn", "github", "news")])[0]["scoreNum"] == 10000)
 
 # 2b. HF sub-score thresholds via fixture items
 def hf_sub(delta):
@@ -133,6 +135,30 @@ raw = len(json.dumps(trimmed, ensure_ascii=False, separators=(",", ":")).encode(
 check("state trimmed <=300KB", raw <= fts.MAX_STATE_BYTES, str(raw))
 check("state keeps top20", all(len(trimmed["rankingsSnapshot"]["c%d" % i]["top20"]) == 20 for i in range(6)))
 
+
+# 7b. News RSS thresholds
+import email.utils, time as _time
+
+def rss(n, hours_ago=1):
+    now = _time.time()
+    items = "".join("<item><pubDate>%s</pubDate><title>t</title></item>" % email.utils.formatdate(now - hours_ago * 3600, usegmt=True) for _ in range(n))
+    return "<rss><channel>" + items + "</channel></rss>"
+
+for n, expect in [(1, 0), (2, 60), (5, 100)]:
+    env = {"news": {"m": rss(n)}}
+    s, e, sk = fts.collect_news(env, [{"name": "M", "key": "m"}], int(_time.time()), fts.Clock(0, True), 1e18)
+    check("news count %d" % n, (s[0]["subScore"] if s else 0) == expect, str(s))
+env = {"news": {"m": rss(3, hours_ago=48)}}
+s, e, sk = fts.collect_news(env, [{"name": "M", "key": "m"}], int(_time.time()), fts.Clock(0, True), 1e18)
+check("news old items ignored", s == [])
+env = {"news": {"m": "not xml"}}
+s, e, sk = fts.collect_news(env, [{"name": "M", "key": "m"}], int(_time.time()), fts.Clock(0, True), 1e18)
+check("news bad xml error", s == [] and e and e[0]["code"] == "bad_xml", str(e))
+# HF discovery
+env = {"hf": {"items": [{"id": "x/gpt63", "trendingScore": 100}, {"id": "org/new-model", "trendingScore": 500}]}}
+obs = fts.collect_hf_discovery(env, [{"name": "GPT-6.3", "key": "gpt63"}], 1000000)
+check("hf discovery skips watchlist", len(obs) == 1 and obs[0]["canonicalKey"] == "newmodel" and obs[0]["source"] == "hf", str(obs))
+
 # 8. CLI fixture
 out = tempfile.mktemp(suffix=".json")
 st = tempfile.mktemp(suffix=".json")
@@ -142,7 +168,7 @@ check("fixture cli exits 0", res.returncode == 0, res.stderr[:200])
 doc = json.load(open(out, encoding="utf-8"))
 check("fixture observedAt fixed", doc["observedAt"].startswith("2026-12-20T10:00:00"), doc["observedAt"])
 check("fixture candidates", len(doc["candidates"]) == 2, str(len(doc["candidates"])))
-check("fixture top candidate", doc["candidates"][0]["canonicalKey"] == "gpt63astra" and doc["candidates"][0]["scoreNum"] == 8800, str(doc["candidates"][0]["scoreNum"]))
+check("fixture top candidate", doc["candidates"][0]["canonicalKey"] == "gpt63astra" and doc["candidates"][0]["scoreNum"] == 8000, str(doc["candidates"][0]["scoreNum"]))
 check("fixture observing", len(doc["observing"]) == 1 and doc["observing"][0]["canonicalKey"] == "newmodelx")
 for p in (out, st):
     try:
