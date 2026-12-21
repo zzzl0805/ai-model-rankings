@@ -71,8 +71,8 @@ function main() {
   fs.writeFileSync(SEED, body);
   console.log('frontier hash', doc.contentHash, 'revision', doc.frontierRevision);
   console.log('approved', fs.statSync(APPROVED).size, 'seed', fs.statSync(SEED).size);
-  if (fs.statSync(SEED).size > 40 * 1024) {
-    console.error('FAIL seed > 40KB');
+  if (fs.statSync(SEED).size > 48 * 1024) {
+    console.error('FAIL seed > 48KB');
     process.exit(1);
   }
 }

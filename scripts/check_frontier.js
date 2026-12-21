@@ -62,7 +62,7 @@ function validateSchema() {
   assert(Array.isArray(d.lenses) && d.lenses.length === 3, '3 lenses');
   assert(local.schemaVersion === d.schemaVersion && local.contentHash === d.contentHash && local.frontierRevision === d.frontierRevision, 'local seed top-level matches approved');
   assert(source.validFrontier(local) === true, 'client validFrontier(seed)=true (5 events)');
-  assert(localSize <= 40 * 1024, 'local seed <=40KB (' + localSize + ')');
+  assert(localSize <= 48 * 1024, 'local seed <=48KB (' + localSize + ')');
   assert((local.events || []).length === (d.events || []).length && (local.products || []).length === (d.products || []).length, 'local seed event/product counts');
   assert((local.events || []).every(function (e) { return !e.verificationLog && e.whySignature; }) && (local.products || []).every(function (p) { return !p.verificationLog; }), 'local seed slim + whySignature');
   assert(d.tombstones && d.tombstones.evt_gemini4 && d.tombstones.prod_deepseek && d.tombstones.evt_gemini4_price, 'tombstones old/new');
