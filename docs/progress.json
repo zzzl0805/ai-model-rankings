@@ -1,10 +1,10 @@
 {
   "project": "AI模型排行",
-  "currentVersion": "v2.5.1",
-  "stage": "v2.5.1 云函数/Workflow 已上线（自动内链随 v2.5.0 体验版待提审）",
+  "currentVersion": "v2.6.0",
+  "stage": "v2.6.0 审核整改版已上传（待提审）",
   "formalRelease": "v2.2.3 已发布",
   "updatedAt": "2026-12-21",
-  "summary": "新增前沿自动发现：每日 09:10 从榜单变化+热词自动生成前沿 auto 事件与产品快照（快照来源、可过 check_frontier），自动提交 main 并随每日数据下发；v2.6 LLM 策略分析默认关闭可配置 DeepSeek。",
+  "summary": "v2.6.0 审核整改：移除 ChatGPT/Codex 服务指引与可见 GPT 文案；清洗 frontier/catalog/profiles/radar 源数据；前沿自动发现 + DeepSeek 策略分析已上线；v2.6.0 已上传待提审。",
   "tasks": [
     {
       "id": "frontier",
@@ -191,6 +191,16 @@
     "detail": "词聚类/意图分类/标题候选/周报摘要；白盒可回退，先评审再实现"
   },
   "versions": [
+    {
+      "version": "v2.6.0",
+      "title": "审核整改 + 前沿自动发现 + LLM 策略分析",
+      "status": "体验版已上传",
+      "notes": [
+        "移除 ChatGPT/Codex 服务指引",
+        "可见数据字段清洗为 OpenAI",
+        "73/73 页 0 error"
+      ]
+    },
     {
       "version": "v2.5.0",
       "title": "增长闭环：国内源 + 自动内链",

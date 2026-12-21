@@ -186,6 +186,7 @@ cli cloud functions deploy --env cloud1-d7g5tmh916383e8b5 \
 | v2.0.0-walk1 | 2026-12-14 上传（体验版，不提审） | 4-tab Walking Skeleton：前沿/排行/选型/我的；5 事件+5 产品；三视角；事件/产品/搜索/周摘要；50 页；主包 1.5MB / 前沿分包 14.6KB / 雷达分包 52.2KB |
 | v2.0.0-walk2 | 2026-12-14 上传（体验版，不提审） | **排行第一 tab**；前沿第二；前沿标识「体验版种子/非正式发布」；50 页；主包 1.5MB |
 | v2.4.0 | 2026-12-20 云函数/Workflow 上线（无需重传小程序） | 热词监测（外部公开信号）：trend-signals.yml 每小时采集 HF/HN/GitHub/OpenRouter + 榜单 diff → signals 分支/整点 tag → trendScan（唯一写 search_candidates，30 分钟 timer，管理员邮件）；不采集任何用户数据；probe 三域名 ok；真实 smoke 产出 signals 且 trendScan 读到 tag、写入候选并发送 1 封测试邮件 |
+| v2.6.0 | 2026-12-21 上传（体验版，审核整改重提） | 审核整改：移除 frontier 中 ChatGPT/Codex 服务指引与试用文案；清洗 catalog/profiles/frontier/radar 可见字段为 OpenAI；重算 frontier/radar 内容 hash；73/73 页 0 error；release.sh 全门禁通过 |
 | v2.5.0 | 2026-12-20 上传（体验版，待提审） | v2.5 增长闭环：自动内链（模型页同类热门互链）；国内输入源上线（百度热搜 AI 词 + 量子位 RSS）；growth-actions、自动补页/改标题、每日快照；73/73 页 |
 | v2.4.2 | 2026-12-20 上传（体验版，待提审） | 增长闭环客户端：读取云端 landingOverrides，按热词候选自动调整落地页/详情页标题与描述；静态标题同步 OpenAI-6.3 Astra；全页面 73/73 |
 | v2.4.1 | 2026-12-20 上传（体验版，待重新提审） | 审核驳回修复：全量 GPT→OpenAI（详情/落地页/系列页/场景页/雷达/搜索热链/导航标题/定位文案）；隐藏 API ID（含 gpt 字样）；前沿提醒条去掉“微信”字样；identity/profiles 产物同步；check_pages 73/73、release.sh 全门禁通过 |
