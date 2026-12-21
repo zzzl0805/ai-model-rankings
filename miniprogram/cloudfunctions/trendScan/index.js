@@ -64,26 +64,53 @@ function httpsGetText(url, timeoutMs) {
 
 async function fetchSignals(nowSec, tagOverride) {
   const start = Date.now();
-  const tags = tagOverride ? [tagOverride].concat(L.tagCandidates(nowSec, 2 * 3600).filter((t) => t !== tagOverride)) : L.tagCandidates(nowSec, 2 * 3600);
-  let attempts = 0;
-  for (const tag of tags) {
-    for (const domain of DOMAINS) {
-      if (Date.now() - start > L.FETCH_TOTAL_MS) return { error: 'total_timeout', attempts };
-      attempts++;
-      const url = 'https://' + domain + '/gh/' + REPO + '@' + tag + '/trend-signals.json';
-      try {
-        const text = await httpsGetText(url, L.FETCH_TIMEOUT_MS);
-        const doc = JSON.parse(text);
-        if (!doc || doc.schemaVersion !== L.VERSION || !Array.isArray(doc.candidates)) continue;
-        const obsMs = Date.parse(doc.observedAt || '');
-        const nowMs = nowSec * 1000;
-        if (!isFinite(obsMs)) continue;
-        if (nowMs - obsMs > 12 * 3600 * 1000 || obsMs - nowMs > 10 * 60 * 1000) continue;
-        return { doc, tag, domain, attempts, observedMs: obsMs };
-      } catch (e) { /* try next */ }
-    }
+  const deadline = start + L.FETCH_TOTAL_MS;
+  const nowMs = nowSec * 1000;
+  const counter = { attempts: 0 };
+  const makeUrl = (ref, domain) => 'https://' + domain + '/gh/' + REPO + '@' + ref + '/trend-signals.json';
+  const parseFresh = (text, tag, domain) => {
+    try {
+      const doc = JSON.parse(text);
+      if (!doc || doc.schemaVersion !== L.VERSION || !Array.isArray(doc.candidates)) return null;
+      const obsMs = Date.parse(doc.observedAt || '');
+      if (!isFinite(obsMs)) return null;
+      if (nowMs - obsMs > 12 * 3600 * 1000 || obsMs - nowMs > 10 * 60 * 1000) return null;
+      return { doc, tag, domain, attempts: counter.attempts, observedMs: obsMs };
+    } catch (e) { return null; }
+  };
+  const tryFetch = async (ref, tag, domain) => {
+    const remain = deadline - Date.now();
+    if (remain < 500) return null;
+    counter.attempts++;
+    try {
+      const text = await httpsGetText(makeUrl(ref, domain), Math.min(L.FETCH_TIMEOUT_MS, remain));
+      return parseFresh(text, tag, domain);
+    } catch (e) { return null; }
+  };
+  // 1) 先读 signals 分支（workflow 会 purge；最新 tag 可能因 Actions 延迟落后数小时）
+  if (!tagOverride) {
+    const branchTries = await Promise.all([
+      tryFetch('signals', 'signals', 'gcore.jsdelivr.net'),
+      tryFetch('signals', 'signals', 'cdn.jsdelivr.net'),
+    ]);
+    const hits = branchTries.filter(Boolean).sort((a, b) => b.observedMs - a.observedMs);
+    if (hits.length) return { ...hits[0], tag: L.sigTag(Math.floor(hits[0].observedMs / 1000)) };
   }
-  return { error: 'no_fresh_signals', attempts };
+  // 2) 回退到整点 tag：并行小批量探测，优先 gcore（更快），避免串行耗尽总超时
+  const tags = tagOverride
+    ? [tagOverride].concat(L.tagCandidates(nowSec, 12 * 3600).filter((t) => t !== tagOverride))
+    : L.tagCandidates(nowSec, 12 * 3600);
+  const probeTag = async (tag) => {
+    const first = await tryFetch(tag, tag, 'gcore.jsdelivr.net');
+    if (first) return first;
+    return tryFetch(tag, tag, 'cdn.jsdelivr.net');
+  };
+  for (let i = 0; i < tags.length; i += 4) {
+    if (Date.now() >= deadline - 500) break;
+    const hits = (await Promise.all(tags.slice(i, i + 4).map(probeTag))).filter(Boolean);
+    if (hits.length) return hits.sort((a, b) => b.observedMs - a.observedMs)[0];
+  }
+  return { error: Date.now() >= deadline - 500 ? 'total_timeout' : 'no_fresh_signals', attempts: counter.attempts };
 }
 
 async function probeDomains() {

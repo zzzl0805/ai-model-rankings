@@ -287,6 +287,7 @@ exports.main = async (event, context) => {
       cur ? cur.radarDisabled === true : false, frontierRevision, frontierContentHash);
 
     // 前沿内容版本变化时，触发一次订阅推送（邮箱 + 微信一次性消息，按用户订阅渠道）
+    let dispatchInfo = null;
     try {
       if (frontierRevision && (!cur || cur.frontierRevision !== frontierRevision)) {
         const eventItems = ((parsed.frontier && parsed.frontier.events) || []).slice(0, 5).map(function (e) {
@@ -294,7 +295,7 @@ exports.main = async (event, context) => {
           const copy = (e.lensCopy && e.lensCopy[lens]) || {};
           return { title: copy.headline || e.title || '', subtitle: e.subtitle || e.summaryZh || '', date: e.publishedAt || '' };
         });
-        await cloud.callFunction({
+        const dr = await cloud.callFunction({
           name: 'subscription',
           data: {
             action: 'dispatch',
@@ -305,12 +306,18 @@ exports.main = async (event, context) => {
             items: eventItems,
           },
         });
+        const dres = (dr && dr.result) || {};
+        dispatchInfo = { ok: dres.code === 0 || dres.sent !== undefined, code: dres.code, sent: dres.sent, emailSent: dres.emailSent, wechatSent: dres.wechatSent, msg: dres.msg };
+        if (dres.code !== 0) console.error('[syncRankings] dispatch failed:', JSON.stringify(dres).slice(0, 300));
       }
-    } catch (e) {}
+    } catch (e) {
+      dispatchInfo = { ok: false, error: String((e && e.message) || e).slice(0, 200) };
+      console.error('[syncRankings] dispatch failed:', String((e && e.message) || e).slice(0, 300));
+    }
 
     return { code: 0, msg: '同步成功', lastUpdated: lastUpdated, fileID: up.fileID,
              radarRevision: radarRevision, radarUpdated: radarUpdated,
-             frontierRevision: frontierRevision, frontierContentHash: frontierContentHash, frontierDebug: frontierDebug };
+             frontierRevision: frontierRevision, frontierContentHash: frontierContentHash, frontierDebug: frontierDebug, dispatch: dispatchInfo };
   } catch (err) {
     return { code: -1, msg: (err && err.message) || String(err) };
   }
