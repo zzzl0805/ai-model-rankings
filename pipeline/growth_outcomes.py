@@ -27,23 +27,6 @@ def qmap(search_daily):
     return out
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--actions", required=True)
-    ap.add_argument("--search-daily", default=os.path.join(ROOT, "pipeline/growth/search-daily.json"))
-    ap.add_argument("--outcomes", default=os.path.join(ROOT, "pipeline/growth/outcomes.json"))
-    ap.add_argument("--date", default="")
-    args = ap.parse_args()
-    out = update(load(args.actions, {}), load(args.search_daily, {}), load(args.outcomes, {}), args.date or None)
-    os.makedirs(os.path.dirname(os.path.abspath(args.outcomes)), exist_ok=True)
-    json.dump(out, open(args.outcomes, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
-    print(json.dumps({"actions": len(out["actions"]), "measured": sum(1 for a in out["actions"] if a.get("status") == "measured")}, ensure_ascii=False))
-
-
-if __name__ == "__main__":
-    main()
-
-
 def score_metric(m):
     if not m:
         return None
@@ -110,3 +93,20 @@ def update(actions_doc, search_daily, outcomes_doc, date_str):
             a["status"] = "measured" if eff is not None else "pending"
 
     return out
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--actions", required=True)
+    ap.add_argument("--search-daily", default=os.path.join(ROOT, "pipeline/growth/search-daily.json"))
+    ap.add_argument("--outcomes", default=os.path.join(ROOT, "pipeline/growth/outcomes.json"))
+    ap.add_argument("--date", default="")
+    args = ap.parse_args()
+    out = update(load(args.actions, {}), load(args.search_daily, {}), load(args.outcomes, {}), args.date or None)
+    os.makedirs(os.path.dirname(os.path.abspath(args.outcomes)), exist_ok=True)
+    json.dump(out, open(args.outcomes, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+    print(json.dumps({"actions": len(out["actions"]), "measured": sum(1 for a in out["actions"] if a.get("status") == "measured")}, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()
