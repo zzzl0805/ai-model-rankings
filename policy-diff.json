@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-21",
+  "diffs": [
+    {
+      "action": "create_page",
+      "decision": "keep",
+      "reason": "insufficient_samples",
+      "samples": 0,
+      "minSamples": 5,
+      "old": 20,
+      "new": 20
+    },
+    {
+      "action": "rewrite_title",
+      "decision": "keep",
+      "reason": "insufficient_samples",
+      "samples": 0,
+      "minSamples": 5,
+      "old": 10,
+      "new": 10
+    }
+  ],
+  "samples": {},
+  "changed": false
+}
