@@ -84,6 +84,68 @@ function sendMail(to, subject, text, html) {
   });
 }
 
+let _wxToken = { token: '', exp: 0 };
+function httpsJson(url, method, body) {
+  return new Promise(function (resolve, reject) {
+    const data = body ? JSON.stringify(body) : '';
+    const req = https.request(url, {
+      method: method || 'GET',
+      headers: body ? { 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(data) } : {},
+    }, function (res) {
+      let buf = '';
+      res.on('data', function (c) { buf += c; });
+      res.on('end', function () {
+        try {
+          const j = JSON.parse(buf || '{}');
+          if (res.statusCode >= 200 && res.statusCode < 300) resolve(j);
+          else reject(new Error('http ' + res.statusCode));
+        } catch (e) { reject(new Error('bad json')); }
+      });
+    });
+    req.on('error', function () { reject(new Error('network')); });
+    req.setTimeout(10000, function () { req.destroy(new Error('timeout')); });
+    if (body) req.write(data);
+    req.end();
+  });
+}
+async function getWxAccessToken() {
+  const appid = process.env.WX_APP_ID || 'wxa4d26fd9da38777a';
+  const secret = process.env.WX_APP_SECRET || '';
+  if (!secret) throw new Error('WX_APP_SECRET missing');
+  const now = Date.now();
+  if (_wxToken.token && _wxToken.exp - now > 120000) return _wxToken.token;
+  const url = 'https://api.weixin.qq.com/cgi-bin/token?grant_type=client_credential&appid=' + encodeURIComponent(appid) + '&secret=' + encodeURIComponent(secret);
+  const j = await httpsJson(url, 'GET');
+  if (!j || !j.access_token) throw new Error('wx token err ' + (j && j.errcode ? j.errcode : 'unknown'));
+  _wxToken = { token: j.access_token, exp: now + (Number(j.expires_in) || 7200) * 1000 };
+  return _wxToken.token;
+}
+async function sendWechatNative(opts) {
+  const appid = process.env.WX_APP_ID || 'wxa4d26fd9da38777a';
+  const token = await getWxAccessToken();
+  const payload = {
+    touser: opts.touser,
+    template_id: opts.templateId,
+    page: opts.page,
+    miniprogram_state: opts.miniprogramState,
+    lang: opts.lang || 'zh_CN',
+    data: opts.data,
+  };
+  const url = 'https://api.weixin.qq.com/cgi-bin/message/subscribe/send?access_token=' + encodeURIComponent(token);
+  let j = await httpsJson(url, 'POST', payload);
+  if (j && j.errcode === 40001) {
+    _wxToken = { token: '', exp: 0 };
+    const token2 = await getWxAccessToken();
+    j = await httpsJson('https://api.weixin.qq.com/cgi-bin/message/subscribe/send?access_token=' + encodeURIComponent(token2), 'POST', payload);
+  }
+  if (!j || Number(j.errcode || 0) !== 0) {
+    const err = new Error('wx ' + ((j && j.errcode) || '0') + ' ' + ((j && j.errmsg) || 'fail'));
+    err.wxCode = j && j.errcode;
+    throw err;
+  }
+  return { ok: true };
+}
+
 async function getDoc(openid) {
   try {
     const r = await db.collection('subscriptions').doc(openid).get();
@@ -117,6 +179,9 @@ function publicPrefs(doc) {
     emailPending: !!d.emailPending,
     active: isActive(d),
     wechatQuota: d.wechatQuota || 0,
+    lastEmailDate: d.lastEmailDate || '',
+    lastWechatDate: d.lastWechatDate || '',
+    lastDispatchRevision: d.lastDispatchRevision || '',
   };
 }
 
@@ -317,7 +382,7 @@ exports.main = async (event) => {
       }
       if (Array.isArray(d.channels) && d.channels.indexOf('wechat') >= 0 && (d.wechatQuota || 0) > 0 && d.lastWechatDate !== today && tmpl) {
         try {
-          await cloud.openapi.subscribeMessage.send({
+          const wxOpts = {
             touser: openid,
             templateId: tmpl,
             page: 'pages/frontier/frontier',
@@ -328,11 +393,16 @@ exports.main = async (event) => {
             },
             miniprogramState: process.env.MINIPROGRAM_STATE || 'formal',
             lang: 'zh_CN',
-          });
+          };
+          if (process.env.WX_APP_SECRET) {
+            await sendWechatNative(wxOpts);
+          } else {
+            await cloud.openapi.subscribeMessage.send(wxOpts);
+          }
           d.wechatQuota = Math.max(0, (d.wechatQuota || 0) - 1); d.lastWechatDate = today; sentWechat++; did = true;
         } catch (e) {
           const msg = (e && (e.errMsg || e.message)) || String(e);
-          if (String(msg).indexOf('43101') >= 0) d.wechatQuota = 0;
+          if (String(msg).indexOf('43101') >= 0 || (e && e.wxCode === 43101)) d.wechatQuota = 0;
           docErrors.push('wechat:' + msg.slice(0, 120));
         }
       }

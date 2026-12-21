@@ -74,7 +74,7 @@ async function fetchSignals(nowSec, tagOverride) {
       if (!doc || doc.schemaVersion !== L.VERSION || !Array.isArray(doc.candidates)) return null;
       const obsMs = Date.parse(doc.observedAt || '');
       if (!isFinite(obsMs)) return null;
-      if (nowMs - obsMs > 12 * 3600 * 1000 || obsMs - nowMs > 10 * 60 * 1000) return null;
+      if (nowMs - obsMs > 24 * 3600 * 1000 || obsMs - nowMs > 10 * 60 * 1000) return null;
       return { doc, tag, domain, attempts: counter.attempts, observedMs: obsMs };
     } catch (e) { return null; }
   };
@@ -98,8 +98,8 @@ async function fetchSignals(nowSec, tagOverride) {
   }
   // 2) 回退到整点 tag：并行小批量探测，优先 gcore（更快），避免串行耗尽总超时
   const tags = tagOverride
-    ? [tagOverride].concat(L.tagCandidates(nowSec, 12 * 3600).filter((t) => t !== tagOverride))
-    : L.tagCandidates(nowSec, 12 * 3600);
+    ? [tagOverride].concat(L.tagCandidates(nowSec, 24 * 3600).filter((t) => t !== tagOverride))
+    : L.tagCandidates(nowSec, 24 * 3600);
   const probeTag = async (tag) => {
     const first = await tryFetch(tag, tag, 'gcore.jsdelivr.net');
     if (first) return first;

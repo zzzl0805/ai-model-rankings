@@ -84,8 +84,8 @@ function sigTag(epochSec) {
 }
 function tagCandidates(epochSec, maxAgeSec) {
   const out = [];
-  const age = maxAgeSec || 12 * 3600;
-  const maxH = Math.min(12, Math.max(1, Math.floor(age / 3600)));
+  const age = maxAgeSec || 24 * 3600;
+  const maxH = Math.min(24, Math.max(1, Math.floor(age / 3600)));
   for (let h = 0; h <= maxH; h++) {
     const t = Number(epochSec) - h * 3600;
     const tag = sigTag(t);

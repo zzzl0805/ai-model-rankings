@@ -307,8 +307,8 @@ exports.main = async (event, context) => {
           },
         });
         const dres = (dr && dr.result) || {};
-        dispatchInfo = { ok: dres.code === 0 || dres.sent !== undefined, code: dres.code, sent: dres.sent, emailSent: dres.emailSent, wechatSent: dres.wechatSent, msg: dres.msg };
-        if (dres.code !== 0) console.error('[syncRankings] dispatch failed:', JSON.stringify(dres).slice(0, 300));
+        dispatchInfo = { ok: dres.code === 0, code: dres.code, sentEmail: dres.sentEmail, sentWechat: dres.sentWechat, skipped: dres.skipped, errors: dres.errors };
+        if (dres.code !== 0 || (dres.errors && dres.errors.length)) console.error('[syncRankings] dispatch result:', JSON.stringify(dispatchInfo).slice(0, 300));
       }
     } catch (e) {
       dispatchInfo = { ok: false, error: String((e && e.message) || e).slice(0, 200) };

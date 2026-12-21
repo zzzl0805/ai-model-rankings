@@ -198,7 +198,7 @@ GitHub Actions 每小时（trend-signals.yml）
 - 候选提醒默认不发管理员邮件（全自动监测，不需要人工决策）；`TREND_CANDIDATE_EMAILS=1` 才发候选提醒；连续读取失败等系统告警仍发（`TREND_EMAIL_ENABLED=1`）。
 - 部署：`trendScan` 需 `action:'init'` 建集合、`action:'probe'` 验证三域名；env：`ADMIN_ALERT_EMAIL`、`TREND_EMAIL_ENABLED=1`、`TREND_ALERT_KILL`（应急停）、复用 `RESEND_API_KEY`/`EMAIL_FROM`。集合权限设仅云函数/管理端可读写。
 - 验证：`python3 scripts/check_trend_signals.py`、`node scripts/check_trend_logic.js`、`python3 pipeline/fetch_trend_signals.py --fixture pipeline/fixtures/v2.4.0 --dry-run`。
-- 前沿自动发现（v2.6）：`.github/workflows/frontier-auto.yml` 每日 09:10（北京）读最新 data 榜单快照 + signals 热词，`pipeline/frontier_auto.py` 生成 auto 前沿事件（2 关注者 + 2 工程师 + 保留 1 投资人）与 auto 产品快照（≤20 产品），自动重算 `contentHash/frontierRevision` 并跑 `check_frontier`；首次运行只建基线；自动事件标记 `verificationLevel=snapshot`、来源为 data 分支榜单快照，不冒充一手发布；提交 main 后随下一次每日数据构建进入云端（≤24h，无需发版）。
+- 前沿候选发现（v2.6，2026-12-22 策略修订）：`.github/workflows/frontier-auto.yml` 每日 09:10（北京）读最新 data 榜单快照 + signals 热词，`pipeline/frontier_auto.py` **只生成** `pipeline/frontier_auto_candidates.json` 候选清单并更新趋势状态，**不再自动改写** `frontier.approved.json` / 前台事件 / 产品库；榜单名次变化（新上榜/上升/热词）不是前沿发布，前台 5 条前沿保持人工精选（当前为 OpenAI-6.3 Astra / OpenAI Skydive / Gemini Live Duplex 1 / DeepSeek V4.1 Flash / Claude Duet）。后续如要自动发布，必须接入官方发布页/一手来源核验，不以榜单 diff 代替。
 - 自动内链：落地页模型页自动追加同类热门模型链接（最多 8 条，按榜单名次排序）。
 - 自动闭环（v2.4.2）：`trendScan` 处理候选后自动写入 `landing_overrides`（slug → 标题/描述，GPT→OpenAI 清洗）；`getRankings` 返回 `landingOverrides`；客户端 `app.js` 存入 globalData，落地页与详情页读取覆盖标题/描述，无需人工决策即可自动改页面。新模型详情页随云端 rankings 自动出现；新静态落地页仍需生成并随版本发布。
 - 回滚：`TREND_ALERT_KILL=1` 停邮件；停 workflow/timer；不影响主数据链路。

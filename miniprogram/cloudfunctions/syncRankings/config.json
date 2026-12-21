@@ -1,11 +1,13 @@
 {
   "permissions": {
-    "openapi": []
+    "openapi": [
+      "subscribeMessage.send"
+    ]
   },
   "timeout": 60,
   "triggers": [
     {
-      "name": "syncRankingsDaily",
+      "name": "syncRankingsHourly",
       "type": "timer",
       "config": "0 0 * * * * *"
     }
