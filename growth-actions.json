@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-21T02:06:20Z",
+  "generatedAt": "2026-12-21T08:11:23Z",
   "searchDate": "2026-12-20",
   "searchStatus": "no_data",
   "uv": null,
@@ -12,7 +12,7 @@
       "action": "monitor",
       "reason": "covered",
       "autoApplicable": false,
-      "priority": 34,
+      "priority": 25,
       "sources": [
         "external"
       ],
@@ -23,21 +23,21 @@
         "title": "OpenAI-6.3 Astra 排名与价格"
       },
       "evidence": [
-        "external: score=34.0 sources=['github', 'hn', 'news']"
+        "external: score=25.0 sources=['hn', 'news']"
       ],
       "why": [
         "搜一搜需求分 0（曝光=None, CTR=None）",
         "混合权重 search=0.5 external=0.5，动作加分=0",
-        "外部热度分 34（候选分=34.0）",
+        "外部热度分 25（候选分=25.0）",
         "动作=monitor，原因=covered，自动可执行=false"
       ],
       "score": {
         "searchDemand": 0,
-        "externalDemand": 34,
-        "combined": 34,
+        "externalDemand": 25,
+        "combined": 25,
         "actionBoost": 0
       },
-      "externalScore": 34.0,
+      "externalScore": 25.0,
       "impressions": null,
       "ctr": null
     }
