@@ -25,8 +25,16 @@ function defaultPrefs() {
     preferredChannel: 'email',
     email: '',
     emailVerified: false,
+    emailPending: false,
     wechatQuota: 0,
   };
+}
+function isActive(d) {
+  if (!d) return false;
+  const channels = Array.isArray(d.channels) ? d.channels : [];
+  const hasEmail = channels.indexOf('email') >= 0 && !!d.emailVerified && !!cleanEmail(d.email);
+  const hasWechat = channels.indexOf('wechat') >= 0 && (d.wechatQuota || 0) > 0;
+  return hasEmail || hasWechat;
 }
 
 function cleanTopics(arr) {
@@ -106,6 +114,8 @@ function publicPrefs(doc) {
     preferredChannel: d.preferredChannel || 'email',
     email: d.email || '',
     emailVerified: !!d.emailVerified,
+    emailPending: !!d.emailPending,
+    active: isActive(d),
     wechatQuota: d.wechatQuota || 0,
   };
 }
@@ -160,15 +170,29 @@ exports.main = async (event) => {
 
   if (action === 'save') {
     const doc = await getDoc(openid) || {};
-    const nextEmail = cleanEmail(event.email);
+    const rawEmail = String(event.email == null ? (doc.email || '') : event.email).trim();
+    const nextEmail = cleanEmail(rawEmail);
+    if (rawEmail && !nextEmail) return { code: -2, msg: '邮箱格式不正确' };
+    const topics = cleanTopics(event.topics);
+    const channels = cleanChannels(event.channels);
+    const wantsEmail = channels.indexOf('email') >= 0;
+    if (wantsEmail && !nextEmail) return { code: -2, msg: '请先填写邮箱再选择邮箱渠道' };
     const emailChanged = nextEmail !== (doc.email || '');
+    const emailVerified = emailChanged ? false : !!doc.emailVerified;
+    // 空偏好不建记录；已有记录则删除
+    if (!topics.length && !channels.length && !nextEmail && !(doc.wechatQuota || 0)) {
+      try { await db.collection('subscriptions').doc(openid).remove(); } catch (e) {}
+      return { code: 0, data: publicPrefs(null) };
+    }
     const data = Object.assign({}, doc, {
-      topics: cleanTopics(event.topics),
-      channels: cleanChannels(event.channels),
+      topics,
+      channels,
       preferredChannel: event.preferredChannel === 'wechat' ? 'wechat' : 'email',
       email: nextEmail,
-      emailVerified: emailChanged ? false : !!doc.emailVerified,
+      emailVerified,
+      emailPending: wantsEmail && !emailVerified,
       wechatQuota: doc.wechatQuota || 0,
+      createdAt: doc.createdAt || new Date(),
       updatedAt: new Date(),
     });
     await setDoc(openid, data);
@@ -181,11 +205,14 @@ exports.main = async (event) => {
     if (!email) return { code: -2, msg: '请先填写邮箱' };
     if (!mailConfigured()) return { code: -3, msg: '邮箱服务未配置' };
     const code = String(100000 + crypto.randomBytes(3).readUIntBE(0, 3) % 900000);
+    const channels = Array.isArray(doc.channels) ? doc.channels : [];
     const data = Object.assign({}, doc, {
       email: email,
       emailVerified: false,
+      emailPending: channels.indexOf('email') >= 0,
       emailVerifyCode: code,
       emailVerifyExpires: Date.now() + 24 * 3600 * 1000,
+      createdAt: doc.createdAt || new Date(),
       updatedAt: new Date(),
     });
     await setDoc(openid, data);
@@ -202,10 +229,15 @@ exports.main = async (event) => {
     const code = String(event.code || '').trim();
     if (!doc.emailVerifyCode || !doc.emailVerifyExpires || Date.now() > doc.emailVerifyExpires) return { code: -2, msg: '验证码已过期' };
     if (code !== String(doc.emailVerifyCode)) return { code: -3, msg: '验证码不对' };
+    const channels = Array.isArray(doc.channels) ? doc.channels.slice() : [];
+    if (doc.emailPending && channels.indexOf('email') < 0) channels.push('email');
     const data = Object.assign({}, doc, {
+      channels: channels,
       emailVerified: true,
+      emailPending: false,
       emailVerifyCode: '',
       emailVerifyExpires: 0,
+      createdAt: doc.createdAt || new Date(),
       updatedAt: new Date(),
     });
     await setDoc(openid, data);
@@ -222,9 +254,33 @@ exports.main = async (event) => {
 
   if (action === 'unsubscribe') {
     const doc = await getDoc(openid) || {};
-    const data = Object.assign({}, doc, { channels: [], updatedAt: new Date() });
+    const data = Object.assign({}, doc, { channels: [], emailPending: false, updatedAt: new Date() });
     await setDoc(openid, data);
     return { code: 0, data: publicPrefs(data) };
+  }
+
+  if (action === 'cleanupInvalid') {
+    // 清理无效订阅：无主题无渠道，或选了邮箱渠道但邮箱为空；只删结构性无效记录
+    let all = [], skip = 0;
+    while (true) {
+      const r = await db.collection('subscriptions').skip(skip).limit(100).get();
+      const rows = r.data || [];
+      all = all.concat(rows);
+      if (rows.length < 100) break;
+      skip += 100;
+      if (skip > 1000) break;
+    }
+    let removed = 0, kept = 0;
+    for (const row of all) {
+      const channels = Array.isArray(row.channels) ? row.channels : [];
+      const topics = Array.isArray(row.topics) ? row.topics : [];
+      const badEmpty = !channels.length && !topics.length;
+      const badEmail = channels.indexOf('email') >= 0 && !cleanEmail(row.email);
+      if (badEmpty || badEmail) {
+        try { await db.collection('subscriptions').doc(row._id).remove(); removed++; } catch (e) {}
+      } else kept++;
+    }
+    return { code: 0, removed: removed, kept: kept };
   }
 
   if (action === 'dispatch') {

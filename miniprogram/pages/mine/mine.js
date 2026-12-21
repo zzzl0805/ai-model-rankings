@@ -306,8 +306,10 @@ Page({
     prefs = Object.assign({}, prefs, { preferredChannel: this.data.subPreferredChannel, email: this.data.subEmail });
     subscription.save(prefs).then(function (data) {
       var now = fmtSubTime();
-      that.applySubPrefs(data, { emailConfigured: that.data.subEmailConfigured, wechatTemplateId: that.data.subWechatTemplateId }, { savedAt: now, status: '已保存' });
-      wx.showToast({ title: '已保存', icon: 'success' });
+      var pending = !!(data && data.emailPending);
+      var active = !!(data && data.active);
+      that.applySubPrefs(data, { emailConfigured: that.data.subEmailConfigured, wechatTemplateId: that.data.subWechatTemplateId }, { savedAt: now, status: pending ? '待验证' : (active ? '已订阅' : '未订阅') });
+      wx.showToast({ title: pending ? '请先完成邮箱验证' : (active ? '已订阅' : '已保存'), icon: pending ? 'none' : 'success' });
     }).catch(function (err) {
       wx.showToast({ title: '保存失败：' + (err.message || '请重试'), icon: 'none' });
     });
@@ -332,8 +334,9 @@ Page({
   onVerifyEmail: function () {
     var that = this;
     subscription.verifyEmail(this.data.subEmailCode).then(function (data) {
-      that.applySubPrefs(data, { emailConfigured: that.data.subEmailConfigured, wechatTemplateId: that.data.subWechatTemplateId }, { savedAt: fmtSubTime(), status: '邮箱已验证' });
-      wx.showToast({ title: '邮箱已验证', icon: 'success' });
+      var active = !!(data && data.active);
+      that.applySubPrefs(data, { emailConfigured: that.data.subEmailConfigured, wechatTemplateId: that.data.subWechatTemplateId }, { savedAt: fmtSubTime(), status: active ? '已订阅' : '邮箱已验证' });
+      wx.showToast({ title: active ? '订阅成功' : '邮箱已验证', icon: 'success' });
     }).catch(function (err) {
       wx.showToast({ title: err.message || '验证失败', icon: 'none' });
     });
