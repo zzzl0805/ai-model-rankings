@@ -78,7 +78,7 @@ async function fetchSignals(nowSec, tagOverride) {
         const obsMs = Date.parse(doc.observedAt || '');
         const nowMs = nowSec * 1000;
         if (!isFinite(obsMs)) continue;
-        if (nowMs - obsMs > 2 * 3600 * 1000 || obsMs - nowMs > 10 * 60 * 1000) continue;
+        if (nowMs - obsMs > 12 * 3600 * 1000 || obsMs - nowMs > 10 * 60 * 1000) continue;
         return { doc, tag, domain, attempts, observedMs: obsMs };
       } catch (e) { /* try next */ }
     }

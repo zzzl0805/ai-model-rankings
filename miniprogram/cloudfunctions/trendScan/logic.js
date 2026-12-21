@@ -85,7 +85,7 @@ function sigTag(epochSec) {
 function tagCandidates(epochSec, maxAgeSec) {
   const out = [];
   const age = maxAgeSec || 2 * 3600;
-  for (let h = 0; h <= 2; h++) {
+  for (let h = 0; h <= 12; h++) {
     const t = Number(epochSec) - h * 3600;
     const tag = sigTag(t);
     if (out.indexOf(tag) < 0) out.push(tag);

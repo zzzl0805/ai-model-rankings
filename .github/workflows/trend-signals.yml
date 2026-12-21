@@ -4,7 +4,7 @@ name: 热词信号采集
 # 只写 signals 分支与 sig-YYYYMMDD-HH（北京整点）tag，不碰 main / data 分支，不发邮件。
 on:
   schedule:
-    - cron: '0 * * * *'
+    - cron: '*/30 * * * *'
   workflow_dispatch:
 
 permissions:

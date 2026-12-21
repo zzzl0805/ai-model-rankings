@@ -21,6 +21,9 @@ on:
   workflow_dispatch:               # 手动触发
   push:
     branches: [main]              # 首次部署 Pages 需要一次 push
+  workflow_run:
+    workflows: ["前沿自动发现"]
+    types: [completed]
 
 permissions:
   contents: write   # 需要推送到 data 分支（供 jsDelivr 分发）
@@ -33,6 +36,7 @@ concurrency:
 
 jobs:
   update-data:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     env:
       # 让 pipeline 里的 puppeteer-core 找到 CI 装的 Chrome
