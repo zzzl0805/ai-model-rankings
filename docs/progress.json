@@ -1,10 +1,10 @@
 {
   "project": "AI模型排行",
   "currentVersion": "v2.6.0",
-  "stage": "v2.6.0 审核整改版已上传（待提审）",
-  "formalRelease": "v2.2.3 已发布",
+  "stage": "v2.6.0 审核通过",
+  "formalRelease": "v2.6.0 已通过审核",
   "updatedAt": "2026-12-21",
-  "summary": "v2.6.0 审核整改：移除 ChatGPT/Codex 服务指引与可见 GPT 文案；清洗 frontier/catalog/profiles/radar 源数据；前沿自动发现 + DeepSeek 策略分析已上线；v2.6.0 已上传待提审。",
+  "summary": "v2.6.0 已通过审核；前沿自动发现、DeepSeek 策略分析、热词采集与增长飞轮运行中；订阅数据：4 条记录（3 个有渠道，1 个邮箱已验证，1 个微信提醒额度）。",
   "tasks": [
     {
       "id": "frontier",
