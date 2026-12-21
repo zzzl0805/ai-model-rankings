@@ -153,8 +153,9 @@ exports.main = async (event) => {
   try {
   const ctx = cloud.getWXContext();
   const openid = ctx.OPENID;
-  if (!openid) return { code: -1, msg: 'no openid' };
   const action = event && event.action;
+
+  if (!openid && action !== 'dispatch') return { code: -1, msg: 'no openid' };
 
   if (action === 'get') {
     const doc = await getDoc(openid);
@@ -284,6 +285,10 @@ exports.main = async (event) => {
   }
 
   if (action === 'dispatch') {
+    // 只允许云函数服务端调用（syncRankings → subscription）；客户端直接调用拒绝，避免任意人触发群发
+    if (openid && ctx.source !== 'wx_server' && ctx.SOURCE !== 'wx_server') {
+      return { code: -3, msg: 'forbidden' };
+    }
     const revision = String(event.revision || '');
     if (!revision) return { code: -2, msg: 'missing revision' };
     const title = String(event.title || '前沿雷达已更新');
@@ -295,6 +300,7 @@ exports.main = async (event) => {
     try { docs = await db.collection('subscriptions').limit(100).get(); } catch (e) {}
     let sentEmail = 0, sentWechat = 0, skipped = 0, errors = [];
     for (const raw of (docs.data || [])) {
+      const docErrors = [];
       const openid = raw._id;
       if (!openid) continue;
       const d = Object.assign({}, raw);
@@ -307,7 +313,7 @@ exports.main = async (event) => {
           const mailHtml = buildFrontierEmail({ title: title, summary: summary, date: dateText, items: event.items || [] });
           await sendMail(d.email, '[AI模型排行] 前沿雷达 · ' + dateText + ' 更新', mailText, mailHtml);
           d.lastEmailDate = today; sentEmail++; did = true;
-        } catch (e) { errors.push('email:' + (e.message || e)); }
+        } catch (e) { docErrors.push('email:' + (e.message || e)); }
       }
       if (Array.isArray(d.channels) && d.channels.indexOf('wechat') >= 0 && (d.wechatQuota || 0) > 0 && d.lastWechatDate !== today && tmpl) {
         try {
@@ -327,11 +333,12 @@ exports.main = async (event) => {
         } catch (e) {
           const msg = (e && (e.errMsg || e.message)) || String(e);
           if (String(msg).indexOf('43101') >= 0) d.wechatQuota = 0;
-          errors.push('wechat:' + msg.slice(0, 120));
+          docErrors.push('wechat:' + msg.slice(0, 120));
         }
       }
       if (did) d.lastDispatchRevision = revision;
-      if (did || errors.length) await setDoc(openid, d);
+      if (did || docErrors.length) await setDoc(openid, d);
+      errors = errors.concat(docErrors);
     }
     return { code: 0, revision: revision, sentEmail: sentEmail, sentWechat: sentWechat, skipped: skipped, errors: errors.slice(0, 5) };
   }

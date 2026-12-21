@@ -1,12 +1,12 @@
 {
   "schemaVersion": "2.0.1e",
-  "contentVersion": "2026-12-22.1",
-  "contentHash": "fa7c286b2b1035595a63e587b3e047e7496c8d86cc8139ed10168c425e2ff86d",
+  "contentVersion": "2026-12-22.2",
+  "contentHash": "695d7fa6baa3d975765d8ebbef2c6cc270d1383308828e3a2bd714b590cb28a6",
   "hashAlgorithm": "sha256-canonical-json-v1",
   "enabled": true,
   "updated": "2026-12-22",
   "revision": "2026-12-17T18:00:00+00:00",
-  "frontierRevision": "2.0.1e:2026-12-22.1:fa7c286b2b10",
+  "frontierRevision": "2.0.1e:2026-12-22.2:695d7fa6baa3",
   "contentReviewedAt": "2026-12-22",
   "contentReviewedBy": "editorial-restore",
   "research": {
