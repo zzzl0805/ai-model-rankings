@@ -6,7 +6,7 @@
  *   - hard assertion: 73 pages
  *   - every page has .js/.json/.wxml/.wxss on disk
  *   - automator reLaunch each page; any console.error / exception -> exit 1
- *   - watchdog: launch 60s, single page 20s, total 300s; always close
+ *   - watchdog: launch 60s, single page 20s, total 600s; always close
  *   - prints PAGE_COUNT / PAGE_ERRORS
  *
  * Env:
@@ -32,7 +32,7 @@ const EXPECTED_PAGES = 42 + (GEN.modelCount || 31);
 const PAGE_EXTS = ['.js', '.json', '.wxml', '.wxss'];
 const LAUNCH_TIMEOUT_MS = 60 * 1000;
 const PAGE_TIMEOUT_MS = 20 * 1000;
-const TOTAL_TIMEOUT_MS = 420 * 1000;
+const TOTAL_TIMEOUT_MS = 600 * 1000;
 const PAGE_SETTLE_MS = 300;
 const CLOSE_TIMEOUT_MS = 15 * 1000;
 

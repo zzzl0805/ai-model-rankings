@@ -388,7 +388,7 @@
       "providerName": "OpenAI",
       "isDomestic": false,
       "domesticBasis": "none",
-      "displayName": "GPT-5.6 Sol (xHigh)",
+      "displayName": "OpenAI-5.6 Sol (xHigh)",
       "profileId": "openai/gpt-5.6-sol",
       "identityStatus": "resolved",
       "recognized": true
@@ -448,7 +448,7 @@
       "providerName": "OpenAI",
       "isDomestic": false,
       "domesticBasis": "none",
-      "displayName": "GPT-6.1 Sol (Max)",
+      "displayName": "OpenAI-6.1 Sol (Max)",
       "profileId": "openai/gpt-6.1-sol",
       "identityStatus": "resolved",
       "recognized": true
@@ -493,7 +493,7 @@
       "providerName": "OpenAI",
       "isDomestic": false,
       "domesticBasis": "none",
-      "displayName": "GPT-5.5 (High)",
+      "displayName": "OpenAI-5.5 (High)",
       "profileId": "openai/gpt-5.5",
       "identityStatus": "resolved",
       "recognized": true
@@ -538,7 +538,7 @@
       "providerName": "OpenAI",
       "isDomestic": false,
       "domesticBasis": "none",
-      "displayName": "GPT-5.5",
+      "displayName": "OpenAI-5.5",
       "profileId": "openai/gpt-5.5",
       "identityStatus": "resolved",
       "recognized": true
@@ -583,7 +583,7 @@
       "providerName": "OpenAI",
       "isDomestic": false,
       "domesticBasis": "none",
-      "displayName": "GPT-6 Astra (Max)",
+      "displayName": "OpenAI-6 Astra (Max)",
       "profileId": "openai/gpt-6-astra",
       "identityStatus": "resolved",
       "recognized": true
@@ -598,7 +598,7 @@
       "providerName": "OpenAI",
       "isDomestic": false,
       "domesticBasis": "none",
-      "displayName": "GPT-5.2 Chat (20260210)",
+      "displayName": "OpenAI-5.2 Chat (20260210)",
       "profileId": "openai/gpt-5.2-chat",
       "identityStatus": "resolved",
       "recognized": true
@@ -628,7 +628,7 @@
       "providerName": "OpenAI",
       "isDomestic": false,
       "domesticBasis": "none",
-      "displayName": "GPT-5.4 (High)",
+      "displayName": "OpenAI-5.4 (High)",
       "profileId": "openai/gpt-5.4",
       "identityStatus": "resolved",
       "recognized": true
@@ -688,7 +688,7 @@
       "providerName": "OpenAI",
       "isDomestic": false,
       "domesticBasis": "none",
-      "displayName": "GPT-6.1 Terra (Max)",
+      "displayName": "OpenAI-6.1 Terra (Max)",
       "profileId": "openai/gpt-6.1-terra",
       "identityStatus": "resolved",
       "recognized": true
@@ -733,7 +733,7 @@
       "providerName": "OpenAI",
       "isDomestic": false,
       "domesticBasis": "none",
-      "displayName": "GPT-5.5 Instant",
+      "displayName": "OpenAI-5.5 Instant",
       "profileId": "openai-gpt-5.5-instant",
       "identityStatus": "resolved",
       "recognized": true
@@ -838,7 +838,7 @@
       "providerName": "OpenAI",
       "isDomestic": false,
       "domesticBasis": "none",
-      "displayName": "GPT-5.6 Terra (xHigh)",
+      "displayName": "OpenAI-5.6 Terra (xHigh)",
       "profileId": "openai/gpt-5.6-terra",
       "identityStatus": "resolved",
       "recognized": true
@@ -868,7 +868,7 @@
       "providerName": "OpenAI",
       "isDomestic": false,
       "domesticBasis": "none",
-      "displayName": "GPT-6.2 Astra (Max)",
+      "displayName": "OpenAI-6.2 Astra (Max)",
       "profileId": "openai/gpt-6.2-astra",
       "identityStatus": "resolved",
       "recognized": true
@@ -943,7 +943,7 @@
       "providerName": "OpenAI",
       "isDomestic": false,
       "domesticBasis": "none",
-      "displayName": "GPT-5.4",
+      "displayName": "OpenAI-5.4",
       "profileId": "openai/gpt-5.4",
       "identityStatus": "resolved",
       "recognized": true
@@ -973,7 +973,7 @@
       "providerName": "OpenAI",
       "isDomestic": false,
       "domesticBasis": "none",
-      "displayName": "GPT-6.2 Sol (Max)",
+      "displayName": "OpenAI-6.2 Sol (Max)",
       "profileId": "openai/gpt-6.2-sol",
       "identityStatus": "resolved",
       "recognized": true
@@ -6562,7 +6562,7 @@
       "providerName": "OpenAI",
       "isDomestic": false,
       "domesticBasis": "none",
-      "displayName": "GPT-5.6 Sol (xHigh, Codex Harness)",
+      "displayName": "OpenAI-5.6 Sol (xHigh, Codex Harness)",
       "profileId": "openai/gpt-5.6-sol",
       "identityStatus": "resolved",
       "recognized": true
@@ -6697,7 +6697,7 @@
       "providerName": "OpenAI",
       "isDomestic": false,
       "domesticBasis": "none",
-      "displayName": "GPT-5.6 Terra (xHigh, Codex Harness)",
+      "displayName": "OpenAI-5.6 Terra (xHigh, Codex Harness)",
       "profileId": "openai/gpt-5.6-terra",
       "identityStatus": "resolved",
       "recognized": true
@@ -6757,7 +6757,7 @@
       "providerName": "OpenAI",
       "isDomestic": false,
       "domesticBasis": "none",
-      "displayName": "GPT-5.5 (xHigh, Codex Harness)",
+      "displayName": "OpenAI-5.5 (xHigh, Codex Harness)",
       "profileId": "openai/gpt-5.5",
       "identityStatus": "resolved",
       "recognized": true
@@ -6772,7 +6772,7 @@
       "providerName": "OpenAI",
       "isDomestic": false,
       "domesticBasis": "none",
-      "displayName": "GPT-5.5 (High, Codex Harness)",
+      "displayName": "OpenAI-5.5 (High, Codex Harness)",
       "profileId": "openai/gpt-5.5",
       "identityStatus": "resolved",
       "recognized": true
@@ -6817,7 +6817,7 @@
       "providerName": "OpenAI",
       "isDomestic": false,
       "domesticBasis": "none",
-      "displayName": "GPT-5.4 (High, Codex Harness)",
+      "displayName": "OpenAI-5.4 (High, Codex Harness)",
       "profileId": "openai/gpt-5.4",
       "identityStatus": "resolved",
       "recognized": true
@@ -6832,7 +6832,7 @@
       "providerName": "OpenAI",
       "isDomestic": false,
       "domesticBasis": "none",
-      "displayName": "GPT-5.5 (Codex Harness)",
+      "displayName": "OpenAI-5.5 (Codex Harness)",
       "profileId": "openai/gpt-5.5",
       "identityStatus": "resolved",
       "recognized": true
@@ -6847,7 +6847,7 @@
       "providerName": "OpenAI",
       "isDomestic": false,
       "domesticBasis": "none",
-      "displayName": "GPT-5.4 (Medium, Codex Harness)",
+      "displayName": "OpenAI-5.4 (Medium, Codex Harness)",
       "profileId": "openai/gpt-5.4",
       "identityStatus": "resolved",
       "recognized": true
@@ -7477,7 +7477,7 @@
       "providerName": "OpenAI",
       "isDomestic": false,
       "domesticBasis": "none",
-      "displayName": "GPT-5.5 (Search)",
+      "displayName": "OpenAI-5.5 (Search)",
       "profileId": "openai/gpt-5.5",
       "identityStatus": "resolved",
       "recognized": true
@@ -7597,7 +7597,7 @@
       "providerName": "OpenAI",
       "isDomestic": false,
       "domesticBasis": "none",
-      "displayName": "GPT-5.4 (Search)",
+      "displayName": "OpenAI-5.4 (Search)",
       "profileId": "openai/gpt-5.4",
       "identityStatus": "resolved",
       "recognized": true
@@ -7882,7 +7882,7 @@
       "providerName": "OpenAI",
       "isDomestic": false,
       "domesticBasis": "none",
-      "displayName": "GPT-6.1 Sol (Medium)",
+      "displayName": "OpenAI-6.1 Sol (Medium)",
       "profileId": "openai/gpt-6.1-sol",
       "identityStatus": "resolved",
       "recognized": true
@@ -7912,7 +7912,7 @@
       "providerName": "OpenAI",
       "isDomestic": false,
       "domesticBasis": "none",
-      "displayName": "GPT-6.1 Terra (Medium)",
+      "displayName": "OpenAI-6.1 Terra (Medium)",
       "profileId": "openai/gpt-6.1-terra",
       "identityStatus": "resolved",
       "recognized": true
@@ -8043,7 +8043,7 @@
       "providerName": "OpenAI",
       "isDomestic": false,
       "domesticBasis": "none",
-      "displayName": "GPT-Image-2.5 Sunburst",
+      "displayName": "OpenAI-Image-2.5 Sunburst",
       "profileId": "openai-gpt-image-2.5-sunburst",
       "identityStatus": "resolved",
       "recognized": true
@@ -8058,7 +8058,7 @@
       "providerName": "OpenAI",
       "isDomestic": false,
       "domesticBasis": "none",
-      "displayName": "GPT-Image-2.6 Sunburst (Medium)",
+      "displayName": "OpenAI-Image-2.6 Sunburst (Medium)",
       "profileId": "openai-gpt-image-2.6-sunburst",
       "identityStatus": "resolved",
       "recognized": true
@@ -8073,7 +8073,7 @@
       "providerName": "OpenAI",
       "isDomestic": false,
       "domesticBasis": "none",
-      "displayName": "GPT-Image-2.5 Flare",
+      "displayName": "OpenAI-Image-2.5 Flare",
       "profileId": "openai-gpt-image-2.5-flare",
       "identityStatus": "resolved",
       "recognized": true
@@ -8088,7 +8088,7 @@
       "providerName": "OpenAI",
       "isDomestic": false,
       "domesticBasis": "none",
-      "displayName": "GPT-Image-2 (Medium)",
+      "displayName": "OpenAI-Image-2 (Medium)",
       "profileId": "openai-gpt-image-2",
       "identityStatus": "resolved",
       "recognized": true
@@ -8118,7 +8118,7 @@
       "providerName": "OpenAI",
       "isDomestic": false,
       "domesticBasis": "none",
-      "displayName": "GPT-Image-2.6 Flare (Medium)",
+      "displayName": "OpenAI-Image-2.6 Flare (Medium)",
       "profileId": "openai-gpt-image-2.6-flare",
       "identityStatus": "resolved",
       "recognized": true

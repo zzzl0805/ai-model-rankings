@@ -1030,7 +1030,7 @@
     },
     {
       "name": "GPT-5.6 Sol (xHigh)",
-      "displayName": "GPT-5.6 Sol (xHigh)",
+      "displayName": "OpenAI-5.6 Sol (xHigh)",
       "providerRaw": "Openai",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -1038,7 +1038,7 @@
       "companyId": "openai",
       "companyName": "OpenAI",
       "familyId": "gpt-5",
-      "familyName": "GPT-5 系列",
+      "familyName": "OpenAI-5 系列",
       "context": "1.1M tokens",
       "contextTokens": 1050000,
       "modalities": {
@@ -1054,7 +1054,7 @@
       "license": "Proprietary",
       "releaseDate": "2026-07-09",
       "sourceUrl": "https://openrouter.ai/openai/gpt-5.6-sol",
-      "summary": "OpenAI GPT-5.6 系列的旗舰模型，面向复杂推理、编程与 Agent 工作流，尤其擅长命令行操作与多步编程任务。支持文本、图像与文件输入，上下文窗口约 105 万 tokens。",
+      "summary": "OpenAI-5.6 系列的旗舰模型，面向复杂推理、编程与 Agent 工作流，尤其擅长命令行操作与多步编程任务。支持文本、图像与文件输入，上下文窗口约 105 万 tokens。",
       "asOf": "2026-11-21",
       "price": {
         "status": "numeric",
@@ -1200,7 +1200,7 @@
     },
     {
       "name": "GPT-6.1 Sol (Max)",
-      "displayName": "GPT-6.1 Sol (Max)",
+      "displayName": "OpenAI-6.1 Sol (Max)",
       "providerRaw": "Openai",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -1208,7 +1208,7 @@
       "companyId": "openai",
       "companyName": "OpenAI",
       "familyId": "gpt-6",
-      "familyName": "GPT-6 系列",
+      "familyName": "OpenAI-6 系列",
       "context": "1.1M tokens",
       "contextTokens": 1050000,
       "modalities": {
@@ -1224,7 +1224,7 @@
       "license": "Proprietary",
       "releaseDate": "2026-09-30",
       "sourceUrl": "https://openrouter.ai/openai/gpt-6.1-sol",
-      "summary": "OpenAI 的 GPT-6.1 Sol 升级版定位在旗舰 GPT-6 Astra 之下，擅长智能体编程、计算机操作与文档密集型工作，支持约 105 万上下文及图片、文件输入。",
+      "summary": "OpenAI 的 OpenAI-6.1 Sol 升级版定位在旗舰 OpenAI-6 Astra 之下，擅长智能体编程、计算机操作与文档密集型工作，支持约 105 万上下文及图片、文件输入。",
       "asOf": "2026-11-21",
       "price": {
         "status": "numeric",
@@ -1327,7 +1327,7 @@
     },
     {
       "name": "GPT-5.5 (High)",
-      "displayName": "GPT-5.5 (High)",
+      "displayName": "OpenAI-5.5 (High)",
       "providerRaw": "Openai",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -1335,7 +1335,7 @@
       "companyId": "openai",
       "companyName": "OpenAI",
       "familyId": "gpt-5",
-      "familyName": "GPT-5 系列",
+      "familyName": "OpenAI-5 系列",
       "context": "1.1M tokens",
       "contextTokens": 1050000,
       "modalities": {
@@ -1351,7 +1351,7 @@
       "license": "Proprietary",
       "releaseDate": "2026-04-25",
       "sourceUrl": "https://openrouter.ai/openai/gpt-5.5",
-      "summary": "OpenAI 的前沿模型，面向复杂专业工作负载，在 GPT-5.4 基础上强化推理、可靠性与 token 效率。支持文本、图像与文件输入，上下文窗口超过 100 万 tokens。",
+      "summary": "OpenAI 的前沿模型，面向复杂专业工作负载，在 OpenAI-5.4 基础上强化推理、可靠性与 token 效率。支持文本、图像与文件输入，上下文窗口超过 100 万 tokens。",
       "asOf": "2026-11-21",
       "price": {
         "status": "numeric",
@@ -1453,7 +1453,7 @@
     },
     {
       "name": "GPT-5.5",
-      "displayName": "GPT-5.5",
+      "displayName": "OpenAI-5.5",
       "providerRaw": "Openai",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -1461,7 +1461,7 @@
       "companyId": "openai",
       "companyName": "OpenAI",
       "familyId": "gpt-5",
-      "familyName": "GPT-5 系列",
+      "familyName": "OpenAI-5 系列",
       "context": "1.1M tokens",
       "contextTokens": 1050000,
       "modalities": {
@@ -1477,7 +1477,7 @@
       "license": "Proprietary",
       "releaseDate": "2026-04-25",
       "sourceUrl": "https://openrouter.ai/openai/gpt-5.5",
-      "summary": "OpenAI 的前沿模型，面向复杂专业工作负载，在 GPT-5.4 基础上强化推理、可靠性与 token 效率。支持文本、图像与文件输入，上下文窗口超过 100 万 tokens。",
+      "summary": "OpenAI 的前沿模型，面向复杂专业工作负载，在 OpenAI-5.4 基础上强化推理、可靠性与 token 效率。支持文本、图像与文件输入，上下文窗口超过 100 万 tokens。",
       "asOf": "2026-11-21",
       "price": {
         "status": "numeric",
@@ -1581,7 +1581,7 @@
     },
     {
       "name": "GPT-6 Astra (Max)",
-      "displayName": "GPT-6 Astra (Max)",
+      "displayName": "OpenAI-6 Astra (Max)",
       "providerRaw": "Openai",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -1589,7 +1589,7 @@
       "companyId": "openai",
       "companyName": "OpenAI",
       "familyId": "gpt-6",
-      "familyName": "GPT-6 系列",
+      "familyName": "OpenAI-6 系列",
       "context": "1.1M tokens",
       "contextTokens": 1050000,
       "modalities": {
@@ -1605,7 +1605,7 @@
       "license": "Proprietary",
       "releaseDate": "2026-09-05",
       "sourceUrl": "https://openrouter.ai/openai/gpt-6-astra",
-      "summary": "OpenAI 的旗舰模型 GPT-6 Astra，面向高要求的端到端工作，适合高级分析、软件工程、深度研究、科学与文档创作，尤其擅长长程任务。支持 100 万级上下文与图片、文件输入。",
+      "summary": "OpenAI 的旗舰模型 OpenAI-6 Astra，面向高要求的端到端工作，适合高级分析、软件工程、深度研究、科学与文档创作，尤其擅长长程任务。支持 100 万级上下文与图片、文件输入。",
       "asOf": "2026-11-21",
       "price": {
         "status": "numeric",
@@ -1623,7 +1623,7 @@
     },
     {
       "name": "GPT-5.2 Chat (20260210)",
-      "displayName": "GPT-5.2 Chat (20260210)",
+      "displayName": "OpenAI-5.2 Chat (20260210)",
       "providerRaw": "Openai",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -1631,7 +1631,7 @@
       "companyId": "openai",
       "companyName": "OpenAI",
       "familyId": "gpt-5",
-      "familyName": "GPT-5 系列",
+      "familyName": "OpenAI-5 系列",
       "context": "128K tokens",
       "contextTokens": 128000,
       "modalities": {
@@ -1647,7 +1647,7 @@
       "license": "Proprietary",
       "releaseDate": null,
       "sourceUrl": "https://openrouter.ai/openai/gpt-5.2-chat",
-      "summary": "OpenAI GPT-5.2 家族中快速、轻量的聊天模型，主打低延迟对话，同时保留较强通用智能，并借助自适应推理按需思考。支持图片与文件输入，上下文为 128K。",
+      "summary": "OpenAI-5.2 家族中快速、轻量的聊天模型，主打低延迟对话，同时保留较强通用智能，并借助自适应推理按需思考。支持图片与文件输入，上下文为 128K。",
       "asOf": "2026-11-21",
       "price": {
         "status": "numeric",
@@ -1705,7 +1705,7 @@
     },
     {
       "name": "GPT-5.4 (High)",
-      "displayName": "GPT-5.4 (High)",
+      "displayName": "OpenAI-5.4 (High)",
       "providerRaw": "Openai",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -1713,7 +1713,7 @@
       "companyId": "openai",
       "companyName": "OpenAI",
       "familyId": "gpt-5",
-      "familyName": "GPT-5 系列",
+      "familyName": "OpenAI-5 系列",
       "context": "1.1M tokens",
       "contextTokens": 1050000,
       "modalities": {
@@ -1729,7 +1729,7 @@
       "license": "Proprietary",
       "releaseDate": "2026-03-06",
       "sourceUrl": "https://openrouter.ai/openai/gpt-5.4",
-      "summary": "OpenAI 的前沿模型 GPT-5.4，将 Codex 与 GPT 两条产品线统一为单一系统，具备 100 万级以上 token 上下文与 128K 输出，支持图片和文件输入。",
+      "summary": "OpenAI 的前沿模型 OpenAI-5.4，将 OpenAI 与 OpenAI 两条产品线统一为单一系统，具备 100 万级以上 token 上下文与 128K 输出，支持图片和文件输入。",
       "asOf": "2026-11-21",
       "price": {
         "status": "numeric",
@@ -1872,7 +1872,7 @@
     },
     {
       "name": "GPT-6.1 Terra (Max)",
-      "displayName": "GPT-6.1 Terra (Max)",
+      "displayName": "OpenAI-6.1 Terra (Max)",
       "providerRaw": "Openai",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -1880,7 +1880,7 @@
       "companyId": "openai",
       "companyName": "OpenAI",
       "familyId": "gpt-6",
-      "familyName": "GPT-6 系列",
+      "familyName": "OpenAI-6 系列",
       "context": "1.1M tokens",
       "contextTokens": 1050000,
       "modalities": {
@@ -1896,7 +1896,7 @@
       "license": "Proprietary",
       "releaseDate": "2026-10-27",
       "sourceUrl": "https://openrouter.ai/openai/gpt-6.1-terra",
-      "summary": "OpenAI GPT-6.1 系列的中端模型，定位低于 Sol，面向日常 Agent、编程与写作，擅长理解截图。",
+      "summary": "OpenAI-6.1 系列的中端模型，定位低于 Sol，面向日常 Agent、编程与写作，擅长理解截图。",
       "asOf": "2026-11-21",
       "price": {
         "status": "numeric",
@@ -1996,7 +1996,7 @@
     },
     {
       "name": "GPT-5.5 Instant",
-      "displayName": "GPT-5.5 Instant",
+      "displayName": "OpenAI-5.5 Instant",
       "providerRaw": "Openai",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -2004,7 +2004,7 @@
       "companyId": "openai",
       "companyName": "OpenAI",
       "familyId": "gpt-5",
-      "familyName": "GPT-5 系列",
+      "familyName": "OpenAI-5 系列",
       "context": null,
       "contextTokens": 0,
       "modalities": {
@@ -2014,7 +2014,7 @@
       "license": "Proprietary",
       "releaseDate": null,
       "sourceUrl": "https://openai.com",
-      "summary": "OpenAI GPT-5.5 的即时响应版本，面向低延迟日常任务；具体规格以官方说明为准。",
+      "summary": "OpenAI-5.5 的即时响应版本，面向低延迟日常任务；具体规格以官方说明为准。",
       "asOf": "2026-11-21",
       "price": {
         "status": "numeric",
@@ -2286,7 +2286,7 @@
     },
     {
       "name": "GPT-5.6 Terra (xHigh)",
-      "displayName": "GPT-5.6 Terra (xHigh)",
+      "displayName": "OpenAI-5.6 Terra (xHigh)",
       "providerRaw": "Openai",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -2294,7 +2294,7 @@
       "companyId": "openai",
       "companyName": "OpenAI",
       "familyId": "gpt-5",
-      "familyName": "GPT-5 系列",
+      "familyName": "OpenAI-5 系列",
       "context": "1.1M tokens",
       "contextTokens": 1050000,
       "modalities": {
@@ -2310,7 +2310,7 @@
       "license": "Proprietary",
       "releaseDate": "2026-07-09",
       "sourceUrl": "https://openrouter.ai/openai/gpt-5.6-terra",
-      "summary": "OpenAI GPT-5.6 系列的均衡版本，介于旗舰 Sol 与低成本 Luna 之间，面向日常编程、推理与 Agent。",
+      "summary": "OpenAI-5.6 系列的均衡版本，介于旗舰 Sol 与低成本 Luna 之间，面向日常编程、推理与 Agent。",
       "asOf": "2026-11-21",
       "price": {
         "status": "numeric",
@@ -2364,7 +2364,7 @@
     },
     {
       "name": "GPT-6.2 Astra (Max)",
-      "displayName": "GPT-6.2 Astra (Max)",
+      "displayName": "OpenAI-6.2 Astra (Max)",
       "providerRaw": "Openai",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -2372,7 +2372,7 @@
       "companyId": "openai",
       "companyName": "OpenAI",
       "familyId": "gpt-6",
-      "familyName": "GPT-6 系列",
+      "familyName": "OpenAI-6 系列",
       "context": "1.1M tokens",
       "contextTokens": 1050000,
       "modalities": {
@@ -2388,7 +2388,7 @@
       "license": "未公开",
       "releaseDate": "2026-11-18",
       "sourceUrl": "https://openrouter.ai/openai/gpt-6.2-astra",
-      "summary": "OpenAI GPT-6.2 系列旗舰，面向高难工程、专业工作与科学研究。",
+      "summary": "OpenAI-6.2 系列旗舰，面向高难工程、专业工作与科学研究。",
       "asOf": "2026-11-21",
       "price": {
         "status": "numeric",
@@ -2560,7 +2560,7 @@
     },
     {
       "name": "GPT-5.4",
-      "displayName": "GPT-5.4",
+      "displayName": "OpenAI-5.4",
       "providerRaw": "Openai",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -2568,7 +2568,7 @@
       "companyId": "openai",
       "companyName": "OpenAI",
       "familyId": "gpt-5",
-      "familyName": "GPT-5 系列",
+      "familyName": "OpenAI-5 系列",
       "context": "1.1M tokens",
       "contextTokens": 1050000,
       "modalities": {
@@ -2584,7 +2584,7 @@
       "license": "Proprietary",
       "releaseDate": "2026-03-06",
       "sourceUrl": "https://openrouter.ai/openai/gpt-5.4",
-      "summary": "OpenAI 的前沿模型 GPT-5.4，将 Codex 与 GPT 两条产品线统一为单一系统，具备 100 万级以上 token 上下文与 128K 输出，支持图片和文件输入。",
+      "summary": "OpenAI 的前沿模型 OpenAI-5.4，将 OpenAI 与 OpenAI 两条产品线统一为单一系统，具备 100 万级以上 token 上下文与 128K 输出，支持图片和文件输入。",
       "asOf": "2026-11-21",
       "price": {
         "status": "numeric",
@@ -2642,7 +2642,7 @@
     },
     {
       "name": "GPT-6.2 Sol (Max)",
-      "displayName": "GPT-6.2 Sol (Max)",
+      "displayName": "OpenAI-6.2 Sol (Max)",
       "providerRaw": "Openai",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -2650,7 +2650,7 @@
       "companyId": "openai",
       "companyName": "OpenAI",
       "familyId": "gpt-6",
-      "familyName": "GPT-6 系列",
+      "familyName": "OpenAI-6 系列",
       "context": "1.1M tokens",
       "contextTokens": 1050000,
       "modalities": {
@@ -2666,7 +2666,7 @@
       "license": "未公开",
       "releaseDate": "2026-11-18",
       "sourceUrl": "https://openrouter.ai/openai/gpt-6.2-sol",
-      "summary": "OpenAI GPT-6.2 系列次旗舰，定位低于 Astra，面向日常工作的通用高效模型。",
+      "summary": "OpenAI-6.2 系列次旗舰，定位低于 Astra，面向日常工作的通用高效模型。",
       "asOf": "2026-11-21",
       "price": {
         "status": "numeric",
@@ -15295,7 +15295,7 @@
     },
     {
       "name": "GPT-5.6 Sol (xHigh, Codex Harness)",
-      "displayName": "GPT-5.6 Sol (xHigh, Codex Harness)",
+      "displayName": "OpenAI-5.6 Sol (xHigh, Codex Harness)",
       "providerRaw": "Openai",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -15303,7 +15303,7 @@
       "companyId": "openai",
       "companyName": "OpenAI",
       "familyId": "gpt-5",
-      "familyName": "GPT-5 系列",
+      "familyName": "OpenAI-5 系列",
       "context": "1.1M tokens",
       "contextTokens": 1050000,
       "modalities": {
@@ -15319,7 +15319,7 @@
       "license": "Proprietary",
       "releaseDate": "2026-07-09",
       "sourceUrl": "https://openrouter.ai/openai/gpt-5.6-sol",
-      "summary": "OpenAI GPT-5.6 系列的旗舰模型，面向复杂推理、编程与 Agent 工作流，尤其擅长命令行操作与多步编程任务。支持文本、图像与文件输入，上下文窗口约 105 万 tokens。",
+      "summary": "OpenAI-5.6 系列的旗舰模型，面向复杂推理、编程与 Agent 工作流，尤其擅长命令行操作与多步编程任务。支持文本、图像与文件输入，上下文窗口约 105 万 tokens。",
       "asOf": "2026-11-21",
       "price": {
         "status": "numeric",
@@ -15610,7 +15610,7 @@
     },
     {
       "name": "GPT-5.6 Terra (xHigh, Codex Harness)",
-      "displayName": "GPT-5.6 Terra (xHigh, Codex Harness)",
+      "displayName": "OpenAI-5.6 Terra (xHigh, Codex Harness)",
       "providerRaw": "Openai",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -15618,7 +15618,7 @@
       "companyId": "openai",
       "companyName": "OpenAI",
       "familyId": "gpt-5",
-      "familyName": "GPT-5 系列",
+      "familyName": "OpenAI-5 系列",
       "context": "1.1M tokens",
       "contextTokens": 1050000,
       "modalities": {
@@ -15634,7 +15634,7 @@
       "license": "Proprietary",
       "releaseDate": "2026-07-09",
       "sourceUrl": "https://openrouter.ai/openai/gpt-5.6-terra",
-      "summary": "OpenAI GPT-5.6 系列的均衡版本，介于旗舰 Sol 与低成本 Luna 之间，面向日常编程、推理与 Agent。",
+      "summary": "OpenAI-5.6 系列的均衡版本，介于旗舰 Sol 与低成本 Luna 之间，面向日常编程、推理与 Agent。",
       "asOf": "2026-11-21",
       "price": {
         "status": "numeric",
@@ -15751,7 +15751,7 @@
     },
     {
       "name": "GPT-5.5 (xHigh, Codex Harness)",
-      "displayName": "GPT-5.5 (xHigh, Codex Harness)",
+      "displayName": "OpenAI-5.5 (xHigh, Codex Harness)",
       "providerRaw": "Openai",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -15759,7 +15759,7 @@
       "companyId": "openai",
       "companyName": "OpenAI",
       "familyId": "gpt-5",
-      "familyName": "GPT-5 系列",
+      "familyName": "OpenAI-5 系列",
       "context": "1.1M tokens",
       "contextTokens": 1050000,
       "modalities": {
@@ -15775,7 +15775,7 @@
       "license": "Proprietary",
       "releaseDate": "2026-04-25",
       "sourceUrl": "https://openrouter.ai/openai/gpt-5.5",
-      "summary": "OpenAI 的前沿模型，面向复杂专业工作负载，在 GPT-5.4 基础上强化推理、可靠性与 token 效率。支持文本、图像与文件输入，上下文窗口超过 100 万 tokens。",
+      "summary": "OpenAI 的前沿模型，面向复杂专业工作负载，在 OpenAI-5.4 基础上强化推理、可靠性与 token 效率。支持文本、图像与文件输入，上下文窗口超过 100 万 tokens。",
       "asOf": "2026-11-21",
       "price": {
         "status": "numeric",
@@ -15793,7 +15793,7 @@
     },
     {
       "name": "GPT-5.5 (High, Codex Harness)",
-      "displayName": "GPT-5.5 (High, Codex Harness)",
+      "displayName": "OpenAI-5.5 (High, Codex Harness)",
       "providerRaw": "Openai",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -15801,7 +15801,7 @@
       "companyId": "openai",
       "companyName": "OpenAI",
       "familyId": "gpt-5",
-      "familyName": "GPT-5 系列",
+      "familyName": "OpenAI-5 系列",
       "context": "1.1M tokens",
       "contextTokens": 1050000,
       "modalities": {
@@ -15817,7 +15817,7 @@
       "license": "Proprietary",
       "releaseDate": "2026-04-25",
       "sourceUrl": "https://openrouter.ai/openai/gpt-5.5",
-      "summary": "OpenAI 的前沿模型，面向复杂专业工作负载，在 GPT-5.4 基础上强化推理、可靠性与 token 效率。支持文本、图像与文件输入，上下文窗口超过 100 万 tokens。",
+      "summary": "OpenAI 的前沿模型，面向复杂专业工作负载，在 OpenAI-5.4 基础上强化推理、可靠性与 token 效率。支持文本、图像与文件输入，上下文窗口超过 100 万 tokens。",
       "asOf": "2026-11-21",
       "price": {
         "status": "numeric",
@@ -15901,7 +15901,7 @@
     },
     {
       "name": "GPT-5.4 (High, Codex Harness)",
-      "displayName": "GPT-5.4 (High, Codex Harness)",
+      "displayName": "OpenAI-5.4 (High, Codex Harness)",
       "providerRaw": "Openai",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -15909,7 +15909,7 @@
       "companyId": "openai",
       "companyName": "OpenAI",
       "familyId": "gpt-5",
-      "familyName": "GPT-5 系列",
+      "familyName": "OpenAI-5 系列",
       "context": "1.1M tokens",
       "contextTokens": 1050000,
       "modalities": {
@@ -15925,7 +15925,7 @@
       "license": "Proprietary",
       "releaseDate": "2026-03-06",
       "sourceUrl": "https://openrouter.ai/openai/gpt-5.4",
-      "summary": "OpenAI 的前沿模型 GPT-5.4，将 Codex 与 GPT 两条产品线统一为单一系统，具备 100 万级以上 token 上下文与 128K 输出，支持图片和文件输入。",
+      "summary": "OpenAI 的前沿模型 OpenAI-5.4，将 OpenAI 与 OpenAI 两条产品线统一为单一系统，具备 100 万级以上 token 上下文与 128K 输出，支持图片和文件输入。",
       "asOf": "2026-11-21",
       "price": {
         "status": "numeric",
@@ -15943,7 +15943,7 @@
     },
     {
       "name": "GPT-5.5 (Codex Harness)",
-      "displayName": "GPT-5.5 (Codex Harness)",
+      "displayName": "OpenAI-5.5 (Codex Harness)",
       "providerRaw": "Openai",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -15951,7 +15951,7 @@
       "companyId": "openai",
       "companyName": "OpenAI",
       "familyId": "gpt-5",
-      "familyName": "GPT-5 系列",
+      "familyName": "OpenAI-5 系列",
       "context": "1.1M tokens",
       "contextTokens": 1050000,
       "modalities": {
@@ -15967,7 +15967,7 @@
       "license": "Proprietary",
       "releaseDate": "2026-04-25",
       "sourceUrl": "https://openrouter.ai/openai/gpt-5.5",
-      "summary": "OpenAI 的前沿模型，面向复杂专业工作负载，在 GPT-5.4 基础上强化推理、可靠性与 token 效率。支持文本、图像与文件输入，上下文窗口超过 100 万 tokens。",
+      "summary": "OpenAI 的前沿模型，面向复杂专业工作负载，在 OpenAI-5.4 基础上强化推理、可靠性与 token 效率。支持文本、图像与文件输入，上下文窗口超过 100 万 tokens。",
       "asOf": "2026-11-21",
       "price": {
         "status": "numeric",
@@ -15985,7 +15985,7 @@
     },
     {
       "name": "GPT-5.4 (Medium, Codex Harness)",
-      "displayName": "GPT-5.4 (Medium, Codex Harness)",
+      "displayName": "OpenAI-5.4 (Medium, Codex Harness)",
       "providerRaw": "Openai",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -15993,7 +15993,7 @@
       "companyId": "openai",
       "companyName": "OpenAI",
       "familyId": "gpt-5",
-      "familyName": "GPT-5 系列",
+      "familyName": "OpenAI-5 系列",
       "context": "1.1M tokens",
       "contextTokens": 1050000,
       "modalities": {
@@ -16009,7 +16009,7 @@
       "license": "Proprietary",
       "releaseDate": "2026-03-06",
       "sourceUrl": "https://openrouter.ai/openai/gpt-5.4",
-      "summary": "OpenAI 的前沿模型 GPT-5.4，将 Codex 与 GPT 两条产品线统一为单一系统，具备 100 万级以上 token 上下文与 128K 输出，支持图片和文件输入。",
+      "summary": "OpenAI 的前沿模型 OpenAI-5.4，将 OpenAI 与 OpenAI 两条产品线统一为单一系统，具备 100 万级以上 token 上下文与 128K 输出，支持图片和文件输入。",
       "asOf": "2026-11-21",
       "price": {
         "status": "numeric",
@@ -17392,7 +17392,7 @@
     },
     {
       "name": "GPT-5.5 (Search)",
-      "displayName": "GPT-5.5 (Search)",
+      "displayName": "OpenAI-5.5 (Search)",
       "providerRaw": "Openai",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -17400,7 +17400,7 @@
       "companyId": "openai",
       "companyName": "OpenAI",
       "familyId": "gpt-5",
-      "familyName": "GPT-5 系列",
+      "familyName": "OpenAI-5 系列",
       "context": "1.1M tokens",
       "contextTokens": 1050000,
       "modalities": {
@@ -17416,7 +17416,7 @@
       "license": "Proprietary",
       "releaseDate": "2026-04-25",
       "sourceUrl": "https://openrouter.ai/openai/gpt-5.5",
-      "summary": "OpenAI 的前沿模型，面向复杂专业工作负载，在 GPT-5.4 基础上强化推理、可靠性与 token 效率。支持文本、图像与文件输入，上下文窗口超过 100 万 tokens。",
+      "summary": "OpenAI 的前沿模型，面向复杂专业工作负载，在 OpenAI-5.4 基础上强化推理、可靠性与 token 效率。支持文本、图像与文件输入，上下文窗口超过 100 万 tokens。",
       "asOf": "2026-11-21",
       "price": {
         "status": "numeric",
@@ -17695,7 +17695,7 @@
     },
     {
       "name": "GPT-5.4 (Search)",
-      "displayName": "GPT-5.4 (Search)",
+      "displayName": "OpenAI-5.4 (Search)",
       "providerRaw": "Openai",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -17703,7 +17703,7 @@
       "companyId": "openai",
       "companyName": "OpenAI",
       "familyId": "gpt-5",
-      "familyName": "GPT-5 系列",
+      "familyName": "OpenAI-5 系列",
       "context": "1.1M tokens",
       "contextTokens": 1050000,
       "modalities": {
@@ -17719,7 +17719,7 @@
       "license": "Proprietary",
       "releaseDate": "2026-03-06",
       "sourceUrl": "https://openrouter.ai/openai/gpt-5.4",
-      "summary": "OpenAI 的前沿模型 GPT-5.4，将 Codex 与 GPT 两条产品线统一为单一系统，具备 100 万级以上 token 上下文与 128K 输出，支持图片和文件输入。",
+      "summary": "OpenAI 的前沿模型 OpenAI-5.4，将 OpenAI 与 OpenAI 两条产品线统一为单一系统，具备 100 万级以上 token 上下文与 128K 输出，支持图片和文件输入。",
       "asOf": "2026-11-21",
       "price": {
         "status": "numeric",
@@ -18360,7 +18360,7 @@
     },
     {
       "name": "GPT-6.1 Sol (Medium)",
-      "displayName": "GPT-6.1 Sol (Medium)",
+      "displayName": "OpenAI-6.1 Sol (Medium)",
       "providerRaw": "Openai",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -18368,7 +18368,7 @@
       "companyId": "openai",
       "companyName": "OpenAI",
       "familyId": "gpt-6",
-      "familyName": "GPT-6 系列",
+      "familyName": "OpenAI-6 系列",
       "context": "1.1M tokens",
       "contextTokens": 1050000,
       "modalities": {
@@ -18384,7 +18384,7 @@
       "license": "Proprietary",
       "releaseDate": "2026-09-30",
       "sourceUrl": "https://openrouter.ai/openai/gpt-6.1-sol",
-      "summary": "OpenAI 的 GPT-6.1 Sol 升级版定位在旗舰 GPT-6 Astra 之下，擅长智能体编程、计算机操作与文档密集型工作，支持约 105 万上下文及图片、文件输入。",
+      "summary": "OpenAI 的 OpenAI-6.1 Sol 升级版定位在旗舰 OpenAI-6 Astra 之下，擅长智能体编程、计算机操作与文档密集型工作，支持约 105 万上下文及图片、文件输入。",
       "asOf": "2026-11-21",
       "price": {
         "status": "numeric",
@@ -18435,7 +18435,7 @@
     },
     {
       "name": "GPT-6.1 Terra (Medium)",
-      "displayName": "GPT-6.1 Terra (Medium)",
+      "displayName": "OpenAI-6.1 Terra (Medium)",
       "providerRaw": "Openai",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -18443,7 +18443,7 @@
       "companyId": "openai",
       "companyName": "OpenAI",
       "familyId": "gpt-6",
-      "familyName": "GPT-6 系列",
+      "familyName": "OpenAI-6 系列",
       "context": "1.1M tokens",
       "contextTokens": 1050000,
       "modalities": {
@@ -18459,7 +18459,7 @@
       "license": "Proprietary",
       "releaseDate": "2026-10-27",
       "sourceUrl": "https://openrouter.ai/openai/gpt-6.1-terra",
-      "summary": "OpenAI GPT-6.1 系列的中端模型，定位低于 Sol，面向日常 Agent、编程与写作，擅长理解截图。",
+      "summary": "OpenAI-6.1 系列的中端模型，定位低于 Sol，面向日常 Agent、编程与写作，擅长理解截图。",
       "asOf": "2026-11-21",
       "price": {
         "status": "numeric",
@@ -18741,7 +18741,7 @@
     },
     {
       "name": "GPT-Image-2.5 Sunburst",
-      "displayName": "GPT-Image-2.5 Sunburst",
+      "displayName": "OpenAI-Image-2.5 Sunburst",
       "providerRaw": "Openai",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -18749,7 +18749,7 @@
       "companyId": "openai",
       "companyName": "OpenAI",
       "familyId": "gpt-image",
-      "familyName": "GPT-Image 系列",
+      "familyName": "OpenAI-Image 系列",
       "context": null,
       "contextTokens": 0,
       "modalities": {
@@ -18777,7 +18777,7 @@
     },
     {
       "name": "GPT-Image-2.6 Sunburst (Medium)",
-      "displayName": "GPT-Image-2.6 Sunburst (Medium)",
+      "displayName": "OpenAI-Image-2.6 Sunburst (Medium)",
       "providerRaw": "Openai",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -18785,7 +18785,7 @@
       "companyId": "openai",
       "companyName": "OpenAI",
       "familyId": "gpt-image",
-      "familyName": "GPT-Image 系列",
+      "familyName": "OpenAI-Image 系列",
       "context": null,
       "contextTokens": 0,
       "modalities": {
@@ -18795,7 +18795,7 @@
       "license": "Proprietary",
       "releaseDate": null,
       "sourceUrl": "https://openai.com",
-      "summary": "OpenAI GPT-Image 2.6 的快照版本，文生图榜第 2，适合追求新版本效果的图像生成。",
+      "summary": "OpenAI-Image 2.6 的快照版本，文生图榜第 2，适合追求新版本效果的图像生成。",
       "asOf": "2026-11-21",
       "price": {
         "status": "missing",
@@ -18813,7 +18813,7 @@
     },
     {
       "name": "GPT-Image-2.5 Flare",
-      "displayName": "GPT-Image-2.5 Flare",
+      "displayName": "OpenAI-Image-2.5 Flare",
       "providerRaw": "Openai",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -18821,7 +18821,7 @@
       "companyId": "openai",
       "companyName": "OpenAI",
       "familyId": "gpt-image",
-      "familyName": "GPT-Image 系列",
+      "familyName": "OpenAI-Image 系列",
       "context": null,
       "contextTokens": 0,
       "modalities": {
@@ -18849,7 +18849,7 @@
     },
     {
       "name": "GPT-Image-2 (Medium)",
-      "displayName": "GPT-Image-2 (Medium)",
+      "displayName": "OpenAI-Image-2 (Medium)",
       "providerRaw": "Openai",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -18857,7 +18857,7 @@
       "companyId": "openai",
       "companyName": "OpenAI",
       "familyId": "gpt-image",
-      "familyName": "GPT-Image 系列",
+      "familyName": "OpenAI-Image 系列",
       "context": null,
       "contextTokens": 0,
       "modalities": {
@@ -18921,7 +18921,7 @@
     },
     {
       "name": "GPT-Image-2.6 Flare (Medium)",
-      "displayName": "GPT-Image-2.6 Flare (Medium)",
+      "displayName": "OpenAI-Image-2.6 Flare (Medium)",
       "providerRaw": "Openai",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -18929,7 +18929,7 @@
       "companyId": "openai",
       "companyName": "OpenAI",
       "familyId": "gpt-image",
-      "familyName": "GPT-Image 系列",
+      "familyName": "OpenAI-Image 系列",
       "context": null,
       "contextTokens": 0,
       "modalities": {
@@ -18939,7 +18939,7 @@
       "license": "Proprietary",
       "releaseDate": null,
       "sourceUrl": "https://openai.com",
-      "summary": "OpenAI GPT-Image 2.6 的 Flare 版本，偏创意风格的图像生成。",
+      "summary": "OpenAI-Image 2.6 的 Flare 版本，偏创意风格的图像生成。",
       "asOf": "2026-11-21",
       "price": {
         "status": "missing",
