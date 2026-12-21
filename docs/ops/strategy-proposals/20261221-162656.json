@@ -1,0 +1,73 @@
+{
+  "schemaVersion": "1.0",
+  "observedAt": "2026-12-21T16:26:56+08:00",
+  "generatedAt": "2026-12-21T16:26:56+08:00",
+  "inputReportDate": "2026-12-19",
+  "model": "deepseek-chat",
+  "promptVersion": "v2.6.0-p1",
+  "status": "ok",
+  "reason": "",
+  "inputTruncated": false,
+  "proposalId": "e8bf296c06a29b08",
+  "inputDigest": "d83d9c6ede121ee2a25fe9caad76d1d85d08c6b7c4a1de362f78960902eaeb08",
+  "internalOnly": true,
+  "displayTextAllowed": false,
+  "themes": [
+    {
+      "name": "模型排名与价格查询",
+      "keywords": [
+        "排名",
+        "价格",
+        "模型"
+      ],
+      "intent": "price",
+      "confidence": 0.55,
+      "evidenceRefs": [
+        "/pages/0/title",
+        "/pages/1/title",
+        "/pages/20/title"
+      ]
+    },
+    {
+      "name": "外部数据源与搜索数据缺失",
+      "keywords": [
+        "外部信号",
+        "搜索数据",
+        "置信度"
+      ],
+      "intent": "other",
+      "confidence": 0.6,
+      "evidenceRefs": [
+        "/report/searchStatus",
+        "/sources/0/signalCount",
+        "/sources/0/subScoreMax"
+      ]
+    }
+  ],
+  "opportunities": [
+    {
+      "type": "source_weight",
+      "title": "补充外部信号源以提升置信度",
+      "detail": "当前外部信号源仅 1 个且子分为 0，搜索侧为 no_data，主题判断置信度偏低；可优先接入更多外部信号源。",
+      "expectedImpact": "medium",
+      "confidence": 0.6,
+      "evidenceRefs": [
+        "/sources/0/signalCount",
+        "/sources/0/subScoreMax",
+        "/report/searchStatus"
+      ]
+    }
+  ],
+  "experiments": [],
+  "strategyNotes": [
+    "当前共 31 个模型排名与价格页面，覆盖 Claude、OpenAI、Gemini、DeepSeek、GLM、Kimi、Qwen、Muse 等系列。",
+    "搜索侧为 no_data，外部信号源仅 1 个且子分为 0，整体置信度偏低，建议先补充数据源再扩大内容动作。",
+    "候选动作 gpt63astra 维持 monitor，暂不新建页面。"
+  ],
+  "risks": [
+    "搜索数据缺失导致意图判断置信度偏低。",
+    "外部信号源数量少且子分为 0，主题与机会判断可能失真。",
+    "同系列页面标题高度相似，可能造成页面间区分度不足。"
+  ],
+  "summaryZh": "当前共 31 个模型排名与价格页面，主题集中在排名与价格查询及同系列版本对比。搜索侧无数据、外部信号源仅 1 个且子分为 0，整体置信度偏低。建议优先补充外部数据源、在同系列版本页之间建立对比互链，并优化标题以区分版本；候选动作维持 monitor，暂不新建页面。"
+}
