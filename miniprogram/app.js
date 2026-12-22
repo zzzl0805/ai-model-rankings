@@ -5,6 +5,7 @@ App({
     cloudRankings: null, // 云端数据（有则用，无则用本地）
     cloudState: 'local', // loading | local | ready | failed
     _syncAttemptDay: '',
+    _cloudLoadedAt: 0,
     launchSeq: 0,       // 每次 onShow 自增：区分「热启动带新参数」
     launch: null,       // { path, query } 最近一次启动/唤醒的参数
   },
@@ -14,6 +15,12 @@ App({
   // 注意：普通切前台时平台可能沿用上次入口的 path/query，必须按入口指纹去重，
   // 否则每次回前台都会把页面拉回上次分享的榜单。
   onShow: function (options) {
+    // 前台恢复时若云端数据已超过 5 分钟未刷新，重新拉取一次，避免长期后台后仍看到旧前沿
+    try {
+      if (wx.cloud && this.globalData.cloudState !== 'loading' && Date.now() - (this.globalData._cloudLoadedAt || 0) > 5 * 60 * 1000) {
+        this.loadCloudData();
+      }
+    } catch (e) {}
     if (!options || !options.path) return;
     var query = options.query || {};
     var fp = options.path + '|' + JSON.stringify(query) + '|' + (options.scene || '');
@@ -42,7 +49,9 @@ App({
 
   loadCloudData: function () {
     var that = this;
+    if (that.globalData.cloudState === 'loading') return;
     that.globalData.cloudState = 'loading';
+    that.globalData._cloudLoadedAt = Date.now();
     wx.cloud.callFunction({
       name: 'getRankings',
       success: function (res) {
