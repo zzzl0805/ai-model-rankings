@@ -1,310 +1,826 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""前沿候选发现：从榜单变化 + 热词信号整理候选清单，不自动改写前台前沿内容。
+"""v2.7 前沿官方源自动发布（官方一手源 → 自动发布 → 订阅推送闭环）。
 
-策略修订（2026-12-22）：榜单名次变化（新上榜/排名上升/热词关注）只是排行榜信号，
-不等于「前沿发布」；自动把它写成前沿事件会污染内容质量。
-- 本脚本只输出 pipeline/frontier_auto_candidates.json，供编辑/后续官方来源核验；
-- 不再自动修改 frontier.approved.json / frontier.js / 产品库；
-- 真正的前沿自动发布需要官方发布页或一手来源作为证据，不能只靠榜单 diff。
+- 官方源：OpenAI News RSS、Google AI Blog RSS、Anthropic Sitemap+文章页、DeepSeek Docs Sitemap+文章页
+- 只发布最近 14 天官方发布；严格发布分类；可见字段自动披露“自动监测 · 数据快照”
+- 原始 URL/摘要/哈希只存 verificationLog（不显示、seed 剔除）
+- 无合格发布 / 任一源失败：保持现有内容不变（fail closed）
+- 产品库不自动新增/删除；只关联已匹配的 curated 产品
 """
-import argparse, json, os, re, subprocess, sys, unicodedata
-from datetime import datetime
+import argparse, concurrent.futures, hashlib, html, itertools, json, os, re, subprocess, sys, unicodedata, urllib.request
+import xml.etree.ElementTree as ET
+from datetime import datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PIPE = os.path.join(ROOT, "pipeline")
-CATS = ["text", "webdev", "vision", "document", "search", "agent", "image-to-webdev", "text-to-image", "image-edit", "text-to-video", "image-to-video", "video-edit"]
-DOMESTIC = ["deepseek", "qwen", "alibaba", "moonshot", "zhipu", "z.ai", "baidu", "bytedance", "tencent", "minimax", "01ai", "01.ai", "stepfun", "kling", "meituan", "xiaomi"]
+UA = "ai-model-rankings-frontier/2.7 (+https://github.com/zzzl0805/ai-model-rankings)"
+LOOKBACK_DAYS = 14
+SOURCE_TIMEOUT = 20
+PAGE_TIMEOUT = 8
+MAX_AUTO = 4
+BJ = timezone(timedelta(hours=8))
+
+SOURCE_META = {
+    "openai": {"name": "OpenAI News", "vendor": "OpenAI", "url": "https://openai.com/news/rss.xml"},
+    "google": {"name": "Google AI Blog", "vendor": "Google", "url": "https://blog.google/innovation-and-ai/technology/ai/rss/"},
+    "anthropic": {"name": "Anthropic News", "vendor": "Anthropic", "url": "https://www.anthropic.com/sitemap.xml"},
+    "deepseek": {"name": "DeepSeek API Docs", "vendor": "DeepSeek", "url": "https://api-docs.deepseek.com/sitemap.xml"},
+}
+DOMESTIC = ("deepseek", "qwen", "alibaba", "moonshot", "zhipu", "z.ai", "baidu", "bytedance", "tencent", "minimax", "01ai", "stepfun")
+MODEL_RE = r"(?:Gemini|Gemma|Claude|Opus|Sonnet|Haiku|Fable|Mythos|DeepSeek|Qwen|Llama|Mistral|Grok|Veo|Imagen|Lyria|Nano Banana|EmbeddingGemma|Titanium|Skydive|Sora)"
+OPENAI_MODEL_RE = r"(?:GPT[-\s]?\d[\w.-]*|GPT-Live|OpenAI[-\s]?\d[\w.-]*|Skydive|Sora|DALL|Operator|Deep Research|Realtime|Advanced Voice)"
+GOOGLE_MODEL_RE = r"(?:Gemini|Gemma|Veo|Imagen|Lyria|Nano Banana|EmbeddingGemma|Titanium)"
+ANTHROPIC_MODEL_RE = r"(?:Claude|Opus|Sonnet|Haiku|Fable|Mythos)"
+DEEPSEEK_MODEL_RE = r"DeepSeek[-\s][A-Za-z0-9][\w.-]*"
 
 
 def load(p, d=None):
-    try: return json.load(open(p, encoding="utf-8"))
-    except Exception: return d
+    try:
+        return json.load(open(p, encoding="utf-8"))
+    except Exception:
+        return d
+
+
+def clean_text(s):
+    s = html.unescape(re.sub(r"<[^>]+>", " ", str(s or "")))
+    s = unicodedata.normalize("NFC", s)
+    for a, b in (("‑", "-"), ("‐", "-"), ("–", "-"), ("—", "-"), ("−", "-")):
+        s = s.replace(a, b)
+    return re.sub(r"\s+", " ", s).strip()
 
 
 def san(s):
-    s = unicodedata.normalize("NFC", str(s or ""))
-    s = s.replace("OpenAI GPT-", "OpenAI-").replace("ChatGPT", "OpenAI").replace("GPT", "OpenAI")
-    return re.sub(r"OpenAI\s+OpenAI", "OpenAI", s)
+    s = clean_text(s)
+    s = re.sub(r"OpenAI\s+GPT-", "OpenAI-", s, flags=re.I)
+    s = re.sub(r"ChatGPT", "OpenAI", s, flags=re.I)
+    s = re.sub(r"\bGPT[-\s]?(?=[0-9A-Za-z])", "OpenAI-", s, flags=re.I)
+    s = re.sub(r"\bGPT\b", "OpenAI", s, flags=re.I)
+    s = re.sub(r"OpenAI\s+OpenAI", "OpenAI", s, flags=re.I)
+    s = re.sub(r"OpenAI-OpenAI", "OpenAI", s, flags=re.I)
+    return s
 
 
-def base_name(n):
-    return re.sub(r"\s*\([^)]*\)\s*$", "", str(n or "")).strip()
-
-
-def key_of(n):
-    s = unicodedata.normalize("NFC", str(n or "")).lower()
-    s = re.sub(r"\s*\([^)]*\)\s*$", "", s).strip()
+def key_of(s):
+    s = unicodedata.normalize("NFC", str(s or "")).lower()
+    for a, b in (("‑", "-"), ("‐", "-"), ("–", "-"), ("—", "-")):
+        s = s.replace(a, b)
     return re.sub(r"[^a-z0-9一-鿿]+", "", s)
 
 
-def parse_rows(rankings):
-    data = (rankings or {}).get("data") or {}
+def sha256_text(s):
+    return hashlib.sha256(str(s).encode("utf-8")).hexdigest()
+
+
+def parse_date(s):
+    s = str(s or "").strip()
+    try:
+        return parsedate_to_datetime(s).astimezone(BJ).strftime("%Y-%m-%d")
+    except Exception:
+        pass
+    m = re.search(r"(20\d{2})-(\d{2})-(\d{2})", s)
+    return "%s-%s-%s" % (m.group(1), m.group(2), m.group(3)) if m else ""
+
+
+def http_get(url, timeout=SOURCE_TIMEOUT):
+    last = None
+    for attempt in range(2):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "*/*"})
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                final = r.geturl() or url
+                raw = r.read(4 * 1024 * 1024)
+            return raw.decode("utf-8", "replace"), final
+        except Exception as e:
+            last = e
+            if attempt == 0:
+                continue
+    raise last
+
+
+def allowed_raw_url(u):
+    if not isinstance(u, str) or not u or len(u) > 500 or re.search(r"[?#\s]", u):
+        return False
+    if re.search(r":\d", u) or "@" in u:
+        return False
+    return bool(
+        re.match(r"^https://openai\.com/(index/[A-Za-z0-9_-]+/?|news/?)$", u)
+        or re.match(r"^https://blog\.google/(innovation-and-ai|products-and-platforms/products/search)/[A-Za-z0-9_/-]+/?$", u)
+        or re.match(r"^https://www\.anthropic\.com/(news/[a-z0-9-]+|claude-[a-z0-9-]+)/?$", u)
+        or re.match(r"^https://api-docs\.deepseek\.com/news/news\d{6}/?$", u)
+    )
+
+
+def allowed_source_url(u, expected):
+    base = re.sub(r"/?$", "", u or "")
+    return base in {
+        "https://openai.com/news/rss.xml",
+        "https://blog.google/innovation-and-ai/technology/ai/rss",
+        "https://www.anthropic.com/sitemap.xml",
+        "https://api-docs.deepseek.com/sitemap.xml",
+    } and base == re.sub(r"/?$", "", expected)
+
+
+def fetch_feed(url):
+    text, final = http_get(url)
+    if not allowed_source_url(final, url):
+        raise ValueError("source_final_url_not_allowed")
+    return text
+
+
+def parse_rss(text):
+    root = ET.fromstring(text)
     out = []
-    for cat in CATS:
-        rows = ((data.get(cat) or {}).get("overall")) or []
-        for i, r in enumerate(rows):
-            if not isinstance(r, dict) or not r.get("name"): continue
-            rank = r.get("rank") if isinstance(r.get("rank"), (int, float)) and r.get("rank") > 0 else i + 1
-            out.append({"cat": cat, "name": r.get("name"), "key": key_of(r.get("name")), "rank": int(rank), "total": len(rows),
-                        "provider": r.get("provider") or "", "price": r.get("price"), "elo": r.get("elo")})
+    for it in root.findall(".//item"):
+        out.append({
+            "title": clean_text(it.findtext("title")),
+            "desc": clean_text(it.findtext("description")),
+            "url": clean_text(it.findtext("link")),
+            "publishedAt": parse_date(it.findtext("pubDate")),
+            "categories": [clean_text(c.text) for c in it.findall("category") if clean_text(c.text)],
+        })
     return out
 
 
-def build_snapshot(rows):
-    snap = {}
-    for r in rows:
-        c = snap.setdefault(r["cat"], {"all": [], "ranks": {}})
-        if r["key"] not in c["all"] and len(c["all"]) < 500:
-            c["all"].append(r["key"])
-        if r["rank"] <= 100:
-            c["ranks"][r["key"]] = min(r["rank"], c["ranks"].get(r["key"], 9999))
-    return snap
+def in_window(date_s, today_s, days=LOOKBACK_DAYS):
+    if not date_s:
+        return False
+    try:
+        d = datetime.strptime(date_s, "%Y-%m-%d").date()
+        t = datetime.strptime(today_s, "%Y-%m-%d").date()
+    except Exception:
+        return False
+    return (t - timedelta(days=days)) <= d <= t
 
 
-def find_candidates(rows, prev_snap, signals):
-    cands = {}
-    for r in rows:
-        if not r["key"]: continue
-        p = (prev_snap or {}).get(r["cat"]) or {}
-        prev_ranks = p.get("ranks") or {}
-        if r["cat"] in (prev_snap or {}) and r["key"] not in (p.get("all") or []):
-            score = 100 if r["rank"] <= 20 else 60
-            cands.setdefault(r["key"], {**r, "metric": "new_model", "score": score})
-        elif r["key"] in prev_ranks and prev_ranks[r["key"]] - r["rank"] >= 3:
-            delta = prev_ranks[r["key"]] - r["rank"]
-            sc = 50 + min(50, delta * 5)
-            if r["key"] not in cands or sc > cands[r["key"]]["score"]:
-                cands[r["key"]] = {**r, "metric": "rising", "delta": delta, "score": sc}
-    # hot signals (optional)
-    for s in (signals or {}).get("candidates") or []:
-        if not isinstance(s, dict): continue
-        key = key_of(s.get("canonicalKey") or s.get("query") or "")
-        if not key: continue
+def release_cue(text):
+    return bool(re.search(
+        r"\b(introducing|announcing|meet)\b|\b(is here|now available|available in|launch(es|ing|ed)?|releases?|unveil(s|ed)?|brings?|create and edit|advancing)\b|"
+        r"\b(?:is|are) (?:our|a|the) .{0,30}model\b|\bour .{0,20}model yet\b",
+        text or "", re.I))
+
+
+def deny_title(text):
+    return bool(re.search(
+        r"\b(programs?|courses?|fellowships?|grants?|partnerships?|partners?|initiatives?|accelerators?|academy|university|"
+        r"certification|education|tips?|prompts?|year in review|customer|stories|story|reports?|policy|policies|safety|"
+        r"safeguards|safety and alignment|governance|constitution|how we built|how-to|research|engineering|publication|"
+        r"science|startup|company|global affairs|legal|download|install|finance app|physical ai|podcast|"
+        r"pricing|price update|billing|deprecat\w*|maintenance|outage|status)\b", text or "", re.I))
+
+
+def deny_desc(text):
+    return bool(re.search(
+        r"\b(new programs?|programs? for|courses?|fellowships?|grants?|partnerships?|initiatives?|accelerators?|"
+        r"customer stor(?:y|ies)|case stud(?:y|ies)|analyst reports?|research reports?|"
+        r"pricing|price update|pricing update|api pricing|billing|deprecat\w*|maintenance|outage|status update|"
+        r"download|install|app store|google play|year in review|tips and prompts)\b", text or "", re.I))
+
+
+def model_identifier(text):
+    return bool(re.search(MODEL_RE, text or "", re.I) or re.search(r"\b[A-Z][A-Za-z]+[-\s]?\d+(?:\.\d+)?\b", text or ""))
+
+
+def openai_model_identifier(text):
+    return bool(re.search(OPENAI_MODEL_RE, text or "", re.I))
+
+
+def google_model_identifier(text):
+    return bool(re.search(GOOGLE_MODEL_RE, text or "", re.I))
+
+
+def anthropic_model_identifier(text):
+    return bool(re.search(ANTHROPIC_MODEL_RE, text or "", re.I))
+
+
+def deepseek_model_identifier(text):
+    return bool(re.search(DEEPSEEK_MODEL_RE, text or "", re.I))
+
+
+def collect_openai(today, fixture_text=None):
+    if fixture_text is None:
+        fixture_text = fetch_feed(SOURCE_META["openai"]["url"])
+    out = []
+    for it in parse_rss(fixture_text):
+        u, t, d = it["url"], it["title"], it["desc"]
+        if not ({"release", "product"} & {c.lower() for c in it["categories"]}):
+            continue
+        if not allowed_raw_url(u) or not re.match(r"^https://openai\.com/index/", u):
+            continue
+        if re.search(r"/business/|/customer-stories/|/policies/|/legal/|/research/|/podcast/|/physical-ai/", u, re.I):
+            continue
+        if deny_title(t) or deny_desc(d):
+            continue
+        if not release_cue(t) or not openai_model_identifier(t) or len(d) < 20 or not in_window(it["publishedAt"], today):
+            continue
+        out.append({"sourceId": "openai", "rawTitle": t, "rawDesc": d, "url": u,
+                    "publishedAt": it["publishedAt"], "categories": it["categories"]})
+    return out
+
+
+def collect_google(today, fixture_text=None):
+    if fixture_text is None:
+        fixture_text = fetch_feed(SOURCE_META["google"]["url"])
+    out = []
+    for it in parse_rss(fixture_text):
+        u, t, d = it["url"], it["title"], it["desc"]
+        if not allowed_raw_url(u) or not re.match(r"^https://blog\.google/", u):
+            continue
+        if re.match(r"^(How|What|Why|Inside|Year in review|The \d+|70 of|A more|Google.s \d+)\b", t, re.I):
+            continue
+        if deny_title(t) or deny_desc(d) or not google_model_identifier(t + " " + d):
+            continue
+        first = (d.split(". ")[0] if d else "")
+        if not release_cue(t + " " + first) or len(d) < 20 or not in_window(it["publishedAt"], today):
+            continue
+        out.append({"sourceId": "google", "rawTitle": t, "rawDesc": d, "url": u,
+                    "publishedAt": it["publishedAt"], "categories": it["categories"]})
+    return out
+
+
+def meta_from_html(page):
+    title = desc = ""
+    m = re.search(r"<meta[^>]+(?:property|name)=[\"']og:title[\"'][^>]+content=[\"']([^\"']+)", page, re.I | re.S)
+    if m:
+        title = clean_text(m.group(1))
+    if not title:
+        m = re.search(r"<title[^>]*>(.*?)</title>", page, re.I | re.S)
+        if m:
+            title = clean_text(m.group(1))
+    m = re.search(r"<meta[^>]+(?:property|name)=[\"'](?:og:description|description)[\"'][^>]+content=[\"']([^\"']+)", page, re.I | re.S)
+    if m:
+        desc = clean_text(m.group(1))
+    title = re.sub(r"\s*(?:\||｜|\\|-)\s*(?:DeepSeek API Docs|Anthropic)\s*$", "", title).strip()
+    return title, desc
+
+
+def date_from_html(page):
+    m = re.search(r"<time[^>]+dateTime=[\"'](20\d{2}-\d{2}-\d{2})", page, re.I)
+    if m:
+        return m.group(1)
+    m = re.search(r"\"datePublished\"\s*:\s*\"(20\d{2}-\d{2}-\d{2})", page, re.I)
+    if m:
+        return m.group(1)
+    m = re.search(r"(?:article:published_time|datePublished)[^>]*content=[\"'](20\d{2}-\d{2}-\d{2})", page, re.I)
+    return m.group(1) if m else ""
+
+
+def sitemap_rows(xml_text):
+    root = ET.fromstring(xml_text)
+    ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+    return [(u.findtext("s:loc", namespaces=ns) or "", u.findtext("s:lastmod", namespaces=ns) or "") for u in root.findall("s:url", ns)]
+
+
+def _page_get(url, fixture_pages, timeout=PAGE_TIMEOUT):
+    if fixture_pages is not None:
+        return fixture_pages.get(url) or fixture_pages.get(url.rstrip("/")) or ""
+    page, final = http_get(url, timeout)
+    if not allowed_raw_url(final):
+        raise ValueError("final_url_not_allowed")
+    return page
+
+
+def collect_anthropic(today, fixture_text=None, fixture_pages=None):
+    if fixture_text is None:
+        fixture_text = fetch_feed(SOURCE_META["anthropic"]["url"])
+    rows = sitemap_rows(fixture_text)
+    cutoff = (datetime.strptime(today, "%Y-%m-%d") - timedelta(days=LOOKBACK_DAYS)).strftime("%Y-%m-%d")
+    cands = []
+    for loc, lm in rows:
+        if not allowed_raw_url(loc) or not re.match(r"^https://www\.anthropic\.com/(news/[a-z0-9-]+|claude-[a-z0-9-]+)/?$", loc):
+            continue
+        slug = loc.rstrip("/").rsplit("/", 1)[-1]
+        if re.search(r"(policy|safeguard|constitution|government|partnership|security|risk|ipo|fund|trust|evaluat|research|lawsuit|statement|pricing|privacy|terms|bias|election|academy|corps|hardware|standard|report|incident|safety)", slug, re.I):
+            continue
+        if not re.search(r"(claude|opus|sonnet|haiku|fable|mythos|duet)", slug, re.I):
+            continue
+        if lm and lm[:10] < cutoff:
+            continue
+        cands.append((lm or "", loc))
+    roots = sorted([x for x in cands if "/news/" not in x[1]], reverse=True)
+    news = sorted([x for x in cands if "/news/" in x[1]], reverse=True)
+    cands = (roots + news)[:6]
+    def fetch_one(item):
+        lm, loc = item
+        try:
+            page = _page_get(loc, fixture_pages)
+            title, desc = meta_from_html(page)
+            date = date_from_html(page)
+        except Exception:
+            return None
+        if not title or not date or not in_window(date, today):
+            return None
+        if deny_title(title) or deny_desc(desc) or not anthropic_model_identifier(title) or not release_cue(title + " " + desc):
+            return None
+        if len(desc) < 20:
+            return None
+        return {"sourceId": "anthropic", "rawTitle": title, "rawDesc": desc, "url": loc, "publishedAt": date, "categories": []}
+    out = []
+    with concurrent.futures.ThreadPoolExecutor(max_workers=3) as ex:
+        for r in ex.map(fetch_one, cands):
+            if r:
+                out.append(r)
+    return out
+
+
+def collect_deepseek(today, fixture_text=None, fixture_pages=None):
+    if fixture_text is None:
+        fixture_text = fetch_feed(SOURCE_META["deepseek"]["url"])
+    rows = sitemap_rows(fixture_text)
+    cands = []
+    for loc, _ in rows:
+        if not allowed_raw_url(loc):
+            continue
+        m = re.search(r"/news/news(\d{2})(\d{2})(\d{2})/?$", loc)
+        if not m:
+            continue
+        date = "20%s-%s-%s" % (m.group(1), m.group(2), m.group(3))
+        if not in_window(date, today):
+            continue
+        cands.append((date, loc if loc.endswith("/") else loc + "/"))
+    cands.sort(reverse=True)
+    def fetch_one(item):
+        date, loc = item
+        try:
+            page = _page_get(loc, fixture_pages)
+            title, desc = meta_from_html(page)
+        except Exception:
+            return None
+        if not title or len(desc) < 10:
+            return None
+        if deny_title(title) or deny_desc(desc) or not deepseek_model_identifier(title):
+            return None
+        if not release_cue(title + " " + desc):
+            return None
+        return {"sourceId": "deepseek", "rawTitle": title, "rawDesc": desc, "url": loc, "publishedAt": date, "categories": []}
+    out = []
+    with concurrent.futures.ThreadPoolExecutor(max_workers=3) as ex:
+        for r in ex.map(fetch_one, cands[:5]):
+            if r:
+                out.append(r)
+    return out
+
+
+def fetch_source(src_id, today, fixtures_dir=None):
+    fixture_text = None
+    fixture_pages = None
+    if fixtures_dir:
+        for name in (src_id + ".xml", src_id + ".txt", src_id + ".rss"):
+            p = os.path.join(fixtures_dir, name)
+            if os.path.exists(p):
+                fixture_text = open(p, encoding="utf-8").read(); break
+        pp = os.path.join(fixtures_dir, src_id + "_pages.json")
+        if os.path.exists(pp):
+            fixture_pages = json.load(open(pp, encoding="utf-8"))
+    try:
+        if src_id == "openai":
+            cands = collect_openai(today, fixture_text)
+        elif src_id == "google":
+            cands = collect_google(today, fixture_text)
+        elif src_id == "anthropic":
+            cands = collect_anthropic(today, fixture_text, fixture_pages)
+        elif src_id == "deepseek":
+            cands = collect_deepseek(today, fixture_text, fixture_pages)
+        else:
+            cands = []
+        return cands, {"id": src_id, "ok": True, "count": len(cands), "error": ""}
+    except Exception as e:
+        return [], {"id": src_id, "ok": False, "count": 0, "error": str(e)[:160]}
+
+
+def model_name_from_title(title):
+    t = san(title)
+    lead = bool(re.match(r"^(Introducing|Announcing|Meet)\b", title, re.I))
+    t = re.sub(r"^(Introducing|Announcing|Meet)\s+", "", t, flags=re.I)
+    m = re.match(r"^((?:Claude|Gemini|Gemma|OpenAI|DeepSeek|Qwen|Llama|Mistral|Grok)[A-Za-z0-9 .-]*?)\s+and\s+((?:Claude|Gemini|Gemma|OpenAI|DeepSeek|Qwen|Llama|Mistral|Grok)[A-Za-z0-9 .-]*)$", t, re.I)
+    if m:
+        a, b = m.group(1).strip(), m.group(2).strip()
+        if a.lower().startswith("claude ") and b.lower().startswith("claude "):
+            b = b[7:].strip()
+        return (a + " & " + b).strip(" ,:;")
+    if not lead:
+        m = re.search(r"\bwith\s+((?:Gemini|Gemma|Claude|DeepSeek|OpenAI|Qwen|Grok|Llama|Nano Banana)[^,.;]{0,30})", t, re.I)
+        if m:
+            return m.group(1).strip(" -:")
+    t = re.split(r"\s*[:：]\s*", t)[0]
+    return re.split(r"\s+(?:and|with|for|in)\s+", t)[0].strip(" ,:;")
+
+
+def zh_label(c):
+    hay = (c["rawTitle"] + " " + c["rawDesc"]).lower()
+    if "full-duplex" in hay or "full duplex" in hay:
+        return "全双工视频"
+    if "cyber" in hay or "cybersecurity" in hay or "cyber defense" in hay:
+        return "网络安全模型"
+    if "biomed" in hay:
+        return "生物医学嵌入模型"
+    if "embedding" in hay:
+        return "嵌入模型"
+    if "nano banana" in hay:
+        return "图像生成与编辑"
+    if "3d design" in hay or ("coding" in hay and "claude" in hay):
+        return "编码与 3D 设计"
+    if "video" in hay:
+        return "视频能力"
+    if "voice" in hay or "audio" in hay:
+        return "语音能力"
+    if "agent" in hay:
+        return "Agent 能力"
+    if "open-source" in hay or "open source" in hay:
+        return "开源模型"
+    return "新模型发布"
+
+
+def lens_scores(c):
+    hay = (c["rawTitle"] + " " + c["rawDesc"]).lower()
+    gen_words = ["full-duplex", "full duplex", "video", "voice", "audio", "real time", "creative", "assistant", "consumer", "chat", "image", "app", "design", "3d", "reports", "teams", "agent", "reasoning", "multimodal"]
+    eng_words = ["cyber", "security", "embedding", "api", "developer", "code", "coding", "benchmark", "inference", "enterprise", "privacy", "classification", "search", "open-source", "open weights", "reverse engineering", "vulnerability", "bug fixes", "protocol", "quantization"]
+    return sum(1 for w in gen_words if w in hay), sum(1 for w in eng_words if w in hay)
+
+
+def display_url_for(c):
+    return "https://openai.com/news/" if c["sourceId"] == "openai" else c["url"]
+
+
+def event_model_key(e):
+    title = san(e.get("title") or "")
+    return key_of(re.split(r"[：:]", title)[0])
+
+
+def normalize_candidates(cands_by_source, existing_events, today):
+    ex_by_url = {}
+    ex_by_model = {}
+    for e in existing_events or []:
+        if not e.get("autoGenerated"):
+            continue
+        vl = e.get("verificationLog") or {}
+        for u in ((vl.get("sourceUrl") or ""), ((e.get("evidenceSource") or {}).get("url") or "")):
+            if u and not u.endswith("/news/"):
+                ex_by_url[u.rstrip("/")] = e
+        mk = event_model_key(e)
+        if mk:
+            ex_by_model[mk] = e
+    out = []
+    seen_url, seen_key = set(), set()
+    for src_id in sorted(cands_by_source):
+        rows = cands_by_source[src_id]
+        meta = SOURCE_META[src_id]
         for r in rows:
-            if r["key"] == key or (len(key) >= 6 and (key in r["key"] or r["key"] in key)):
-                try: sc = 40 + float(s.get("score") or 0)
-                except Exception: sc = 40
-                if r["key"] not in cands:
-                    cands[r["key"]] = {**r, "metric": "hot_signal", "score": sc}
-                break
-    ordered = sorted(cands.values(), key=lambda x: (-x["score"], x.get("rank", 999), x["key"]))
-    # 每个模型取最高优先类目（优先 text / webdev）
-    seen = set(); out = []
-    for c in ordered:
-        if c["key"] in seen: continue
-        seen.add(c["key"]); out.append(c)
-        if len(out) >= 4: break
+            u = r["url"].rstrip("/")
+            if u in seen_url or not in_window(r["publishedAt"], today):
+                continue
+            model = san(model_name_from_title(r["rawTitle"]))
+            akey = key_of(model) or key_of(src_id + r["rawTitle"][:24])
+            if not akey or akey in seen_key:
+                continue
+            seen_url.add(u); seen_key.add(akey)
+            g, e = lens_scores(r)
+            raw_quote = clean_text(r["rawDesc"])
+            payload_hash = sha256_text(r["rawTitle"] + "\n" + raw_quote + "\n" + r["publishedAt"] + "\n" + r["url"])
+            ex = ex_by_url.get(u) or ex_by_model.get(akey)
+            out.append({
+                "sourceId": src_id, "sourceName": meta["name"], "vendor": meta["vendor"],
+                "rawTitle": r["rawTitle"], "rawDesc": raw_quote, "url": r["url"], "displayUrl": display_url_for(r),
+                "publishedAt": r["publishedAt"], "model": model, "akey": akey,
+                "zh": zh_label(r), "genScore": g, "engScore": e, "payloadHash": payload_hash, "existing": ex,
+            })
+    out.sort(key=lambda x: x["url"])
+    out.sort(key=lambda x: x["sourceId"])
+    out.sort(key=lambda x: x["publishedAt"], reverse=True)
     return out
 
 
-def make_event(c, lens, today):
-    name = base_name(c["name"])
-    vis = san(name)
-    disp = san(c["name"])
-    is_dom = any(d in (c.get("provider") or "").lower() for d in DOMESTIC)
-    cat_names = {"text": "文本", "webdev": "WebDev", "vision": "视觉", "agent": "Agent", "document": "文档", "search": "搜索"}
-    cat_zh = cat_names.get(c["cat"], c["cat"])
-    metric_label = {"new_model": "新上榜", "rising": "排名上升", "hot_signal": "热词关注"}.get(c["metric"], "榜单变化")
-    rank_txt = "#%d/%d" % (c["rank"], c["total"])
-    title = san("%s：%s %s 榜 %s" % (vis, metric_label, cat_zh, rank_txt))
-    summary = san("%s 在 LMArena %s 综合榜位列 %s（共 %d 个模型），由每日公开榜单快照自动发现。" % (disp, cat_zh, rank_txt, c["total"]))
-    why = san("榜单快照显示 %s 当前 %s；信号类型：%s。" % (disp, rank_txt, metric_label))
-    if lens == "generalist":
-        headline = san("%s：%s 榜 %s" % (vis, cat_zh, rank_txt))
-        action = san("在模型详情查看 %s 的排名、价格与上下文" % disp)
-        skip = "已熟悉该模型、只关注新发布"
-        how = san("在小程序搜索 %s 查看详情；结合价格与上下文判断是否试用" % disp)
-        limits = "自动榜单快照，不含官方发布信息；排名会随每日数据变化"
-        prefix = "新面孔"
-    else:
-        headline = san("%s：%s %s 榜 %s，工程选型可关注" % (vis, cat_zh, metric_label, rank_txt))
-        action = san("对比 %s 与同价位模型的 Elo、价格、上下文" % disp)
-        skip = "不涉及该模型或该榜类目"
-        how = san("打开详情/对比页，核对上下文、价格与 API 可用性")
-        limits = "仅榜单与价格快照；不构成采购或合规建议"
-        prefix = "工程信号"
-    akey = key_of(san(c["name"])) or "model"
+def make_event(c, lens, first_detected):
+    model = san(c["model"])
+    zh = c["zh"]
+    disp_desc = san(c["rawDesc"])[:280]
+    raw_desc = c["rawDesc"]
+    title = san("%s：%s" % (model, zh))
+    summary = san("%s 官方发布 %s。官方摘要（按展示规范清洗）：%s" % (c["vendor"], model, disp_desc))[:420]
+    why = san("%s 于 %s 发布；自动监测聚合官方来源，未人工实测。" % (c["vendor"], c["publishedAt"]))
+    subtitle = san("自动监测 · 官方发布，未人工实测：%s" % summary)[:160]
     ev = {
-        "id": "evt_auto_%s_%s" % (akey, today.replace("-", "")),
-        "entityType": "event",
-        "entityId": "entity:auto:" + akey,
-        "autoGenerated": True,
-        "autoKey": akey,
+        "id": "evt_auto_" + c["akey"],
+        "entityType": "event", "entityId": "entity:auto:" + c["akey"],
+        "autoGenerated": True, "autoKey": c["akey"],
         "type": "capability", "cardKind": "capability",
-        "audience": [lens],
-        "tasks": ["try_new"] if lens == "generalist" else ["select_launch"],
+        "audience": [lens], "tasks": ["try_new"] if lens == "generalist" else ["select_launch"],
         "surfaces": ["feed", "detail"],
-        "contentStatus": "verified", "verificationLevel": "snapshot", "claimType": "fact",
+        "contentStatus": "snapshot", "verificationLevel": "snapshot", "claimType": "fact",
         "title": title, "summaryZh": summary, "whyZh": why,
-        "shortNew": san("%s %s 榜 %s" % (metric_label, cat_zh, rank_txt)),
-        "shortUnique": san("%s（%s）" % (disp, c.get("provider") or "公开榜单")),
-        "whatsNew": san("%s 当前位列 %s 榜 %s" % (disp, cat_zh, rank_txt)),
-        "unique": san("数据来自每日 LMArena 公开榜单快照，自动监测更新"),
-        "whyFrontier": san("%s 出现%s信号，进入前沿自动观察列表。" % (disp, metric_label)),
-        "what": summary, "howToTry": how, "limits": limits,
-        "env": "公开榜单 API 快照；国内可用性以官方为准" if lens == "engineer" else "",
-        "whySignature": "自动监测 · 规则生成 / " + today,
-        "tags": [vis, cat_zh, metric_label],
-        "publishedAt": today, "observedAt": today, "snapshotAt": today, "fetchedAt": today, "verifiedAt": today,
-        "lensCopy": {
-            lens: {"headline": headline, "why": why, "action": action, "skipIf": skip},
-            "lens": {"headline": headline, (lens + ".why"): why, (lens + ".action"): action, (lens + ".skipIf"): skip},
+        "subtitle": subtitle,
+        "shortNew": san(zh), "shortUnique": san("%s 官方发布 · 自动监测" % c["vendor"]),
+        "what": disp_desc, "whatsNew": disp_desc,
+        "unique": "自动监测聚合官方一手来源，未人工实测",
+        "whyFrontier": san("官方发布新能力：%s（%s）。" % (zh, model)),
+        "valueLine": san("%s 官方发布 · 自动监测" % model),
+        "howToTry": "查看官方发布页与说明；本页不提供试用、API 接入或调用指引。",
+        "limits": "自动监测：聚合官方发布页信息，未独立实测；功能、价格与可用范围以官方为准。",
+        "env": "官方发布页；可用平台/API 以官方为准",
+        "licenseNote": "以官方发布页为准",
+        "tags": [model, c["vendor"], zh, "自动监测"],
+        "publishedAt": c["publishedAt"], "observedAt": first_detected,
+        "snapshotAt": first_detected, "verifiedAt": first_detected,
+        "cnAvailability": {
+            "mode": "api" if any(x in c["vendor"].lower() for x in DOMESTIC) else "unavailable",
+            "requiresTech": False, "freeQuota": None,
+            "note": "国内可用性以官方为准" if any(x in c["vendor"].lower() for x in DOMESTIC) else "海外服务，国内使用需确认网络与支付",
         },
-        "cnAvailability": {"mode": "api" if is_dom else "unavailable", "requiresTech": False, "freeQuota": None,
-                           "note": "国内可用性以官方为准" if is_dom else "海外服务，国内使用需确认网络与支付"},
-        "price": {"currency": "USD", "unit": "unknown", "inputUSD": None, "outputUSD": None, "inputCNY": None, "outputCNY": None,
-                  "freeQuota": None, "observedAt": today, "priceSource": "榜单快照/公开定价", "unitSource": "editorial:snapshot",
+        "price": {"currency": "USD", "unit": "unknown", "inputUSD": None, "outputUSD": None,
+                  "inputCNY": None, "outputCNY": None, "freeQuota": None, "observedAt": first_detected,
+                  "priceSource": "官方发布页（自动监测；以官方为准）", "unitSource": "editorial:unknown",
                   "fxRate": None, "fxDate": None, "fxSource": None},
-        "license": {"name": "未核验", "status": "unknown", "obligations": "", "generatedContentRights": "unknown"},
-        "evidenceSource": {"name": "LMArena 榜单快照（data 分支）",
-                           "url": "https://cdn.jsdelivr.net/gh/zzzl0805/ai-model-rankings@v%s/rankings.json" % today,
-                           "publishedAt": today, "verifiedAt": today},
-        "verificationLog": {"sourceUrl": "https://cdn.jsdelivr.net/gh/zzzl0805/ai-model-rankings@v%s/rankings.json" % today,
-                            "fetchedAt": today, "quote": "%s %s rank %s" % (disp, cat_zh, rank_txt)},
+        "license": {"name": "以官方为准", "status": "unknown", "obligations": "", "generatedContentRights": "unknown"},
+        "evidenceSource": {"name": c["sourceName"] + " · 官方自动源", "url": c["displayUrl"],
+                           "publishedAt": c["publishedAt"], "verifiedAt": first_detected},
+        "whySignature": "自动监测 · 官方来源 / " + first_detected,
+        "verificationLog": {
+            "sourceUrl": c["url"], "quote": raw_desc, "payloadHash": c["payloadHash"],
+            "fetchedAt": first_detected, "verifiedAt": first_detected,
+            "fieldSources": {"publishedAt": c["sourceName"], "verifiedAt": "auto-v2.7"},
+            "reviewer": "auto-v2.7", "reviewedAt": first_detected,
+        },
     }
+    if lens == "generalist":
+        headline = san("%s：%s（自动监测）" % (model, zh))
+        action = "打开官方发布页查看说明与适用范围"
+        skip = "只关注已长期稳定版本"
+    else:
+        headline = san("%s：%s，工程可关注（自动监测）" % (model, zh))
+        action = "打开官方发布页核对能力、API 与适用范围"
+        skip = "不涉及该模型或该能力"
+    why_l = san("自动监测：%s 官方摘要（按展示规范清洗）：%s" % (c["vendor"], disp_desc))
+    ev["lensCopy"] = {lens: {"headline": headline, "why": why_l, "action": action, "skipIf": skip}}
     return ev
-
-
-def make_product(c, today):
-    name = base_name(c["name"]); disp = san(c["name"])
-    akey = key_of(san(c["name"])) or "model"
-    return {
-        "id": "prod_auto_" + akey, "entityType": "product", "entityId": "product:auto:" + akey,
-        "name": san(name), "displayName": disp, "snapshotName": san(name),
-        "vendor": san(c.get("provider") or "未知厂商"), "type": "model", "category": c["cat"],
-        "productDetail": False, "verificationLevel": "snapshot",
-        "license": {"name": "未核验"},
-        "price": {"currency": "USD", "unit": "unknown", "inputUSD": None, "outputUSD": None, "inputCNY": None, "outputCNY": None,
-                  "observedAt": today, "priceSource": "榜单快照/公开定价"},
-        "cnAvailability": {"mode": "api" if any(d in (c.get("provider") or "").lower() for d in DOMESTIC) else "unavailable",
-                           "requiresTech": False, "freeQuota": None},
-        "introZh": san("%s 进入 LMArena %s 榜 #%d/%d（公开榜单快照，自动发现；细节以官方为准）。" % (disp, c["cat"], c["rank"], c["total"])),
-        "capabilities": ["公开榜单快照", "自动监测"], "engineerNotes": ["自动生成快照，未经人工逐项核验"],
-        "evidenceSource": {"name": "LMArena 榜单快照（data 分支）",
-                           "url": "https://cdn.jsdelivr.net/gh/zzzl0805/ai-model-rankings@v%s/rankings.json" % today,
-                           "publishedAt": today, "verifiedAt": today},
-        "snapshotAt": today, "fetchedAt": today, "verifiedAt": today, "snapshotPath": "rankings.json",
-    }
 
 
 def next_content_version(cur, today):
     cur = str(cur or "")
     if cur.startswith(today + "."):
-        try: n = int(cur.split(".")[-1]) + 1
-        except Exception: n = 2
-    else:
-        n = 1
-    return "%s.%d" % (today, n)
+        try:
+            return "%s.%d" % (today, int(cur.split(".")[-1]) + 1)
+        except Exception:
+            return today + ".2"
+    return today + ".1"
+
+
+def compute_publish(approved, cands_by_source, statuses, today, state):
+    """Pure selection/publish plan; returns dict with changed/new_events/products/new_state."""
+    if any(not st.get("ok") for st in statuses):
+        return {"changed": False, "reason": "source_error", "sources": statuses}
+    existing_events = approved.get("events") or []
+    investor = next((e for e in existing_events if "investor" in (e.get("audience") or [])), None)
+    if investor is None:
+        return {"changed": False, "reason": "no_investor_event", "sources": statuses}
+    old_non_inv = [e for e in existing_events if e is not investor]
+    cands = normalize_candidates(cands_by_source, existing_events, today)
+    # durable fallback archive of curated (non-auto) events
+    fallback = list(state.get("fallbackEvents") or [])
+    seen_fb = {e.get("id") for e in fallback}
+    for e in old_non_inv:
+        if not e.get("autoGenerated") and e.get("id") not in seen_fb:
+            fallback.append(json.loads(json.dumps(e))); seen_fb.add(e.get("id"))
+    if not cands:
+        return {"changed": False, "reason": "no_candidates", "sources": statuses, "new_state": dict(state, updatedAt=today, lastRun=today, sources=statuses, changed=False, fallbackEvents=fallback)}
+
+    picked = []
+    vcount = {}
+    for c in cands:
+        v = c["vendor"]
+        if vcount.get(v, 0) >= 2:
+            continue
+        picked.append(c); vcount[v] = vcount.get(v, 0) + 1
+        if len(picked) >= MAX_AUTO:
+            break
+
+    def vendor_of_event(e):
+        blob = " ".join([
+            str((e.get("evidenceSource") or {}).get("name") or ""),
+            str((e.get("evidenceSource") or {}).get("url") or ""),
+            str(e.get("title") or ""),
+        ]).lower()
+        if "openai" in blob: return "OpenAI"
+        if "anthropic" in blob or "claude" in blob: return "Anthropic"
+        if "google" in blob or "gemini" in blob or "gemma" in blob: return "Google"
+        if "deepseek" in blob: return "DeepSeek"
+        return ""
+
+    def event_for_candidate(c, lens, first_detected):
+        ex = c.get("existing")  # only prior autoGenerated events are reused
+        ev = make_event(c, lens, first_detected)
+        old_auto = next((e for e in old_non_inv if e.get("id") == ev["id"] and e.get("autoGenerated") and (e.get("audience") or [None])[0] == lens), None)
+        if ex is not None and (ex.get("audience") or [None])[0] == lens:
+            return json.loads(json.dumps(ex))
+        if old_auto is not None:
+            return json.loads(json.dumps(old_auto))
+        return ev
+
+    pool_all = []
+    inwin_auto = [e for e in old_non_inv if e.get("autoGenerated") and in_window(e.get("publishedAt") or "", today)]
+    inwin_auto.sort(key=lambda e: e.get("publishedAt") or "", reverse=True)
+    fb_sorted = sorted(fallback, key=lambda e: e.get("publishedAt") or "", reverse=True)
+    other = sorted([e for e in old_non_inv if e not in inwin_auto], key=lambda e: e.get("publishedAt") or "", reverse=True)
+    pool_all = inwin_auto + fb_sorted + other
+
+    heuristic = []
+    for c in picked:
+        if c["genScore"] > c["engScore"]:
+            heuristic.append("generalist")
+        elif c["engScore"] > c["genScore"]:
+            heuristic.append("engineer")
+        else:
+            heuristic.append("engineer" if c.get("sourceId") in ("anthropic", "deepseek") else "generalist")
+
+    def choose_for_combo(bits):
+        lens_list = [heuristic[i] if bits[i] == 0 else ("engineer" if heuristic[i] == "generalist" else "generalist") for i in range(len(picked))]
+        if sum(1 for l in lens_list if l == "generalist") > 2 or sum(1 for l in lens_list if l == "engineer") > 2:
+            return None
+        selected_pairs = []
+        selected_events = []
+        for c, lens in zip(picked, lens_list):
+            ev = event_for_candidate(c, lens, today)
+            if any(e.get("id") == ev.get("id") for e in selected_events):
+                continue
+            selected_pairs.append((c, ev)); selected_events.append(ev)
+        selected_urls, selected_keys = set(), set()
+        for c, ev in selected_pairs:
+            selected_urls.add(c["url"].rstrip("/"))
+            selected_urls.add(c["displayUrl"].rstrip("/"))
+            selected_keys.add(c["akey"])
+            selected_keys.add(key_of((ev.get("title") or "").split("：")[0]))
+        for ev in selected_events:
+            vl = ev.get("verificationLog") or {}
+            for u in ((vl.get("sourceUrl") or ""), ((ev.get("evidenceSource") or {}).get("url") or "")):
+                if u and not u.endswith("/news/"):
+                    selected_urls.add(u.rstrip("/"))
+            k = event_model_key(ev)
+            if k:
+                selected_keys.add(k)
+
+        def fill_vendor(e):
+            blob = vendor_of_event(e)
+            return blob
+
+        def current_count(v, evs):
+            return sum(1 for e in evs if vendor_of_event(e) == v)
+
+        def dedupe_pool(seq):
+            out, seen_ids, seen_urls, seen_keys = [], {e.get("id") for e in selected_events}, set(selected_urls), set(selected_keys)
+            for e in seq:
+                if e is investor:
+                    continue
+                eid = e.get("id")
+                if eid in seen_ids:
+                    continue
+                vl = e.get("verificationLog") or {}
+                urls = [u.rstrip("/") for u in (vl.get("sourceUrl"), (e.get("evidenceSource") or {}).get("url")) if u and not u.endswith("/news/")]
+                if any(u in seen_urls for u in urls):
+                    continue
+                ek = event_model_key(e)
+                if ek and ek in seen_keys:
+                    continue
+                seen_ids.add(eid); seen_urls.update(urls)
+                if ek: seen_keys.add(ek)
+                out.append(e)
+            return out
+
+        pool = dedupe_pool(pool_all)
+        while len(selected_events) < 4:
+            gen_n = sum(1 for e in selected_events if "generalist" in (e.get("audience") or []))
+            eng_n = sum(1 for e in selected_events if "engineer" in (e.get("audience") or []))
+            need = "generalist" if gen_n < 2 else ("engineer" if eng_n < 2 else "")
+            added = False
+            for e in pool:
+                if e.get("id") in {x.get("id") for x in selected_events}:
+                    continue
+                aud = e.get("audience") or []
+                if need and need not in aud:
+                    continue
+                v = vendor_of_event(e)
+                if v and current_count(v, selected_events) >= 2:
+                    continue
+                selected_events.append(json.loads(json.dumps(e)))
+                added = True
+                break
+            if not added:
+                break
+        gen = [e for e in selected_events if "generalist" in (e.get("audience") or [])]
+        eng = [e for e in selected_events if "engineer" in (e.get("audience") or [])]
+        if len(gen) != 2 or len(eng) != 2 or len(selected_events) != 4:
+            return None
+        for v in {vendor_of_event(e) for e in selected_events if vendor_of_event(e)}:
+            if sum(1 for e in selected_events if vendor_of_event(e) == v) > 2:
+                return None
+        return selected_pairs, selected_events
+
+    combos = sorted(itertools.product([0, 1], repeat=len(picked)), key=lambda b: (sum(b), b))
+    chosen = None
+    for bits in combos:
+        chosen = choose_for_combo(bits)
+        if chosen:
+            break
+    if not chosen:
+        return {"changed": False, "reason": "slot_validation_failed", "sources": statuses,
+                "new_state": dict(state, updatedAt=today, lastRun=today, sources=statuses, changed=False, fallbackEvents=fallback)}
+    selected_pairs, selected_events = chosen
+    for c, ev in selected_pairs:
+        c["lens"] = (ev.get("audience") or [""])[0]
+    gen = [e for e in selected_events if "generalist" in (e.get("audience") or [])]
+    eng = [e for e in selected_events if "engineer" in (e.get("audience") or [])]
+    new_events = gen + eng + [investor]
+
+    # products: never add/remove; link existing product when matched
+    old_products = approved.get("products") or []
+    if not (15 <= len(old_products) <= 20):
+        return {"changed": False, "reason": "product_count_invalid", "sources": statuses}
+    prod_by_key = {}
+    for p in old_products:
+        for nm in (p.get("name"), p.get("displayName"), p.get("snapshotName")):
+            k = key_of(nm)
+            if k and k not in prod_by_key:
+                prod_by_key[k] = p
+    for ev in new_events:
+        if not ev.get("autoGenerated"):
+            continue
+        mk = key_of((ev.get("title") or "").split("：")[0])
+        mk_base = re.sub(r"(?:19|20)?\d{4}$", "", mk)
+        matched = prod_by_key.get(mk) or prod_by_key.get(mk_base) or prod_by_key.get(ev.get("autoKey") or "")
+        if matched is not None:
+            ev["relatedProductIds"] = [matched["id"]]
+        else:
+            ev.pop("relatedProductIds", None)
+    pids = {p.get("id") for p in old_products}
+    for ev in new_events:
+        for rid in (ev.get("relatedProductIds") or []):
+            if rid not in pids:
+                return {"changed": False, "reason": "related_product_unresolved", "sources": statuses}
+
+    old_json = json.dumps({"events": approved.get("events"), "products": old_products}, ensure_ascii=False, sort_keys=True)
+    new_json = json.dumps({"events": new_events, "products": old_products}, ensure_ascii=False, sort_keys=True)
+    changed = old_json != new_json
+    selected_meta = []
+    selected_ids = {e.get("id") for e in selected_events}
+    for c, ev in selected_pairs:
+        selected_meta.append({"eventId": ev.get("id"), "model": c["model"], "source": c["sourceId"],
+                              "publishedAt": c["publishedAt"], "lens": (ev.get("audience") or [""])[0]})
+    published = dict(state.get("published") or {}) if isinstance(state.get("published"), dict) else {}
+    for c, ev in selected_pairs:
+        if ev.get("autoGenerated"):
+            prev = published.get(c["url"]) or {}
+            published[c["url"]] = {"eventId": ev.get("id"), "firstDetectedAt": prev.get("firstDetectedAt") or ev.get("snapshotAt") or today}
+    new_state = {"schemaVersion": "2.0", "updatedAt": today, "lastRun": today, "sources": statuses,
+                 "selected": selected_meta, "events": [e.get("id") for e in new_events],
+                 "products": len(old_products), "changed": changed, "published": published,
+                 "fallbackEvents": fallback}
+    result = {"changed": changed, "today": today, "sources": statuses, "selected": selected_meta,
+              "events": [e.get("id") for e in new_events], "products": len(old_products)}
+    return {"changed": changed, "result": result, "new_events": new_events, "products": old_products, "new_state": new_state}
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--rankings", required=True)
-    ap.add_argument("--signals", default="")
     ap.add_argument("--approved", default=os.path.join(PIPE, "frontier.approved.json"))
     ap.add_argument("--state", default=os.path.join(PIPE, "frontier_auto_state.json"))
-    ap.add_argument("--today", default=datetime.now().strftime("%Y-%m-%d"))
-    ap.add_argument("--candidates", default=os.path.join(PIPE, "frontier_auto_candidates.json"))
+    ap.add_argument("--today", default=datetime.now(BJ).strftime("%Y-%m-%d"))
+    ap.add_argument("--fixtures-dir", default="")
+    ap.add_argument("--no-build", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
-    rankings = load(args.rankings, {}) or {}
     approved = load(args.approved)
-    if not approved: sys.exit("approved missing")
-    rows = parse_rows(rankings)
-    state = load(args.state, {}) or {}
-    prev_snap = state.get("snapshot") or {}
-    if not prev_snap:
-        new_state = {"updatedAt": args.today, "rankingsLastUpdated": rankings.get("lastUpdated") or "", "snapshot": build_snapshot(rows), "recent": state.get("recent") or {}}
-        if not args.dry_run:
-            json.dump(new_state, open(args.state, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
-        print(json.dumps({"changed": False, "reason": "baseline_initialized", "models": len(rows)}, ensure_ascii=False)); return
-    sig = load(args.signals, {}) if args.signals else {}
-    cands = find_candidates(rows, prev_snap, sig)
+    if not approved:
+        sys.exit("approved missing")
     today = args.today
-    # 只写候选清单；不改写前台前沿事件/产品库（榜单变化不是前沿发布）
-    candidate_doc = {
-        "schemaVersion": "1.0",
-        "updatedAt": today,
-        "rankingsLastUpdated": rankings.get("lastUpdated") or "",
-        "note": "榜单变化候选，仅供编辑/官方来源核验；不会自动写入前沿事件或产品库",
-        "candidates": [
-            {
-                "key": key_of(san(base_name(c["name"]))) or c["key"], "name": san(base_name(c["name"])), "displayName": san(c["name"]),
-                "provider": san(c.get("provider") or ""), "category": c["cat"],
-                "rank": c["rank"], "total": c["total"], "metric": c["metric"],
-                "delta": c.get("delta"), "score": c["score"], "detectedAt": today,
-            }
-            for c in cands
-        ],
-        "snapshotCounts": {cat: len((snap or {}).get("all") or []) for cat, snap in build_snapshot(rows).items()},
-    }
-    new_state = {"updatedAt": today, "rankingsLastUpdated": rankings.get("lastUpdated") or "",
-                 "snapshot": build_snapshot(rows),
-                 "recent": {**((state.get("recent") or {})), **{(key_of(san(base_name(c["name"]))) or c["key"]): today for c in cands}}}
+    state = load(args.state, {}) or {}
+    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
+        futs = [ex.submit(fetch_source, sid, today, args.fixtures_dir or None) for sid in SOURCE_META]
+        results = [f.result() for f in futs]
+    cands_by_source, statuses = {}, []
+    for sid, (cands, st) in zip(SOURCE_META.keys(), results):
+        cands_by_source[sid] = cands
+        statuses.append(st)
+    plan = compute_publish(approved, cands_by_source, statuses, today, state)
     if args.dry_run:
-        print(json.dumps({"changed": bool(cands), "mode": "candidates_only", "candidates": [c["key"] for c in cands]}, ensure_ascii=False)); return
-    json.dump(candidate_doc, open(args.candidates, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
-    json.dump(new_state, open(args.state, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
-    print(json.dumps({"changed": bool(cands), "mode": "candidates_only", "candidates": [c["key"] for c in cands]}, ensure_ascii=False))
-    return
-
-    # 以下为旧的自动发布逻辑，保留仅作历史参考，不再执行
-    # slots: gen x2, eng x2, investor x1 (保持现有投资人事件)
-    old_events = approved.get("events") or []
-    investor = next((e for e in old_events if "investor" in (e.get("audience") or [])), None)
-    old_gen = [e for e in old_events if e is not investor and "generalist" in (e.get("audience") or [])]
-    old_eng = [e for e in old_events if e is not investor and "engineer" in (e.get("audience") or [])]
-    auto_cands = cands[:4]
-    gen_auto = [make_event(c, "generalist", today) for c in auto_cands[:2]]
-    eng_auto = [make_event(c, "engineer", today) for c in auto_cands[2:4]]
-    # fill missing slots with old non-auto/old events (prefer most recent unique)
-    def fill(auto, olds, n):
-        out = list(auto); seen = {e["id"] for e in out}
-        for e in sorted(olds, key=lambda x: (x.get("observedAt") or "", x.get("id") or ""), reverse=True):
-            if len(out) >= n: break
-            if e.get("id") not in seen and e is not investor:
-                out.append(e); seen.add(e["id"])
-        return out[:n]
-    gen = fill(gen_auto, old_gen, 2)
-    eng = fill(eng_auto, old_eng, 2)
-    if not investor:
-        # 无投资人事件时无法满足 1 投资槽：保持原样
-        print(json.dumps({"changed": False, "reason": "no_investor_event"}, ensure_ascii=False)); return
-    new_events = gen + eng + [investor]
-    # products: 原有 + 新自动产品（上限 20，旧 auto 超出时淘汰最旧）
-    old_products = [p for p in (approved.get("products") or [])]
-    existing_names = {key_of(p.get("name") or p.get("displayName") or "") for p in old_products}
-    new_products = []
-    for c in auto_cands:
-        if c["key"] in existing_names: continue
-        if any(p.get("id") == "prod_auto_" + (key_of(san(c["name"])) or "model") for p in old_products): continue
-        new_products.append(make_product(c, today)); existing_names.add(c["key"])
-    products = old_products + new_products
-    # 超 20：从最旧 auto 产品开始淘汰
-    while len(products) > 20:
-        idx = min((i for i, p in enumerate(products) if str(p.get("id", "")).startswith("prod_auto_")), default=None, key=lambda i: (products[i].get("snapshotAt") or "", i))
-        if idx is None: products = products[:20]; break
-        products.pop(idx)
-    changed = bool(auto_cands) or new_products
-    new_state = {"updatedAt": today, "rankingsLastUpdated": rankings.get("lastUpdated") or "", "snapshot": build_snapshot(rows),
-                 "recent": {**((state.get("recent") or {})), **{c["key"]: today for c in auto_cands}}}
-    result = {"changed": changed, "today": today, "autoEvents": [e["id"] for e in gen_auto + eng_auto],
-              "autoProducts": [p["id"] for p in new_products], "events": [e["id"] for e in new_events]}
-    if args.dry_run:
-        print(json.dumps(result, ensure_ascii=False)); return
-    if changed:
-        approved["events"] = new_events
-        approved["products"] = products
+        print(json.dumps(plan.get("result") or {"changed": False, "reason": plan.get("reason"), "sources": statuses}, ensure_ascii=False))
+        return
+    if plan.get("new_state"):
+        state_doc = plan["new_state"]
+    else:
+        state_doc = {"schemaVersion": "2.0", "updatedAt": today, "lastRun": today, "sources": statuses,
+                     "changed": False, "reason": plan.get("reason", "")}
+    if plan.get("changed"):
+        approved["events"] = plan["new_events"]
+        approved["products"] = plan["products"]
         approved["contentVersion"] = next_content_version(approved.get("contentVersion"), today)
-        approved["updated"] = today
+        approved["updated"] = ""
         approved["contentReviewedAt"] = today
-        approved["contentReviewedBy"] = "auto-frontier"
+        approved["contentReviewedBy"] = "auto-official"
         approved["autoUpdatedAt"] = today
         json.dump(approved, open(args.approved, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
-        subprocess.run(["node", os.path.join(ROOT, "scripts", "build_frontier_seed.js")], check=True, cwd=ROOT)
-    json.dump(new_state, open(args.state, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
-    print(json.dumps(result, ensure_ascii=False))
+        if not args.no_build:
+            subprocess.run(["node", os.path.join(ROOT, "scripts", "build_frontier_seed.js")], check=True, cwd=ROOT)
+    json.dump(state_doc, open(args.state, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+    print(json.dumps(plan.get("result") or {"changed": False, "reason": plan.get("reason"), "sources": statuses}, ensure_ascii=False))
 
 
 if __name__ == "__main__":

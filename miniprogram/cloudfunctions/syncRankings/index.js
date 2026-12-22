@@ -15,7 +15,7 @@ try {
 // 与 admin 页「一键上传」最终写入的云存储文件和指针完全一致。
 const cloud = require('wx-server-sdk');
 const https = require('https');
-const { shouldUpload } = require('./decision.js');
+const { shouldUpload, isFrontierDowngrade } = require('./decision.js');
 
 cloud.init({ env: cloud.DYNAMIC_CURRENT_ENV });
 const db = cloud.database();
@@ -107,7 +107,7 @@ async function downloadCloudFile(fileID) {
   return JSON.parse(buf.toString('utf-8'));
 }
 
-async function updatePointer(fileID, lastUpdated, radarRevision, radarUpdated, radarDisabled, frontierRevision, frontierContentHash) {
+async function updatePointer(fileID, lastUpdated, radarRevision, radarUpdated, radarDisabled, frontierRevision, frontierContentHash, pendingDispatchRevision) {
   const meta = {
     fileID: fileID,
     lastUpdated: lastUpdated || '',
@@ -116,6 +116,7 @@ async function updatePointer(fileID, lastUpdated, radarRevision, radarUpdated, r
     radarDisabled: radarDisabled === true,
     frontierRevision: frontierRevision || '',
     frontierContentHash: frontierContentHash || '',
+    pendingDispatchRevision: pendingDispatchRevision || '',
     updateTime: new Date(),
     lastCheckedAt: new Date(),
   };
@@ -229,18 +230,29 @@ exports.main = async (event, context) => {
       if (!/^[0-9a-f]{64}$/.test(String(f.contentHash || ''))) return false;
       return true;
     }
-    if (!parsed.frontier && cur && cur.fileID) {
-      try {
-        const old = await downloadCloudFile(cur.fileID);
-        if (old && validFrontier(old.frontier)) {
-          parsed.frontier = old.frontier;
-          text = JSON.stringify(parsed);
-        }
-      } catch (e3) {}
-    }
-    if (parsed.frontier && !validFrontier(parsed.frontier)) {
+    // frontier 缺失/非法或降级时：fail closed，必须成功恢复云端旧 frontier，否则中止，绝不写空/旧 revision
+    const cloudHasFrontier = !!(cur && (cur.frontierRevision || cur.frontierContentHash));
+    if ((!parsed.frontier || !validFrontier(parsed.frontier)) && cloudHasFrontier) {
+      if (!cur.fileID) return { code: -1, msg: 'frontier 缺失且无云端旧文件可恢复' };
+      let old = null;
+      try { old = await downloadCloudFile(cur.fileID); } catch (e3) { return { code: -1, msg: '恢复云端旧 frontier 失败' }; }
+      if (!old || !validFrontier(old.frontier)) return { code: -1, msg: '云端旧 frontier 校验失败' };
+      parsed.frontier = old.frontier;
+      text = JSON.stringify(parsed);
+    } else if (parsed.frontier && !validFrontier(parsed.frontier)) {
       delete parsed.frontier;
       text = JSON.stringify(parsed);
+    }
+    if (cur && parsed.frontier && validFrontier(parsed.frontier)) {
+      const incRev = String(parsed.frontier.frontierRevision || parsed.frontier.revision || '');
+      if (isFrontierDowngrade(incRev, cur.frontierRevision)) {
+        if (!cur.fileID) return { code: -1, msg: 'frontier 降级且无云端旧文件可恢复' };
+        let old = null;
+        try { old = await downloadCloudFile(cur.fileID); } catch (e4) { return { code: -1, msg: 'frontier 降级恢复失败' }; }
+        if (!old || !validFrontier(old.frontier)) return { code: -1, msg: 'frontier 降级恢复校验失败' };
+        parsed.frontier = old.frontier;
+        text = JSON.stringify(parsed);
+      }
     }
 
     const radar = parsed.radar && Array.isArray(parsed.radar.items) ? parsed.radar : null;
@@ -264,13 +276,59 @@ exports.main = async (event, context) => {
       frontierRevision: frontierRevision, hasFrontier: hasFrontier,
     };
 
+    const buildItems = function (f) {
+      return ((f && f.events) || []).slice(0, 5).map(function (e) {
+        const lens = (e.audience && e.audience[0]) || 'generalist';
+        const copy = (e.lensCopy && e.lensCopy[lens]) || {};
+        return { title: copy.headline || e.title || '', subtitle: e.subtitle || e.summaryZh || '', date: e.publishedAt || '' };
+      });
+    };
+    const doDispatch = async function (rev, f, dateText) {
+      try {
+        const dr = await cloud.callFunction({
+          name: 'subscription',
+          data: {
+            action: 'dispatch',
+            revision: rev,
+            title: '前沿更新（自动监测）',
+            summary: '自动监测 · 官方发布，未人工实测',
+            date: dateText || lastUpdated,
+            items: buildItems(f),
+          },
+        });
+        const dres = (dr && dr.result) || {};
+        const retryable = Number(dres.retryableErrors || 0);
+        const info = {
+          ok: dres.code === 0 && retryable === 0,
+          code: dres.code, sentEmail: dres.sentEmail, sentWechat: dres.sentWechat,
+          skipped: dres.skipped, retryableErrors: retryable,
+          permanentErrors: Number(dres.permanentErrors || 0), failedCount: Number(dres.failedCount || 0),
+          errors: dres.errors,
+        };
+        if (!info.ok) console.error('[syncRankings] dispatch result:', JSON.stringify(info).slice(0, 300));
+        return info;
+      } catch (e) {
+        console.error('[syncRankings] dispatch failed:', String((e && e.message) || e).slice(0, 300));
+        return { ok: false, retryableErrors: 1, error: String((e && e.message) || e).slice(0, 200) };
+      }
+    };
+    const clearPending = async function () {
+      try { await db.collection('rankings').doc('current').update({ data: { pendingDispatchRevision: '' } }); } catch (e5) {}
+    };
+
     if (cur && !shouldUpload(curInfo, incInfo)) {
+      let retryInfo = null;
+      if (cur.pendingDispatchRevision && frontier && frontierRevision && cur.pendingDispatchRevision === frontierRevision) {
+        retryInfo = await doDispatch(frontierRevision, frontier, lastUpdated);
+        if (retryInfo.ok) await clearPending();
+      }
       try {
         await db.collection('rankings').doc('current').update({ data: { lastCheckedAt: new Date() } });
       } catch (e2) {}
       return { code: 0, msg: '已是最新，跳过上传', lastUpdated: lastUpdated,
                radarRevision: radarRevision, radarUpdated: radarUpdated,
-               frontierRevision: frontierRevision, frontierContentHash: frontierContentHash, frontierDebug: frontierDebug };
+               frontierRevision: frontierRevision, frontierContentHash: frontierContentHash,
+               frontierDebug: frontierDebug, dispatch: retryInfo };
     }
 
     // 3. 上传云存储（服务端有管理员权限）
@@ -283,36 +341,16 @@ exports.main = async (event, context) => {
     if (!up.fileID) return { code: -1, msg: '上传云存储失败' };
 
     // 4. 更新数据库指针（小程序端 getRankings 据此拉取）
+    const frontierChanged = !!(frontierRevision && (!cur || cur.frontierRevision !== frontierRevision));
+    const pendingRev = frontierChanged ? frontierRevision : ((cur && cur.pendingDispatchRevision) || '');
     await updatePointer(up.fileID, lastUpdated, radarRevision, radarUpdated,
-      cur ? cur.radarDisabled === true : false, frontierRevision, frontierContentHash);
+      cur ? cur.radarDisabled === true : false, frontierRevision, frontierContentHash, pendingRev);
 
-    // 前沿内容版本变化时，触发一次订阅推送（邮箱 + 微信一次性消息，按用户订阅渠道）
+    // 前沿内容版本变化 / 上次 dispatch 未完成时，触发订阅推送（每用户幂等 + 失败保留 pending 重试）
     let dispatchInfo = null;
-    try {
-      if (frontierRevision && (!cur || cur.frontierRevision !== frontierRevision)) {
-        const eventItems = ((parsed.frontier && parsed.frontier.events) || []).slice(0, 5).map(function (e) {
-          const lens = (e.audience && e.audience[0]) || 'generalist';
-          const copy = (e.lensCopy && e.lensCopy[lens]) || {};
-          return { title: copy.headline || e.title || '', subtitle: e.subtitle || e.summaryZh || '', date: e.publishedAt || '' };
-        });
-        const dr = await cloud.callFunction({
-          name: 'subscription',
-          data: {
-            action: 'dispatch',
-            revision: frontierRevision,
-            title: '前沿雷达已更新',
-            summary: '本周前沿内容已更新，点击查看',
-            date: lastUpdated,
-            items: eventItems,
-          },
-        });
-        const dres = (dr && dr.result) || {};
-        dispatchInfo = { ok: dres.code === 0, code: dres.code, sentEmail: dres.sentEmail, sentWechat: dres.sentWechat, skipped: dres.skipped, errors: dres.errors };
-        if (dres.code !== 0 || (dres.errors && dres.errors.length)) console.error('[syncRankings] dispatch result:', JSON.stringify(dispatchInfo).slice(0, 300));
-      }
-    } catch (e) {
-      dispatchInfo = { ok: false, error: String((e && e.message) || e).slice(0, 200) };
-      console.error('[syncRankings] dispatch failed:', String((e && e.message) || e).slice(0, 300));
+    if (pendingRev && frontier) {
+      dispatchInfo = await doDispatch(pendingRev, frontier, lastUpdated);
+      if (dispatchInfo.ok) await clearPending();
     }
 
     return { code: 0, msg: '同步成功', lastUpdated: lastUpdated, fileID: up.fileID,

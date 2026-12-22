@@ -356,34 +356,68 @@ exports.main = async (event) => {
     }
     const revision = String(event.revision || '');
     if (!revision) return { code: -2, msg: 'missing revision' };
-    const title = String(event.title || '前沿雷达已更新');
-    const summary = String(event.summary || '前沿内容已更新，点击查看');
+    const title = String(event.title || '前沿更新（自动监测）');
+    const summary = String(event.summary || '自动监测 · 官方发布，未人工实测');
     const dateText = String(event.date || new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10));
     const today = new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10);
     const tmpl = process.env.WX_TEMPLATE_ID || '';
-    let docs = { data: [] };
-    try { docs = await db.collection('subscriptions').limit(100).get(); } catch (e) {}
-    let sentEmail = 0, sentWechat = 0, skipped = 0, errors = [];
-    for (const raw of (docs.data || [])) {
-      const docErrors = [];
-      const openid = raw._id;
-      if (!openid) continue;
+    let all = [];
+    let skip = 0;
+    while (true) {
+      let r;
+      try { r = await db.collection('subscriptions').skip(skip).limit(100).get(); }
+      catch (e) { return { code: -1, msg: 'db read failed' }; }
+      const rows = r.data || [];
+      all = all.concat(rows);
+      if (rows.length < 100) break;
+      skip += 100;
+      if (skip >= 2000) break;
+    }
+    const retryableMail = function (msg) {
+      if (/mail HTTP (5\d\d|429|408)\b/i.test(msg)) return true;
+      if (/mail HTTP 4\d\d\b/i.test(msg)) return false;
+      return true;
+    };
+    const retryableWx = function (e, msg) {
+      const code = e && e.wxCode;
+      if (code === 43101) return false;
+      if ([40003, 40037, 41028, 41030, 47003].indexOf(code) >= 0) return false;
+      if (/wx (43101|40003|40037|41028|41030|47003)\b/.test(msg) || /invalid openid|invalid template|argument invalid/i.test(msg)) return false;
+      return true;
+    };
+    let sentEmail = 0, sentWechat = 0, skipped = 0;
+    let retryableErrors = 0, permanentErrors = 0, failedCount = 0, errors = [];
+    for (const raw of all) {
+      const oid = raw._id;
+      if (!oid) continue;
       const d = Object.assign({}, raw);
       delete d._id; delete d._openid;
+      const topics = Array.isArray(d.topics) ? d.topics : [];
+      if (!topics.some(function (t) { return String(t).indexOf('frontier_') === 0; })) { skipped++; continue; }
       if (d.lastDispatchRevision === revision) { skipped++; continue; }
-      let did = false;
-      if (Array.isArray(d.channels) && d.channels.indexOf('email') >= 0 && d.emailVerified && d.email && d.lastEmailDate !== today) {
+      let didAny = false, docRetryable = 0, docPermanent = 0, docErr = [];
+      const hasEmail = Array.isArray(d.channels) && d.channels.indexOf('email') >= 0 && d.emailVerified && !!d.email;
+      const hasWechat = Array.isArray(d.channels) && d.channels.indexOf('wechat') >= 0 && (d.wechatQuota || 0) > 0 && !!tmpl;
+      const emailDoneRev = d.lastEmailRevision === revision;
+      const wechatDoneRev = d.lastWechatRevision === revision;
+      const emailEligible = hasEmail && !emailDoneRev && d.lastEmailDate !== today;
+      const wechatEligible = hasWechat && !wechatDoneRev && d.lastWechatDate !== today;
+      if (emailEligible) {
         try {
           const mailText = title + '\n\n' + summary + '\n\n打开小程序「AI模型排行」查看完整前沿。';
           const mailHtml = buildFrontierEmail({ title: title, summary: summary, date: dateText, items: event.items || [] });
-          await sendMail(d.email, '[AI模型排行] 前沿雷达 · ' + dateText + ' 更新', mailText, mailHtml);
-          d.lastEmailDate = today; sentEmail++; did = true;
-        } catch (e) { docErrors.push('email:' + (e.message || e)); }
+          await sendMail(d.email, '[AI模型排行] 前沿雷达（自动监测）· ' + dateText + ' 更新', mailText, mailHtml);
+          d.lastEmailDate = today; d.lastEmailRevision = revision; sentEmail++; didAny = true;
+        } catch (e) {
+          const msg = (e && e.message) || String(e);
+          if (retryableMail(msg)) docRetryable++; else docPermanent++;
+          docErr.push('email:' + msg.slice(0, 120));
+        }
       }
-      if (Array.isArray(d.channels) && d.channels.indexOf('wechat') >= 0 && (d.wechatQuota || 0) > 0 && d.lastWechatDate !== today && tmpl) {
+      if (wechatEligible) {
         try {
           const wxOpts = {
-            touser: openid,
+            touser: oid,
             templateId: tmpl,
             page: 'pages/frontier/frontier',
             data: {
@@ -394,23 +428,32 @@ exports.main = async (event) => {
             miniprogramState: process.env.MINIPROGRAM_STATE || 'formal',
             lang: 'zh_CN',
           };
-          if (process.env.WX_APP_SECRET) {
-            await sendWechatNative(wxOpts);
-          } else {
-            await cloud.openapi.subscribeMessage.send(wxOpts);
-          }
-          d.wechatQuota = Math.max(0, (d.wechatQuota || 0) - 1); d.lastWechatDate = today; sentWechat++; did = true;
+          if (process.env.WX_APP_SECRET) await sendWechatNative(wxOpts);
+          else await cloud.openapi.subscribeMessage.send(wxOpts);
+          d.wechatQuota = Math.max(0, (d.wechatQuota || 0) - 1); d.lastWechatDate = today; d.lastWechatRevision = revision; sentWechat++; didAny = true;
         } catch (e) {
           const msg = (e && (e.errMsg || e.message)) || String(e);
-          if (String(msg).indexOf('43101') >= 0 || (e && e.wxCode === 43101)) d.wechatQuota = 0;
-          docErrors.push('wechat:' + msg.slice(0, 120));
+          if ((e && e.wxCode === 43101) || String(msg).indexOf('43101') >= 0) d.wechatQuota = 0;
+          if (retryableWx(e, msg)) docRetryable++; else docPermanent++;
+          docErr.push('wechat:' + msg.slice(0, 120));
         }
       }
-      if (did) d.lastDispatchRevision = revision;
-      if (did || docErrors.length) await setDoc(openid, d);
-      errors = errors.concat(docErrors);
+      const emailSettled = !hasEmail || emailDoneRev || d.lastEmailDate === today || (d.lastEmailRevision === revision);
+      const wechatSettled = !hasWechat || wechatDoneRev || d.lastWechatDate === today || (d.lastWechatRevision === revision);
+      const allSettled = emailSettled && wechatSettled && (hasEmail || hasWechat);
+      const resolved = docRetryable === 0 && (didAny || allSettled || docPermanent > 0);
+      if (resolved) d.lastDispatchRevision = revision;
+      if (didAny || docErr.length || resolved) {
+        try { await setDoc(oid, d); }
+        catch (e) { docRetryable++; docErr.push('db:' + ((e && e.message) || 'write failed').slice(0, 80)); }
+      }
+      if (docRetryable || docPermanent) failedCount++;
+      retryableErrors += docRetryable;
+      permanentErrors += docPermanent;
+      errors = errors.concat(docErr);
     }
-    return { code: 0, revision: revision, sentEmail: sentEmail, sentWechat: sentWechat, skipped: skipped, errors: errors.slice(0, 5) };
+    return { code: 0, revision: revision, sentEmail: sentEmail, sentWechat: sentWechat, skipped: skipped,
+             errors: errors.slice(0, 8), retryableErrors: retryableErrors, permanentErrors: permanentErrors, failedCount: failedCount };
   }
 
   return { code: -1, msg: 'unknown action' };

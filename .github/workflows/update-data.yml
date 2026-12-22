@@ -21,22 +21,18 @@ on:
   workflow_dispatch:               # 手动触发
   push:
     branches: [main]              # 首次部署 Pages 需要一次 push
-  workflow_run:
-    workflows: ["前沿自动发现"]
-    types: [completed]
-
 permissions:
   contents: write   # 需要推送到 data 分支（供 jsDelivr 分发）
   pages: write
   id-token: write
 
 concurrency:
-  group: pages
-  cancel-in-progress: true
+  group: data-branch-publish
+  cancel-in-progress: false
 
 jobs:
   update-data:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    if: github.event_name != 'push' || !contains(github.event.head_commit.message, '[skip-data]')
     runs-on: ubuntu-latest
     env:
       # 让 pipeline 里的 puppeteer-core 找到 CI 装的 Chrome
@@ -135,7 +131,8 @@ jobs:
             dist/rankings.json \
             miniprogram/package-radar/data/radar.js
           ls -la dist/rankings.json
-          node -e "const fs=require('fs');const p='dist/rankings.json';const d=JSON.parse(fs.readFileSync(p,'utf8'));try{d.frontier=require('./pipeline/frontier.approved.json')}catch(e){console.log('::warning::frontier missing')}fs.writeFileSync(p,JSON.stringify(d));"
+          # 前沿只由 frontier-publish 写入；这里保留 data 分支 last-good frontier，绝不从 main 注入旧 approved
+          node -e "const fs=require('fs');const p='dist/rankings.json';const d=JSON.parse(fs.readFileSync(p,'utf8'));let prev=null;try{prev=JSON.parse(fs.readFileSync('/tmp/prev-rankings.json','utf8'))}catch(e){}if(prev&&prev.frontier&&prev.frontier.frontierRevision){d.frontier=prev.frontier}else{delete d.frontier}fs.writeFileSync(p,JSON.stringify(d));"
           node -e "const r=require('./pipeline/radar.run.json'); if(!r.ok) console.log('::warning::radar '+r.source+' stale='+r.stale+' missing='+r.missing+' reason='+r.reason);" || true
 
       # 微信云函数在境内，访问 GitHub Pages 会超时；改走 jsDelivr 镜像仓库文件。

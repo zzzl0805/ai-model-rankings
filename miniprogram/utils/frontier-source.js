@@ -22,12 +22,29 @@ function getCloudFrontier() {
   return validFrontier(f) ? f : null;
 }
 
+function parseRev(r) {
+  var parts = String(r || '').split(':');
+  var content = parts.length >= 2 ? parts[1] : '';
+  var m = content.match(/^(\d{4}-\d{2}-\d{2})\.(\d+)$/);
+  if (m) return { date: m[1], seq: Number(m[2]), hash: parts[2] || '', raw: String(r || '') };
+  return { date: '', seq: NaN, hash: '', raw: String(r || '') };
+}
+function compareFrontierRevision(a, b) {
+  var x = parseRev(a), y = parseRev(b);
+  if (isFinite(x.seq) && isFinite(y.seq)) {
+    if (x.date !== y.date) return x.date > y.date ? 1 : -1;
+    if (x.seq !== y.seq) return x.seq > y.seq ? 1 : -1;
+    if (x.hash !== y.hash) return x.hash > y.hash ? 1 : -1;
+    return 0;
+  }
+  return x.raw === y.raw ? 0 : (x.raw > y.raw ? 1 : -1);
+}
 function pickNewer() {
   var cloud = getCloudFrontier();
   if (!cloud) return { data: seed, source: '本版' };
   var cr = String(cloud.frontierRevision || '');
   var sr = String(seed.frontierRevision || '');
-  if (sr && cr && sr > cr) return { data: seed, source: '本版' };
+  if (sr && cr && compareFrontierRevision(sr, cr) > 0) return { data: seed, source: '本版' };
   return { data: cloud, source: '云端' };
 }
 
@@ -79,6 +96,7 @@ function findProduct(id) {
 }
 
 module.exports = {
+  compareFrontierRevision: compareFrontierRevision,
   validFrontier: validFrontier,
   getFrontier: getFrontier,
   getSourceLabel: getSourceLabel,

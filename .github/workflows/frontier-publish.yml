@@ -1,0 +1,90 @@
+name: 前沿发布
+
+# 唯一写入新 frontier 到 data 分支的 workflow；抓取排行失败不影响前沿发布
+on:
+  workflow_run:
+    workflows: ["前沿自动发现"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-branch-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TZ: Asia/Shanghai
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: 校验 frontier 并合并到 last-good 数据
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          node scripts/check_frontier.js --phase=c
+          git clone --quiet --depth 1 --branch data "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$RUNNER_TEMP/base"
+          test -s "$RUNNER_TEMP/base/rankings.json"
+          mkdir -p dist
+          cp "$RUNNER_TEMP/base/rankings.json" dist/rankings.json
+          node - <<'NODE'
+          const fs = require('fs');
+          const base = JSON.parse(fs.readFileSync('dist/rankings.json', 'utf8'));
+          const approved = JSON.parse(fs.readFileSync('pipeline/frontier.approved.json', 'utf8'));
+          const cats = Object.keys(base.data || {});
+          const total = Object.values(base.data || {}).reduce((s, c) => s + Object.values(c).reduce((a, v) => a + v.length, 0), 0);
+          if (cats.length < 12 || total < 500) { console.error('base rankings incomplete'); process.exit(1); }
+          if (!approved.frontierRevision || !approved.contentHash) { console.error('approved frontier invalid'); process.exit(1); }
+          const { compareFrontierRevision } = require('./miniprogram/cloudfunctions/syncRankings/decision.js');
+          const oldRev = (base.frontier && base.frontier.frontierRevision) || '';
+          if (oldRev && compareFrontierRevision(approved.frontierRevision, oldRev) <= 0) {
+            console.log('frontier not newer; skip publish');
+            fs.writeFileSync('/tmp/frontier_changed', '0');
+          } else {
+            base.frontier = approved;
+            fs.writeFileSync('dist/rankings.json', JSON.stringify(base));
+            fs.writeFileSync('/tmp/frontier_changed', '1');
+            console.log('frontier merge ready:', approved.frontierRevision);
+          }
+          NODE
+      - name: 发布 data 分支与日期 tag
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ "$(cat /tmp/frontier_changed)" != "1" ]; then echo "no frontier change"; exit 0; fi
+          cd "$RUNNER_TEMP"
+          git clone --quiet --depth 1 "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" datarepo
+          cd datarepo
+          git checkout --orphan data
+          git rm -rf . >/dev/null 2>&1 || true
+          cp "$GITHUB_WORKSPACE/dist/rankings.json" rankings.json
+          git add rankings.json
+          git -c user.name="github-actions[bot]" -c user.email="github-actions[bot]@users.noreply.github.com" commit -q -m "data: frontier $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          git push -f origin data
+          DATE=$(date +%Y-%m-%d)
+          git tag -f "v$DATE"
+          git push -f origin "refs/tags/v$DATE"
+          echo "published frontier to data + v$DATE"
+      - name: 刷新 jsDelivr
+        run: |
+          set -euo pipefail
+          if [ "$(cat /tmp/frontier_changed)" != "1" ]; then exit 0; fi
+          sleep 25
+          DATE=$(date +%Y-%m-%d)
+          for i in 1 2; do
+            curl -s --max-time 30 "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@data/rankings.json" >/dev/null || true
+            curl -s --max-time 30 "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@v${DATE}/rankings.json" >/dev/null || true
+            sleep 10
+          done

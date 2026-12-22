@@ -5,7 +5,7 @@
       <text class="mh-date">{{updated}}</text>
     </view>
     <view class="mh-sub-row" style="padding-right:{{menuRight}}px;">
-      <text class="mh-sub">公开来源{{contentUpdated ? ' · 内容核验 ' + contentUpdated : ''}}</text>
+      <text class="mh-sub">公开来源{{contentUpdated ? ' · 内容更新 ' + contentUpdated : ''}}</text>
       <text class="mh-weekly" bindtap="openWeekly">周报</text>
     </view>
   </view>

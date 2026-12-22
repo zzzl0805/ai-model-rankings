@@ -1,6 +1,6 @@
 name: 前沿自动发现
 
-# 每日 09:10 北京时间：读最新 data 榜单快照 + signals 热词，只生成前沿候选清单（不自动改写前台）
+# 每日 09:10 北京时间：官方一手源 → 自动发布 5 条前沿（4 自动 + 1 investor 锚点）
 on:
   schedule:
     - cron: '10 1 * * *'
@@ -16,7 +16,9 @@ concurrency:
 jobs:
   auto:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
+    env:
+      TZ: Asia/Shanghai
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -25,36 +27,40 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - name: 取 data/signals 最新快照
-        env:
-          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: 官方源自动发现并发布（无人工决策）
+        id: publish
         run: |
           set -euo pipefail
-          git clone --quiet --depth 1 --branch data "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$RUNNER_TEMP/data_repo"
-          if git ls-remote --heads "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" signals | grep -q signals; then
-            git clone --quiet --depth 1 --branch signals "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$RUNNER_TEMP/signals_repo"
+          OUT=$(python3 pipeline/frontier_auto.py --today "$(date +%F)" --state pipeline/frontier_auto_state.json)
+          echo "$OUT" | tail -n 1
+          if echo "$OUT" | tail -n 1 | grep -q '"changed": true'; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
           else
-            mkdir -p "$RUNNER_TEMP/signals_repo"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
           fi
-      - name: 发现前沿候选（仅候选，不改前台）
-        run: |
-          set -euo pipefail
-          ARGS=(--rankings "$RUNNER_TEMP/data_repo/rankings.json" --state pipeline/frontier_auto_state.json --today "$(date +%F)")
-          if [ -f "$RUNNER_TEMP/signals_repo/trend-signals.json" ]; then ARGS+=(--signals "$RUNNER_TEMP/signals_repo/trend-signals.json"); fi
-          python3 pipeline/frontier_auto.py "${ARGS[@]}"
           node scripts/check_frontier.js --phase=c
-      - name: 提交候选清单
+      - name: 提交自动发布结果
+        if: steps.publish.outputs.changed == 'true'
         env:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          FILES="pipeline/frontier_auto_candidates.json pipeline/frontier_auto_state.json"
-          if [ -n "$(git status --porcelain -- $FILES)" ]; then
-            git add $FILES
-            git -c user.name="github-actions[bot]" -c user.email="github-actions[bot]@users.noreply.github.com" commit -q -m "frontier: refresh candidates [skip-data]"
+          FILES="pipeline/frontier.approved.json miniprogram/data/frontier.js pipeline/frontier_auto_state.json"
+          git add $FILES
+          git -c user.name="github-actions[bot]" -c user.email="github-actions[bot]@users.noreply.github.com" commit -q -m "frontier: auto publish official releases [skip-data]"
+          for i in 1 2 3; do
             git pull -q --rebase origin main || true
-            git push -q origin HEAD:main
-            echo "frontier candidates committed"
-          else
-            echo "frontier unchanged"
+            if git push -q origin HEAD:main; then echo "frontier auto published"; exit 0; fi
+            sleep 3
+          done
+          echo "::error::push failed after retries"; exit 1
+      - name: 仅更新状态（无内容变化）
+        if: steps.publish.outputs.changed != 'true'
+        run: |
+          set -euo pipefail
+          if [ -n "$(git status --porcelain -- pipeline/frontier_auto_state.json)" ]; then
+            git add pipeline/frontier_auto_state.json
+            git -c user.name="github-actions[bot]" -c user.email="github-actions[bot]@users.noreply.github.com" commit -q -m "frontier: state only [skip-data]"
+            git pull -q --rebase origin main || true
+            git push -q origin HEAD:main || true
           fi
