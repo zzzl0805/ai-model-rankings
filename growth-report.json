@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T21:55:52Z",
+  "generatedAt": "2026-12-22T02:58:55Z",
   "goal": {
     "northStar": "微信搜一搜自然搜索 UV",
     "stages": [
@@ -20,7 +20,7 @@
     "indexedPages": null
   },
   "inputs": {
-    "signalsObservedAt": "2026-12-22T05:55:38+08:00",
+    "signalsObservedAt": "2026-12-22T10:58:44+08:00",
     "sources": [
       "hf",
       "hn",
@@ -33,7 +33,7 @@
     ],
     "sourceErrors": [],
     "candidates": 2,
-    "observing": 10,
+    "observing": 8,
     "searchQueries": 0
   },
   "scoring": "搜一搜需求分（曝光档位 0/20/40/60/80/100，CTR≥8% +10 / <2% -10；无数据 0）+ 外部热度分（候选分 0-100），两路都有等权平均；动作加分 create_page +20 / rewrite_title +10；priority 0-100。",
@@ -49,7 +49,7 @@
         "action": "monitor",
         "reason": "covered",
         "autoApplicable": false,
-        "priority": 25,
+        "priority": 31,
         "sources": [
           "external"
         ],
@@ -60,21 +60,21 @@
           "title": "OpenAI-6.3 Astra 排名与价格"
         },
         "evidence": [
-          "external: score=25.0 sources=['hn', 'news']"
+          "external: score=31.0 sources=['cn_media', 'hn', 'news']"
         ],
         "why": [
           "搜一搜需求分 0（曝光=None, CTR=None）",
           "混合权重 search=0.5 external=0.5，动作加分=0",
-          "外部热度分 25（候选分=25.0）",
+          "外部热度分 31（候选分=31.0）",
           "动作=monitor，原因=covered，自动可执行=false"
         ],
         "score": {
           "searchDemand": 0,
-          "externalDemand": 25,
-          "combined": 25,
+          "externalDemand": 31,
+          "combined": 31,
           "actionBoost": 0
         },
-        "externalScore": 25.0,
+        "externalScore": 31.0,
         "impressions": null,
         "ctr": null
       },
