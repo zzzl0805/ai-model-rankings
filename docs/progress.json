@@ -164,15 +164,17 @@
       "status": "pending",
       "version": "500 UV 后",
       "detail": "查流量主开通条件与广告位规范；达标后再做小流量测试"
+    },
+    {
+      "id": "wx-app-secret",
+      "title": "微信推送服务端 AppSecret",
+      "status": "done",
+      "area": "订阅",
+      "detail": "subscription 已配置 WX_APP_SECRET（原生 HTTPS 发送），token 获取验证通过；MINIPROGRAM_STATE=formal，超时 30s"
     }
   ],
   "blockers": [],
   "next": [
-    {
-      "id": "wx-app-secret",
-      "title": "配置 WX_APP_SECRET 让微信推送走服务端",
-      "detail": "email 已通；微信推送因云函数云调用不支持云→云调用，已改为原生 HTTPS 发送，待给 subscription 配置 WX_APP_SECRET 环境变量后生效"
-    },
     {
       "id": "trend-actions-delay",
       "title": "关注 GitHub Actions 定时延迟",
