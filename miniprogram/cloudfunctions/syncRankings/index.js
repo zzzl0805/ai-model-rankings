@@ -189,6 +189,7 @@ exports.main = async (event, context) => {
       const sha = (JSON.parse(apiText).commit || {}).sha || '';
       if (/^[0-9a-f]{40}$/.test(sha)) {
         downloadUrls = [
+          'https://gcore.jsdelivr.net/gh/zzzl0805/ai-model-rankings@' + sha + '/rankings.json',
           'https://cdn.jsdelivr.net/gh/zzzl0805/ai-model-rankings@' + sha + '/rankings.json',
           'https://fastly.jsdelivr.net/gh/zzzl0805/ai-model-rankings@' + sha + '/rankings.json',
         ].concat(DATA_URLS);
