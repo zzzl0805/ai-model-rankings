@@ -56,6 +56,13 @@
       "source": "openai",
       "publishedAt": "2026-12-18",
       "lens": "generalist"
+    },
+    {
+      "eventId": "evt_auto_inv_claudeopus56sonnet56",
+      "model": "Claude Opus 5.6 & Sonnet 5.6",
+      "source": "anthropic",
+      "publishedAt": "2026-12-21",
+      "lens": "investor"
     }
   ],
   "events": [
@@ -63,9 +70,9 @@
     "evt_auto_openailive12",
     "evt_auto_openai62cyber",
     "evt_auto_embeddinggemma",
-    "evt_claude_duet_ga"
+    "evt_auto_inv_claudeopus56sonnet56"
   ],
-  "products": 15,
+  "products": 19,
   "changed": false,
   "published": {
     "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6": {
@@ -532,5 +539,47 @@
       "shortNew": "长时 Agent+CUA+开源权重",
       "shortUnique": "能看屏操作电脑；API 不变"
     }
-  ]
+  ],
+  "translations": {
+    "16e1cf9f175c4005f3fe455e937c542babcbe2a76afda525f5e2f406a516048a:v4": {
+      "summary_zh": "Anthropic 发布 Claude Opus 5.6 与 Claude Sonnet 5.6 两款模型，面向团队日常工作中最常见的任务，强调更细致、更具洞察力的表现。",
+      "what_zh": "Anthropic 推出 Claude Opus 5.6 和 Claude Sonnet 5.6。Opus 5.6 在复杂编码与 3D 设计上带来新的深度；Sonnet 5.6 则面向日常报告、评审与缺陷修复，提供更高质量的输出。",
+      "whats_new_zh": "两款模型同步更新：Opus 5.6 侧重复杂编码与 3D 设计能力，Sonnet 5.6 侧重日常报告、评审和 bug 修复的质量提升。",
+      "why_frontier_zh": "两款模型分别覆盖高复杂度工程任务与高频日常任务，体现模型能力向团队实际工作流的进一步贴合。",
+      "unique_zh": "Opus 5.6 与 Sonnet 5.6 形成分工：前者面向复杂编码和 3D 设计，后者面向日常报告、评审与缺陷修复。",
+      "headline_zh": "Anthropic 发布 Claude Opus 5.6 与 Claude Sonnet 5.6",
+      "why_lens_zh": "此次更新把能力提升落在团队最常做的工作上，复杂编码与 3D 设计、日常报告与缺陷修复各有对应模型。",
+      "action_zh": "可结合团队任务类型，评估 Opus 5.6 与 Sonnet 5.6 在复杂编码、3D 设计及日常报告、评审、缺陷修复场景中的适用性。"
+    },
+    "9476089dbb52a654769a47325688d34f8cf9ca4a794c0d356a132719adb94b6a:v4": {
+      "summary_zh": "OpenAI 发布 OpenAI-6.2 Cyber，面向漏洞研究与二进制逆向工程，并通过 Daybreak Red 提供早期访问。",
+      "what_zh": "OpenAI 推出 OpenAI-6.2 Cyber，这是其面向网络安全的新模型，用于漏洞研究和二进制逆向工程。",
+      "whats_new_zh": "OpenAI-6.2 Cyber 是 OpenAI 在网络安全方向的新模型，同时 Daybreak 中引入网络安全关键模型，早期访问通过 Daybreak Red 提供。",
+      "why_frontier_zh": "该模型把能力聚焦在漏洞研究与二进制逆向工程这类网络安全关键任务上，属于 OpenAI 在网络安全模型方向的新进展。",
+      "unique_zh": "定位为网络安全模型，覆盖漏洞研究与二进制逆向工程，并以 Daybreak Red 早期访问形式推出。",
+      "headline_zh": "OpenAI 发布 OpenAI-6.2 Cyber，面向漏洞研究与二进制逆向工程",
+      "why_lens_zh": "值得关注的是 OpenAI 将模型能力明确指向网络安全关键场景，并通过 Daybreak Red 提供早期访问。",
+      "action_zh": "可关注 OpenAI 关于 OpenAI-6.2 Cyber 与 Daybreak Red 早期访问的官方说明。"
+    },
+    "f3b20ebde3644595196531d9807281512de07d5b9ba0b705124d563d15389436:v4": {
+      "summary_zh": "Google 发布面向生物医学的 EmbeddingGemma 嵌入模型，用于在文本、图像和单细胞数据上构建私有的多模态检索与分类。",
+      "what_zh": "Google 推出 EmbeddingGemma 的生物医学版本，支持跨文本、图像和单细胞数据的多模态嵌入，可用于私有化的检索与分类场景。",
+      "whats_new_zh": "新增面向生物医学领域的 EmbeddingGemma，覆盖文本、图像与单细胞数据三类模态。",
+      "why_frontier_zh": "生物医学数据模态差异大，统一嵌入有助于把文本、图像和单细胞数据放进同一检索与分类流程。",
+      "unique_zh": "同一嵌入模型同时覆盖文本、图像和单细胞数据，并强调私有化部署。",
+      "headline_zh": "Google 推出生物医学版 EmbeddingGemma，支持文本、图像与单细胞多模态嵌入",
+      "why_lens_zh": "生物医学检索与分类长期受限于多模态数据割裂，统一嵌入模型可简化私有化场景下的数据组织方式。",
+      "action_zh": "关注该模型在生物医学检索与分类中的适用性，评估其与现有数据流程的衔接。"
+    },
+    "9cd667def526f50753e6e9f247ae144935ebe0642fd350045c7029b8d68cee1f:v4": {
+      "summary_zh": "OpenAI 发布 OpenAI-Live-1.2，为 OpenAI 与 OpenAI API 带来全双工视频能力，可在实时聆听和回应的同时看到用户分享的内容。",
+      "what_zh": "OpenAI-Live-1.2 是 OpenAI 推出的模型，将全双工视频引入 OpenAI 和 OpenAI API，支持在实时对话中同步处理用户分享的视频画面。",
+      "whats_new_zh": "新增全双工视频：模型在聆听并实时回应用户的同时，能够看到用户分享的内容。",
+      "why_frontier_zh": "全双工视频让视觉输入与实时语音交互并行，交互方式从轮流问答转向同步感知与回应。",
+      "unique_zh": "在实时聆听与回应的同时持续看到用户分享的画面，视觉与语音在同一对话流中并行处理。",
+      "headline_zh": "OpenAI 推出 OpenAI-Live-1.2，OpenAI 与 API 支持全双工视频",
+      "why_lens_zh": "实时多模态交互的关键在于输入与输出不再串行，全双工视频把视觉感知纳入同步对话循环。",
+      "action_zh": "关注 OpenAI-Live-1.2 在 OpenAI 与 OpenAI API 中的全双工视频能力，评估其与现有实时交互场景的契合度。"
+    }
+  }
 }

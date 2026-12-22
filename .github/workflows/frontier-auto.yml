@@ -19,6 +19,13 @@ jobs:
     timeout-minutes: 10
     env:
       TZ: Asia/Shanghai
+      FRONTIER_TRANSLATE: '1'
+      LLM_ENABLED: ${{ vars.LLM_ENABLED }}
+      LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+      LLM_BASE_URL: ${{ vars.LLM_BASE_URL }}
+      LLM_MODEL: ${{ vars.LLM_MODEL }}
+      LLM_ALLOWED_HOSTS: ${{ vars.LLM_ALLOWED_HOSTS }}
+      LLM_ALLOWED_MODELS: ${{ vars.LLM_ALLOWED_MODELS }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

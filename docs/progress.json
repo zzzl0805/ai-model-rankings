@@ -1,7 +1,7 @@
 {
   "project": "AI模型排行",
   "currentVersion": "v2.7",
-  "stage": "v2.7 前沿官方源自动发布已上线（云端已更新，自动闭环验证通过）",
+  "stage": "v2.7.1 前沿中文内容 + 自动投资人视角 + 产品库自动更新（本地验证通过，待云端发布）",
   "formalRelease": "v2.6.0 已通过审核",
   "updatedAt": "2026-12-21",
   "summary": "订阅校验已上线：未验证邮箱不计订阅、空邮箱渠道拒绝、清理 3 条无效订阅（剩 1 条已验证）；v2.6.1 已上传。",
@@ -178,20 +178,20 @@
       "status": "done",
       "area": "数据/订阅",
       "version": "v2.7",
-      "detail": "官方源（OpenAI/Google/Anthropic/DeepSeek）→ auto snapshot 事件（自动监测披露、raw provenance 分离、无 auto 产品）→ frontier-auto → frontier-publish 唯一写 data → syncRankings 防降级/pending 重试 → subscription 分页/topics/通道级 revision；本地 5 组测试 + 负向 gate + 20 产品尺寸 + workflow 契约全过；workflow_dispatch 端到端 run 成功，云端 pointer 2.0.1e:2026-12-22.3:9024790c41c6，dispatch ok"
+      "detail": "官方源自动发布 + DeepSeek 中文本地化（失败中文模板兜底）+ 自动 investor 市场信号事件 + 自动产品库（15–20 产品）+ frontier-auto/frontier-publish 唯一写 data + syncRankings 防降级/重试；去掉了可见“自动监测”文案；fixtures/负向 gate/幂等/尺寸/workflow 契约全过"
     }
   ],
   "blockers": [],
   "next": [
     {
-      "id": "client-release-v27",
-      "title": "下次小程序发版带入前端文案/revision 比较",
-      "detail": "frontier.wxml “内容更新” + frontier-source numeric revision 已在源码；旧客户端已通过 updated 置空与自动监测字段即时兼容"
+      "id": "verify-frontier-e2e-v271",
+      "title": "端到端发布 v2.7.1 中文内容",
+      "detail": "推送 [skip-data] → frontier-auto → frontier-publish → syncRankings → 云端 pointer 更新；正式版冷启动查看中文事件/投资人/产品库"
     },
     {
-      "id": "watch-frontier-auto",
-      "title": "观察每日 frontier-auto / frontier-publish",
-      "detail": "每日 09:10 北京时间自动运行；源失败会保持旧内容并记录 state；下次检查线上是否按新发布自动替换"
+      "id": "client-release-v27",
+      "title": "下次小程序发版带入前端文案/revision 比较",
+      "detail": "frontier.wxml “内容更新” + frontier-source numeric revision + app onShow 自动刷新已在源码"
     }
   ],
   "currentVersionFeatures": [
