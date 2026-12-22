@@ -1,5 +1,7 @@
 # 路线图
 
+> 目标/能力/需求唯一事实源：[docs/goals/registry.json](./goals/registry.json)；测试与一键回归：[docs/testing/README.md](./testing/README.md)。
+
 > 最后更新：2026-11-20
 
 ## 北极星指标

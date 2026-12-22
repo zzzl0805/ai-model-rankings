@@ -1,0 +1,510 @@
+{
+  "schemaVersion": "1.0",
+  "project": "ai-model-rankings",
+  "description": "目标化一键回归配置：quick 日常 / full 版本迭代 / e2e 上线前；smoke 自动发现；pulse matrix 改什么必跑什么。",
+  "reportsDir": "reports/regression",
+  "snapshotPaths": [
+    "pipeline/frontier.approved.json",
+    "miniprogram/data/frontier.js",
+    "pipeline/frontier_auto_state.json",
+    "pipeline/growth/search-daily.json",
+    "miniprogram/data/rankings.js",
+    "docs/progress.json"
+  ],
+  "smoke": {
+    "dir": "tests/smoke",
+    "pattern": "test_*.py",
+    "tier": "quick",
+    "required": true
+  },
+  "tiers": {
+    "quick": "日常改动：smoke + 快速 L1（< 30s）",
+    "full": "版本迭代：quick + L2 golden + 完整 L1 套件",
+    "e2e": "上线前：full + L4 目标复盘 + 云端/部署一致性"
+  },
+  "timeoutMs": 180000,
+  "suites": [
+    {
+      "id": "regression-contract",
+      "layer": "L1",
+      "tier": "quick",
+      "required": true,
+      "command": [
+        "python3",
+        "tests/l1/test_regression_contract.py"
+      ],
+      "goalIds": [
+        "G-001",
+        "G-002",
+        "G-003",
+        "G-004",
+        "G-005"
+      ],
+      "capabilityIds": [
+        "C-006"
+      ],
+      "triggers": [
+        "docs/goals/registry.json",
+        "testing/regression.config.json",
+        "scripts/regression_runner.py",
+        "tests/**"
+      ],
+      "baseline": "registry/golden/baseline 交叉一致",
+      "threshold": "0 dangling / 0 missing metadata",
+      "report": "stdout + regression JSON"
+    },
+    {
+      "id": "frontier-auto-unit",
+      "layer": "L1",
+      "tier": "quick",
+      "required": true,
+      "command": [
+        "python3",
+        "scripts/check_frontier_auto.py"
+      ],
+      "goalIds": [
+        "G-002"
+      ],
+      "capabilityIds": [
+        "C-001",
+        "C-006"
+      ],
+      "triggers": [
+        "pipeline/frontier_auto.py",
+        "pipeline/fixtures/v2.7/**",
+        "scripts/check_frontier_auto.py"
+      ],
+      "baseline": "tests/baselines/frontier_auto_baseline.json",
+      "threshold": "all assertions pass",
+      "report": "stdout + regression report"
+    },
+    {
+      "id": "frontier-gate-negative",
+      "layer": "L1",
+      "tier": "quick",
+      "required": true,
+      "command": [
+        "node",
+        "scripts/check_frontier_gate.js"
+      ],
+      "goalIds": [
+        "G-002",
+        "G-005"
+      ],
+      "capabilityIds": [
+        "C-001",
+        "C-005",
+        "C-006"
+      ],
+      "triggers": [
+        "scripts/check_frontier.js",
+        "scripts/build_frontier_seed.js",
+        "pipeline/frontier.approved.json",
+        "miniprogram/data/frontier.js",
+        "miniprogram/utils/frontier-*.js"
+      ],
+      "baseline": "gate 负向 fixture + 20 产品尺寸 + workflow 契约",
+      "threshold": "baseline pass; negatives rejected; seed <=48KB",
+      "report": "stdout + regression report"
+    },
+    {
+      "id": "frontier-revision",
+      "layer": "L1",
+      "tier": "quick",
+      "required": true,
+      "command": [
+        "node",
+        "scripts/check_frontier_revision.js"
+      ],
+      "goalIds": [
+        "G-002",
+        "G-003"
+      ],
+      "capabilityIds": [
+        "C-001",
+        "C-002",
+        "C-006"
+      ],
+      "triggers": [
+        "miniprogram/cloudfunctions/syncRankings/decision.js",
+        "miniprogram/utils/frontier-source.js"
+      ],
+      "baseline": "numeric revision compare (.9 < .10, dates, hash)",
+      "threshold": "all assertions pass",
+      "report": "stdout + regression report"
+    },
+    {
+      "id": "radar-sync",
+      "layer": "L1",
+      "tier": "quick",
+      "required": true,
+      "command": [
+        "node",
+        "scripts/check_radar_sync.js"
+      ],
+      "goalIds": [
+        "G-003"
+      ],
+      "capabilityIds": [
+        "C-002"
+      ],
+      "triggers": [
+        "pipeline/radar*",
+        "scripts/lib/merge-radar.js",
+        "miniprogram/cloudfunctions/syncRankings/**",
+        "miniprogram/cloudfunctions/getRankings/**"
+      ],
+      "baseline": "scripts/check_radar_sync.js baseline assertions",
+      "threshold": "all assertions pass",
+      "report": "stdout + regression report"
+    },
+    {
+      "id": "deploy-consistency",
+      "layer": "L1",
+      "tier": "quick",
+      "required": true,
+      "command": [
+        "python3",
+        "scripts/check_deploy_consistency.py"
+      ],
+      "goalIds": [
+        "G-002",
+        "G-003"
+      ],
+      "capabilityIds": [
+        "C-002",
+        "C-006"
+      ],
+      "triggers": [
+        "pipeline/frontier.approved.json",
+        "miniprogram/data/frontier.js",
+        "miniprogram/data/rankings.js"
+      ],
+      "baseline": "approved ↔ seed hash/revision 一致；rankings lastUpdated 存在",
+      "threshold": "0 mismatch",
+      "report": "stdout + regression report"
+    },
+    {
+      "id": "frontier-golden",
+      "layer": "L2",
+      "tier": "full",
+      "required": true,
+      "command": [
+        "python3",
+        "tests/evals/eval_frontier_auto.py",
+        "--report",
+        "reports/regression/frontier_auto_eval.json"
+      ],
+      "goalIds": [
+        "G-002"
+      ],
+      "capabilityIds": [
+        "C-001",
+        "C-006"
+      ],
+      "triggers": [
+        "pipeline/frontier_auto.py",
+        "pipeline/fixtures/v2.7/**",
+        "tests/golden/frontier_auto_golden.json",
+        "testing/baselines/frontier_auto_baseline.json"
+      ],
+      "baseline": "testing/baselines/frontier_auto_baseline.json",
+      "threshold": "classificationF1/modelExtraction/selection/slot/localization/provenance/investor/product = 1.0; forbidden=0; age<=7",
+      "report": "reports/regression/frontier_auto_eval.json"
+    },
+    {
+      "id": "growth-plan",
+      "layer": "L1",
+      "tier": "full",
+      "required": true,
+      "command": [
+        "python3",
+        "scripts/check_growth_plan.py"
+      ],
+      "goalIds": [
+        "G-001"
+      ],
+      "capabilityIds": [
+        "C-003"
+      ],
+      "triggers": [
+        "pipeline/growth_plan.py",
+        "pipeline/growth/**",
+        "pipeline/landing-pages*.json"
+      ],
+      "baseline": "check_growth_plan baseline fixtures",
+      "threshold": "ALL OK",
+      "report": "stdout + regression report"
+    },
+    {
+      "id": "policy-loop",
+      "layer": "L1",
+      "tier": "full",
+      "required": true,
+      "command": [
+        "python3",
+        "scripts/check_policy_loop.py"
+      ],
+      "goalIds": [
+        "G-001"
+      ],
+      "capabilityIds": [
+        "C-003"
+      ],
+      "triggers": [
+        "pipeline/growth_outcomes.py",
+        "pipeline/growth_calibrate.py",
+        "pipeline/growth/policy.json"
+      ],
+      "baseline": "outcomes/calibrate fixtures",
+      "threshold": "ALL OK",
+      "report": "stdout + regression report"
+    },
+    {
+      "id": "trend-signals",
+      "layer": "L1",
+      "tier": "full",
+      "required": true,
+      "command": [
+        "python3",
+        "scripts/check_trend_signals.py"
+      ],
+      "goalIds": [
+        "G-001"
+      ],
+      "capabilityIds": [
+        "C-003"
+      ],
+      "triggers": [
+        "pipeline/fetch_trend_signals.py",
+        "pipeline/fixtures/v2.4.0/**",
+        "miniprogram/cloudfunctions/trendScan/**"
+      ],
+      "baseline": "v2.4.0 fixture/injection assertions",
+      "threshold": "ALL OK",
+      "report": "stdout + regression report"
+    },
+    {
+      "id": "trend-logic",
+      "layer": "L1",
+      "tier": "full",
+      "required": true,
+      "command": [
+        "node",
+        "scripts/check_trend_logic.js"
+      ],
+      "goalIds": [
+        "G-001"
+      ],
+      "capabilityIds": [
+        "C-003"
+      ],
+      "triggers": [
+        "miniprogram/cloudfunctions/trendScan/logic.js",
+        "pipeline/fixtures/v2.4.0/normalize_vectors.json"
+      ],
+      "baseline": "normalize vectors + digest/override fixtures",
+      "threshold": "ALL OK",
+      "report": "stdout + regression report"
+    },
+    {
+      "id": "llm-strategy",
+      "layer": "L1",
+      "tier": "full",
+      "required": true,
+      "command": [
+        "python3",
+        "scripts/check_llm_strategy.py"
+      ],
+      "goalIds": [
+        "G-001"
+      ],
+      "capabilityIds": [
+        "C-003",
+        "C-006"
+      ],
+      "triggers": [
+        "pipeline/llm_strategy.py",
+        "pipeline/strategy_input.py",
+        "pipeline/llm_rules.json",
+        "scripts/check_llm_strategy.py"
+      ],
+      "baseline": "mock transport/fixture assertions",
+      "threshold": "ALL OK",
+      "report": "stdout + regression report"
+    },
+    {
+      "id": "goal-review",
+      "layer": "L4",
+      "tier": "e2e",
+      "required": true,
+      "command": [
+        "python3",
+        "scripts/goal_review.py",
+        "--strict"
+      ],
+      "goalIds": [
+        "G-001",
+        "G-002",
+        "G-003",
+        "G-004",
+        "G-005"
+      ],
+      "capabilityIds": [
+        "C-006"
+      ],
+      "triggers": [
+        "docs/goals/registry.json",
+        "pipeline/growth/search-daily.json",
+        "pipeline/frontier.approved.json"
+      ],
+      "baseline": "registry baseline + current artifacts",
+      "threshold": "hardFailures=[]; report written",
+      "report": "reports/goals/latest.json"
+    },
+    {
+      "id": "health-check-cloud",
+      "layer": "L4",
+      "tier": "e2e",
+      "required": true,
+      "command": [
+        "python3",
+        "scripts/health_check.py",
+        "--cloud"
+      ],
+      "goalIds": [
+        "G-003",
+        "G-005"
+      ],
+      "capabilityIds": [
+        "C-002",
+        "C-005"
+      ],
+      "triggers": [
+        ".github/workflows/update-data.yml",
+        ".github/workflows/frontier-publish.yml",
+        "miniprogram/cloudfunctions/syncRankings/**",
+        "scripts/health_check.py"
+      ],
+      "baseline": "health_check full chain pass",
+      "threshold": "exit 0; cloud pointer current",
+      "report": "stdout + regression report"
+    }
+  ],
+  "pulse": [
+    {
+      "id": "frontier",
+      "layer": "L3",
+      "match": [
+        "pipeline/frontier_auto.py",
+        "pipeline/frontier.approved.json",
+        "pipeline/frontier_auto_state.json",
+        "miniprogram/data/frontier.js",
+        "pipeline/fixtures/v2.7/**",
+        "scripts/check_frontier*.js",
+        "scripts/check_frontier_auto.py",
+        "scripts/build_frontier_seed.js",
+        "miniprogram/utils/frontier-*.js",
+        "miniprogram/cloudfunctions/syncRankings/**",
+        ".github/workflows/frontier-*.yml",
+        "tests/evals/eval_frontier_auto.py",
+        "tests/golden/frontier_auto_golden.json",
+        "tests/smoke/test_goal_smoke.py"
+      ],
+      "suites": [
+        "frontier-auto-unit",
+        "frontier-gate-negative",
+        "frontier-revision",
+        "frontier-golden",
+        "deploy-consistency",
+        "smoke"
+      ]
+    },
+    {
+      "id": "growth",
+      "layer": "L3",
+      "match": [
+        "pipeline/growth/**",
+        "pipeline/growth_*.py",
+        "pipeline/apply_growth_plan.py",
+        "pipeline/landing-pages*.json",
+        "scripts/check_growth_plan.py",
+        "scripts/check_policy_loop.py"
+      ],
+      "suites": [
+        "growth-plan",
+        "policy-loop",
+        "smoke"
+      ]
+    },
+    {
+      "id": "trend",
+      "layer": "L3",
+      "match": [
+        "pipeline/fetch_trend_signals.py",
+        "pipeline/fixtures/v2.4.0/**",
+        "miniprogram/cloudfunctions/trendScan/**",
+        "scripts/check_trend_*.js",
+        "scripts/check_trend_*.py",
+        ".github/workflows/trend-signals.yml"
+      ],
+      "suites": [
+        "trend-signals",
+        "trend-logic",
+        "growth-plan",
+        "smoke"
+      ]
+    },
+    {
+      "id": "llm",
+      "layer": "L3",
+      "match": [
+        "pipeline/llm_*.py",
+        "pipeline/llm_rules.json",
+        "pipeline/strategy_input.py",
+        "scripts/check_llm_strategy.py",
+        ".github/workflows/llm-strategy.yml"
+      ],
+      "suites": [
+        "llm-strategy"
+      ]
+    },
+    {
+      "id": "data-sync",
+      "layer": "L3",
+      "match": [
+        ".github/workflows/update-data.yml",
+        "pipeline/update.sh",
+        "scripts/lib/merge-radar.js",
+        "miniprogram/cloudfunctions/syncRankings/**",
+        "miniprogram/cloudfunctions/getRankings/**",
+        "scripts/health_check.py",
+        "miniprogram/data/rankings.js"
+      ],
+      "suites": [
+        "radar-sync",
+        "frontier-revision",
+        "deploy-consistency",
+        "smoke"
+      ]
+    },
+    {
+      "id": "meta",
+      "layer": "L3",
+      "match": [
+        "docs/goals/**",
+        "testing/**",
+        "tests/**",
+        "scripts/regression_runner.py",
+        "scripts/check_deploy_consistency.py",
+        "scripts/goal_review.py"
+      ],
+      "suites": [
+        "regression-contract",
+        "smoke",
+        "deploy-consistency"
+      ]
+    }
+  ],
+  "projectRoot": ".."
+}

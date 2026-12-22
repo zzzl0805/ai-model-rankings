@@ -179,6 +179,14 @@
       "area": "数据/订阅",
       "version": "v2.7",
       "detail": "官方源自动发布 + DeepSeek 中文本地化（失败中文模板/重试/缓存）+ 自动 investor 市场信号事件 + 自动产品库（19=15 curated+4 auto）+ 去掉可见“自动监测”文案（数据快照/据官方发布页整理）+ frontier-auto/frontier-publish 唯一写 data + syncRankings 防降级/gcore SHA 优先/pending 重试；本地测试全过；workflow_dispatch 端到端成功，云端 pointer 2.0.1e:2026-12-22.10:a5044a42266a"
+    },
+    {
+      "id": "methodology-goal-test",
+      "title": "目标化产品体系 + 四层测试/一键回归落地",
+      "status": "done",
+      "area": "工程方法",
+      "version": "v2.7.1",
+      "detail": "registry.json（5 目标/6 能力/9 需求）+ 目标对齐模板 + 四层测试清单/pulse matrix + regression_runner（quick/full/e2e/pulse）+ goal_smoke + L2 golden 人工基线 + deploy consistency + goal_review；quick 7/7、full 13/13、e2e 15/15、pulse quick 8/8，基线报告已落盘 reports/regression/"
     }
   ],
   "blockers": [],

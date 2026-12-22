@@ -17,6 +17,8 @@
 | [ROADMAP.md](./ROADMAP.md) | 路线图、当前进度 | 规划下一步 / 接上下文 |
 | [TROUBLESHOOTING.md](./TROUBLESHOOTING.md) | 常见故障排查 | 线上出问题时 |
 | [ops/product-change-sop.md](./ops/product-change-sop.md) | 产品改动分级、评审门禁、测试与闭环 | 所有 L1+ 需求 |
+| [goals/README.md](./goals/README.md) + [goals/registry.json](./goals/registry.json) | 目标/能力/需求注册表与追溯规则（唯一事实源） | 新需求/评审/复盘 |
+| [testing/README.md](./testing/README.md) | 四层测试、脉冲矩阵、一键回归、L2 基线 | 改代码/上线前 |
 | [ops/release.md](./ops/release.md) | 发布流程、检查清单 | 要发版时 |
 | [features/](./features/) | 每个需求/功能的详细文档 | 做具体功能时 |
 | [research/](./research/) | 用户研究、desk research、模拟访谈 | 做 v2.0 内容/视角时 |

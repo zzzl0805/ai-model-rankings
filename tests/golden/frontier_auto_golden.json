@@ -1,0 +1,163 @@
+{
+  "schemaVersion": "1.0",
+  "goalId": "G-002",
+  "capabilityIds": [
+    "C-001",
+    "C-006"
+  ],
+  "today": "2026-12-22",
+  "humanLabeledBy": "human editorial baseline (2026-12-22, v2.7.1 fixtures + cloud artifact)",
+  "cases": [
+    {
+      "id": "OA-pos-cyber",
+      "source": "openai",
+      "contains": "GPT-6.2 Cyber",
+      "expected": "accept",
+      "model": "OpenAI-6.2 Cyber",
+      "akey": "openai62cyber"
+    },
+    {
+      "id": "OA-pos-live",
+      "source": "openai",
+      "contains": "GPT-Live-1.2",
+      "expected": "accept",
+      "model": "OpenAI-Live-1.2",
+      "akey": "openailive12"
+    },
+    {
+      "id": "OA-pos-skydive",
+      "source": "openai",
+      "contains": "Meet Skydive",
+      "expected": "accept",
+      "model": "Skydive",
+      "akey": "skydive"
+    },
+    {
+      "id": "OA-neg-voyager-program",
+      "source": "openai",
+      "contains": "OpenAI Voyager",
+      "expected": "reject"
+    },
+    {
+      "id": "OA-neg-safety-partner",
+      "source": "openai",
+      "contains": "partner to introduce",
+      "expected": "reject"
+    },
+    {
+      "id": "OA-neg-customer-story",
+      "source": "openai",
+      "contains": "customer story",
+      "expected": "reject"
+    },
+    {
+      "id": "OA-neg-academy",
+      "source": "openai",
+      "contains": "OpenAI Academy",
+      "expected": "reject"
+    },
+    {
+      "id": "OA-neg-academy-courses",
+      "source": "openai",
+      "contains": "Academy courses",
+      "expected": "reject"
+    },
+    {
+      "id": "OA-neg-partner-programs",
+      "source": "openai",
+      "contains": "programs for partners",
+      "expected": "reject"
+    },
+    {
+      "id": "GG-pos-embeddinggemma",
+      "source": "google",
+      "contains": "EmbeddingGemma",
+      "expected": "accept",
+      "model": "EmbeddingGemma",
+      "akey": "embeddinggemma"
+    },
+    {
+      "id": "GG-pos-titanium",
+      "source": "google",
+      "contains": "Gemini Titanium",
+      "expected": "accept",
+      "model": "Gemini Titanium",
+      "akey": "geminititanium"
+    },
+    {
+      "id": "GG-pos-nanobanana",
+      "source": "google",
+      "contains": "Nano Banana 3",
+      "expected": "accept",
+      "model": "Nano Banana 3",
+      "akey": "nanobanana3"
+    },
+    {
+      "id": "GG-neg-tips",
+      "source": "google",
+      "contains": "tips and prompts",
+      "expected": "reject"
+    },
+    {
+      "id": "GG-neg-finance-app",
+      "source": "google",
+      "contains": "Google Finance app",
+      "expected": "reject"
+    },
+    {
+      "id": "AN-pos-opus56",
+      "source": "anthropic",
+      "contains": "Opus 5.6",
+      "expected": "accept",
+      "model": "Claude Opus 5.6 & Sonnet 5.6",
+      "akey": "claudeopus56sonnet56"
+    },
+    {
+      "id": "AN-neg-archive-preview",
+      "source": "anthropic",
+      "contains": "Archive Preview",
+      "expected": "reject"
+    },
+    {
+      "id": "AN-neg-constitution",
+      "source": "anthropic",
+      "contains": "constitution",
+      "expected": "reject"
+    },
+    {
+      "id": "AN-neg-hardware-standard",
+      "source": "anthropic",
+      "contains": "Hardware Standard",
+      "expected": "reject"
+    },
+    {
+      "id": "DS-pos-v41flash",
+      "source": "deepseek",
+      "contains": "DeepSeek-V4.1-Flash-1214",
+      "expected": "accept",
+      "model": "DeepSeek-V4.1-Flash-1214",
+      "akey": "deepseekv41flash1214"
+    },
+    {
+      "id": "DS-neg-pricing",
+      "source": "deepseek",
+      "contains": "Pricing Update",
+      "expected": "reject"
+    },
+    {
+      "id": "DS-neg-old",
+      "source": "deepseek",
+      "contains": "DeepSeek-V4.0",
+      "expected": "reject"
+    }
+  ],
+  "expectedSelectedNonInvestorIds": [
+    "evt_auto_claudeopus56sonnet56",
+    "evt_auto_openailive12",
+    "evt_auto_openai62cyber",
+    "evt_auto_embeddinggemma"
+  ],
+  "expectedInvestorId": "evt_auto_inv_claudeopus56sonnet56",
+  "expectedProducts": 19,
+  "expectedMaxSelectedAgeDays": 4
+}

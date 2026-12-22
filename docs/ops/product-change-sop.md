@@ -6,6 +6,16 @@
 > 目的：避免“没想清楚就开工”“评审没回来就动手”“自己实现自己验收”
 > **本文件是唯一事实源；Skill 只负责触发、分级、路由和屏障，不重复定义规则。**
 
+
+## 0. 目标对齐与测试门禁（2026-12-22 起，强制）
+
+- **无目标无验收不开发**：Gate 1 方案必须包含 `docs/templates/feature.md` 的「0. 目标对齐」节；未填 Goal ID（`docs/goals/registry.json`）、Capability ID、预期指标、验收测试/基线、不做什么、上线后复盘条件的，Gate 2 直接 reject。
+- **能力先于功能**：需求必须挂到 registry 的 capability；新能力先补 owner/输入输出契约/成熟度缺口/验收/阶段门。纯技术重构同样要挂能力与验证。
+- **改什么必跑什么（L3 脉冲矩阵）**：改动前看 `testing/regression.config.json.pulse`；提交/评审必须附 `python3 scripts/regression_runner.py --tier quick --changed-since <ref>`（或 full/e2e）报告路径；命中的 suite 不得跳过，SKIP 必须显式记录，测试污染或外部并发写触发阻断。
+- **新功能必须自带测试**：至少 L1；影响目标指标/核心数据/模型/prompt 的改动必须补 L2 golden（golden 数据集 + 人工基线 + 阈值，先改断言再改实现）与 goal_smoke（外部结果断言）。Gate 4 用 `quick/full/e2e` 一键回归 + 目标级报告作为证据，不只看单测全绿。
+- **DoD 代替时间表**：阶段门不达标不进入下一阶段、不加新范围；上线后按 L4 目标复盘决定保留/降级/下线（`scripts/goal_review.py`）。
+- 详见 `docs/testing/README.md`、`docs/goals/README.md`、`testing/regression.config.json`。
+
 ## 1. 分级
 
 | 级别 | 典型场景 | 必须做什么 | 可以跳过什么 |

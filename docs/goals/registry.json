@@ -1,0 +1,754 @@
+{
+  "schemaVersion": "1.0",
+  "project": "ai-model-rankings",
+  "updatedAt": "2026-12-22",
+  "ownerPolicy": {
+    "goalIds": "append-only；修改/废弃必须新增决策记录，不原地改名",
+    "orphanReview": "每季度或每次大版本前检查 requirements 是否仍指向有效 goal/capability 与验收测试",
+    "inputRule": "无目标、无验收不开发；纯技术重构也必须说明服务的能力与验证方式"
+  },
+  "vision": {
+    "id": "V-001",
+    "statement": "让中文用户用公开数据看懂 AI 模型格局与前沿变化，帮关注者、工程师、投资人做选型与试用判断，并通过微信搜一搜自然搜索与内容获得可持续自然增长。",
+    "nonGoals": [
+      "不靠主动推广、买量、刷量",
+      "不采集/不泄露用户隐私数据",
+      "不做投资建议、医疗/心理诊疗建议",
+      "不自动发布未核实或非官方来源内容",
+      "不出现可见 ChatGPT/GPT 服务推广、下载/安装/外链"
+    ]
+  },
+  "goals": [
+    {
+      "id": "G-001",
+      "title": "自然搜索驱动的北极星增长",
+      "horizon": "30 天 / 持续",
+      "owner": "product-growth",
+      "status": "active",
+      "metric": "微信搜一搜自然搜索 UV / 累计独立访客",
+      "baseline": {
+        "date": "2026-12-19",
+        "uv": 3,
+        "opens": 10,
+        "cumulativeUsers": 82,
+        "source": "pipeline/growth/search-daily.json"
+      },
+      "targets": [
+        {
+          "stage": "0→100 UV",
+          "focus": "收录页数、搜索曝光、长尾词覆盖",
+          "target": "30 天内累计 UV 100"
+        },
+        {
+          "stage": "100→500 UV",
+          "focus": "搜索点击率、访问深度、回访/订阅",
+          "target": "累计 UV 500（验收线 350 UV + 100 收藏/回访 + 3 可复用渠道）"
+        },
+        {
+          "stage": "500+ UV",
+          "focus": "广告曝光、留存、投诉率",
+          "target": "评估流量主开通条件，不破坏阅读与审核"
+        }
+      ],
+      "guardrails": [
+        "不刷量/不买量",
+        "不造假 UV/搜索数据",
+        "search-daily 缺失记 no_data 不伪造 0"
+      ],
+      "evidenceSources": [
+        "pipeline/growth/search-daily.json",
+        "pipeline/growth/report.json",
+        "pipeline/growth/actions.json"
+      ]
+    },
+    {
+      "id": "G-002",
+      "title": "前沿内容官方源自动更新、可信、中文可读",
+      "horizon": "每日 09:10 自动 + 持续",
+      "owner": "product-data",
+      "status": "active",
+      "metric": "官方发布自动更新时效 / 前沿可见内容质量 / 合规违规数",
+      "baseline": {
+        "date": "2026-12-22",
+        "cloudFrontierRevision": "2.0.1e:2026-12-22.10:a5044a42266a",
+        "events": 5,
+        "lensMix": "2 generalist + 2 engineer + 1 investor",
+        "products": 19,
+        "sources": [
+          "OpenAI News RSS",
+          "Google AI Blog RSS",
+          "Anthropic Sitemap+文章页",
+          "DeepSeek Docs Sitemap+文章页"
+        ],
+        "visibleForbiddenCount": 0,
+        "chineseLocalized": true,
+        "source": "pipeline/frontier.approved.json + /tmp/cloud verification 2026-12-22"
+      },
+      "targets": [
+        {
+          "stage": "自动更新",
+          "focus": "官方源发布→data 分支→云端 pointer→订阅 dispatch 全自动，无人工决策",
+          "target": "每日 frontier-auto 成功后 ≤1 小时到达云端；失败/无候选 fail closed 保留旧内容"
+        },
+        {
+          "stage": "内容质量",
+          "focus": "4 条自动发布 + 1 投资人市场信号；中文摘要、来源可回源、产品库同步",
+          "target": "5 条=2+2+1；产品 15-20；官方 provenance 覆盖 100%；关键中文可见字段覆盖 100%"
+        },
+        {
+          "stage": "合规",
+          "focus": "可见文案、原始来源、平台规则",
+          "target": "可见 GPT/ChatGPT/自动监测/下载安装 = 0；不出现投资建议"
+        }
+      ],
+      "guardrails": [
+        "不以榜单名次变化冒充前沿",
+        "自动内容不冒充人工核实",
+        "原始英文只存非展示 provenance"
+      ],
+      "evidenceSources": [
+        "pipeline/frontier.approved.json",
+        "miniprogram/data/frontier.js",
+        "tests/golden/frontier_auto_golden.json",
+        "testing/baselines/frontier_auto_baseline.json"
+      ]
+    },
+    {
+      "id": "G-003",
+      "title": "榜单/价格/开源雷达数据准确、自动、可恢复",
+      "horizon": "每日自动",
+      "owner": "data-platform",
+      "status": "active",
+      "metric": "数据新鲜度 / 云端指针一致性 / 安全阀触发时零覆盖",
+      "baseline": {
+        "date": "2026-12-22",
+        "rankingsLastUpdated": "2026-12-22",
+        "categories": 12,
+        "entries": "约 4300+",
+        "cloudPointer": "frontier 2.0.1e:2026-12-22.10:a5044a42266a",
+        "healthCheck": "pass (data tag / jsDelivr / cloud pointer)",
+        "source": "scripts/health_check.py + cloud pointer verification"
+      },
+      "targets": [
+        {
+          "stage": "每日更新",
+          "focus": "抓取→校验→data 分支/tag→syncRankings→云端",
+          "target": "数据新鲜度 ≤24h；健康检查通过"
+        },
+        {
+          "stage": "安全阀",
+          "focus": "少于 500 条/不完整/抓取失败",
+          "target": "拒绝覆盖，保留 last-good；不降级 frontier"
+        },
+        {
+          "stage": "单写者",
+          "focus": "update-data 与 frontier-publish 解耦",
+          "target": "frontier 只由 frontier-publish 写新值；update-data 保留 last-good"
+        }
+      ],
+      "guardrails": [
+        "抓取失败不发布旧数据",
+        "cloud pointer 不倒退",
+        "不伪造价格/排名"
+      ],
+      "evidenceSources": [
+        "scripts/health_check.py",
+        "scripts/check_radar_sync.js",
+        "miniprogram/data/rankings.js",
+        "docs/DATA_PIPELINE.md"
+      ]
+    },
+    {
+      "id": "G-004",
+      "title": "订阅与多通道触达可送达、可重试、可退订",
+      "horizon": "持续",
+      "owner": "product-backend",
+      "status": "active",
+      "metric": "有效订阅数 / 邮件与微信送达成功率 / retryable 失败数",
+      "baseline": {
+        "date": "2026-12-22",
+        "activeSubscriptions": 1,
+        "channels": "emailVerified + WeChat quota",
+        "dispatch": "pending retry + per-channel revision contract implemented; daily cap 1/渠道/天",
+        "source": "subscription collection snapshot via tester"
+      },
+      "targets": [
+        {
+          "stage": "送达",
+          "focus": "前沿更新触发 dispatch",
+          "target": "retryableErrors=0；失败保留 pending 并下一轮重试；不重复发送已成功通道"
+        },
+        {
+          "stage": "订阅质量",
+          "focus": "验证后激活、清理无效记录",
+          "target": "空邮箱/未验证不计 active；无效订阅清理为 0"
+        },
+        {
+          "stage": "留存",
+          "focus": "订阅→回访",
+          "target": "按月复盘有效订阅与提醒点击（当前样本不足，不设虚假目标）"
+        }
+      ],
+      "guardrails": [
+        "不做一键邮件退订",
+        "不泄露 openid/邮箱",
+        "每日每渠道节流，不重复轰炸"
+      ],
+      "evidenceSources": [
+        "miniprogram/cloudfunctions/subscription/index.js",
+        "miniprogram/cloudfunctions/syncRankings/index.js",
+        "docs/features/v2.2-push-strategy.md"
+      ]
+    },
+    {
+      "id": "G-005",
+      "title": "个人主体合规与稳定过审",
+      "horizon": "持续",
+      "owner": "compliance",
+      "status": "active",
+      "metric": "可见违规项 / 越权与泄露 / 发布门禁通过率",
+      "baseline": {
+        "date": "2026-12-22",
+        "visibleForbidden": 0,
+        "privacyLeak": 0,
+        "releaseGate": "scripts/release.sh 存在并在上传前跑全门禁",
+        "reviewStatus": "v2.6 已通过审核（历史驳回后整改通过）"
+      },
+      "targets": [
+        {
+          "stage": "内容合规",
+          "focus": "可见 GPT/ChatGPT、下载安装/外链、投资建议",
+          "target": "0"
+        },
+        {
+          "stage": "平台限制",
+          "focus": "个人主体：不用 URL Link、长期订阅消息、submitPages、二维码/外链下载",
+          "target": "0 违规"
+        },
+        {
+          "stage": "发布门禁",
+          "focus": "上传前自动检查",
+          "target": "release.sh 全门禁通过才允许上传；不允许静默跳过"
+        }
+      ],
+      "guardrails": [
+        "不逆向微信/百度指数",
+        "不抓 LMArena 网页，走公开数据/API",
+        "不 print/commit secrets"
+      ],
+      "evidenceSources": [
+        "scripts/release.sh",
+        "docs/ops/product-change-sop.md",
+        "docs/ops/chatgpt-scan-2026-12-21.md"
+      ]
+    }
+  ],
+  "capabilities": [
+    {
+      "id": "C-001",
+      "name": "官方源前沿自动发现、本地化与发布",
+      "owner": "product-data",
+      "maturity": "mature",
+      "maturityNote": "4 官方源自动发布 + DeepSeek 中文翻译兜底 + 投资人/产品库自动更新已上线（2026-12-22）",
+      "inputContract": "官方 RSS/Sitemap/文章页（OpenAI/Google/Anthropic/DeepSeek）+ 既有 frontier approved/state + LLM 可选翻译",
+      "outputContract": "frontier.approved.json / frontier.js / frontier_auto_state.json：5 事件（2 gen + 2 eng + 1 investor）、15-20 产品、snapshot/中文/visible clean/provenance；状态可重放幂等",
+      "goals": [
+        "G-002",
+        "G-004",
+        "G-005"
+      ],
+      "requirements": [
+        "R-001",
+        "R-002"
+      ],
+      "gaps": [
+        "官方源覆盖仅 4 家，xAI/Mistral/Meta 未接入",
+        "LLM 翻译依赖外部 key；无 key 时走中文模板兜底（信息较泛）",
+        "真实 L4 业务指标（订阅/点击）尚未自动回写"
+      ],
+      "acceptanceTests": [
+        "goal-smoke",
+        "frontier-auto-unit",
+        "frontier-gate-negative",
+        "frontier-revision",
+        "frontier-golden"
+      ],
+      "stageGate": "L1 全过 + L2 golden 达阈值 + goal_smoke + deploy_consistency + check_frontier phase=c；上线后 L4 复盘保留/迭代/降级"
+    },
+    {
+      "id": "C-002",
+      "name": "多源榜单/价格/开源雷达自动采集与安全分发",
+      "owner": "data-platform",
+      "maturity": "mature",
+      "maturityNote": "每日自动抓取/构建/发布 + 云端同步 + 安全阀已运行",
+      "inputContract": "LMArena/HF 数据集、官方定价、GitHub 开源雷达、data 分支 last-good",
+      "outputContract": "data 分支 rankings.json + tag、云存储唯一路径、rankings current pointer、miniprogram/data/rankings.js、radar approved/seed",
+      "goals": [
+        "G-003",
+        "G-001"
+      ],
+      "requirements": [
+        "R-004",
+        "R-008"
+      ],
+      "gaps": [
+        "GitHub Actions schedule 延迟/偶发漏跑",
+        "同日 tag force-update 的 CDN 缓存需要 SHA 镜像规避",
+        "价格抓取覆盖有限"
+      ],
+      "acceptanceTests": [
+        "radar-sync",
+        "deploy-consistency",
+        "health-check-cloud",
+        "goal-smoke"
+      ],
+      "stageGate": "数据完整性 ≥500 条/12 类 + 安全阀不覆盖 + health_check 通过 + no-downgrade 验证"
+    },
+    {
+      "id": "C-003",
+      "name": "搜索需求感知与内容增长迭代",
+      "owner": "product-growth",
+      "maturity": "partial",
+      "maturityNote": "外部信号/增长动作/自动 overrides/策略校准已在仓库；搜一搜真实搜索词数据仍 no_data",
+      "inputContract": "search-daily.json（人工/浏览器快照）、trend-signals、landing-pages、growth policy/outcomes",
+      "outputContract": "growth-actions.json / growth-report.json / outcomes.json / policy.json / landing_overrides（自动改标题/补内链/候选页）",
+      "goals": [
+        "G-001"
+      ],
+      "requirements": [
+        "R-003",
+        "R-007"
+      ],
+      "gaps": [
+        "搜一搜搜索词/曝光/点击无 API，只有少量 no_data 快照",
+        "新静态落地页仍需发版，不是全自动发布",
+        "UV 目标达成缺少归因实验"
+      ],
+      "acceptanceTests": [
+        "growth-plan",
+        "policy-loop",
+        "trend-signals",
+        "trend-logic",
+        "llm-strategy"
+      ],
+      "stageGate": "策略校准/动作队列/回归 fixture 全过；连续 2 周 UV 无改善则停止新薄页并转已有页优化"
+    },
+    {
+      "id": "C-004",
+      "name": "用户订阅与多通道触达",
+      "owner": "product-backend",
+      "maturity": "partial",
+      "maturityNote": "邮箱验证/清理/微信原生发送/dispatch 重试契约已上线；仅 1 个有效订阅",
+      "inputContract": "用户订阅偏好（topics/channels/email/wechatQuota）、邮箱验证码、前沿 revision/items",
+      "outputContract": "subscriptions 文档、email/微信一次消息、pendingDispatchRevision 重试、每日通道节流",
+      "goals": [
+        "G-004",
+        "G-001"
+      ],
+      "requirements": [
+        "R-005"
+      ],
+      "gaps": [
+        "缺少 dispatch 通道级仿真的自动化回归套件",
+        "无真实留存/点击回写指标",
+        "微信订阅额度受用户授权限制"
+      ],
+      "acceptanceTests": [
+        "frontier-revision",
+        "goal-smoke",
+        "health-check-cloud"
+      ],
+      "stageGate": "订阅无无效记录、dispatch 失败可重试、无重复发送；验证后才扩大触达"
+    },
+    {
+      "id": "C-005",
+      "name": "个人主体合规与发布门禁",
+      "owner": "compliance",
+      "maturity": "mature",
+      "maturityNote": "release.sh 全门禁、页面页面清扫、可见文案扫描与平台约束文档已存在",
+      "inputContract": "待发布代码/数据/文案/云函数配置",
+      "outputContract": "release manifest、check 结果、审核材料；上传前必须通过",
+      "goals": [
+        "G-005",
+        "G-002"
+      ],
+      "requirements": [
+        "R-006"
+      ],
+      "gaps": [
+        "审核驳回原因尚未结构化回写到 registry",
+        "部分检查需开发者工具登录（e2e）"
+      ],
+      "acceptanceTests": [
+        "frontier-gate-negative",
+        "goal-smoke",
+        "health-check-cloud",
+        "deploy-consistency"
+      ],
+      "stageGate": "可见违规=0；release.sh 全门禁通过才允许上传；上线后用户/审核反馈回写复盘"
+    },
+    {
+      "id": "C-006",
+      "name": "目标化评测、可追溯与可回归交付",
+      "owner": "engineering",
+      "maturity": "initial",
+      "maturityNote": "本次落地：registry + 目标对齐模板 + L1-L4 清单/脉冲矩阵 + 一键 regression runner + goal_smoke + L2 golden 基线",
+      "inputContract": "registry.json、golden 数据集、baseline 阈值、pulse matrix、变更文件列表",
+      "outputContract": "tests/smoke 自动发现结果、L1/L2 报告、regression JSON 报告、goal review 报告、trace 矩阵",
+      "goals": [
+        "G-001",
+        "G-002",
+        "G-003",
+        "G-004",
+        "G-005"
+      ],
+      "requirements": [
+        "R-009"
+      ],
+      "gaps": [
+        "L4 真实指标回写仍需人工/后台快照",
+        "其余历史功能尚未逐个补 L2 基线",
+        "pulse matrix 仅覆盖本次最小范围"
+      ],
+      "acceptanceTests": [
+        "goal-smoke",
+        "frontier-golden",
+        "regression-runner-contract"
+      ],
+      "stageGate": "新需求无目标对齐/验收测试不得评审通过；改什么必跑脉冲矩阵；e2e 不允许静默 SKIP"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R-001",
+      "title": "前沿官方源自动发布闭环（v2.7）",
+      "goalIds": [
+        "G-002",
+        "G-004",
+        "G-005"
+      ],
+      "capabilityIds": [
+        "C-001",
+        "C-006"
+      ],
+      "status": "live",
+      "implementation": [
+        "pipeline/frontier_auto.py",
+        "pipeline/frontier.approved.json",
+        "miniprogram/data/frontier.js",
+        "pipeline/frontier_auto_state.json",
+        ".github/workflows/frontier-auto.yml",
+        ".github/workflows/frontier-publish.yml",
+        ".github/workflows/update-data.yml",
+        "miniprogram/cloudfunctions/syncRankings/index.js",
+        "miniprogram/utils/frontier-source.js"
+      ],
+      "tests": [
+        "goal-smoke",
+        "frontier-auto-unit",
+        "frontier-gate-negative",
+        "frontier-revision",
+        "frontier-golden",
+        "deploy-consistency"
+      ],
+      "releaseEvidence": [
+        "docs/features/v2.7-frontier-auto-publish.md",
+        "docs/reviews/v2.7-frontier-auto-publish.md",
+        "cloud frontierRevision 2.0.1e:2026-12-22.10:a5044a42266a"
+      ],
+      "baseline": "5 事件（2+2+1）/ 19 产品 / 官方 provenance 100% / visible forbidden 0 / 运行两次 changed=false",
+      "verification": "workflow_dispatch frontier-auto → frontier-publish → syncRankings 成功；云端文件一致",
+      "reviewAfter": "上线后 7 天检查每日 frontier-auto 成功率、云端指针更新、订阅送达与用户反馈；不达标降级回人工精选"
+    },
+    {
+      "id": "R-002",
+      "title": "前沿中文翻译 + 自动投资人视角 + 产品库自动更新（v2.7.1）",
+      "goalIds": [
+        "G-002",
+        "G-001"
+      ],
+      "capabilityIds": [
+        "C-001"
+      ],
+      "status": "live",
+      "implementation": [
+        "pipeline/frontier_auto.py",
+        "pipeline/frontier.approved.json",
+        "miniprogram/data/frontier.js",
+        "scripts/check_frontier.js"
+      ],
+      "tests": [
+        "goal-smoke",
+        "frontier-auto-unit",
+        "frontier-gate-negative",
+        "frontier-golden"
+      ],
+      "releaseEvidence": [
+        "docs/features/v2.7-frontier-auto-publish.md#v271-补充2026-12-22-用户要求",
+        "cloud frontierRevision 2.0.1e:2026-12-22.10:a5044a42266a"
+      ],
+      "baseline": "中文翻译覆盖率=1.0（源事件）；自动 investor=1（marketSignal 6 字段）；自动产品=4；产品总数=19；可见 自动监测=0",
+      "verification": "本地 L1/L2/goal-smoke 通过；云端 5 事件/19 产品核验",
+      "reviewAfter": "上线后看中文内容可读性/用户反馈/订阅点击；若翻译质量差或源变化导致失败，走模板兜底并人工复核是否降级"
+    },
+    {
+      "id": "R-003",
+      "title": "增长自迭代闭环（v2.5）",
+      "goalIds": [
+        "G-001"
+      ],
+      "capabilityIds": [
+        "C-003"
+      ],
+      "status": "live_with_gap",
+      "implementation": [
+        "pipeline/growth_plan.py",
+        "pipeline/growth_report.py",
+        "pipeline/growth_outcomes.py",
+        "pipeline/growth_calibrate.py",
+        "pipeline/apply_growth_plan.py",
+        "pipeline/growth/policy.json",
+        ".github/workflows/trend-signals.yml"
+      ],
+      "tests": [
+        "growth-plan",
+        "policy-loop",
+        "trend-signals",
+        "trend-logic"
+      ],
+      "releaseEvidence": [
+        "docs/features/v2.5-growth-loop.md",
+        "docs/ops/growth-report.md"
+      ],
+      "baseline": "daily search snapshot 2026-12-19 uv=3 cumulative=82；搜一搜搜索词仍 no_data",
+      "verification": "growth-plan/policy-loop fixture 全过；真实 UV 归因待补",
+      "reviewAfter": "连续 2 周 UV 无明显变化 → 停新薄页转已有页优化；搜索词数据补齐后再评估"
+    },
+    {
+      "id": "R-004",
+      "title": "榜单/价格/开源雷达每日自动更新与云端同步",
+      "goalIds": [
+        "G-003",
+        "G-001"
+      ],
+      "capabilityIds": [
+        "C-002"
+      ],
+      "status": "live",
+      "implementation": [
+        ".github/workflows/update-data.yml",
+        "pipeline/update.sh",
+        "scripts/lib/merge-radar.js",
+        "miniprogram/cloudfunctions/syncRankings/index.js",
+        "miniprogram/cloudfunctions/syncRankings/decision.js",
+        "miniprogram/cloudfunctions/getRankings/index.js",
+        "scripts/health_check.py"
+      ],
+      "tests": [
+        "radar-sync",
+        "deploy-consistency",
+        "health-check-cloud",
+        "goal-smoke"
+      ],
+      "releaseEvidence": [
+        "docs/DATA_PIPELINE.md",
+        "scripts/health_check.py output 2026-12-22"
+      ],
+      "baseline": "data lastUpdated=2026-12-22；12 类/4300+ 条；health_check 全链路正常",
+      "verification": "health_check --cloud 通过；syncRankings gcore SHA 镜像优先/防降级",
+      "reviewAfter": "每周检查 Actions 延迟与 CDN 缓存；连续失败触发告警并排查"
+    },
+    {
+      "id": "R-005",
+      "title": "订阅与邮箱/微信提醒（v2.2-v2.6）",
+      "goalIds": [
+        "G-004",
+        "G-001"
+      ],
+      "capabilityIds": [
+        "C-004"
+      ],
+      "status": "live_with_test_gap",
+      "implementation": [
+        "miniprogram/cloudfunctions/subscription/index.js",
+        "miniprogram/cloudfunctions/syncRankings/index.js",
+        "miniprogram/pages/mine/mine.js",
+        "miniprogram/utils/subscription.js"
+      ],
+      "tests": [
+        "frontier-revision",
+        "health-check-cloud"
+      ],
+      "releaseEvidence": [
+        "docs/features/v2.2-push-strategy.md",
+        "docs/features/v2.6-llm-semantic-layer.md"
+      ],
+      "baseline": "1 个有效订阅（邮箱已验证+微信额度）；dispatch retryableErrors=0 契约已上线",
+      "verification": "真实邮箱/微信发送已验证；无效订阅清理为 0",
+      "reviewAfter": "按有效订阅数、送达失败/重试记录复盘；补齐 dispatch 自动化测试前不扩大渠道"
+    },
+    {
+      "id": "R-006",
+      "title": "发布门禁与个人主体合规（v1.15d0 起）",
+      "goalIds": [
+        "G-005"
+      ],
+      "capabilityIds": [
+        "C-005"
+      ],
+      "status": "active",
+      "implementation": [
+        "scripts/release.sh",
+        "scripts/check_pages.js",
+        "scripts/check_frontier.js",
+        "docs/ops/product-change-sop.md",
+        "docs/ops/chatgpt-scan-2026-12-21.md"
+      ],
+      "tests": [
+        "frontier-gate-negative",
+        "goal-smoke",
+        "deploy-consistency",
+        "health-check-cloud"
+      ],
+      "releaseEvidence": [
+        "docs/ops/release.md",
+        "v2.6 审核通过记录"
+      ],
+      "baseline": "可见违规项 0；release.sh 全门禁流程存在",
+      "verification": "历史发布通过门禁；本轮回归跑 smoke/gate，不执行上传",
+      "reviewAfter": "每次审核驳回/通过都回写原因；违规项回潮立即阻断发布"
+    },
+    {
+      "id": "R-007",
+      "title": "LLM 策略分析（只读建议，v2.6）",
+      "goalIds": [
+        "G-001"
+      ],
+      "capabilityIds": [
+        "C-003"
+      ],
+      "status": "live",
+      "implementation": [
+        "pipeline/llm_strategy.py",
+        "pipeline/strategy_input.py",
+        "pipeline/llm_rules.json",
+        ".github/workflows/llm-strategy.yml"
+      ],
+      "tests": [
+        "llm-strategy"
+      ],
+      "releaseEvidence": [
+        "docs/features/v2.6-llm-strategy-analyst.md",
+        "docs/ops/strategy-proposal.md"
+      ],
+      "baseline": "DeepSeek 配置完成；proposal 校验通过；只读不进入核心评分",
+      "verification": "check_llm_strategy.py 全过",
+      "reviewAfter": "每周看 proposal 是否被采纳到行动队列；无效则关闭开关（LLM_ENABLED=0）"
+    },
+    {
+      "id": "R-008",
+      "title": "热词/公开信号监测（v2.4.0）",
+      "goalIds": [
+        "G-001"
+      ],
+      "capabilityIds": [
+        "C-003"
+      ],
+      "status": "live_with_gap",
+      "implementation": [
+        "pipeline/fetch_trend_signals.py",
+        "miniprogram/cloudfunctions/trendScan/index.js",
+        "miniprogram/cloudfunctions/trendScan/logic.js",
+        ".github/workflows/trend-signals.yml"
+      ],
+      "tests": [
+        "trend-signals",
+        "trend-logic"
+      ],
+      "releaseEvidence": [
+        "docs/features/v2.4.0-hot-keyword-monitoring.md",
+        "docs/DATA_PIPELINE.md"
+      ],
+      "baseline": "trendScan fetch fixed (branch-first/parallel/24h fallback)；signals branch schedule 延迟仍有风险",
+      "verification": "纯函数/fixture 测试全过；线上 scan 恢复",
+      "reviewAfter": "观察 signals tag 新鲜度与失败告警；Actions 持续漏跑时改触发策略"
+    },
+    {
+      "id": "R-009",
+      "title": "目标化产品体系与四层测试/一键回归落地（方法论迁移）",
+      "goalIds": [
+        "G-001",
+        "G-002",
+        "G-003",
+        "G-004",
+        "G-005"
+      ],
+      "capabilityIds": [
+        "C-006"
+      ],
+      "status": "implemented",
+      "implementation": [
+        "docs/goals/registry.json",
+        "docs/goals/README.md",
+        "docs/templates/feature.md",
+        "docs/testing/README.md",
+        "testing/regression.config.json",
+        "scripts/regression_runner.py",
+        "tests/evals/eval_frontier_auto.py",
+        "tests/smoke/test_goal_smoke.py",
+        "scripts/check_deploy_consistency.py",
+        "scripts/goal_review.py"
+      ],
+      "tests": [
+        "goal-smoke",
+        "frontier-golden",
+        "regression-runner-contract"
+      ],
+      "releaseEvidence": [
+        "reports/regression/",
+        "docs/goals/reviews/2026-12-22-v2.7-frontier-auto.md"
+      ],
+      "baseline": "quick/full/e2e 一键回归基线（见 reports/regression）",
+      "verification": "本任务一键回归跑通并给出基线",
+      "reviewAfter": "每次版本迭代复盘：pulse matrix 是否漏套件、L2/L4 是否失真；每季度清理孤儿需求"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D-001",
+      "date": "2026-12-22",
+      "decision": "目标 ID 与能力 ID 采用 append-only；变更通过决策记录追加，不原地改名",
+      "reason": "保证追溯矩阵稳定"
+    },
+    {
+      "id": "D-002",
+      "date": "2026-12-22",
+      "decision": "无目标、无验收不开发；纯技术重构也要写清服务能力与验证方式",
+      "reason": "防止堆功能与无用功"
+    },
+    {
+      "id": "D-003",
+      "date": "2026-12-22",
+      "decision": "新功能必须自带 L1 测试 + 适用 L2 golden/goal_smoke；核心目标改动先改断言再实现",
+      "reason": "测试证明写进断言的场景不回归"
+    },
+    {
+      "id": "D-004",
+      "date": "2026-12-22",
+      "decision": "改什么必跑什么：按 pulse matrix 触发套件；quick/full/e2e 分档，一键 runner 落盘报告；SKIP 必须显式",
+      "reason": "避免模块全绿但目标偏离/静默跳过"
+    },
+    {
+      "id": "D-005",
+      "date": "2026-12-22",
+      "decision": "上线后 L4 复盘按真实指标判断保留/降级/下线；测试不证明无未知 bug",
+      "reason": "诚实边界与目标价值闭环"
+    },
+    {
+      "id": "D-006",
+      "date": "2026-12-22",
+      "decision": "前沿官方源自动发布 v2.7.1 作为首个竖切示范：registry 目标对齐 + L1 + L2 golden 人工基线 + goal_smoke + 回归配置",
+      "reason": "先跑通一条可复制的目标化测试链路"
+    }
+  ]
+}

@@ -80,6 +80,21 @@ python3 scripts/health_check.py --cloud  # 含云端指针，需开发者工具�
 | 排查线上问题 | `docs/TROUBLESHOOTING.md` |
 | 知道为什么这么做 | `docs/DECISIONS.md` |
 
+
+## 目标与测试铁律（2026-12-22 起，方法论迁移）
+
+1. **无目标无验收不开发**：新需求先写 `docs/templates/feature.md` 的「0. 目标对齐」：Goal ID / Capability ID / 预期指标 / 验收测试与基线 / 不做什么 / 上线后复盘条件；未挂目标或未挂验收评审不通过。纯技术重构也必须说明服务哪个能力、拿什么测试证明不是无用功。
+2. **能力先于功能**：目标/能力/需求唯一事实源是 `docs/goals/registry.json`（visions → goals → capabilities → requirements → tests → release evidence）；从能力地图挑需求，不临时堆功能；无目标贡献的孤儿需求定期清理。
+3. **改什么必跑什么**：遵循 `testing/regression.config.json` 的脉冲矩阵（改哪类文件 → 必跑套件）；一键回归：
+   - `python3 scripts/regression_runner.py --tier quick`（日常）
+   - `python3 scripts/regression_runner.py --tier full`（版本迭代）
+   - `python3 scripts/regression_runner.py --tier e2e`（上线前，含 L4 目标复盘 + cloud health）
+   - 带改动感知：`python3 scripts/regression_runner.py --tier quick --changed-since HEAD~1`
+   结果落盘 `reports/regression/`；SKIP 必须显式列出，上线门禁不得静默跳过；不达标/测试污染/外部并发写要阻断。
+4. **新功能必须自带测试**：L1 模块/契约测试每次跑；影响核心目标/模型/prompt/核心数据的改动必须补 L2 golden（含人工基线与阈值，先有评测再改功能）和 goal_smoke（外部结果断言）；需求变更先改断言再改实现。
+5. **测试四层与诚实边界**：L1 代码正确 / L2 目标级 golden 对比人工基线 / L3 变更脉冲回归门 / L4 上线后真实指标复盘（保留/降级/下线）；测试只证明写进断言的场景没回归，不证明没有未知 bug。详见 `docs/testing/README.md`。
+6. **DoD 代替日历**：DoD 不达标不进下一阶段、不加新范围；Goal/Capability/Requirement ID 只增不改（变更写 `docs/goals/registry.json.decisions`）。
+
 ## 工作约定
 
 - **所有 L1+ 产品改动必须先读 `docs/ops/product-change-sop.md`，并在 Claude Code 中调用 `product-change-loop` skill**；L0（错别字/纯文案/微样式）可跳过。首条回复写明级别和依据，分级理由写入功能文档或评审记录。

@@ -1,0 +1,112 @@
+{
+  "schemaVersion": "1.0",
+  "layer": "L4",
+  "generatedAt": "2026-12-22T13:22:27+00:00",
+  "goalCount": 5,
+  "hardFailures": [],
+  "goalSnapshots": [
+    {
+      "goalId": "G-001",
+      "owner": "product-growth",
+      "status": "in_progress",
+      "evidence": {
+        "latestSearchSnapshot": {
+          "date": "2026-12-20",
+          "status": "no_data",
+          "uv": null,
+          "indexedPages": null,
+          "note": "后台数据日期 2026-12-19，计数显示 - / 暂无数据；页面收录开关已开启",
+          "queries": []
+        },
+        "entries": 2,
+        "northStarTargets": [
+          "0→100 UV",
+          "100→500 UV",
+          "500+ UV"
+        ],
+        "searchTermsStatus": "no_data (微信搜一搜无 API)"
+      },
+      "evidenceGaps": [
+        "搜一搜搜索词/曝光/点击无真实快照",
+        "缺少 UV 归因实验"
+      ],
+      "decision": "keep_iterate",
+      "nextReview": "连续 2 周 UV 无明显变化 → 停新薄页转已有页优化"
+    },
+    {
+      "goalId": "G-002",
+      "owner": "product-data",
+      "status": "healthy",
+      "evidence": {
+        "frontierRevision": "2.0.1e:2026-12-22.10:a5044a42266a",
+        "events": 5,
+        "lens": {
+          "generalist": 2,
+          "engineer": 2,
+          "investor": 1
+        },
+        "products": 19,
+        "autoProducts": 4,
+        "autoEvents": 5,
+        "visibleViolations": 0,
+        "updated": ""
+      },
+      "evidenceGaps": [
+        "真实订阅点击/回访未自动回写"
+      ],
+      "decision": "keep",
+      "nextReview": "每日检查 frontier-auto 成功率、云端 pointer、订阅送达；7 天复盘内容可读性与用户反馈"
+    },
+    {
+      "goalId": "G-003",
+      "owner": "data-platform",
+      "status": "healthy",
+      "evidence": {
+        "rankingsLastUpdated": "2026-11-17",
+        "rankingsBytes": 918782,
+        "frontierRevision": "2.0.1e:2026-12-22.10:a5044a42266a"
+      },
+      "evidenceGaps": [
+        "云端 pointer 实时一致性由 e2e health_check --cloud 验证"
+      ],
+      "decision": "keep",
+      "nextReview": "每周看 Actions 延迟/失败与 CDN 缓存；数据不完整时确认安全阀"
+    },
+    {
+      "goalId": "G-004",
+      "owner": "product-backend",
+      "status": "evidence_gap",
+      "evidence": {
+        "baselineActiveSubscriptions": 1,
+        "dispatchContract": "lastEmailRevision/lastWechatRevision + pendingDispatchRevision retry + daily cap"
+      },
+      "evidenceGaps": [
+        "仓库内无实时订阅集合快照",
+        "缺少订阅点击/回访指标",
+        "缺少 dispatch 自动化仿真套件"
+      ],
+      "decision": "needs_snapshot",
+      "nextReview": "补云端订阅聚合快照与 dispatch 单测后再扩大触达"
+    },
+    {
+      "goalId": "G-005",
+      "owner": "compliance",
+      "status": "healthy",
+      "evidence": {
+        "visibleViolations": 0,
+        "formalRelease": "v2.6.0 已通过审核",
+        "stage": "v2.7.1 前沿中文内容 + 自动投资人视角 + 产品库自动更新已上线（云端 2.0.1e:2026-12-22.10:a5044a42266a）",
+        "releaseGate": "scripts/release.sh"
+      },
+      "evidenceGaps": [
+        "审核驳回/通过原因尚未结构化回写"
+      ],
+      "decision": "keep",
+      "nextReview": "每次审核结果回写 registry；违规项回潮立即阻断发布"
+    }
+  ],
+  "limitations": [
+    "L4 只反映仓库可得指标；搜一搜/云端订阅等需人工或后台快照补充",
+    "测试不能证明没有未知 bug"
+  ]
+}

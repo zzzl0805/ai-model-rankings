@@ -1,0 +1,63 @@
+{
+  "schemaVersion": "1.0",
+  "goalId": "G-002",
+  "capabilityIds": [
+    "C-001",
+    "C-006"
+  ],
+  "date": "2026-12-22",
+  "baselineBy": "human editorial baseline (fixtures + cloud artifact 2.0.1e:2026-12-22.10:a5044a42266a)",
+  "metrics": {
+    "classificationF1": {
+      "value": 1.0,
+      "threshold": 1.0,
+      "direction": "gte"
+    },
+    "selectionExactMatch": {
+      "value": 1.0,
+      "threshold": 1.0,
+      "direction": "gte"
+    },
+    "slotInvariants": {
+      "value": 1.0,
+      "threshold": 1.0,
+      "direction": "gte"
+    },
+    "localizationCoverage": {
+      "value": 1.0,
+      "threshold": 1.0,
+      "direction": "gte"
+    },
+    "provenanceCoverage": {
+      "value": 1.0,
+      "threshold": 1.0,
+      "direction": "gte"
+    },
+    "investorSignalCoverage": {
+      "value": 1.0,
+      "threshold": 1.0,
+      "direction": "gte"
+    },
+    "productRangeValid": {
+      "value": 1.0,
+      "threshold": 1.0,
+      "direction": "gte"
+    },
+    "forbiddenVisibleCount": {
+      "value": 0,
+      "threshold": 0,
+      "direction": "eq"
+    },
+    "maxSelectedAgeDays": {
+      "value": 4,
+      "threshold": 7,
+      "direction": "lte"
+    },
+    "modelExtractionExact": {
+      "value": 1.0,
+      "threshold": 1.0,
+      "direction": "gte"
+    }
+  },
+  "notes": "人工基线来自人工标注的 2026-12-22 fixtures 与云端发布物；L2 只跑本地 fixture（不联网、不调用 LLM），中文模板兜底必须保持可读且无违规词。"
+}

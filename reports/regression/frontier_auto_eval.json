@@ -1,0 +1,255 @@
+{
+  "schemaVersion": "1.0",
+  "suite": "frontier-golden",
+  "layer": "L2",
+  "goalId": "G-002",
+  "capabilityIds": [
+    "C-001",
+    "C-006"
+  ],
+  "generatedAt": "2026-12-22T13:23:25+00:00",
+  "golden": "tests/golden/frontier_auto_golden.json",
+  "baseline": "testing/baselines/frontier_auto_baseline.json",
+  "metrics": {
+    "classificationF1": {
+      "current": 1.0,
+      "baseline": 1.0,
+      "delta": 0.0,
+      "threshold": 1.0,
+      "direction": "gte",
+      "pass": true
+    },
+    "selectionExactMatch": {
+      "current": 1.0,
+      "baseline": 1.0,
+      "delta": 0.0,
+      "threshold": 1.0,
+      "direction": "gte",
+      "pass": true
+    },
+    "slotInvariants": {
+      "current": 1.0,
+      "baseline": 1.0,
+      "delta": 0.0,
+      "threshold": 1.0,
+      "direction": "gte",
+      "pass": true
+    },
+    "localizationCoverage": {
+      "current": 1.0,
+      "baseline": 1.0,
+      "delta": 0.0,
+      "threshold": 1.0,
+      "direction": "gte",
+      "pass": true
+    },
+    "provenanceCoverage": {
+      "current": 1.0,
+      "baseline": 1.0,
+      "delta": 0.0,
+      "threshold": 1.0,
+      "direction": "gte",
+      "pass": true
+    },
+    "investorSignalCoverage": {
+      "current": 1.0,
+      "baseline": 1.0,
+      "delta": 0.0,
+      "threshold": 1.0,
+      "direction": "gte",
+      "pass": true
+    },
+    "productRangeValid": {
+      "current": 1.0,
+      "baseline": 1.0,
+      "delta": 0.0,
+      "threshold": 1.0,
+      "direction": "gte",
+      "pass": true
+    },
+    "forbiddenVisibleCount": {
+      "current": 0,
+      "baseline": 0,
+      "delta": 0,
+      "threshold": 0,
+      "direction": "eq",
+      "pass": true
+    },
+    "maxSelectedAgeDays": {
+      "current": 4,
+      "baseline": 4,
+      "delta": 0,
+      "threshold": 7,
+      "direction": "lte",
+      "pass": true
+    },
+    "modelExtractionExact": {
+      "current": 1.0,
+      "baseline": 1.0,
+      "delta": 0.0,
+      "threshold": 1.0,
+      "direction": "gte",
+      "pass": true
+    }
+  },
+  "pass": true,
+  "failed": [],
+  "cases": [
+    {
+      "id": "OA-pos-cyber",
+      "expected": "accept",
+      "actual": "accept",
+      "pass": true,
+      "model": "OpenAI-6.2 Cyber",
+      "akey": "openai62cyber",
+      "extractionPass": true
+    },
+    {
+      "id": "OA-pos-live",
+      "expected": "accept",
+      "actual": "accept",
+      "pass": true,
+      "model": "OpenAI-Live-1.2",
+      "akey": "openailive12",
+      "extractionPass": true
+    },
+    {
+      "id": "OA-pos-skydive",
+      "expected": "accept",
+      "actual": "accept",
+      "pass": true,
+      "model": "Skydive",
+      "akey": "skydive",
+      "extractionPass": true
+    },
+    {
+      "id": "OA-neg-voyager-program",
+      "expected": "reject",
+      "actual": "reject",
+      "pass": true
+    },
+    {
+      "id": "OA-neg-safety-partner",
+      "expected": "reject",
+      "actual": "reject",
+      "pass": true
+    },
+    {
+      "id": "OA-neg-customer-story",
+      "expected": "reject",
+      "actual": "reject",
+      "pass": true
+    },
+    {
+      "id": "OA-neg-academy",
+      "expected": "reject",
+      "actual": "reject",
+      "pass": true
+    },
+    {
+      "id": "OA-neg-academy-courses",
+      "expected": "reject",
+      "actual": "reject",
+      "pass": true
+    },
+    {
+      "id": "OA-neg-partner-programs",
+      "expected": "reject",
+      "actual": "reject",
+      "pass": true
+    },
+    {
+      "id": "GG-pos-embeddinggemma",
+      "expected": "accept",
+      "actual": "accept",
+      "pass": true,
+      "model": "EmbeddingGemma",
+      "akey": "embeddinggemma",
+      "extractionPass": true
+    },
+    {
+      "id": "GG-pos-titanium",
+      "expected": "accept",
+      "actual": "accept",
+      "pass": true,
+      "model": "Gemini Titanium",
+      "akey": "geminititanium",
+      "extractionPass": true
+    },
+    {
+      "id": "GG-pos-nanobanana",
+      "expected": "accept",
+      "actual": "accept",
+      "pass": true,
+      "model": "Nano Banana 3",
+      "akey": "nanobanana3",
+      "extractionPass": true
+    },
+    {
+      "id": "GG-neg-tips",
+      "expected": "reject",
+      "actual": "reject",
+      "pass": true
+    },
+    {
+      "id": "GG-neg-finance-app",
+      "expected": "reject",
+      "actual": "reject",
+      "pass": true
+    },
+    {
+      "id": "AN-pos-opus56",
+      "expected": "accept",
+      "actual": "accept",
+      "pass": true,
+      "model": "Claude Opus 5.6 & Sonnet 5.6",
+      "akey": "claudeopus56sonnet56",
+      "extractionPass": true
+    },
+    {
+      "id": "AN-neg-archive-preview",
+      "expected": "reject",
+      "actual": "reject",
+      "pass": true
+    },
+    {
+      "id": "AN-neg-constitution",
+      "expected": "reject",
+      "actual": "reject",
+      "pass": true
+    },
+    {
+      "id": "AN-neg-hardware-standard",
+      "expected": "reject",
+      "actual": "reject",
+      "pass": true
+    },
+    {
+      "id": "DS-pos-v41flash",
+      "expected": "accept",
+      "actual": "accept",
+      "pass": true,
+      "model": "DeepSeek-V4.1-Flash-1214",
+      "akey": "deepseekv41flash1214",
+      "extractionPass": true
+    },
+    {
+      "id": "DS-neg-pricing",
+      "expected": "reject",
+      "actual": "reject",
+      "pass": true
+    },
+    {
+      "id": "DS-neg-old",
+      "expected": "reject",
+      "actual": "reject",
+      "pass": true
+    }
+  ],
+  "summary": {
+    "events": 5,
+    "autoEvents": 5,
+    "products": 19,
+    "investor": 1
+  }
+}
