@@ -1,45 +1,9 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-23T09:28:29Z",
+  "generatedAt": "2026-12-23T16:49:01Z",
   "searchDate": "2026-12-20",
   "searchStatus": "no_data",
   "uv": null,
   "indexedPages": null,
-  "actions": [
-    {
-      "query": "GPT-6.3 Astra",
-      "canonicalKey": "gpt63astra",
-      "action": "monitor",
-      "reason": "covered",
-      "autoApplicable": false,
-      "priority": 19,
-      "sources": [
-        "external"
-      ],
-      "page": {
-        "kind": "model",
-        "name": "GPT-6.3 Astra",
-        "slug": "gpt-6-3-astra",
-        "title": "OpenAI-6.3 Astra 排名与价格"
-      },
-      "evidence": [
-        "external: score=19.0 sources=['github', 'news']"
-      ],
-      "why": [
-        "搜一搜需求分 0（曝光=None, CTR=None）",
-        "混合权重 search=0.5 external=0.5，动作加分=0",
-        "外部热度分 19（候选分=19.0）",
-        "动作=monitor，原因=covered，自动可执行=false"
-      ],
-      "score": {
-        "searchDemand": 0,
-        "externalDemand": 19,
-        "combined": 19,
-        "actionBoost": 0
-      },
-      "externalScore": 19.0,
-      "impressions": null,
-      "ctr": null
-    }
-  ]
+  "actions": []
 }

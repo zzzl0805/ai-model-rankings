@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T09:28:29Z",
+  "generatedAt": "2026-12-23T16:49:02Z",
   "goal": {
     "northStar": "微信搜一搜自然搜索 UV",
     "stages": [
@@ -20,7 +20,7 @@
     "indexedPages": null
   },
   "inputs": {
-    "signalsObservedAt": "2026-12-23T17:28:18+08:00",
+    "signalsObservedAt": "2026-12-24T00:48:52+08:00",
     "sources": [
       "hf",
       "hn",
@@ -32,52 +32,14 @@
       "ranking_diff"
     ],
     "sourceErrors": [],
-    "candidates": 1,
-    "observing": 6,
+    "candidates": 0,
+    "observing": 9,
     "searchQueries": 0
   },
   "scoring": "搜一搜需求分（曝光档位 0/20/40/60/80/100，CTR≥8% +10 / <2% -10；无数据 0）+ 外部热度分（候选分 0-100），两路都有等权平均；动作加分 create_page +20 / rewrite_title +10；priority 0-100。",
   "actions": {
-    "total": 1,
-    "byAction": {
-      "monitor": 1
-    },
-    "top": [
-      {
-        "query": "GPT-6.3 Astra",
-        "canonicalKey": "gpt63astra",
-        "action": "monitor",
-        "reason": "covered",
-        "autoApplicable": false,
-        "priority": 19,
-        "sources": [
-          "external"
-        ],
-        "page": {
-          "kind": "model",
-          "name": "GPT-6.3 Astra",
-          "slug": "gpt-6-3-astra",
-          "title": "OpenAI-6.3 Astra 排名与价格"
-        },
-        "evidence": [
-          "external: score=19.0 sources=['github', 'news']"
-        ],
-        "why": [
-          "搜一搜需求分 0（曝光=None, CTR=None）",
-          "混合权重 search=0.5 external=0.5，动作加分=0",
-          "外部热度分 19（候选分=19.0）",
-          "动作=monitor，原因=covered，自动可执行=false"
-        ],
-        "score": {
-          "searchDemand": 0,
-          "externalDemand": 19,
-          "combined": 19,
-          "actionBoost": 0
-        },
-        "externalScore": 19.0,
-        "impressions": null,
-        "ctr": null
-      }
-    ]
+    "total": 0,
+    "byAction": {},
+    "top": []
   }
 }
