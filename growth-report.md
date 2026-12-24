@@ -1,6 +1,6 @@
 # 增长飞轮日报（白盒）
 
-生成时间：2026-12-24T02:09:56Z
+生成时间：2026-12-24T09:06:41Z
 
 ## 目标进度
 - 北极星：微信搜一搜自然搜索 UV（不靠主动推广）
@@ -9,16 +9,25 @@
 - 搜一搜搜索词数据：no_data；收录页数：None
 
 ## 输入状态
-- 外部/国内信号时间：2026-12-24T10:09:45+08:00
+- 外部/国内信号时间：2026-12-24T17:06:28+08:00
 - 来源：hf, hn, github, news, cn_media, baidu_hot, openrouter, ranking_diff
-- 候选 0 个；observing 10 个；搜一搜查询 0 条
-- 源错误：[{"source": "news", "code": "http_429", "message": "News request failed", "at": "2026-12-24T10:09:45+08:00"}]
+- 候选 2 个；observing 7 个；搜一搜查询 0 条
+- 源错误：无
 
 ## 评分规则（可解释）
 搜一搜需求分（曝光档位 0/20/40/60/80/100，CTR≥8% +10 / <2% -10；无数据 0）+ 外部热度分（候选分 0-100），两路都有等权平均；动作加分 create_page +20 / rewrite_title +10；priority 0-100。
 
-## 今日动作（共 0 条：无）
-- 无动作（等待搜一搜搜索词数据或新热词信号）
+## 今日动作（共 2 条：monitor=2）
+- **[26] GPT-6.3 Astra** → `monitor`（covered，自动=False） 搜一搜 0 / 外部 26
+  - 搜一搜需求分 0（曝光=None, CTR=None）
+  - 混合权重 search=0.5 external=0.5，动作加分=0
+  - 外部热度分 26（候选分=26.0）
+  - 动作=monitor，原因=covered，自动可执行=false
+- **[22] Claude Fable 5.2** → `monitor`（covered，自动=False） 搜一搜 0 / 外部 22
+  - 搜一搜需求分 0（曝光=None, CTR=None）
+  - 混合权重 search=0.5 external=0.5，动作加分=0
+  - 外部热度分 22（候选分=22.0）
+  - 动作=monitor，原因=covered，自动可执行=false
 
 
 ## LLM 策略建议（只读，不自动执行）
