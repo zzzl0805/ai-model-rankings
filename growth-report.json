@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T09:06:41Z",
+  "generatedAt": "2026-12-24T16:42:17Z",
   "goal": {
     "northStar": "微信搜一搜自然搜索 UV",
     "stages": [
@@ -20,7 +20,7 @@
     "indexedPages": null
   },
   "inputs": {
-    "signalsObservedAt": "2026-12-24T17:06:28+08:00",
+    "signalsObservedAt": "2026-12-25T00:42:06+08:00",
     "sources": [
       "hf",
       "hn",
@@ -32,87 +32,14 @@
       "ranking_diff"
     ],
     "sourceErrors": [],
-    "candidates": 2,
-    "observing": 7,
+    "candidates": 0,
+    "observing": 10,
     "searchQueries": 0
   },
   "scoring": "搜一搜需求分（曝光档位 0/20/40/60/80/100，CTR≥8% +10 / <2% -10；无数据 0）+ 外部热度分（候选分 0-100），两路都有等权平均；动作加分 create_page +20 / rewrite_title +10；priority 0-100。",
   "actions": {
-    "total": 2,
-    "byAction": {
-      "monitor": 2
-    },
-    "top": [
-      {
-        "query": "GPT-6.3 Astra",
-        "canonicalKey": "gpt63astra",
-        "action": "monitor",
-        "reason": "covered",
-        "autoApplicable": false,
-        "priority": 26,
-        "sources": [
-          "external"
-        ],
-        "page": {
-          "kind": "model",
-          "name": "GPT-6.3 Astra",
-          "slug": "gpt-6-3-astra",
-          "title": "OpenAI-6.3 Astra 排名与价格"
-        },
-        "evidence": [
-          "external: score=26.0 sources=['news', 'ranking_diff']"
-        ],
-        "why": [
-          "搜一搜需求分 0（曝光=None, CTR=None）",
-          "混合权重 search=0.5 external=0.5，动作加分=0",
-          "外部热度分 26（候选分=26.0）",
-          "动作=monitor，原因=covered，自动可执行=false"
-        ],
-        "score": {
-          "searchDemand": 0,
-          "externalDemand": 26,
-          "combined": 26,
-          "actionBoost": 0
-        },
-        "externalScore": 26.0,
-        "impressions": null,
-        "ctr": null
-      },
-      {
-        "query": "Claude Fable 5.2",
-        "canonicalKey": "claudefable52",
-        "action": "monitor",
-        "reason": "covered",
-        "autoApplicable": false,
-        "priority": 22,
-        "sources": [
-          "external"
-        ],
-        "page": {
-          "kind": "model",
-          "name": "Claude Fable 5.2",
-          "slug": "claude-fable-5-2",
-          "title": "Claude Fable 5.2 排名与价格"
-        },
-        "evidence": [
-          "external: score=22.0 sources=['news', 'ranking_diff']"
-        ],
-        "why": [
-          "搜一搜需求分 0（曝光=None, CTR=None）",
-          "混合权重 search=0.5 external=0.5，动作加分=0",
-          "外部热度分 22（候选分=22.0）",
-          "动作=monitor，原因=covered，自动可执行=false"
-        ],
-        "score": {
-          "searchDemand": 0,
-          "externalDemand": 22,
-          "combined": 22,
-          "actionBoost": 0
-        },
-        "externalScore": 22.0,
-        "impressions": null,
-        "ctr": null
-      }
-    ]
+    "total": 0,
+    "byAction": {},
+    "top": []
   }
 }
