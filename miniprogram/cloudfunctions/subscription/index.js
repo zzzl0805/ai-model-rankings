@@ -11,6 +11,7 @@ try {
 const cloud = require('wx-server-sdk');
 const crypto = require('crypto');
 const https = require('https');
+const { buildUpdateEmail } = require('./email-template.js');
 
 cloud.init({ env: cloud.DYNAMIC_CURRENT_ENV });
 const db = cloud.database();
@@ -191,27 +192,7 @@ function escHtml(s) {
 }
 
 function buildFrontierEmail(opts) {
-  const title = escHtml(opts.title || '前沿雷达已更新');
-  const summary = escHtml(opts.summary || '前沿内容已更新');
-  const date = escHtml(opts.date || '');
-  const items = Array.isArray(opts.items) ? opts.items.slice(0, 5) : [];
-  const itemsHtml = items.length ? items.map(function (it, i) {
-    const n = (i + 1) < 10 ? '0' + (i + 1) : String(i + 1);
-    return '<tr><td style="width:42px;vertical-align:top;padding:0 12px 18px 0;font:600 12px -apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;color:#64748b;">' + n + '</td><td style="padding:0 0 18px 0;border-bottom:1px solid #edf1f6;"><div style="font:600 15px/1.5 -apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;color:#0f172a;">' + escHtml(it.title || '') + '</div><div style="margin-top:4px;font:400 13px/1.6 -apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;color:#64748b;">' + escHtml(it.subtitle || '') + '</div></td></tr>';
-  }).join('') : '';
-  const listHtml = itemsHtml ? '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse;margin-top:8px;">' + itemsHtml + '</table>' : '';
-  return '<!doctype html><html><body style="margin:0;padding:0;background:#f4f6fa;">' +
-    '<div style="max-width:600px;margin:0 auto;padding:24px 12px;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif;">' +
-    '<div style="background:#0f172a;border-radius:14px 14px 0 0;padding:24px 24px 20px;color:#ffffff;">' +
-    '<div style="font-size:11px;letter-spacing:1.2px;color:#93c5fd;font-weight:600;">FRONTIER RADAR</div>' +
-    '<div style="margin-top:8px;font-size:22px;line-height:1.35;font-weight:700;color:#ffffff;">' + title + '</div>' +
-    '<div style="margin-top:8px;font-size:13px;line-height:1.6;color:rgba(255,255,255,.68);">' + summary + '<span style="margin-left:8px;color:rgba(255,255,255,.45);">' + date + '</span></div>' +
-    '</div>' +
-    '<div style="background:#ffffff;border-radius:0 0 14px 14px;padding:24px 24px 22px;border:1px solid #e5eaf2;border-top:none;">' +
-    listHtml +
-    '<div style="margin-top:20px;padding:12px 16px;background:#f8fafc;border:1px solid #e5eaf2;border-radius:10px;font-size:12px;line-height:1.6;color:#475569;">打开小程序「AI模型排行」查看完整前沿内容。</div>' +
-    '<div style="margin-top:18px;font-size:11px;line-height:1.6;color:#94a3b8;">你收到这封邮件，是因为你在 AI模型排行 订阅了前沿更新。如需取消，请在「我的 → 订阅设置」中关闭邮箱渠道。</div>' +
-    '</div></div></body></html>';
+  return buildUpdateEmail(opts).html;
 }
 
 exports.main = async (event) => {
@@ -270,6 +251,7 @@ exports.main = async (event) => {
     const email = cleanEmail(event.email) || doc.email;
     if (!email) return { code: -2, msg: '请先填写邮箱' };
     if (!mailConfigured()) return { code: -3, msg: '邮箱服务未配置' };
+    if (doc.emailVerifySentAt && Date.now() - doc.emailVerifySentAt < 60 * 1000) return { code: -5, msg: '验证码发送过于频繁，请稍后再试' };
     const code = String(100000 + crypto.randomBytes(3).readUIntBE(0, 3) % 900000);
     const channels = Array.isArray(doc.channels) ? doc.channels : [];
     const data = Object.assign({}, doc, {
@@ -278,6 +260,8 @@ exports.main = async (event) => {
       emailPending: channels.indexOf('email') >= 0,
       emailVerifyCode: code,
       emailVerifyExpires: Date.now() + 24 * 3600 * 1000,
+      emailVerifySentAt: Date.now(),
+      emailVerifyAttempts: 0,
       createdAt: doc.createdAt || new Date(),
       updatedAt: new Date(),
     });
@@ -294,7 +278,12 @@ exports.main = async (event) => {
     const doc = await getDoc(openid) || {};
     const code = String(event.code || '').trim();
     if (!doc.emailVerifyCode || !doc.emailVerifyExpires || Date.now() > doc.emailVerifyExpires) return { code: -2, msg: '验证码已过期' };
-    if (code !== String(doc.emailVerifyCode)) return { code: -3, msg: '验证码不对' };
+    if ((doc.emailVerifyAttempts || 0) >= 5) return { code: -5, msg: '验证码错误次数过多，请重新获取' };
+    if (code !== String(doc.emailVerifyCode)) {
+      const failed = Object.assign({}, doc, { emailVerifyAttempts: (doc.emailVerifyAttempts || 0) + 1, updatedAt: new Date() });
+      await setDoc(openid, failed);
+      return { code: -3, msg: '验证码不对' };
+    }
     const channels = Array.isArray(doc.channels) ? doc.channels.slice() : [];
     if (doc.emailPending && channels.indexOf('email') < 0) channels.push('email');
     const data = Object.assign({}, doc, {
@@ -303,6 +292,7 @@ exports.main = async (event) => {
       emailPending: false,
       emailVerifyCode: '',
       emailVerifyExpires: 0,
+      emailVerifyAttempts: 0,
       createdAt: doc.createdAt || new Date(),
       updatedAt: new Date(),
     });
@@ -356,23 +346,23 @@ exports.main = async (event) => {
     }
     const revision = String(event.revision || '');
     if (!revision) return { code: -2, msg: 'missing revision' };
-    const title = String(event.title || '前沿更新（自动监测）');
-    const summary = String(event.summary || '自动监测 · 官方发布，未人工实测');
+    const kind = String(event.kind || 'frontier');
+    const title = String(event.title || (kind === 'ranking' ? 'AI榜单今日更新，谁变了？' : 'AI能边看视频边对话了'));
+    const summary = String(event.summary || (kind === 'ranking' ? '排名/价格/选型，点开看' : '4条新前沿，点开看能力/价格'));
+    const page = String(event.page || (kind === 'ranking' ? 'pages/index/index' : 'pages/frontier/frontier'));
     const dateText = String(event.date || new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10));
     const today = new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10);
     const tmpl = process.env.WX_TEMPLATE_ID || '';
-    let all = [];
-    let skip = 0;
-    while (true) {
-      let r;
-      try { r = await db.collection('subscriptions').skip(skip).limit(100).get(); }
-      catch (e) { return { code: -1, msg: 'db read failed' }; }
-      const rows = r.data || [];
-      all = all.concat(rows);
-      if (rows.length < 100) break;
-      skip += 100;
-      if (skip >= 2000) break;
-    }
+    const limit = Math.min(100, Math.max(1, Number(event.limit) || 50));
+    const cursor = Math.max(0, Number(event.cursor) || 0);
+    let rawRows = [];
+    try {
+      const r = await db.collection('subscriptions').skip(cursor).limit(limit + 1).get();
+      rawRows = r.data || [];
+    } catch (e) { return { code: -1, msg: 'db read failed' }; }
+    const hasMore = rawRows.length > limit;
+    const rows = rawRows.slice(0, limit);
+
     const retryableMail = function (msg) {
       if (/mail HTTP (5\d\d|429|408)\b/i.test(msg)) return true;
       if (/mail HTTP 4\d\d\b/i.test(msg)) return false;
@@ -385,16 +375,18 @@ exports.main = async (event) => {
       if (/wx (43101|40003|40037|41028|41030|47003)\b/.test(msg) || /invalid openid|invalid template|argument invalid/i.test(msg)) return false;
       return true;
     };
-    let sentEmail = 0, sentWechat = 0, skipped = 0;
-    let retryableErrors = 0, permanentErrors = 0, failedCount = 0, errors = [];
-    for (const raw of all) {
+    const processOne = async function (raw) {
+      const out = { sentEmail: 0, sentWechat: 0, skipped: 0, retryable: 0, permanent: 0, failed: 0, errors: [] };
       const oid = raw._id;
-      if (!oid) continue;
+      if (!oid) return out;
       const d = Object.assign({}, raw);
       delete d._id; delete d._openid;
       const topics = Array.isArray(d.topics) ? d.topics : [];
-      if (!topics.some(function (t) { return String(t).indexOf('frontier_') === 0; })) { skipped++; continue; }
-      if (d.lastDispatchRevision === revision) { skipped++; continue; }
+      const topicMatch = kind === 'ranking'
+        ? topics.indexOf('ranking') >= 0
+        : (kind === 'weekly' ? topics.indexOf('weekly') >= 0 : topics.some(function (t) { return String(t).indexOf('frontier_') === 0; }));
+      if (!topicMatch) { out.skipped++; return out; }
+      if (d.lastDispatchRevision === revision) { out.skipped++; return out; }
       let didAny = false, docRetryable = 0, docPermanent = 0, docErr = [];
       const hasEmail = Array.isArray(d.channels) && d.channels.indexOf('email') >= 0 && d.emailVerified && !!d.email;
       const hasWechat = Array.isArray(d.channels) && d.channels.indexOf('wechat') >= 0 && (d.wechatQuota || 0) > 0 && !!tmpl;
@@ -404,10 +396,9 @@ exports.main = async (event) => {
       const wechatEligible = hasWechat && !wechatDoneRev && d.lastWechatDate !== today;
       if (emailEligible) {
         try {
-          const mailText = title + '\n\n' + summary + '\n\n打开小程序「AI模型排行」查看完整前沿。';
-          const mailHtml = buildFrontierEmail({ title: title, summary: summary, date: dateText, items: event.items || [] });
-          await sendMail(d.email, '[AI模型排行] 前沿雷达（自动监测）· ' + dateText + ' 更新', mailText, mailHtml);
-          d.lastEmailDate = today; d.lastEmailRevision = revision; sentEmail++; didAny = true;
+          const mail = buildUpdateEmail({ kind: kind, title: title, summary: summary, date: dateText, items: event.items || [], frontierItems: event.frontierItems || [] });
+          await sendMail(d.email, mail.subject, mail.text, mail.html);
+          d.lastEmailDate = today; d.lastEmailRevision = revision; out.sentEmail++; didAny = true;
         } catch (e) {
           const msg = (e && e.message) || String(e);
           if (retryableMail(msg)) docRetryable++; else docPermanent++;
@@ -419,7 +410,7 @@ exports.main = async (event) => {
           const wxOpts = {
             touser: oid,
             templateId: tmpl,
-            page: 'pages/frontier/frontier',
+            page: page,
             data: {
               thing6: { value: title.slice(0, 20) },
               date4: { value: dateText },
@@ -430,7 +421,7 @@ exports.main = async (event) => {
           };
           if (process.env.WX_APP_SECRET) await sendWechatNative(wxOpts);
           else await cloud.openapi.subscribeMessage.send(wxOpts);
-          d.wechatQuota = Math.max(0, (d.wechatQuota || 0) - 1); d.lastWechatDate = today; d.lastWechatRevision = revision; sentWechat++; didAny = true;
+          d.wechatQuota = Math.max(0, (d.wechatQuota || 0) - 1); d.lastWechatDate = today; d.lastWechatRevision = revision; out.sentWechat++; didAny = true;
         } catch (e) {
           const msg = (e && (e.errMsg || e.message)) || String(e);
           if ((e && e.wxCode === 43101) || String(msg).indexOf('43101') >= 0) d.wechatQuota = 0;
@@ -447,13 +438,25 @@ exports.main = async (event) => {
         try { await setDoc(oid, d); }
         catch (e) { docRetryable++; docErr.push('db:' + ((e && e.message) || 'write failed').slice(0, 80)); }
       }
-      if (docRetryable || docPermanent) failedCount++;
-      retryableErrors += docRetryable;
-      permanentErrors += docPermanent;
-      errors = errors.concat(docErr);
+      out.retryable = docRetryable; out.permanent = docPermanent;
+      out.failed = (docRetryable || docPermanent) ? 1 : 0;
+      out.errors = docErr;
+      return out;
+    };
+
+    let sentEmail = 0, sentWechat = 0, skipped = 0;
+    let retryableErrors = 0, permanentErrors = 0, failedCount = 0, errors = [];
+    for (let i = 0; i < rows.length; i += 5) {
+      const results = await Promise.all(rows.slice(i, i + 5).map(processOne));
+      for (const r of results) {
+        sentEmail += r.sentEmail; sentWechat += r.sentWechat; skipped += r.skipped;
+        retryableErrors += r.retryable; permanentErrors += r.permanent; failedCount += r.failed;
+        errors = errors.concat(r.errors);
+      }
     }
     return { code: 0, revision: revision, sentEmail: sentEmail, sentWechat: sentWechat, skipped: skipped,
-             errors: errors.slice(0, 8), retryableErrors: retryableErrors, permanentErrors: permanentErrors, failedCount: failedCount };
+             errors: errors.slice(0, 8), retryableErrors: retryableErrors, permanentErrors: permanentErrors, failedCount: failedCount,
+             processed: rows.length, hasMore: hasMore, nextCursor: cursor + rows.length };
   }
 
   return { code: -1, msg: 'unknown action' };

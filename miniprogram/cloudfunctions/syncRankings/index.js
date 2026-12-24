@@ -16,6 +16,7 @@ try {
 const cloud = require('wx-server-sdk');
 const https = require('https');
 const { shouldUpload, isFrontierDowngrade } = require('./decision.js');
+const { buildPushCopy, buildRankingCopy, buildRankingItems } = require('./push-copy.js');
 
 cloud.init({ env: cloud.DYNAMIC_CURRENT_ENV });
 const db = cloud.database();
@@ -107,7 +108,7 @@ async function downloadCloudFile(fileID) {
   return JSON.parse(buf.toString('utf-8'));
 }
 
-async function updatePointer(fileID, lastUpdated, radarRevision, radarUpdated, radarDisabled, frontierRevision, frontierContentHash, pendingDispatchRevision) {
+async function updatePointer(fileID, lastUpdated, radarRevision, radarUpdated, radarDisabled, frontierRevision, frontierContentHash, pendingDispatchRevision, pendingRankingRevision, pendingDispatchCursor, pendingRankingCursor) {
   const meta = {
     fileID: fileID,
     lastUpdated: lastUpdated || '',
@@ -117,6 +118,9 @@ async function updatePointer(fileID, lastUpdated, radarRevision, radarUpdated, r
     frontierRevision: frontierRevision || '',
     frontierContentHash: frontierContentHash || '',
     pendingDispatchRevision: pendingDispatchRevision || '',
+    pendingRankingRevision: pendingRankingRevision || '',
+    pendingDispatchCursor: Number(pendingDispatchCursor) || 0,
+    pendingRankingCursor: Number(pendingRankingCursor) || 0,
     updateTime: new Date(),
     lastCheckedAt: new Date(),
   };
@@ -284,17 +288,24 @@ exports.main = async (event, context) => {
         return { title: copy.headline || e.title || '', subtitle: e.subtitle || e.summaryZh || '', date: e.publishedAt || '' };
       });
     };
-    const doDispatch = async function (rev, f, dateText) {
+    const doDispatch = async function (rev, f, dateText, kind, extraItems, cursor) {
+      kind = kind || 'frontier';
       try {
+        const copy = kind === 'ranking' ? buildRankingCopy(dateText || lastUpdated) : buildPushCopy(f, dateText || lastUpdated);
         const dr = await cloud.callFunction({
           name: 'subscription',
           data: {
             action: 'dispatch',
+            kind: kind,
             revision: rev,
-            title: '前沿更新（自动监测）',
-            summary: '自动监测 · 官方发布，未人工实测',
-            date: dateText || lastUpdated,
-            items: buildItems(f),
+            title: copy.title,
+            summary: copy.summary,
+            date: copy.date,
+            page: copy.page,
+            cursor: Number(cursor) || 0,
+            limit: 50,
+            items: kind === 'ranking' ? (extraItems || []) : buildItems(f),
+            frontierItems: kind === 'ranking' ? buildItems(f) : [],
           },
         });
         const dres = (dr && dr.result) || {};
@@ -304,7 +315,8 @@ exports.main = async (event, context) => {
           code: dres.code, sentEmail: dres.sentEmail, sentWechat: dres.sentWechat,
           skipped: dres.skipped, retryableErrors: retryable,
           permanentErrors: Number(dres.permanentErrors || 0), failedCount: Number(dres.failedCount || 0),
-          errors: dres.errors,
+          errors: dres.errors, processed: Number(dres.processed || 0),
+          hasMore: !!dres.hasMore, nextCursor: Number(dres.nextCursor || 0),
         };
         if (!info.ok) console.error('[syncRankings] dispatch result:', JSON.stringify(info).slice(0, 300));
         return info;
@@ -313,15 +325,28 @@ exports.main = async (event, context) => {
         return { ok: false, retryableErrors: 1, error: String((e && e.message) || e).slice(0, 200) };
       }
     };
-    const clearPending = async function () {
-      try { await db.collection('rankings').doc('current').update({ data: { pendingDispatchRevision: '' } }); } catch (e5) {}
+    const clearPending = async function (field) {
+      field = field || 'pendingDispatchRevision';
+      const data = {};
+      data[field] = '';
+      data[field === 'pendingRankingRevision' ? 'pendingRankingCursor' : 'pendingDispatchCursor'] = 0;
+      try { await db.collection('rankings').doc('current').update({ data: data }); } catch (e5) {}
+    };
+    const setCursor = async function (field, value) {
+      const data = {}; data[field] = Number(value) || 0;
+      try { await db.collection('rankings').doc('current').update({ data: data }); } catch (e6) {}
     };
 
     if (cur && !shouldUpload(curInfo, incInfo)) {
       let retryInfo = null;
       if (cur.pendingDispatchRevision && frontier && frontierRevision && cur.pendingDispatchRevision === frontierRevision) {
-        retryInfo = await doDispatch(frontierRevision, frontier, lastUpdated);
-        if (retryInfo.ok) await clearPending();
+        retryInfo = await doDispatch(frontierRevision, frontier, lastUpdated, 'frontier', null, cur.pendingDispatchCursor || 0);
+        if (retryInfo.ok && !retryInfo.hasMore) await clearPending('pendingDispatchRevision');
+        else if (retryInfo.ok && retryInfo.hasMore) await setCursor('pendingDispatchCursor', retryInfo.nextCursor);
+      } else if (cur.pendingRankingRevision) {
+        retryInfo = await doDispatch(cur.pendingRankingRevision, frontier, lastUpdated, 'ranking', buildRankingItems(parsed), cur.pendingRankingCursor || 0);
+        if (retryInfo.ok && !retryInfo.hasMore) await clearPending('pendingRankingRevision');
+        else if (retryInfo.ok && retryInfo.hasMore) await setCursor('pendingRankingCursor', retryInfo.nextCursor);
       }
       try {
         await db.collection('rankings').doc('current').update({ data: { lastCheckedAt: new Date() } });
@@ -343,15 +368,25 @@ exports.main = async (event, context) => {
 
     // 4. 更新数据库指针（小程序端 getRankings 据此拉取）
     const frontierChanged = !!(frontierRevision && (!cur || cur.frontierRevision !== frontierRevision));
+    const rankingChanged = !!(cur && cur.lastUpdated && lastUpdated && cur.lastUpdated !== lastUpdated);
     const pendingRev = frontierChanged ? frontierRevision : ((cur && cur.pendingDispatchRevision) || '');
+    const pendingRanking = frontierChanged ? '' : (rankingChanged ? ('ranking:' + lastUpdated) : ((cur && cur.pendingRankingRevision) || ''));
+    const pendingCursor = frontierChanged ? 0 : Number((cur && cur.pendingDispatchCursor) || 0);
+    const pendingRankingCursor = frontierChanged ? 0 : (rankingChanged ? 0 : Number((cur && cur.pendingRankingCursor) || 0));
     await updatePointer(up.fileID, lastUpdated, radarRevision, radarUpdated,
-      cur ? cur.radarDisabled === true : false, frontierRevision, frontierContentHash, pendingRev);
+      cur ? cur.radarDisabled === true : false, frontierRevision, frontierContentHash, pendingRev, pendingRanking, pendingCursor, pendingRankingCursor);
 
-    // 前沿内容版本变化 / 上次 dispatch 未完成时，触发订阅推送（每用户幂等 + 失败保留 pending 重试）
+    // 前沿内容版本变化优先；否则排行/价格数据日期变化时触发榜单提醒；分批发送 + pending 重试
     let dispatchInfo = null;
     if (pendingRev && frontier) {
-      dispatchInfo = await doDispatch(pendingRev, frontier, lastUpdated);
-      if (dispatchInfo.ok) await clearPending();
+      dispatchInfo = await doDispatch(pendingRev, frontier, lastUpdated, 'frontier', null, pendingCursor);
+      if (dispatchInfo.ok && !dispatchInfo.hasMore) await clearPending('pendingDispatchRevision');
+      else if (dispatchInfo.ok && dispatchInfo.hasMore) await setCursor('pendingDispatchCursor', dispatchInfo.nextCursor);
+    } else if (pendingRanking) {
+      const rankingItems = buildRankingItems(parsed);
+      dispatchInfo = await doDispatch(pendingRanking, frontier, lastUpdated, 'ranking', rankingItems, pendingRankingCursor);
+      if (dispatchInfo.ok && !dispatchInfo.hasMore) await clearPending('pendingRankingRevision');
+      else if (dispatchInfo.ok && dispatchInfo.hasMore) await setCursor('pendingRankingCursor', dispatchInfo.nextCursor);
     }
 
     return { code: 0, msg: '同步成功', lastUpdated: lastUpdated, fileID: up.fileID,

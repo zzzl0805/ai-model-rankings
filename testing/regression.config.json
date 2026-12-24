@@ -185,6 +185,60 @@
       "report": "stdout + regression report"
     },
     {
+      "id": "push-copy",
+      "layer": "L1",
+      "tier": "quick",
+      "required": true,
+      "command": [
+        "node",
+        "scripts/check_push_copy.js"
+      ],
+      "goalIds": [
+        "G-002",
+        "G-004"
+      ],
+      "capabilityIds": [
+        "C-001",
+        "C-004",
+        "C-006"
+      ],
+      "triggers": [
+        "miniprogram/cloudfunctions/syncRankings/push-copy.js",
+        "miniprogram/cloudfunctions/syncRankings/index.js",
+        "miniprogram/cloudfunctions/subscription/index.js"
+      ],
+      "baseline": "标题/摘要 <=20 字、含点击钩子、无违规词",
+      "threshold": "all assertions pass",
+      "report": "stdout + regression report"
+    },
+    {
+      "id": "email-template",
+      "layer": "L1",
+      "tier": "quick",
+      "required": true,
+      "command": [
+        "node",
+        "scripts/check_email_template.js"
+      ],
+      "goalIds": [
+        "G-002",
+        "G-004",
+        "G-005"
+      ],
+      "capabilityIds": [
+        "C-004",
+        "C-005",
+        "C-006"
+      ],
+      "triggers": [
+        "miniprogram/cloudfunctions/subscription/email-template.js",
+        "miniprogram/cloudfunctions/subscription/index.js"
+      ],
+      "baseline": "浅色正文可见 + kind 模板正确 + 转义/无旧文案",
+      "threshold": "all assertions pass",
+      "report": "stdout + regression report"
+    },
+    {
       "id": "frontier-golden",
       "layer": "L2",
       "tier": "full",
@@ -417,7 +471,9 @@
         "frontier-revision",
         "frontier-golden",
         "deploy-consistency",
-        "smoke"
+        "smoke",
+        "push-copy",
+        "email-template"
       ]
     },
     {
@@ -485,7 +541,9 @@
         "radar-sync",
         "frontier-revision",
         "deploy-consistency",
-        "smoke"
+        "smoke",
+        "push-copy",
+        "email-template"
       ]
     },
     {

@@ -1,0 +1,48 @@
+#!/usr/bin/env node
+'use strict';
+const path = require('path');
+const ROOT = path.resolve(__dirname, '..');
+const { buildPushCopy, buildRankingCopy, buildRankingItems } = require(path.join(ROOT, 'miniprogram/cloudfunctions/syncRankings/push-copy.js'));
+const frontier = require(path.join(ROOT, 'pipeline/frontier.approved.json'));
+let fail = 0;
+function ok(n, c, d) { if (c) console.log('ok  ', n); else { fail++; console.error('FAIL', n, d || ''); } }
+function len(s) { return Array.from(String(s)).length; }
+const copy = buildPushCopy(frontier, '2026-12-23');
+console.log('copy:', JSON.stringify(copy));
+ok('title non-empty', !!copy.title);
+ok('title <=20 chars', len(copy.title) <= 20, copy.title + ' len=' + len(copy.title));
+ok('title is hook or 前沿', copy.title.indexOf('前沿') >= 0 || /AI|模型|对话|视频/.test(copy.title));
+ok('title no 自动监测/GPT/ChatGPT', !/自动监测|GPT|ChatGPT/i.test(copy.title));
+ok('summary non-empty', !!copy.summary);
+ok('summary <=20 chars', len(copy.summary) <= 20, copy.summary + ' len=' + len(copy.summary));
+ok('summary has click hook', /点开/.test(copy.summary) && /能力|价格|新模型/.test(copy.summary));
+ok('summary no 自动监测/GPT/ChatGPT', !/自动监测|GPT|ChatGPT/i.test(copy.summary));
+ok('page frontier', copy.page === 'pages/frontier/frontier');
+ok('date passed', copy.date === '2026-12-23');
+const sample = buildPushCopy({ events: [
+  { title: 'Claude Opus 5.6 & Sonnet 5.6：编码与 3D 设计', audience: ['generalist'] },
+  { title: 'OpenAI-6.2 Cyber：网络安全模型', audience: ['engineer'] },
+  { title: 'Claude Duet：主动找活干的 Agent', audience: ['investor'] }
+] }, '2026-12-23');
+console.log('sample:', JSON.stringify(sample));
+ok('sample title hooks cyber', sample.title === 'AI网络安全模型来了', sample.title);
+ok('live video hook', copy.title === 'AI能边看视频边对话了', copy.title);
+ok('summary count + cta', copy.summary === '4条新前沿，点开看能力/价格', copy.summary);
+ok('sample summary len', len(sample.summary) <= 20);
+const rcopy = buildRankingCopy('2026-12-24');
+console.log('ranking copy:', JSON.stringify(rcopy));
+ok('ranking title <=20', len(rcopy.title) <= 20 && rcopy.title.indexOf('榜单') >= 0, rcopy.title);
+ok('ranking summary <=20', len(rcopy.summary) <= 20 && /点开看/.test(rcopy.summary), rcopy.summary);
+ok('ranking page', rcopy.page === 'pages/index/index');
+ok('ranking copy no forbidden', !/自动监测|GPT|ChatGPT/i.test(rcopy.title + rcopy.summary));
+const ritems = buildRankingItems({ data: {
+  text: { overall: [{ rank: 1, name: 'GPT-6.3 Astra (Max)', provider: 'Openai', elo: 1549.64, delta: 2 }, { rank: 2, name: 'Gemini 4 Carbon (High)', provider: 'Google', elo: 1527.01 }] },
+  webdev: { overall: [{ rank: 1, name: 'Claude Fable 5.2', provider: 'Anthropic', elo: 1500 }] },
+  agent: { overall: [{ rank: 1, name: 'DeepSeek V4.1', provider: 'DeepSeek', elo: 1490 }] }
+} });
+console.log('ranking items:', JSON.stringify(ritems));
+ok('ranking items 1-5', ritems.length >= 1 && ritems.length <= 5);
+ok('ranking items sanitized', ritems.length > 0 && !/GPT|ChatGPT/i.test(JSON.stringify(ritems)), JSON.stringify(ritems));
+ok('ranking items have rank/elo', ritems[0].title.indexOf('文本榜 #1') >= 0 && ritems[0].subtitle.indexOf('Elo 1550') >= 0, JSON.stringify(ritems[0]));
+if (fail) { console.error('\nPUSH_COPY_CHECK_FAILED ' + fail); process.exit(1); }
+console.log('\nPUSH_COPY_CHECK_OK');
