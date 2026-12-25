@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T09:18:16Z",
+  "generatedAt": "2026-12-25T16:44:33Z",
   "goal": {
     "northStar": "微信搜一搜自然搜索 UV",
     "stages": [
@@ -20,7 +20,7 @@
     "indexedPages": null
   },
   "inputs": {
-    "signalsObservedAt": "2026-12-25T17:18:05+08:00",
+    "signalsObservedAt": "2026-12-26T00:44:19+08:00",
     "sources": [
       "hf",
       "hn",
@@ -33,7 +33,7 @@
     ],
     "sourceErrors": [],
     "candidates": 3,
-    "observing": 9,
+    "observing": 10,
     "searchQueries": 0
   },
   "scoring": "搜一搜需求分（曝光档位 0/20/40/60/80/100，CTR≥8% +10 / <2% -10；无数据 0）+ 外部热度分（候选分 0-100），两路都有等权平均；动作加分 create_page +20 / rewrite_title +10；priority 0-100。",
