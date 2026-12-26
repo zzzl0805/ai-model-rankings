@@ -1,10 +1,10 @@
 {
   "project": "AI模型排行",
   "currentVersion": "v2.9.0",
-  "stage": "v2.9.0 Quiet Premium UI + 隐私政策修订，待上传体验版（不提审）",
+  "stage": "v2.9.0 Quiet Premium UI + 隐私政策修订已上传体验版（不提审）；提审前需在 MP 后台更新《用户隐私保护指引》（邮箱/订阅消息/Resend 境外）",
   "formalRelease": "v2.6.0 已通过审核",
   "updatedAt": "2026-12-26",
-  "summary": "Quiet Premium 全站 UI 刷新（4 tab + 详情 + 前沿分包 + 57 SEO 页共享样式）已实现：quiet-ui/frontier-ui 通过、check_pages 73/73 0 error、full regression 17/17、主包余量 81,931 B；未上传。",
+  "summary": "v2.9.0 已上传体验版（不提审）：Quiet Premium 全站 UI + 隐私政策重写 + subscription 云函数修复；78/78 页 0 error、full regression 17/17、主包余量 78,377 B；正式版仍 v2.6.0。",
   "tasks": [
     {
       "id": "frontier",
@@ -209,7 +209,7 @@
     {
       "id": "mp-privacy-guide",
       "title": "提审前更新平台《用户隐私保护指引》",
-      "detail": "in-app 隐私政策已更新并修订阅云函数；微信公众平台《用户隐私保护指引》需声明邮箱/订阅消息/Resend 第三方接收方与跨境；本轮仅上传体验版，不提审"
+      "detail": "in-app 隐私政策已更新并修订阅云函数已部署；提审前需在微信公众平台《用户隐私保护指引》声明邮箱/订阅消息/Resend 第三方接收方与跨境；本轮仅上传体验版"
     }
   ],
   "next": [
@@ -243,14 +243,15 @@
     {
       "version": "v2.9.0",
       "title": "Quiet Premium 全站 UI 刷新",
-      "status": "已实现，本地验证通过，未上传",
+      "status": "体验版已上传（不提审）",
       "notes": [
         "单一系统无衬线；浅灰白底/白卡/蓝交互/≤5%琥珀",
         "4 tab + 详情 + 前沿分包 + 57 SEO 页",
         "隐私政策不一致未关闭前禁止上传",
         "78/78 页 0 error（rebase auto-growth +5 落地页）",
         "主包 2,018,775 B（余量 78,377 B）",
-        "隐私政策修订、subscription 云函数已部署"
+        "隐私政策修订、subscription 云函数已部署",
+        "2026-12-26 上传成功：主包 1,748,914 B / 总 1,847,291 B（manifest release-2.9.0）"
       ]
     },
     {

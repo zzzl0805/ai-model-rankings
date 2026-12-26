@@ -805,10 +805,11 @@
       "releaseEvidence": [
         "docs/features/v2.9-quiet-premium-ui.md",
         "docs/reviews/v2.9-quiet-premium-ui.md",
-        "reports/regression/20261226T084648Z-full.json"
+        "docs/ops/release.md#版本记录",
+        "reports/regression/20261226T090604Z-full.json"
       ],
       "baseline": "v2.8 分层旧 CSS（深色 masthead、金/蓝/纸色 token 分裂、9–10px 合规脚注 2.37:1）；目标 Quiet Premium 单一 token + 系统无衬线 + AA + 浅色导航",
-      "verification": "本地验证：quiet-ui 通过（含 --self-test）、frontier-ui 通过、check_pages 78/78 0 error（rebase auto-growth 新增 5 落地页）、full regression 17/17 通过（2 e2e-only skipped）、主包 2,018,775 B（余量 78,377 B）；待上传 v2.9.0 体验版",
+      "verification": "本地验证 + 上传：quiet-ui（含 --self-test）/frontier-ui 通过、check_pages 78/78 0 error、full regression 17/17（2 e2e-only skipped）；v2.9.0 于 2026-12-26 上传体验版（总 1,847,291 B，主包 1,748,914 B），未提审；待平台隐私指引更新后提审",
       "reviewAfter": "发版后 2 周看首屏点击/订阅/回访与可读性反馈；无提升则回滚或继续 A/B"
     },
     {
@@ -841,7 +842,7 @@
         "docs/ops/release.md#版本记录"
       ],
       "baseline": "旧隐私写“不收集邮箱”但订阅按 openid 存 email/偏好；emailChanged 未清旧验证码；cleanupInvalid 无服务端守卫且删除条件过宽",
-      "verification": "合规/SEO 与红队均 approve（无 must_change）；check_quiet_ui/self-test 通过、full 17/17；privacy/about/云函数已改；待部署 subscription 云函数并上传体验版；平台《用户隐私保护指引》须提审前由用户在 MP 后台更新",
+      "verification": "合规/SEO 与红队均 approve（无 must_change）；privacy/about 已按订阅实现重写；subscription 云函数已部署（cleanupInvalid wx_server 守卫 + verifyReset + 删除条件对齐），超时 30s 保持；quiet-ui/self-test + full 17/17 + check_pages 78/78；v2.9.0 已上传体验版；平台《用户隐私保护指引》需提审前由用户在 MP 后台更新",
       "reviewAfter": "提审前确认平台隐私指引已声明邮箱/订阅消息/第三方接收方与跨境；上线后检查订阅授权、删除请求 7 个工作日闭环"
     }
   ],
