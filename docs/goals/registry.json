@@ -808,7 +808,7 @@
         "reports/regression/20261226T084648Z-full.json"
       ],
       "baseline": "v2.8 分层旧 CSS（深色 masthead、金/蓝/纸色 token 分裂、9–10px 合规脚注 2.37:1）；目标 Quiet Premium 单一 token + 系统无衬线 + AA + 浅色导航",
-      "verification": "本地验证：quiet-ui 通过（含 --self-test）、frontier-ui 通过、check_pages 73/73 0 error、full regression 17/17 通过（2 e2e-only skipped）、主包 2,016,479 B（余量 80,673 B）；未上传（隐私政策不一致未关闭前禁止上传/提审）",
+      "verification": "本地验证：quiet-ui 通过（含 --self-test）、frontier-ui 通过、check_pages 78/78 0 error（rebase auto-growth 新增 5 落地页）、full regression 17/17 通过（2 e2e-only skipped）、主包 2,018,775 B（余量 78,377 B）；待上传 v2.9.0 体验版",
       "reviewAfter": "发版后 2 周看首屏点击/订阅/回访与可读性反馈；无提升则回滚或继续 A/B"
     },
     {

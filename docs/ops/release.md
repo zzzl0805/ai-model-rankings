@@ -23,7 +23,7 @@ release.sh 是排他入口，按顺序执行：
 7. `check_frontier`（前沿数据/三视角/契约）
 7.1 `check_quiet_ui`（Quiet Premium tokens/AA/绑定/共享类/固定文案/图标/路由/包体）
 7.2 `check_frontier_ui`（前沿页 UI hooks/类/声明格式）
-8. `check_pages`（app.json + subpackages 动态生成，硬断言 73 页，0 console error）
+8. `check_pages`（app.json + subpackages 动态生成页数（当前 78 页），0 console error）
 7. `health_check --cloud`
 8. 主包体积（逐文件 `st_size` 求和，排除 subpackage/cloudfunctions/packOptions.ignore，<2MB）
 9. 生成 release manifest（commit/dataVersion/page count/gate 结果/gate hash）

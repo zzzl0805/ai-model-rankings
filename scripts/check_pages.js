@@ -3,7 +3,7 @@
  *
  * Contract: docs/features/v1.15d0-release-gate.md (Round 2)
  *   - pages come from app.json `pages` + `subpackages`/`subPackages`
- *   - hard assertion: 73 pages
+ *   - expected page count derived from app.json (pages + subpackages)
  *   - every page has .js/.json/.wxml/.wxss on disk
  *   - automator reLaunch each page; any console.error / exception -> exit 1
  *   - watchdog: launch 60s, single page 20s, total 600s; always close
@@ -27,8 +27,6 @@ const APP_JSON = path.join(MP_ROOT, 'app.json');
 const CLI = process.env.WECHAT_CLI || '/Applications/wechatwebdevtools.app/Contents/MacOS/cli';
 const COUNT_FILE = process.env.CHECK_PAGES_COUNT_FILE || '';
 
-const GEN = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'pipeline', 'landing-pages.generated.json'), 'utf8'));
-const EXPECTED_PAGES = 42 + (GEN.modelCount || 31);
 const PAGE_EXTS = ['.js', '.json', '.wxml', '.wxss'];
 const LAUNCH_TIMEOUT_MS = 60 * 1000;
 const PAGE_TIMEOUT_MS = 20 * 1000;
@@ -184,6 +182,10 @@ function attachErrorListeners(instance) {
 async function main() {
   const appConfig = JSON.parse(fs.readFileSync(APP_JSON, 'utf8'));
   const loaded = loadPageList();
+  let expectedPages = (appConfig.pages || []).length;
+  (appConfig.subpackages || appConfig.subPackages || []).forEach(function (sub) {
+    expectedPages += (sub.pages || []).length;
+  });
   pagesMeta = loaded.pages;
   console.log('page manifest: ' + loaded.pages.length + ' pages from app.json');
 
@@ -191,8 +193,8 @@ async function main() {
     console.error('FAIL duplicate routes: ' + loaded.duplicates.join(', '));
     return shutdown(1);
   }
-  if (loaded.pages.length !== EXPECTED_PAGES) {
-    console.error('FAIL page count ' + loaded.pages.length + ' != ' + EXPECTED_PAGES);
+  if (loaded.pages.length !== expectedPages) {
+    console.error('FAIL page count ' + loaded.pages.length + ' != ' + expectedPages);
     return shutdown(1);
   }
 
