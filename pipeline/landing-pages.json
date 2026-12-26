@@ -138,7 +138,7 @@
     }
   ],
   "modelRules": {
-    "maxModels": 33,
+    "maxModels": 34,
     "pinned": [
       {
         "name": "GPT-6.3 Astra (Max)",
@@ -219,6 +219,11 @@
         "name": "Qwen4-35B-A3B",
         "slug": "qwen4-35b-a3b",
         "title": "Qwen4-35B-A3B 排名与价格"
+      },
+      {
+        "name": "Qwen3-30B-A3B-Instruct (2507)",
+        "slug": "qwen3-30b-a3b-instruct",
+        "title": "Qwen3-30B-A3B-Instruct 排名与价格"
       }
     ],
     "topN": {

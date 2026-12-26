@@ -71,7 +71,8 @@
     "pages/model-claude-sonnet-5-6/model-claude-sonnet-5-6",
     "pages/model-kimi-k3-2-flash/model-kimi-k3-2-flash",
     "pages/model-dreamina-seedance-2-6/model-dreamina-seedance-2-6",
-    "pages/model-qwen4-35b-a3b/model-qwen4-35b-a3b"
+    "pages/model-qwen4-35b-a3b/model-qwen4-35b-a3b",
+    "pages/model-qwen3-30b-a3b-instruct/model-qwen3-30b-a3b-instruct"
   ],
   "subpackages": [
     {
