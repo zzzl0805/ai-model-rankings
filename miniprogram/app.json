@@ -111,15 +111,15 @@
     }
   },
   "window": {
-    "navigationBarBackgroundColor": "#F7F7F5",
+    "navigationBarBackgroundColor": "#EEF3F5",
     "navigationBarTitleText": "AI模型排行",
     "navigationBarTextStyle": "black",
-    "backgroundColor": "#F7F7F5"
+    "backgroundColor": "#EEF3F5"
   },
   "tabBar": {
-    "color": "#66696F",
-    "selectedColor": "#1D4ED8",
-    "backgroundColor": "#FFFFFF",
+    "color": "#556B72",
+    "selectedColor": "#225E8E",
+    "backgroundColor": "#FCFEFD",
     "borderStyle": "white",
     "list": [
       {

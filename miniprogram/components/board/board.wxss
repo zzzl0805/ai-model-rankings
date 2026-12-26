@@ -1,51 +1,52 @@
-/* components/board/board.wxss — Quiet Premium (local literal colors; no app token dependency) */
+/* components/board/board.wxss — Quiet Premium 晨雾蓝灰（本地字面色，不依赖 app tokens） */
 .board {
   margin: 10px 16px 0;
-  background: #FFFFFF;
+  background: #FCFEFD;
+  border: 1px solid #D7E4E8;
   border-radius: 20px;
   overflow: hidden;
-  box-shadow: 0 6px 22px rgba(23, 24, 26, .05);
+  box-shadow: 0 6px 22px rgba(23, 52, 72, .06);
 }
 .board-meta {
   padding: 10px 14px;
   font-size: 12px;
   line-height: 17px;
-  color: #66696F;
-  background: #FFFFFF;
-  border-bottom: 1px solid #F1F1EF;
+  color: #556B72;
+  background: #F4F8F9;
+  border-bottom: 1px solid #D7E4E8;
 }
 .board-empty {
   padding: 32px 16px;
   text-align: center;
   font-size: 12.5px;
   line-height: 19px;
-  color: #66696F;
+  color: #556B72;
 }
 .board-row {
   display: flex;
   align-items: center;
   min-height: 52px;
   padding: 8px 14px;
-  border-bottom: 1px solid #F1F1EF;
+  border-bottom: 1px solid #D7E4E8;
   box-sizing: border-box;
 }
 .board-row:last-child {
   border-bottom: none;
 }
 .board-row:active {
-  background: #F7F7F5;
+  background: #F4F8F9;
 }
 .col-rank {
   width: 28px;
   flex-shrink: 0;
   font-size: 12px;
   font-weight: 600;
-  color: #66696F;
+  color: #556B72;
   font-variant-numeric: tabular-nums;
   font-feature-settings: "tnum";
 }
 .rank-top {
-  color: #1D4ED8;
+  color: #225E8E;
   font-weight: 700;
 }
 .col-main {
@@ -57,7 +58,7 @@
   font-size: 14px;
   line-height: 20px;
   font-weight: 600;
-  color: #17181A;
+  color: #17282E;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -72,25 +73,25 @@
 .row-provider {
   font-size: 12px;
   line-height: 16px;
-  color: #66696F;
+  color: #556B72;
 }
 .row-proxy {
   padding: 0 6px;
   border-radius: 999px;
-  background: #F1F1EF;
+  background: #E4EEF1;
   font-size: 12px;
   line-height: 16px;
-  color: #4B4E54;
+  color: #40555C;
 }
 .row-price {
   font-size: 12px;
   line-height: 16px;
-  color: #4B4E54;
+  color: #40555C;
   font-variant-numeric: tabular-nums;
   font-feature-settings: "tnum";
 }
 .row-price-none {
-  color: #66696F;
+  color: #556B72;
 }
 .col-elo {
   flex-shrink: 0;
@@ -99,7 +100,7 @@
   line-height: 20px;
   font-weight: 700;
   letter-spacing: -0.2px;
-  color: #17181A;
+  color: #17282E;
   font-variant-numeric: tabular-nums;
   font-feature-settings: "tnum";
 }

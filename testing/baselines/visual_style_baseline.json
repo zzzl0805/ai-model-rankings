@@ -1,0 +1,172 @@
+{
+  "meta": {
+    "version": "2.10.0",
+    "writtenAt": "2026-12-26T14:23:24.420Z",
+    "note": "runtime computed style golden (automator); screenshots /tmp/ai-ui-shots-v2.10 (not committed)",
+    "env": {
+      "windowWidth": 390,
+      "pixelRatio": 3,
+      "SDKVersion": "3.17.0",
+      "model": "iPhone 12/13 (Pro)",
+      "platform": "devtools"
+    }
+  },
+  "checks": {
+    "env": {
+      "windowWidth": 390,
+      "pixelRatio": 3,
+      "SDKVersion": "3.17.0",
+      "model": "iPhone 12/13 (Pro)",
+      "platform": "devtools"
+    },
+    "index.pageBg": "rgb(238, 243, 245)",
+    "index.headerBgImage": "linear-gradient(rgb(232, 241, 243) 0%, rgb(238, 243, 245) 55%, rgb(238, 243, 245) 100%)",
+    "index.today": {
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top-color": "rgb(215, 228, 232)",
+      "border-top-width": "1px",
+      "border-radius": "20px"
+    },
+    "index.eloColor": "rgb(23, 40, 46)",
+    "index.filterBorder": "rgb(110, 135, 142)",
+    "index.featurepill": {
+      "background-color": "rgb(227, 238, 245)",
+      "color": "rgb(34, 94, 142)"
+    },
+    "index.overflow": {
+      "scrollWidth": 390,
+      "pageRight": 390,
+      "windowWidth": 390
+    },
+    "frontier.pageBg": "rgb(238, 243, 245)",
+    "frontier.headerBgImage": "linear-gradient(rgb(232, 241, 243) 0%, rgb(238, 243, 245) 55%, rgb(238, 243, 245) 100%)",
+    "frontier.leadCard": {
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top-color": "rgb(215, 228, 232)"
+    },
+    "frontier.pillOn": {
+      "background-color": "rgb(227, 238, 245)",
+      "color": "rgb(34, 94, 142)",
+      "border-top-color": "rgb(34, 94, 142)"
+    },
+    "frontier.onlySubOn": {
+      "background-color": "rgb(227, 238, 245)",
+      "color": "rgb(34, 94, 142)",
+      "border-top-color": "rgb(34, 94, 142)"
+    },
+    "frontier.overflow": {
+      "scrollWidth": 390,
+      "pageRight": 390,
+      "windowWidth": 390
+    },
+    "recommend.budgetEntry": {
+      "background-color": "rgb(227, 238, 245)",
+      "color": "rgb(34, 94, 142)",
+      "border-top-color": "rgb(34, 94, 142)"
+    },
+    "recommend.selectLink": {
+      "background-color": "rgb(227, 238, 245)",
+      "color": "rgb(34, 94, 142)",
+      "border-top-color": "rgb(34, 94, 142)"
+    },
+    "recommend.sceneCard": {
+      "background-color": "rgb(252, 254, 253)",
+      "border-top-color": "rgb(215, 228, 232)"
+    },
+    "recommend.countActive": {
+      "background-color": "rgb(227, 238, 245)",
+      "color": "rgb(34, 94, 142)",
+      "border-top-color": "rgb(34, 94, 142)"
+    },
+    "recommend.compareAction": {
+      "background-color": "rgb(34, 94, 142)",
+      "color": "rgb(255, 255, 255)"
+    },
+    "recommend.modelCard": {
+      "border-top-color": "rgb(215, 228, 232)"
+    },
+    "recommend.overflow": {
+      "scrollWidth": 390,
+      "pageRight": 390,
+      "windowWidth": 390
+    },
+    "mine.subSection": {
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top-color": "rgb(215, 228, 232)"
+    },
+    "mine.tagOn": {
+      "background-color": "rgb(227, 238, 245)",
+      "color": "rgb(34, 94, 142)",
+      "border-top-color": "rgb(34, 94, 142)"
+    },
+    "mine.subBtnOn": {
+      "background-color": "rgb(227, 238, 245)",
+      "color": "rgb(34, 94, 142)",
+      "border-top-color": "rgb(34, 94, 142)"
+    },
+    "mine.switchOn": {
+      "background-color": "rgb(34, 94, 142)"
+    },
+    "mine.overflow": {
+      "scrollWidth": 390,
+      "pageRight": 390,
+      "windowWidth": 390
+    },
+    "detail.card": {
+      "background-color": "rgb(252, 254, 253)",
+      "border-top-color": "rgb(215, 228, 232)"
+    },
+    "detail.metric": {
+      "background-color": "rgb(244, 248, 249)",
+      "border-top-color": "rgb(215, 228, 232)"
+    },
+    "detail.actionPrimary": {
+      "background-color": "rgb(34, 94, 142)",
+      "color": "rgb(255, 255, 255)"
+    },
+    "detail.actionFav": {
+      "border-top-color": "rgb(110, 135, 142)"
+    },
+    "detail.overflow": {
+      "scrollWidth": 390,
+      "pageRight": 390,
+      "windowWidth": 390
+    },
+    "06-landing.overflow": {
+      "scrollWidth": 390,
+      "pageRight": 390,
+      "windowWidth": 390
+    },
+    "06-landing.titleColor": "rgb(23, 40, 46)",
+    "07-family.overflow": {
+      "scrollWidth": 390,
+      "pageRight": 390,
+      "windowWidth": 390
+    },
+    "07-family.titleColor": "rgb(23, 40, 46)",
+    "08-board.overflow": {
+      "scrollWidth": 390,
+      "pageRight": 390,
+      "windowWidth": 390
+    },
+    "08-board.titleColor": "rgb(23, 40, 46)",
+    "09-event.overflow": {
+      "scrollWidth": 390,
+      "pageRight": 0,
+      "windowWidth": 390
+    },
+    "09-event.titleColor": "rgb(23, 40, 46)",
+    "10-search.overflow": {
+      "scrollWidth": 390,
+      "pageRight": 0,
+      "windowWidth": 390
+    },
+    "10-search.titleColor": "rgb(23, 40, 46)",
+    "11-weekly.overflow": {
+      "scrollWidth": 390,
+      "pageRight": 0,
+      "windowWidth": 390
+    },
+    "11-weekly.titleColor": "rgb(23, 40, 46)"
+  }
+}

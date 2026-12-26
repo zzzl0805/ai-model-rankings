@@ -10,8 +10,11 @@
 |---|---|---|---|
 | **L1 模块/单元/契约** | 代码正确、契约不破 | 每次改动（quick/full） | `scripts/check_frontier_auto.py`、`check_frontier_gate.js`、`check_frontier_revision.js`、`check_radar_sync.js`、`check_growth_plan.py`、`check_policy_loop.py`、`check_trend_signals.py`、`check_trend_logic.js`、`check_llm_strategy.py`、`tests/l1/test_regression_contract.py` |
 | **L2 目标级 golden 评测** | 对目标指标和人工基线设阈值；改核心逻辑必跑 | 版本迭代 / 改 frontier 核心逻辑（full 或 pulse 强制） | `tests/evals/eval_frontier_auto.py` + `tests/golden/frontier_auto_golden.json` + `testing/baselines/frontier_auto_baseline.json` |
+| **UI 视觉契约/运行时 golden** | tokens/对比度/零旧色/控件边界/图标/包体（L1）+ computed style/scrollWidth/CTA 唯一（L2） | UI 改动 quick 跑 `visual-tokens`；发版前跑 `visual-golden`（e2e required，不加入 pulse） | `scripts/lib/visual-tokens.js` + `scripts/check_visual_tokens.js` + `scripts/visual_style_golden.js` + `testing/baselines/visual_style_baseline.json` |
 | **L3 变更回归门** | 改什么必跑什么（pulse matrix）+ 基线 delta，不达标阻断 | 所有带 `--changed-since` 的回归 | `testing/regression.config.json.pulse` + `scripts/regression_runner.py` |
 | **L4 上线后目标复盘** | 用真实指标判断保留/降级/下线 | 上线前 e2e + 上线后定期 | `scripts/goal_review.py` + `reports/goals/latest.json` + `docs/goals/reviews/` |
+
+**UI 验收约定（2026-12-26 起）**：截图不是验收方式；L1 视觉令牌契约（毫秒级）+ L2 运行时计算样式 golden（一次 JSON 基线；环境失败非零退出不记 skip）+ 发版前一次 `check_pages` 78 页 sweep。截图只用于方向确认/异常排查，写 `/tmp/` 不入库、不逐页读取；DevTools/automator 串行不并发。详见 `docs/ops/product-change-sop.md` Gate 4。
 
 **goal_smoke（独立于四层）**：`tests/smoke/test_goal_smoke.py` 自动发现；只断言外部结果（已发布 seed/approved、增长输入、榜单数据），不读过内部实现；防「模块全绿但偏离目标」。新功能必须自带测试，影响核心目标的改动必须补 goal_smoke 断言。
 

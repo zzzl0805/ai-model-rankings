@@ -1,6 +1,6 @@
 .privacy-page {
   height: 100%;
-  background-color: #FFFFFF;
+  background-color: var(--q-surface);
 }
 
 .container {
@@ -16,13 +16,13 @@
   display: block;
   font-size: 40rpx;
   font-weight: 700;
-  color: #0F172A;
+  color: var(--q-ink);
   margin-bottom: 8rpx;
 }
 
 .page-date {
   font-size: 24rpx;
-  color: #66707C;
+  color: var(--q-muted);
 }
 
 /* -- Section -- */
@@ -34,14 +34,14 @@
   display: block;
   font-size: 30rpx;
   font-weight: 700;
-  color: #0F172A;
+  color: var(--q-ink);
   margin-bottom: 16rpx;
 }
 
 .section-body {
   display: block;
   font-size: 28rpx;
-  color: #334155;
+  color: var(--q-ink);
   line-height: 1.8;
   margin-bottom: 12rpx;
 }
@@ -50,35 +50,35 @@
 .contact-card {
   margin-top: 12rpx;
   padding: 24rpx;
-  background-color: #F5F7FA;
+  background-color: var(--q-bg);
   border-radius: 12rpx;
 }
 
 .contact-line {
   font-size: 26rpx;
-  color: #0F5EF0;
+  color: var(--q-blue);
   line-height: 1.8;
 }
 
 /* -- Footer -- */
 .footer-section {
   padding-top: 32rpx;
-  border-top: 1rpx solid #E4E8EE;
+  border-top: 1rpx solid var(--q-line);
 }
 
 .footnote {
   font-size: 26rpx;
-  color: #66707C;
+  color: var(--q-muted);
 }
 
 /* ================= v1.6 ================= */
-page { background: #F5F7FA; font-size: 14px; }
-.privacy-page { background: #F5F7FA; }
+page { background: var(--q-bg); font-size: 14px; }
+.privacy-page { background: var(--q-bg); }
 .container { padding: 32rpx 28rpx 64rpx; }
-.page-title { font-size: 20px; font-weight: 600; color: #0F172A; }
-.page-date { font-size: 12px; color: #5B6675; }
-.section-title { font-size: 16px; color: #0F172A; }
-.section-body { font-size: 14px; line-height: 1.75; color: #334155; }
-.contact-card { background: #FFFFFF; border: 1rpx solid #E4E8EE; border-radius: 12rpx; padding: 20rpx; }
-.contact-line { font-size: 13px; color: #334155; }
-.footnote { font-size: 12px; color: #5B6675; }
+.page-title { font-size: 20px; font-weight: 600; color: var(--q-ink); }
+.page-date { font-size: 12px; color: var(--q-ink-2); }
+.section-title { font-size: 16px; color: var(--q-ink); }
+.section-body { font-size: 14px; line-height: 1.75; color: var(--q-ink); }
+.contact-card { background: var(--q-surface); border: 1px solid var(--q-line); border-radius: 12rpx; padding: 20rpx; }
+.contact-line { font-size: 13px; color: var(--q-ink); }
+.footnote { font-size: 12px; color: var(--q-ink-2); }

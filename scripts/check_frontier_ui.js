@@ -24,7 +24,7 @@ const classNames = new Set();
 wxml.replace(/class="([^"]+)"/g, (_, v) => { v.split('{{')[0].split(/\s+/).forEach((c) => { if (c) classNames.add(c); }); });
 const missing = [...classNames].filter((c) => wxss.indexOf('.' + c) < 0);
 ok('all static wxml classes styled', missing.length === 0, missing.join(','));
-ok('wxss uses Quiet Premium tokens', wxss.indexOf('var(--q-bg') >= 0 && wxss.indexOf('var(--q-blue') >= 0 && wxss.indexOf('#1D4ED8') >= 0 && wxss.indexOf('#F7F7F5') >= 0);
+ok('wxss uses Quiet Premium tokens', wxss.indexOf('var(--q-bg') >= 0 && wxss.indexOf('var(--q-blue') >= 0 && wxss.indexOf('var(--q-grad-hero)') >= 0 && wxss.indexOf('#1D4ED8') < 0 && wxss.indexOf('#F7F7F5') < 0);
 ok('wxss no dark masthead', !/#0F172A|#0B1220|#F3F6FB/.test(wxss));
 ok('wxss has quiet card/lead hierarchy', wxss.indexOf('.card') >= 0 && wxss.indexOf('.lead-card') >= 0 && wxss.indexOf('.lead-title') >= 0);
 ok('wxss has hero and card hierarchy', wxss.indexOf('.lead-card') >= 0 && wxss.indexOf('.lead-title') >= 0 && wxss.indexOf('.card') >= 0);

@@ -15,7 +15,7 @@
   <view wx:if="{{dataError}}" class="error">{{dataError}}</view>
 
   <view class="search-box">
-    <icon class="search-icon" type="search" size="14" color="#7A8494" />
+    <icon class="search-icon" type="search" size="14" color="#556B72" />
     <input
       class="search-input"
       placeholder="搜索项目名 / 作者 / 备注"

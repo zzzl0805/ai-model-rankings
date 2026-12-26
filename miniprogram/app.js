@@ -1,3 +1,5 @@
+var localRankings = require('./data/rankings.js');
+
 App({
   globalData: {
     favorites: [],
@@ -110,6 +112,11 @@ App({
         var content = fs.readFileSync(tempFilePath, 'utf-8');
         var data = JSON.parse(content);
         if (data && data.data) {
+          // 分类/维度属于本地配置，云端旧文件可能带损坏缓存：始终以本地配置为准
+          try {
+            if (localRankings && localRankings.categories && localRankings.categories.length) data.categories = localRankings.categories;
+            if (localRankings && localRankings.dimensions && localRankings.dimensions.length) data.dimensions = localRankings.dimensions;
+          } catch (e0) {}
           that.globalData.cloudRankings = data;
           that.globalData.cloudState = 'ready';
           console.log('[App] 云端数据已加载');

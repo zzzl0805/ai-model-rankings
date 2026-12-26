@@ -15,14 +15,14 @@ var ROW_H = 80;
 var MAX_ROWS = 10;
 
 var COLOR = {
-  ink: '#0F172A',
-  sub: '#5B6675',
-  faint: '#66707C',
-  line: '#E4E8EE',
-  blue: '#0F5EF0',
-  gold: '#C8A24A',
-  blueDark: '#0F172A',
-  blueBg: '#EEF3FF',
+  ink: '#17282E',
+  sub: '#40555C',
+  faint: '#556B72',
+  line: '#D7E4E8',
+  blue: '#225E8E',
+  gold: '#B45309',
+  blueDark: '#17282E',
+  blueBg: '#E3EEF5',
 };
 
 function roundRect(ctx, x, y, w, h, r) {
@@ -289,7 +289,7 @@ Component({
       var top = rows[0];
       if (top) {
         var cy = 442;
-        ctx.fillStyle = '#F4F7FF';
+        ctx.fillStyle = '#EEF5F9';
         roundRect(ctx, PAD, cy, W - PAD * 2, 150, 18);
         ctx.fill();
         ctx.fillStyle = COLOR.gold;
@@ -491,7 +491,7 @@ Component({
 
       // 价格
       var cardY = 590;
-      ctx.fillStyle = '#F8FAFC';
+      ctx.fillStyle = '#F4F8F9';
       roundRect(ctx, PAD, cardY, W - PAD * 2, 136, 16);
       ctx.fill();
       ctx.fillStyle = COLOR.sub;
@@ -585,7 +585,7 @@ Component({
       models.forEach(function (name, i) {
         var cardX = PAD + labelW + colW * i + 8;
         var cardW = colW - 16;
-        ctx.fillStyle = '#F4F7FF';
+        ctx.fillStyle = '#EEF5F9';
         roundRect(ctx, cardX, 274, cardW, 84, 12);
         ctx.fill();
         var cx = cardX + cardW / 2;
@@ -610,7 +610,7 @@ Component({
       rows.forEach(function (r, ri) {
         var ry = y0 + ri * rowH;
         if (ri % 2 === 0) {
-          ctx.fillStyle = '#FAFBFD';
+          ctx.fillStyle = '#FCFEFD';
           ctx.fillRect(PAD, ry, tableW, rowH);
         }
         ctx.fillStyle = COLOR.sub;

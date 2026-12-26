@@ -71,14 +71,10 @@ function getData(callback) {
           dimensions: [],
         };
       }
-      // categories/dimensions 始终用本地（配置数据，不需要每次上传）
+      // categories/dimensions 始终用本地（配置数据，不需要每次上传；避免云端旧/损坏缓存覆盖）
       var local = getLocalData();
-      if (!normalized.categories || !normalized.categories.length) {
-        normalized.categories = local.categories;
-      }
-      if (!normalized.dimensions || !normalized.dimensions.length) {
-        normalized.dimensions = local.dimensions;
-      }
+      normalized.categories = local.categories;
+      normalized.dimensions = local.dimensions;
       callback(normalized);
     } else {
       callback(getLocalData());

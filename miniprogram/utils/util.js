@@ -51,11 +51,11 @@ function getPriceTier(pricing) {
 
 function getPriceColor(tier) {
   switch (tier) {
-    case 'free': return '#10B981';
-    case 'cheap': return '#06B6D4';
-    case 'moderate': return '#F59E0B';
-    case 'expensive': return '#EF4444';
-    default: return '#64748B';
+    case 'free': return '#1B7356';
+    case 'cheap': return '#225E8E';
+    case 'moderate': return '#B45309';
+    case 'expensive': return '#B42318';
+    default: return '#556B72';
   }
 }
 

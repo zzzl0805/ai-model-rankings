@@ -167,6 +167,40 @@
       "report": "stdout + regression report"
     },
     {
+      "id": "visual-tokens",
+      "layer": "L1",
+      "tier": "quick",
+      "required": true,
+      "command": [
+        "node",
+        "scripts/check_visual_tokens.js",
+        "--self-test"
+      ],
+      "goalIds": [
+        "G-001",
+        "G-003",
+        "G-005"
+      ],
+      "capabilityIds": [
+        "C-001",
+        "C-002",
+        "C-005",
+        "C-006"
+      ],
+      "triggers": [
+        "miniprogram/styles/tokens.wxss",
+        "miniprogram/app.wxss",
+        "miniprogram/app.json",
+        "miniprogram/**/*.wxss",
+        "miniprogram/assets/icons/**",
+        "scripts/lib/visual-tokens.js",
+        "scripts/check_visual_tokens.js"
+      ],
+      "baseline": "v2.9.1 旧 QP 电光蓝/近黑/深描边 + 大量裸 hex；对照 dashui visual_tokens_contract 流程",
+      "threshold": "token exact + contrast matrix + zero raw/old colors + icon pixels + package headroom",
+      "report": "stdout + regression report"
+    },
+    {
       "id": "radar-sync",
       "layer": "L1",
       "tier": "quick",
@@ -544,6 +578,38 @@
       "baseline": "health_check full chain pass",
       "threshold": "exit 0; cloud pointer current",
       "report": "stdout + regression report"
+    },
+    {
+      "id": "visual-golden",
+      "layer": "L2",
+      "tier": "e2e",
+      "required": true,
+      "command": [
+        "node",
+        "scripts/visual_style_golden.js"
+      ],
+      "goalIds": [
+        "G-001",
+        "G-003",
+        "G-005"
+      ],
+      "capabilityIds": [
+        "C-001",
+        "C-002",
+        "C-005",
+        "C-006"
+      ],
+      "triggers": [
+        "miniprogram/**/*.wxss",
+        "miniprogram/styles/tokens.wxss",
+        "miniprogram/app.wxss",
+        "miniprogram/app.json",
+        "testing/baselines/visual_style_baseline.json",
+        "scripts/visual_style_golden.js"
+      ],
+      "baseline": "testing/baselines/visual_style_baseline.json (env 390 iPhone 12/13 Pro devtools; 12 pages computed style)",
+      "threshold": "computed style matches baseline; no overflow; CTA hierarchy; DevTools env failures exit 1",
+      "report": "stdout + baseline diff"
     }
   ],
   "pulse": [
@@ -709,14 +775,22 @@
         "miniprogram/package-about/**",
         "miniprogram/utils/subscription.js",
         "miniprogram/utils/frontier-source.js",
+        "miniprogram/utils/model-meta.js",
+        "miniprogram/utils/cloud-data.js",
+        "miniprogram/app.js",
+        "miniprogram/styles/tokens.wxss",
+        "miniprogram/package-radar/**",
         "scripts/check_subscription_quota.js",
-        "scripts/check_frontier_revision.js"
+        "scripts/check_frontier_revision.js",
+        "scripts/check_visual_tokens.js",
+        "scripts/lib/visual-tokens.js"
       ],
       "suites": [
         "quiet-ui",
         "frontier-ui",
         "subscription-quota",
         "frontier-revision",
+        "visual-tokens",
         "smoke"
       ]
     }

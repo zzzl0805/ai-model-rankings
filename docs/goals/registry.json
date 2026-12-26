@@ -262,7 +262,8 @@
         "R-002",
         "R-010",
         "R-011",
-        "R-013"
+        "R-013",
+        "R-014"
       ],
       "gaps": [
         "官方源覆盖仅 4 家，xAI/Mistral/Meta 未接入",
@@ -274,7 +275,9 @@
         "frontier-auto-unit",
         "frontier-gate-negative",
         "frontier-revision",
-        "frontier-golden"
+        "frontier-golden",
+        "visual-tokens",
+        "visual-golden"
       ],
       "stageGate": "L1 全过 + L2 golden 达阈值 + goal_smoke + deploy_consistency + check_frontier phase=c；上线后 L4 复盘保留/迭代/降级"
     },
@@ -293,7 +296,8 @@
       "requirements": [
         "R-004",
         "R-008",
-        "R-011"
+        "R-011",
+        "R-014"
       ],
       "gaps": [
         "GitHub Actions schedule 延迟/偶发漏跑",
@@ -304,6 +308,8 @@
         "radar-sync",
         "deploy-consistency",
         "health-check-cloud",
+        "visual-tokens",
+        "visual-golden",
         "goal-smoke"
       ],
       "stageGate": "数据完整性 ≥500 条/12 类 + 安全阀不覆盖 + health_check 通过 + no-downgrade 验证"
@@ -383,7 +389,8 @@
         "R-006",
         "R-011",
         "R-012",
-        "R-013"
+        "R-013",
+        "R-014"
       ],
       "gaps": [
         "审核驳回原因尚未结构化回写到 registry",
@@ -392,6 +399,8 @@
       "acceptanceTests": [
         "frontier-gate-negative",
         "subscription-quota",
+        "visual-tokens",
+        "visual-golden",
         "goal-smoke",
         "health-check-cloud",
         "deploy-consistency"
@@ -416,7 +425,8 @@
       "requirements": [
         "R-009",
         "R-010",
-        "R-011"
+        "R-011",
+        "R-014"
       ],
       "gaps": [
         "L4 真实指标回写仍需人工/后台快照",
@@ -426,7 +436,9 @@
       "acceptanceTests": [
         "goal-smoke",
         "frontier-golden",
-        "regression-runner-contract"
+        "regression-runner-contract",
+        "visual-tokens",
+        "visual-golden"
       ],
       "stageGate": "新需求无目标对齐/验收测试不得评审通过；改什么必跑脉冲矩阵；e2e 不允许静默 SKIP"
     }
@@ -893,6 +905,58 @@
       "baseline": "前沿顶部日期取排行榜 lastUpdated（2026-12-26）而非内容版本日期（2026-12-22.10）；微信提醒 grantWechat 上限 3 且 mine 可重复授权；quota=0 文案误报已送达",
       "verification": "Round 2 delta 4/4 approve_with_changes（0 blocker）；独立 Post-review pass（P2/P3 已修复）；check_subscription_quota --self-test（纯函数+VM action 沙盒：legacy 3→1、get/save/verifyEmail/unsubscribe/requestEmailVerify/grantWechat/cleanupInvalid、dispatch 成功/43101/47003/可重试/并发 grant/并发删除/混合渠道/native HTTPS 路径）、check_frontier_revision（getContentDate + frontier load 级日期测试）、check_quiet_ui --self-test、check_frontier_ui、check_package_size（2,025,483 B，余量 71,669 B）；quick 12/12、full 18/18（2 e2e-only skipped）；check_pages 78/78 0 error；subscription 云函数已部署（Active/30s/Nodejs16.13）；v2.9.1 于 2026-12-26 上传体验版（主包 1,758,307 B / 总 1,857,084 B，manifest release-2.9.1；未提审）",
       "reviewAfter": "上线后检查前沿日期与 frontierRevision 内容版本一致、微信提醒最多显示剩余 1 次且发送成功清零；连续多日无合格新发布导致内容停在旧日期时，评估“最近检查/暂无新发布”提示或另案扩展官方源（xAI/Mistral/Meta 未接入，不改本轮选稿规则）"
+    },
+    {
+      "id": "R-014",
+      "title": "晨雾蓝灰 UI 细化 + 视觉令牌/运行时 golden 流程（v2.10.0）",
+      "goalIds": [
+        "G-001",
+        "G-003",
+        "G-005"
+      ],
+      "capabilityIds": [
+        "C-001",
+        "C-002",
+        "C-005",
+        "C-006"
+      ],
+      "status": "implemented",
+      "implementation": [
+        "miniprogram/styles/tokens.wxss",
+        "miniprogram/app.wxss",
+        "miniprogram/app.json",
+        "miniprogram/pages/index/index.wxss",
+        "miniprogram/pages/frontier/frontier.wxss",
+        "miniprogram/pages/recommend/recommend.wxss",
+        "miniprogram/pages/mine/mine.wxss",
+        "miniprogram/pages/detail/detail.wxss",
+        "miniprogram/package-frontier/styles/frontier.wxss",
+        "miniprogram/styles/model-landing.wxss",
+        "miniprogram/styles/board-page.wxss",
+        "miniprogram/components/board/board.wxss",
+        "miniprogram/components/region-toggle/region-toggle.wxss",
+        "miniprogram/assets/icons/*.png",
+        "miniprogram/components/poster/poster.js",
+        "scripts/lib/visual-tokens.js",
+        "scripts/check_visual_tokens.js",
+        "scripts/visual_style_golden.js"
+      ],
+      "tests": [
+        "visual-tokens",
+        "visual-golden",
+        "quiet-ui",
+        "frontier-ui",
+        "goal-smoke"
+      ],
+      "releaseEvidence": [
+        "docs/features/v2.10-soft-mist-ui.md",
+        "docs/reviews/v2.10-soft-mist-ui.md",
+        "docs/ops/release.md#版本记录",
+        "testing/baselines/visual_style_baseline.json"
+      ],
+      "baseline": "v2.9.1 电光蓝 #1D4ED8 + 近黑 #17181A + 深控件描边 #767B83 + 纯白大卡在 #F7F7F5 上；核心页 WXSS 510 处裸 hex/397 fallback；无运行时视觉 golden",
+      "verification": "实现+本地验证：visual-tokens --self-test（tokens/31 对比度/零旧色零裸色 WXSS+WXML+UI JS/控件 control/图标像素/包体）、visual_style_golden 12 页 computed-style 基线 + 截图 /tmp（不入库）、quiet-ui/frontier-ui/subscription-quota/frontier-revision 通过、quick 13/13、full 19/19（3 e2e-only skipped）、check_pages 78/78 0 error、主包 2,021,625 B（余量 75,527 B）；Post-review 首轮 fail → 修复 → 复审 R2-01..R2-05 修复 → 最终 Post-review **pass**（0 must_fix）；check_pages 78/78 0 error；quick 13/13（20261226T142545Z）、full 19/19（20261226T142546Z）；v2.10.0 于 2026-12-26 上传体验版（主包 1,753,915 B / 总 1,852,512 B，manifest release-2.10.0；未提审）；流程优化 SOP v1.3/D-011 已落",
+      "reviewAfter": "体验版对比截图检查刺眼/白块/蓝点是否明显降低；主观评分 <4/5 或 AA/热区/包体回退则迭代或回滚；后续新增 UI 先跑 tokens 契约与 visual golden；范围外 legacy 页已最小调色板对齐，结构重做另案"
     }
   ],
   "decisions": [
@@ -949,6 +1013,18 @@
       "date": "2026-12-26",
       "decision": "平台《用户隐私保护指引》按订阅实现更新：相册（仅写入）、剪切板、邮箱用途，另列 Resend 第三方 SDK；同步填写并提交提审版本隐私指引，随后提交 v2.9.0 审核",
       "reason": "非第三方小程序无 setPrivacySetting API，须在 MP 后台更新；提审前必须完成平台指引，审核通过后正式发布"
+    },
+    {
+      "id": "D-010",
+      "date": "2026-12-26",
+      "decision": "v2.10 以晨雾蓝灰（bg #EEF3F5 / surface #FCFEFD / blue #225E8E）替代 v2.9 纯白+电光蓝，并采用 dashui 式 tokens 单源 + L1 visual_tokens_contract + L2 visual_style_golden；仅用蓝灰而非绿色/奶油，暖色仅 ≤5% 点缀；本决策覆盖 v2.9 “无渐变装饰”表述",
+      "reason": "用户反馈颜色/首页刺眼；参考 dashui 晨光新芽的视觉方法与测试流程，同时保持 AI 排行蓝灰科技识别"
+    },
+    {
+      "id": "D-011",
+      "date": "2026-12-26",
+      "decision": "优化固定验收流程（SOP v1.3）：UI 验收=tokens 契约 + 运行时 computed-style golden（自动）；截图只用于方向确认/异常排查，不逐页读图/不入库；check_pages 78 页 sweep 只在发版前跑一次；DevTools/automator 串行不并发；320/414 以静态规则+发版前可选抽查为准",
+      "reason": "用户明确要求“固定流程相关的也要优化”；解决逐页截图验收效率低、主观及并发 DevTools 导致 golden 超时假失败的问题"
     }
   ]
 }

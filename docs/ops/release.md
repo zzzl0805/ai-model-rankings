@@ -18,18 +18,20 @@ release.sh 是排他入口，按顺序执行：
 3. admin 路由检查（`app.json` 不得注册 `pages/admin/admin`）
 4. `check_identity` → `check_profiles` → `check_profile_data` → `check_list_price`
 5. `check_fixture` → `check_audit` → `check_cost_value`
-6. `check_radar`（数据 schema/禁词/本地快照/分包归属）
-6.1 `check_radar_sync`（merge/stale/幂等/内容真值/CI 契约）
+6. `check_radar`（数据 schema/禁词/本地快照/分包归属）→ `check_radar_sync`
 7. `check_frontier`（前沿数据/三视角/契约）
-7.1 `check_quiet_ui`（Quiet Premium tokens/AA/绑定/共享类/固定文案/图标/路由/包体）
-7.2 `check_frontier_ui`（前沿页 UI hooks/类/声明格式）
-7.3 `check_subscription_quota --self-test`（v2.9.1：微信提醒额度 ≤1/四态状态/隐私字段/action 沙盒）
-7.4 `check_frontier_revision`（v2.9.1：前沿内容日期口径 + frontier 页面 load 级日期测试）
-8. `check_pages`（app.json + subpackages 动态生成页数（当前 78 页），0 console error）
-7. `health_check --cloud`
-8. 主包体积（逐文件 `st_size` 求和，排除 subpackage/cloudfunctions/packOptions.ignore，<2MB）
-9. 生成 release manifest（commit/dataVersion/page count/gate 结果/gate hash）
-10. `cli upload --version <版本>`（最后一步）
+8. `check_quiet_ui`（Quiet Premium tokens/AA/绑定/共享类/固定文案/图标/路由/包体；含 `--self-test` 可选）
+9. `check_frontier_ui`
+10. `check_subscription_quota --self-test`（v2.9.1 微信额度/四态/隐私/沙盒）
+11. `check_frontier_revision`（v2.9.1 内容日期 + 页面 load 级）
+12. `check_visual_tokens --self-test`（v2.10 tokens 单源/对比度/零旧色零裸色 WXSS+WXML+UI JS/控件 control/图标像素/包体；契约源 `scripts/lib/visual-tokens.js`）
+13. `check_pages`（app.json + subpackages 动态生成页数（当前 78 页），0 console error）
+14. `health_check --cloud`
+15. 主包体积（逐文件 `st_size` 求和，排除 subpackage/cloudfunctions/packOptions.ignore，<2MB）
+16. 生成 release manifest（commit/dataVersion/page count/gate 结果/gate hash）
+17. `cli upload --version <版本>`（最后一步）
+
+> 不在 release.sh 顺序内的 L2 视觉门禁：`node scripts/visual_style_golden.js`（e2e required，不加入 quick/pulse；需 DevTools 登录；环境失败非零退出，不记 skip/pass；基线 `testing/baselines/visual_style_baseline.json`，截图只写 `/tmp/ai-ui-shots-v2.10/` 不入库）。发版前人工/脚本单独跑一次；日常 UI 迭代用 `visual-tokens` + `quiet-ui` + `frontier-ui` 毫秒级门禁，截图不是验收方式。
 
 任一步失败即 `exit 1`，不会调用 upload。manifest 写入 `pipeline/output/release-<版本>.json`（已在 `.gitignore`，避免门禁自锁），记录每个 gate 的结果、gateHash、主包体积估算、`--info-output` 上传信息和 upload 结果。主包 gate 按文件系统 `st_size` 估算；开发者工具显示的实际值可通过 `MAIN_PACKAGE_ACTUAL_BYTES` 环境变量写入 manifest。
 
@@ -193,6 +195,7 @@ cli cloud functions deploy --env cloud1-d7g5tmh916383e8b5 \
 | v2.0.0-walk1 | 2026-12-14 上传（体验版，不提审） | 4-tab Walking Skeleton：前沿/排行/选型/我的；5 事件+5 产品；三视角；事件/产品/搜索/周摘要；50 页；主包 1.5MB / 前沿分包 14.6KB / 雷达分包 52.2KB |
 | v2.0.0-walk2 | 2026-12-14 上传（体验版，不提审） | **排行第一 tab**；前沿第二；前沿标识「体验版种子/非正式发布」；50 页；主包 1.5MB |
 | v2.4.0 | 2026-12-20 云函数/Workflow 上线（无需重传小程序） | 热词监测（外部公开信号）：trend-signals.yml 每小时采集 HF/HN/GitHub/OpenRouter + 榜单 diff → signals 分支/整点 tag → trendScan（唯一写 search_candidates，30 分钟 timer，管理员邮件）；不采集任何用户数据；probe 三域名 ok；真实 smoke 产出 signals 且 trendScan 读到 tag、写入候选并发送 1 封测试邮件 |
+| v2.10.0 | 2026-12-26 上传（体验版，不提审） | **晨雾蓝灰 UI 细化 + 视觉流程**：tokens 单源 `styles/tokens.wxss`（#EEF3F5/#FCFEFD/#17282E/#225E8E/#6E878E，31 对比度对）；核心 5 页 + 共享 62 页 + 7 legacy 页 + poster/model-meta/search/图标全量调色板对齐；控件边界 ≥3:1、每页实底蓝 CTA ≤1、选中态 soft、header 渐变仅 index/frontier/mine、tinted 边/柔影/分节条；landing 云端 categories 乱码修复（强制本地 categories/dimensions）；新增 `visual-tokens`（L1 quick/release，WXSS+WXML+UI JS 零旧色/对比度/控件/图标像素/包体）与 `visual-golden`（L2 e2e，12 页 computed style/溢出/CTA 计数，基线 `testing/baselines/visual_style_baseline.json`，失败非零退出）；Post-review 两轮 fail→修复→最终 pass；quick 13/13、full 19/19（3 e2e-only skipped）、check_pages 78/78 0 error；主包 2,021,625 B（余量 75,527 B）；上传主包 1,753,915 B / 总 1,852,512 B（manifest release-2.10.0）；流程优化 SOP v1.3/D-011（截图不作验收、不逐页读图、发版前一次 sweep） |
 | v2.9.1 | 2026-12-26 上传（体验版，不提审） | **已知 BUG 修复**：前沿顶部日期改内容版本日 `内容 MM-DD`（不再取排行榜 `lastUpdated`；无日期隐藏；`getContentDate` revision→contentReviewedAt→updated）；微信提醒额度上限 3→1（`quota.js`、全路径归一化、grant 幂等、dispatch 成功清零、永久错误 invalid 可重授权、并发 grant seq 保护、四态状态、一次性文案、save-before-grant）；隐私字段补发送结果/授权状态/授权序号；about v2.9.1；新增 `subscription-quota` suite + `check_frontier_revision` 日期/load 级测试并接入 release.sh；Post-review pass；quick 12/12、full 18/18（2 e2e-only skipped）、check_pages 78/78 0 error；subscription 云函数已部署（Active/30s/Nodejs16.13）；上传主包 1,758,307 B / 总 1,857,084 B（manifest release-2.9.1）；未提审 |
 | v2.9.0 | 2026-12-26 上传体验版 → 19:15:38 提交审核（审核中） | Quiet Premium 全站 UI 刷新：4 tab + 模型详情 + 前沿分包 + 共享 SEO 落地页；隐私政策按订阅实现重写（openid/邮箱/验证码临时字段/Resend 境外/删除路径）并修 subscription 云函数（cleanupInvalid wx_server 守卫、emailChanged 清验证码、无主题/渠道/邮箱即删）；auto-growth 后 78/78 页 0 error；full regression 17/17；主包估算 1.925MB / 上传主包 1.75MB；新增 quiet-ui + check_package_size 门禁；MP 后台《用户隐私保护指引》现网版与提审版已更新（相册写入/剪切板/邮箱/Resend SDK），已提交审核；线上版本 2.6.1 |
 | v2.8.0 | 2026-12-26 上传（体验版，不提审） | 前沿页 UI 刷新：深色头条大卡 + 白卡列表层级 + 产品库中文简介；单层 design tokens；保留全部筛选/订阅/搜索/详情交互；73/73 页 0 error；主包估算 1.955MB / 上传主包 1.78MB；release.sh 全门禁通过 |

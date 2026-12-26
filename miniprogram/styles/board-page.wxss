@@ -1,7 +1,7 @@
 /* styles/board-page.wxss — Quiet Premium */
 page {
-  background: #F7F7F5;
-  color: #17181A;
+  background: var(--q-bg);
+  color: var(--q-ink);
   font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif;
   font-size: 13px;
   line-height: 1.55;
@@ -9,7 +9,7 @@ page {
 .hero {
   padding: 8px 16px 6px;
   background: transparent;
-  color: var(--q-ink, #17181A);
+  color: var(--q-ink);
   border: none;
 }
 .hero-title {
@@ -18,21 +18,21 @@ page {
   line-height: 31px;
   font-weight: 700;
   letter-spacing: -0.5px;
-  color: var(--q-ink, #17181A);
+  color: var(--q-ink);
 }
 .hero-sub {
   display: block;
   margin-top: 4px;
   font-size: 12px;
   line-height: 18px;
-  color: var(--q-muted, #66696F);
+  color: var(--q-muted);
 }
 .hero-desc {
   display: block;
   margin-top: 8px;
   font-size: 12px;
   line-height: 19px;
-  color: var(--q-ink-2, #4B4E54);
+  color: var(--q-ink-2);
 }
 .more-link {
   display: flex;
@@ -44,9 +44,9 @@ page {
   text-align: center;
   font-size: 12.5px;
   font-weight: 700;
-  color: var(--q-blue, #1D4ED8);
-  background: var(--q-blue-soft, #EEF4FF);
-  border: none;
+  color: var(--q-blue);
+  background: var(--q-blue-soft);
+  border: 1px solid var(--q-control);
   border-radius: 16px;
   box-sizing: border-box;
 }
@@ -59,23 +59,23 @@ page {
   text-align: center;
   font-size: 12px;
   line-height: 1.65;
-  color: var(--q-muted, #66696F);
+  color: var(--q-muted);
 }
 
 .scene-body {
   margin: 10px 16px 0;
   padding: 13px 15px 12px;
-  background: var(--q-surface, #FFFFFF);
-  border: none;
+  background: var(--q-surface);
+  border: 1px solid var(--q-line);
   border-radius: 20px;
-  box-shadow: var(--q-card-shadow, 0 6px 22px rgba(23, 24, 26, .05));
+  box-shadow: var(--q-card-shadow);
 }
 .scene-p {
   display: block;
   margin-bottom: 10px;
   font-size: 12.5px;
   line-height: 20px;
-  color: var(--q-ink-2, #4B4E54);
+  color: var(--q-ink-2);
 }
 .scene-p:last-child {
   margin-bottom: 0;
@@ -88,7 +88,7 @@ page {
   margin-bottom: 6px;
   font-size: 12px;
   font-weight: 600;
-  color: var(--q-muted, #66696F);
+  color: var(--q-muted);
 }
 .scene-links-row {
   display: flex;
@@ -102,9 +102,10 @@ page {
   margin: 0;
   padding: 0 12px;
   border-radius: 999px;
-  background: var(--q-surface, #FFFFFF);
+  background: var(--q-surface);
+  border: 1px solid var(--q-control);
   font-size: 12px;
   font-weight: 600;
-  color: var(--q-blue, #1D4ED8);
+  color: var(--q-blue);
   box-sizing: border-box;
 }

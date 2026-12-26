@@ -79,7 +79,7 @@
     <view class="section">
       <text class="section-title">数据可靠性</text>
       <view class="card">
-        <view class="conf-row"><text class="conf-dot" style="background:#047857;"></text><text class="conf-label">样本充足</text><text class="conf-desc">≥5000票，分数可靠</text></view>
+        <view class="conf-row"><text class="conf-dot" style="background:#1B7356;"></text><text class="conf-label">样本充足</text><text class="conf-desc">≥5000票，分数可靠</text></view>
         <view class="conf-row"><text class="conf-dot" style="background:#B45309;"></text><text class="conf-label">样本一般</text><text class="conf-desc">≥1000票，分数较可靠</text></view>
         <view class="conf-row"><text class="conf-dot" style="background:#B42318;"></text><text class="conf-label">样本偏少</text><text class="conf-desc">少于1000票，分数波动较大</text></view>
       </view>

@@ -2,6 +2,7 @@
 /* v2.9 Quiet Premium UI contract: tokens/contrast, syntax, bindings, shared styles, fixed copy, icons, routes, package. */
 'use strict';
 const fs = require('fs');
+const VT = require('./lib/visual-tokens.js');
 const path = require('path');
 const crypto = require('crypto');
 const { execFileSync } = require('child_process');
@@ -87,7 +88,7 @@ const FIXED_COPY = {
     '<text class="hero-title">{{heroTitle}}</text>'
   ],
   'miniprogram/package-about/pages/about/about.wxml': [
-    'v2.9.1',
+    'v2.10.0',
     '5 条已回源前沿事件、19 个产品数据记录；关注者/工程师/投资人三视角；投资人仅展示市场信号，不构成投资建议',
     '投资人视角仅展示市场信号，不构成投资建议',
     '订阅隐私说明（更新于 2026-12-26）',
@@ -239,6 +240,8 @@ if (ARGS.includes('--print-hashes')) {
   process.exit(0);
 }
 
+function isForbiddenTextColor(v) { return /--q-control|--q-line|--q-line-2|--q-blue-border|#767B83|#6E878E|#D7E4E8|#C9DBE0|#C3D8E7/i.test(String(v || '')); }
+
 if (ARGS.includes('--self-test')) {
   const mutated = function (rel) {
     let t = read(rel);
@@ -249,11 +252,12 @@ if (ARGS.includes('--self-test')) {
   };
   const f1 = fixedCopyFailures(mutated);
   const f2 = frontierForbiddenFailures(mutated);
-  if (f1.length && f2.length) {
-    console.log('QUIET_UI_SELF_TEST_OK copyFailures=' + f1.length + ' forbiddenHits=' + f2.join(','));
+  const f3 = isForbiddenTextColor('var(--q-line)') && isForbiddenTextColor('var(--q-control)') && !isForbiddenTextColor('var(--q-ink)');
+  if (f1.length && f2.length && f3) {
+    console.log('QUIET_UI_SELF_TEST_OK copyFailures=' + f1.length + ' forbiddenHits=' + f2.join(',') + ' colorNegative=1');
     process.exit(0);
   }
-  console.error('QUIET_UI_SELF_TEST_FAILED', JSON.stringify({ f1: f1, f2: f2 }));
+  console.error('QUIET_UI_SELF_TEST_FAILED', JSON.stringify({ f1: f1, f2: f2, f3: f3 }));
   process.exit(1);
 }
 
@@ -274,10 +278,10 @@ ok('page JSON titles frozen', sha(JSON.stringify(titles)) === TITLE_HASH);
 const tabItems = app.tabBar.list.map(function (x) { return x.pagePath + '|' + x.text + '|' + x.iconPath + '|' + x.selectedIconPath; });
 ok('tabBar 4 items/paths frozen', sha(JSON.stringify(tabItems)) === TAB_HASH);
 ok('window Quiet Premium light nav', app.window.navigationBarTitleText === 'AI模型排行' &&
-  app.window.navigationBarBackgroundColor === '#F7F7F5' && app.window.navigationBarTextStyle === 'black' &&
-  app.window.backgroundColor === '#F7F7F5');
-ok('tabBar Quiet Premium colors', app.tabBar.color === '#66696F' && app.tabBar.selectedColor === '#1D4ED8' &&
-  app.tabBar.backgroundColor === '#FFFFFF' && ['black', 'white'].indexOf(app.tabBar.borderStyle) >= 0);
+  VT.normHex(app.window.navigationBarBackgroundColor) === VT.normHex(VT.EXPECT_TOK['--q-bg']) && app.window.navigationBarTextStyle === 'black' &&
+  VT.normHex(app.window.backgroundColor) === VT.normHex(VT.EXPECT_TOK['--q-bg']));
+ok('tabBar Quiet Premium colors', VT.normHex(app.tabBar.color) === VT.normHex(VT.EXPECT_TOK['--q-muted']) && VT.normHex(app.tabBar.selectedColor) === VT.normHex(VT.EXPECT_TOK['--q-blue']) &&
+  VT.normHex(app.tabBar.backgroundColor) === VT.normHex(VT.EXPECT_TOK['--q-surface']) && ['black', 'white'].indexOf(app.tabBar.borderStyle) >= 0);
 ok('share paths unchanged', read('miniprogram/pages/index/index.js').indexOf("'/pages/index/index?category='") >= 0 &&
   /path:\s*'\/pages\/frontier\/frontier'/.test(read('miniprogram/pages/frontier/frontier.js')) &&
   /path:\s*'\/pages\/frontier\/frontier'/.test(read('miniprogram/package-frontier/pages/event/event.js')) &&
@@ -294,31 +298,23 @@ ok('recommend keeps native nav', !JSON.parse(read('miniprogram/pages/recommend/r
 
 /* 2. Tokens / contrast */
 const appCss = read('miniprogram/app.wxss');
+const tokenCss = read('miniprogram/styles/tokens.wxss');
 const tok = {};
-(appCss.match(/--q-[a-z0-9-]+\s*:\s*[^;]+;/g) || []).forEach(function (d) {
+(tokenCss.match(/--q-[a-z0-9-]+\s*:\s*[^;]+;/g) || []).forEach(function (d) {
   const m = d.match(/(--q-[a-z0-9-]+)\s*:\s*([^;]+);/);
   if (m) tok[m[1]] = m[2].trim();
 });
-const EXPECT_TOK = {
-  '--q-bg': '#F7F7F5', '--q-surface': '#FFFFFF', '--q-soft': '#F1F1EF', '--q-soft-2': '#F5F5F3',
-  '--q-ink': '#17181A', '--q-ink-2': '#4B4E54', '--q-muted': '#66696F', '--q-line': '#ECECEA',
-  '--q-line-2': '#E4E4E0', '--q-control': '#767B83', '--q-blue': '#1D4ED8', '--q-blue-soft': '#EEF4FF',
-  '--q-blue-tint': '#F4F7FF', '--q-amber': '#B45309', '--q-amber-soft': '#FDF3E7',
-  '--q-amber-ink': '#9A3412', '--q-green': '#047857', '--q-red': '#B42318'
-};
+const EXPECT_TOK = VT.EXPECT_TOK;
 Object.keys(EXPECT_TOK).forEach(function (k) {
-  ok('token ' + k, normHex(tok[k]) === EXPECT_TOK[k], String(tok[k]));
+  const exp = EXPECT_TOK[k], got = tok[k];
+  const same = /^#[0-9A-Fa-f]{3,8}$/.test(exp) ? normHex(got) === normHex(exp) : String(got || '').replace(/\s+/g, ' ').trim() === String(exp).replace(/\s+/g, ' ').trim();
+  ok('token ' + k, same, String(got));
 });
-const pairs = [
-  ['ink/surface', '#17181A', '#FFFFFF', 4.5], ['ink/bg', '#17181A', '#F7F7F5', 4.5],
-  ['ink2/surface', '#4B4E54', '#FFFFFF', 4.5], ['ink2/bg', '#4B4E54', '#F7F7F5', 4.5],
-  ['muted/surface', '#66696F', '#FFFFFF', 4.5], ['muted/bg', '#66696F', '#F7F7F5', 4.5], ['muted/soft', '#66696F', '#F1F1EF', 4.5],
-  ['blue/surface', '#1D4ED8', '#FFFFFF', 4.5], ['blue/blue-soft', '#1D4ED8', '#EEF4FF', 4.5],
-  ['white/blue', '#FFFFFF', '#1D4ED8', 4.5], ['amber-ink/amber-soft', '#9A3412', '#FDF3E7', 4.5],
-  ['amber/surface', '#B45309', '#FFFFFF', 4.5], ['green/surface', '#047857', '#FFFFFF', 4.5],
-  ['control/surface', '#767B83', '#FFFFFF', 3], ['control/bg', '#767B83', '#F7F7F5', 3], ['control/soft', '#767B83', '#F1F1EF', 3]
-];
-pairs.forEach(function (p) { ok('contrast ' + p[0] + ' >= ' + p[3], contrast(p[1], p[2]) >= p[3], contrast(p[1], p[2]).toFixed(2)); });
+VT.CONTRAST_PAIRS.forEach(function (p) {
+  const a = EXPECT_TOK[p[1]] || p[1], b = EXPECT_TOK[p[2]] || p[2];
+  const c = contrast(a, b);
+  ok('contrast ' + p[0] + ' >= ' + p[3], c >= p[3], c.toFixed(4));
+});
 
 /* 3. WXSS syntax / font / colors / forbidden */
 QP_CSS.forEach(function (rel) { checkWxssSyntax(rel); });
@@ -331,7 +327,7 @@ const oldLow = /#94A3B8|#8A93A0|#A39D90|#B8B2A6|#7A8494|#A9ACB2/i;
 const colorDecls = [];
 allQpCss.replace(/(^|[;{}\s])color\s*:\s*([^;{}]+);/gm, function (_, pre, val) { colorDecls.push(val); });
 ok('old low-contrast colors not used as text', !colorDecls.some(function (v) { return oldLow.test(v); }));
-ok('q-control not used as text color', !colorDecls.some(function (v) { return /--q-control|#767B83/i.test(v); }));
+ok('q-control/line not used as text color', !colorDecls.some(isForbiddenTextColor));
 const badSmall = [];
 QP_CSS.forEach(function (rel) {
   const s = read(rel).replace(/\/\*[\s\S]*?\*\//g, '');

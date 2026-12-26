@@ -1,10 +1,10 @@
 {
   "project": "AI模型排行",
-  "currentVersion": "v2.9.1",
-  "stage": "v2.9.1 已知 BUG 修复已上传体验版（不提审）：前沿内容日期改为内容版本日（内容 12-22）；微信提醒同一时间最多 1 次 + 四态状态；subscription 云函数已部署（Active/30s/Nodejs16.13）",
+  "currentVersion": "v2.10.0",
+  "stage": "v2.10.0 晨雾蓝灰 UI 细化已上传体验版（不提审）：降低刺眼/白块/蓝点密度 + 细节（渐变/tinted 边/柔影/分节条/CTA 层级）；新增 visual-tokens 契约 + visual_style_golden 运行时基线；流程优化（UI 验收不靠逐页截图）",
   "formalRelease": "v2.6.1 已发布（2026-12-26 13:26:49）",
   "updatedAt": "2026-12-26",
-  "summary": "v2.9.1 已上传体验版（不提审）：修复前沿顶部日期错取排行榜 lastUpdated 的口径 BUG（改显示内容版本日 内容 12-22）与微信提醒额度累积到 3 的 BUG（上限 1、发送成功清零、永久错误 invalid 可重授权）；subscription 云函数已部署；check_pages 78/78 0 error、quick 12/12、full 18/18（2 e2e-only skipped）、主包 2,025,483 B（余量 71,669 B）；v2.9.0 审核中（用户侧管理）；线上版本 v2.6.1。",
+  "summary": "v2.10.0 已上传体验版（不提审）：Quiet Premium 晨雾蓝灰（bg #EEF3F5/surface #FCFEFD/blue #225E8E）替代纯白+电光蓝；核心 5 页 + 共享 62 页 + 7 个 legacy 页/海报/图标调色板对齐；新增 visual-tokens（L1 quick/release）与 visual-golden（L2 e2e，12 页 computed style 基线）并更新 SOP v1.3；Post-review pass；quick 13/13、full 19/19（3 e2e-only skipped）、check_pages 78/78 0 error；主包 2,021,625 B（余量 75,527 B）；上传主包 1,753,915 B / 总 1,852,512 B（manifest release-2.10.0）；v2.9.0 审核中（用户侧管理）；线上版本 v2.6.1。",
   "tasks": [
     {
       "id": "frontier",
@@ -208,9 +208,9 @@
   "blockers": [],
   "next": [
     {
-      "id": "verify-v291-exp",
-      "title": "体验 v2.9.1 修复",
-      "detail": "检查前沿顶部日期胶囊显示「内容 12-22」（不再显示排行榜数据日期）；微信提醒开启后最多剩余 1 次，发送后需重新授权；我的页微信提醒状态/待续订显示正确"
+      "id": "verify-v210-exp",
+      "title": "体验 v2.10.0 晨雾蓝灰 UI",
+      "detail": "对比体验版首页/前沿/选型/我的/详情与 legacy 页：白块/电光蓝/深描边是否明显减轻；如需微调仅改 tokens 并跑 visual-tokens + visual-golden（不逐页截图）"
     },
     {
       "id": "ui-review-v29",
@@ -234,6 +234,21 @@
     "detail": "词聚类/意图分类/标题候选/周报摘要；白盒可回退，先评审再实现"
   },
   "versions": [
+    {
+      "version": "v2.10.0",
+      "title": "Quiet Premium · 晨雾蓝灰 UI 细化 + 视觉契约/运行时 golden",
+      "status": "体验版已上传（不提审）",
+      "notes": [
+        "tokens 单源 styles/tokens.wxss：bg #EEF3F5 / surface #FCFEFD / ink #17282E / blue #225E8E / control #6E878E / 31 对比度对全过（未四舍五入）",
+        "核心 5 页 + 共享 62 页（model-landing/board-page/package-frontier）+ 7 legacy 页（budget/calculator/compare/radar/methodology/about/privacy）+ poster/model-meta/search/图标全部新调色板；WXSS/WXML/UI JS 零旧色零裸色；控件边界 ≥3:1；主 CTA 实底蓝每页 ≤1（选中态 soft）",
+        "细节：index/frontier/mine 自定义 header 柔光渐变；today/lead 浅渐变；tinted 边+柔蓝灰影；mine/recommend/frontier 分节条；event snap 中性；无暖色整卡；保留 12px/44px/320 规则",
+        "流程/门禁：visual-tokens L1 quick+release（tokens/对比度/零旧色 WXSS+WXML+UI JS/控件/图标像素/包体/self-test）；visual-golden L2 e2e（12 页 computed style + scrollWidth 溢出 + 逐页 CTA 计数；失败非零退出不 skip；基线 testing/baselines/visual_style_baseline.json；截图只写 /tmp 不入库）",
+        "流程优化：SOP v1.3 + CLAUDE + testing README + skill checklist 明确 UI 验收靠契约+computed golden，截图不作验收/不逐页读图；check_pages 只在发版前跑一次；DevTools/automator 串行；registry D-010/D-011/R-014",
+        "landing 云端 categories 乱码修复：app.js/cloud-data.js 强制本地 categories/dimensions；compare sheet 控件边界/calculator 控件/select-link soft/event 暖色预算修正",
+        "独立 Post-review 两轮 fail→修复→最终 pass（0 must_fix）；check_visual_tokens --self-test、quiet-ui、frontier-ui、frontier-revision、subscription-quota、package_size、visual_style_golden、quick 13/13、full 19/19（3 e2e-only skipped）、check_pages 78/78 0 error",
+        "2026-12-26 上传体验版成功：主包 1,753,915 B / 总 1,852,512 B（manifest release-2.10.0）；不提审"
+      ]
+    },
     {
       "version": "v2.9.1",
       "title": "前沿内容日期口径与微信提醒单次额度修复",

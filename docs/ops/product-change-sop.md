@@ -1,5 +1,6 @@
 # 产品改动 SOP（L1+ 强制）
 
+> 版本：1.3（2026-12-26，按用户指令新增 UI 验收策略：tokens 契约 + 运行时计算样式 golden；截图不作为验收、不逐页读图；**发版前**一次全页 sweep，日常不重复；DevTools/automator 串行不并发。变更经用户明确要求“固定流程相关的也要优化”授权，记录见 registry D-011）
 > 版本：1.2（2026-12-14，按 Round 4 评审修订：blocker-only gate、红队具体失败场景、方案/实现分离、L2 一轮+delta、用户豁免）
 > 适用范围：本项目所有 L1 及以上的产品、功能、页面、数据、UI 改动
 > 执行入口：`.claude/skills/product-change-loop/SKILL.md`
@@ -120,11 +121,16 @@ L0 也不得绕过数据安全阀、隐私、平台合规和基础回归。每�
 ### Gate 4：测试
 
 - L1：改动页 + 所有入口 + 空数据/云端晚到 + 目标 fixture
-- L2/L3：app.json 全页面 sweep + 0 console error
+- L2/L3 发版前：app.json 全页面 sweep（`check_pages`）+ 0 console error；日常迭代不重复全页 sweep，发版前执行一次（日常 UI 改动见下方视觉契约/golden）
 - 数据类：fixture/断言 + before/after 样例；不得用页面回归代替数据正确性
 - `python3 scripts/health_check.py`；已登录加 `--cloud`，核对数据日期/tag/云端指针
 - 上传前 `node --check`/静态检查/包体；页面清单从 app.json 动态生成
-- 测试截图不得提交到仓库；结束删除
+- **UI/视觉改动的验收策略（2026-12-26 v2.10 起）**：验收靠契约与计算样式，不靠人眼逐页看截图——
+  - L1 必跑（毫秒级）：`node scripts/check_visual_tokens.js --self-test`（tokens 单源/对比度/零旧色零裸色 WXSS+WXML+UI JS/控件 ≥3:1/图标像素/包体）+ `check_quiet_ui`/`check_frontier_ui`；
+  - L2 运行时 golden（e2e required，非 quick/pulse）：`node scripts/visual_style_golden.js` 校验核心+共享页 computed style、真实 scrollWidth 溢出、每页实底主 CTA ≤1；JSON 基线 `testing/baselines/visual_style_baseline.json`；DevTools 环境失败必须非零退出，**不得 skip/假绿**；
+  - `check_pages` 78 页 sweep 只在发版前跑一次，不作为每次改动的前置；DevTools/automator 串行使用，不并发启动多个实例/子 agent；
+  - 截图只用于方向确认或异常排查，**不作为验收方式、不逐页读取、不提交仓库**（写 `/tmp/`，结束删除）；需要视觉回归时只对改动页做带容差/遮罩的 screenshot diff，不逐页人工看图；320/414 窄屏以静态 `@media`/宽度契约+发版前可选设备抽查为准，不把逐页设备截图作为每轮验收；
+  - 设计阶段冻结 tokens + 组件规范 + 最多 1 张核心页高保真；实现阶段靠 L1+L2 自动通过。
 
 ### Gate 5：独立 Post-review
 
@@ -143,6 +149,7 @@ L0 也不得绕过数据安全阀、隐私、平台合规和基础回归。每�
 - 上传版本、生成预览码；保存路径写进 release 记录
 - 更新 `docs/ops/release.md`（feature/review 链接、Gate 2 manifest、数据 tag/日期、上传/审核/发布状态、检查清单结果）
 - `python3 scripts/health_check.py`；发布后再跑一次（云端可用时 `--cloud`）
+- UI 改动发版前单独跑一次 `node scripts/visual_style_golden.js`（不在 release.sh 序列内；截图 /tmp 不入库）；日常迭代只跑 L1 tokens/quiet/frontier-ui
 - 提交/推送；清理临时脚本、截图、预览临时文件
 - 明确“已上传”≠“已发布”；发布需管理员在公众平台操作
 

@@ -1,10 +1,10 @@
-/* components/region-toggle/region-toggle.wxss — Quiet Premium (local literal colors) */
+/* components/region-toggle/region-toggle.wxss — Quiet Premium 晨雾蓝灰（本地字面色） */
 .region-toggle {
   display: flex;
   align-items: center;
   height: 44px;
   padding: 3px;
-  background: #ECECEA;
+  background: #E4EEF1;
   border-radius: 12px;
   box-sizing: border-box;
 }
@@ -19,24 +19,26 @@
   gap: 5px;
   font-size: 12px;
   font-weight: 500;
-  color: #66696F;
+  color: #556B72;
   box-sizing: border-box;
+  border: 1px solid transparent;
 }
 .rt-on {
-  background: #FFFFFF;
-  color: #17181A;
+  background: #FCFEFD;
+  border-color: #6E878E;
+  color: #17282E;
   font-weight: 700;
-  box-shadow: 0 1px 3px rgba(23, 24, 26, .08);
+  box-shadow: 0 1px 3px rgba(23, 40, 46, .10);
 }
 .rt-count {
   font-size: 12px;
   line-height: 16px;
-  color: #66696F;
+  color: #556B72;
   font-variant-numeric: tabular-nums;
   font-feature-settings: "tnum";
   opacity: 1;
 }
 .rt-on .rt-count {
-  color: #1D4ED8;
+  color: #225E8E;
   font-weight: 600;
 }

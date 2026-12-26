@@ -94,6 +94,7 @@ python3 scripts/health_check.py --cloud  # 含云端指针，需开发者工具�
 4. **新功能必须自带测试**：L1 模块/契约测试每次跑；影响核心目标/模型/prompt/核心数据的改动必须补 L2 golden（含人工基线与阈值，先有评测再改功能）和 goal_smoke（外部结果断言）；需求变更先改断言再改实现。
 5. **测试四层与诚实边界**：L1 代码正确 / L2 目标级 golden 对比人工基线 / L3 变更脉冲回归门 / L4 上线后真实指标复盘（保留/降级/下线）；测试只证明写进断言的场景没回归，不证明没有未知 bug。详见 `docs/testing/README.md`。
 6. **DoD 代替日历**：DoD 不达标不进下一阶段、不加新范围；Goal/Capability/Requirement ID 只增不改（变更写 `docs/goals/registry.json.decisions`）。
+7. **UI 验收不靠截图**：UI 改动先冻结 tokens/组件规范；quick 必跑 `check_visual_tokens` + `check_quiet_ui`/`check_frontier_ui`；发版前跑一次 `visual_style_golden`（computed style/溢出/主 CTA 唯一，JSON 基线，环境失败非零退出不记 skip）；`check_pages` 78 页只在发版前跑一次（日常不重复全页 sweep）；截图只用于方向确认/异常排查，写 `/tmp` 不入库、不逐页读图；320/414 以静态规则+发版前可选抽查为准；DevTools/automator 串行不并发。详见 `docs/ops/product-change-sop.md` Gate 4。
 
 ## 工作约定
 

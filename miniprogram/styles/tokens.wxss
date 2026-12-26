@@ -1,0 +1,42 @@
+/* styles/tokens.wxss — v2.10 Quiet Premium · 晨雾蓝灰（唯一色值/阴影/渐变源；页面只用 var(--q-*)） */
+page {
+  /* 70% 柔雾蓝灰底 + 25% 深海洋蓝 + ≤5% 暖色点缀 */
+  --q-bg: #EEF3F5;
+  --q-surface: #FCFEFD;
+  --q-soft: #E4EEF1;
+  --q-soft-2: #F4F8F9;
+  --q-ink: #17282E;
+  --q-ink-2: #40555C;
+  --q-muted: #556B72;
+  --q-line: #D7E4E8;
+  --q-line-2: #C9DBE0;
+  --q-control: #6E878E;
+
+  --q-blue: #225E8E;
+  --q-blue-active: #184A70;
+  --q-blue-soft: #E3EEF5;
+  --q-blue-tint: #EEF5F9;
+  --q-blue-border: #C3D8E7;
+  --q-on-blue: #FFFFFF;
+
+  --q-amber: #B45309;
+  --q-amber-soft: #FBF3E5;
+  --q-amber-ink: #8A4B0F;
+  --q-green: #1B7356;
+  --q-green-soft: #E4F2EC;
+  --q-red: #B42318;
+  --q-red-soft: #FAEEEB;
+
+  --q-switch-off: #6E878E;
+  --q-mask: rgba(23, 40, 46, .32);
+  --q-seg-shadow: 0 1px 3px rgba(23, 40, 46, .10);
+  --q-knob-shadow: 0 1px 2px rgba(23, 40, 46, .18);
+
+  --q-grad-hero: linear-gradient(180deg, #E8F1F3 0%, #EEF3F5 55%, #EEF3F5 100%);
+  --q-grad-card: linear-gradient(180deg, #FCFEFD 0%, #F7FBFC 100%);
+
+  --q-card-shadow: 0 6px 22px rgba(23, 52, 72, .06);
+  --q-card-shadow-lift: 0 10px 28px rgba(23, 52, 72, .08);
+  --q-cta-shadow: 0 6px 16px rgba(34, 94, 142, .20);
+  --q-inset-highlight: inset 0 1px 0 rgba(255, 255, 255, .16);
+}

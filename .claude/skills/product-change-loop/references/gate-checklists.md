@@ -18,6 +18,8 @@
 - [ ] `node --check` 涉及 JS；JSON 可解析
 - [ ] 主包 < 2MB；页面数按 app.json 动态统计
 - [ ] 真机/预览码
+- [ ] UI 改动：`node scripts/check_visual_tokens.js --self-test` + `check_quiet_ui`/`check_frontier_ui` 必过；发版前跑一次 `node scripts/visual_style_golden.js`（computed style/滚动溢出/主 CTA 唯一；环境失败不得 skip/假绿）
+- [ ] 截图只作方向确认/异常排查（/tmp，不入库、不逐页读）；`check_pages` 78 页 sweep 仅发版前跑一次；DevTools/automator 串行不并发。详见 `docs/ops/product-change-sop.md` Gate 4
 - [ ] 测试截图最后删除，不提交
 
 ## Gate 5 Post-review
