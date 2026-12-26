@@ -1,7 +1,7 @@
 {
   "source": "/home/runner/work/_temp/data_repo/rankings.json",
-  "lastUpdated": "2026-12-26",
-  "modelCount": 34,
+  "lastUpdated": "2026-12-27",
+  "modelCount": 35,
   "models": [
     {
       "name": "GPT-6.3 Astra (Max)",
@@ -87,6 +87,11 @@
       "name": "Qwen3-30B-A3B-Instruct (2507)",
       "slug": "qwen3-30b-a3b-instruct",
       "title": "Qwen3-30B-A3B-Instruct 排名与价格"
+    },
+    {
+      "name": "gpt-oss-120b",
+      "slug": "gpt-oss-120b",
+      "title": "gpt-oss-120b 排名与价格"
     },
     {
       "name": "Gemini 4 Argon (High)",
