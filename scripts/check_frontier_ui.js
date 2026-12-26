@@ -28,6 +28,15 @@ ok('wxss has design tokens', wxss.indexOf('--brand: #2563EB') >= 0 && wxss.index
 ok('wxss has hero and card hierarchy', wxss.indexOf('.lead-card') >= 0 && wxss.indexOf('.lead-title') >= 0 && wxss.indexOf('.card') >= 0);
 ok('wxss no serif legacy', !/Songti SC|STSong/.test(wxss));
 ok('wxss braces balanced', (wxss.match(/\{/g) || []).length === (wxss.match(/\}/g) || []).length);
+const cssBody = wxss.replace(/\/\*[\s\S]*?\*\//g, '');
+const badDecls = [];
+(cssBody.match(/\{[^{}]*\}/g) || []).forEach((block) => {
+  block.slice(1, -1).split(';').forEach((decl) => {
+    const d = decl.trim();
+    if (d && d.indexOf(':') < 0) badDecls.push(d);
+  });
+});
+ok('wxss declarations well-formed', badDecls.length === 0, badDecls.join(' | '));
 ok('js has lead/rest state', js.indexOf('leadEvent') >= 0 && js.indexOf('restEvents') >= 0);
 ok('js has slice for rest events', js.indexOf('events.slice(1)') >= 0);
 
