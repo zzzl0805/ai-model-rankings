@@ -14,7 +14,7 @@
       </view>
     </view>
     <view class="mh-sub-row" style="padding-right:{{menuRight}}px;">
-      <text class="mh-sub">公开来源 · 中文整理 · 只挑值得看的更新</text>
+      <text class="mh-sub">公开来源 · 中文整理 · 只看重要更新</text>
     </view>
     <view class="hero-stats">
       <view class="stat">
@@ -84,7 +84,7 @@
           <text class="lead-title">{{leadEvent.headline}}</text>
           <text class="lead-sub" wx:if="{{leadEvent.subtitle}}">{{leadEvent.subtitle}}</text>
           <view class="lead-why" wx:if="{{leadEvent.whyText}}">
-            <text class="lead-why-label">为什么值得看</text>
+            <text class="lead-why-label">为什么重要</text>
             <text class="lead-why-text">{{leadEvent.whyText}}</text>
           </view>
           <view class="lead-chips" wx:if="{{leadEvent.chips.length}}">
