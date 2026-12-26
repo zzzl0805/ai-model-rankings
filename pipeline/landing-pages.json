@@ -138,7 +138,7 @@
     }
   ],
   "modelRules": {
-    "maxModels": 32,
+    "maxModels": 33,
     "pinned": [
       {
         "name": "GPT-6.3 Astra (Max)",
@@ -214,6 +214,11 @@
         "name": "Muse Glimmer",
         "slug": "muse-glimmer",
         "title": "Muse Glimmer 排名与价格"
+      },
+      {
+        "name": "Qwen4-35B-A3B",
+        "slug": "qwen4-35b-a3b",
+        "title": "Qwen4-35B-A3B 排名与价格"
       }
     ],
     "topN": {
