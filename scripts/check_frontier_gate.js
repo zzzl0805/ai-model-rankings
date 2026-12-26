@@ -103,7 +103,12 @@ mutate('prod_auto product', function (d) { d.products.push({ id: 'prod_auto_x', 
     ['update-data skip-data filter', ud.indexOf("contains(github.event.head_commit.message, '[skip-data]')") >= 0],
     ['update-data no approved injection', ud.indexOf('pipeline/frontier.approved.json') < 0],
     ['publish TZ Shanghai', fp.indexOf('TZ: Asia/Shanghai') >= 0],
-    ['auto TZ Shanghai', fa.indexOf('TZ: Asia/Shanghai') >= 0]
+    ['auto TZ Shanghai', fa.indexOf('TZ: Asia/Shanghai') >= 0],
+    ['auto candidates committed in changed + state-only paths', (fa.match(/frontier_candidates\.json/g) || []).length >= 3 && fa.indexOf('FILES="pipeline/frontier.approved.json miniprogram/data/frontier.js pipeline/frontier_auto_state.json pipeline/frontier_candidates.json"') >= 0],
+    ['auto signals fetch non-fatal', fa.indexOf('set +e') >= 0 && fa.indexOf('SIGNALS_PATH') >= 0 && fa.indexOf('signals 分支不可用') >= 0 && fa.indexOf('exit 0') >= 0],
+    ['auto signals token not in clone URL', fa.indexOf('x-access-token:') >= 0 && fa.indexOf('extraheader') >= 0 && !/https:\/\/x-access-token/.test(fa)],
+    ['auto state-only retries push', fa.indexOf('state push failed after retries') >= 0],
+    ['auto optional lead arg', fa.indexOf('--signals') >= 0 && fa.indexOf('--candidates-out') >= 0]
   ];
   for (const [name, cond] of checks) { if (cond) console.log('ok ' + name); else { console.error('FAIL ' + name); process.exitCode = 1; } }
 }

@@ -79,6 +79,33 @@
       "report": "stdout + regression report"
     },
     {
+      "id": "frontier-multisource",
+      "layer": "L2",
+      "tier": "quick",
+      "required": true,
+      "command": [
+        "python3",
+        "scripts/check_frontier_multisource.py"
+      ],
+      "goalIds": [
+        "G-002",
+        "G-005"
+      ],
+      "capabilityIds": [
+        "C-001",
+        "C-006"
+      ],
+      "triggers": [
+        "pipeline/frontier_auto.py",
+        "pipeline/fixtures/v2.11/**",
+        "scripts/check_frontier_multisource.py",
+        "pipeline/fetch_trend_signals.py"
+      ],
+      "baseline": "tests/baselines/frontier_multisource_baseline.json",
+      "threshold": "all assertions pass: 2+2+1 / final vendor<=2 / lead isolated / pool<=100KB / state preserved",
+      "report": "stdout + regression report"
+    },
+    {
       "id": "frontier-gate-negative",
       "layer": "L1",
       "tier": "quick",
@@ -633,10 +660,16 @@
         "tests/smoke/test_goal_smoke.py",
         "miniprogram/pages/frontier/**",
         "miniprogram/package-frontier/**",
-        "miniprogram/app.wxss"
+        "miniprogram/app.wxss",
+        "pipeline/fixtures/v2.11/**",
+        "pipeline/frontier_candidates.json",
+        "scripts/check_frontier_multisource.py",
+        "pipeline/fetch_trend_signals.py",
+        "tests/baselines/frontier_multisource_baseline.json"
       ],
       "suites": [
         "frontier-auto-unit",
+        "frontier-multisource",
         "frontier-gate-negative",
         "frontier-revision",
         "frontier-golden",

@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "layer": "L4",
-  "generatedAt": "2026-12-23T12:03:43+00:00",
+  "generatedAt": "2026-12-26T16:19:27+00:00",
   "goalCount": 5,
   "hardFailures": [],
   "goalSnapshots": [
@@ -94,8 +94,8 @@
       "status": "healthy",
       "evidence": {
         "visibleViolations": 0,
-        "formalRelease": "v2.6.0 已通过审核",
-        "stage": "v2.7.1 前沿中文内容 + 自动投资人视角 + 产品库自动更新已上线（云端 2.0.1e:2026-12-22.10:a5044a42266a）",
+        "formalRelease": "v2.6.1 已发布（2026-12-26 13:26:49）",
+        "stage": "v2.10.0 晨雾蓝灰 UI 细化已上传体验版（不提审）：降低刺眼/白块/蓝点密度 + 细节（渐变/tinted 边/柔影/分节条/CTA 层级）；新增 visual-tokens 契约 + visual_style_golden 运行时基线；流程优化（UI 验收不靠逐页截图）",
         "releaseGate": "scripts/release.sh"
       },
       "evidenceGaps": [

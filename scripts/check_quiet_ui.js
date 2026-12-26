@@ -88,8 +88,11 @@ const FIXED_COPY = {
     '<text class="hero-title">{{heroTitle}}</text>'
   ],
   'miniprogram/package-about/pages/about/about.wxml': [
-    'v2.10.0',
-    '5 条已回源前沿事件、19 个产品数据记录；关注者/工程师/投资人三视角；投资人仅展示市场信号，不构成投资建议',
+    'v2.11.0',
+    '5 条已回源前沿事件、15–20 个产品数据记录；关注者/工程师/投资人三视角；投资人仅展示市场信号，不构成投资建议',
+    '自动发布内容据官方来源整理/数据快照，未独立实测',
+    'Google DeepMind 可选官方自动源',
+    'Hugging Face Hub（仅候选/线索，不作为官方发布）',
     '投资人视角仅展示市场信号，不构成投资建议',
     '订阅隐私说明（更新于 2026-12-26）',
     '邮件由境外服务 Resend 代发（涉及邮箱与邮件内容传输）'
@@ -450,7 +453,7 @@ ok('fixed copy/compliance strings intact', copyFailures.length === 0, copyFailur
 const bannedHits = frontierForbiddenFailures(read);
 ok('frontier banned words = 0', bannedHits.length === 0, bannedHits.join(', '));
 ok('frontier empty-state copy exact', read('miniprogram/pages/frontier/frontier.wxml').indexOf('暂无合格市场信号；本版不展示投资卡，不构成投资建议') >= 0);
-ok('about current facts', read('miniprogram/package-about/pages/about/about.wxml').indexOf('5 条已回源前沿事件、19 个产品数据记录') >= 0);
+ok('about current facts', read('miniprogram/package-about/pages/about/about.wxml').indexOf('5 条已回源前沿事件、15–20 个产品数据记录') >= 0);
 const privacyText = read('miniprogram/package-about/pages/privacy/privacy.wxml');
 ok('privacy old contradiction removed', privacyText.indexOf('不收集姓名、手机号、邮箱') < 0 &&
   privacyText.indexOf('不包含任何用户个人信息') < 0 && privacyText.indexOf('订阅记录不会随清理缓存或删除小程序自动清除') >= 0);

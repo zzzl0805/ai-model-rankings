@@ -34,11 +34,35 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
+      - name: 拉取线索雷达（可选，任何失败不阻塞）
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set +e
+          rm -rf "$RUNNER_TEMP/signals_repo"
+          for attempt in 1 2; do
+            HEADER=$(printf 'x-access-token:%s' "$TOKEN" | base64 | tr -d '\n')
+            if timeout 20 git -c "http.extraheader=AUTHORIZATION: basic ${HEADER}" clone --quiet --depth 1 --branch signals "https://github.com/${GITHUB_REPOSITORY}.git" "$RUNNER_TEMP/signals_repo" >/dev/null 2>&1; then
+              break
+            fi
+            rm -rf "$RUNNER_TEMP/signals_repo"
+            sleep 2
+          done
+          if [ -s "$RUNNER_TEMP/signals_repo/trend-signals.json" ]; then
+            echo "SIGNALS_PATH=$RUNNER_TEMP/signals_repo/trend-signals.json" >> "$GITHUB_ENV"
+            echo "signals: ready"
+          else
+            echo "::warning::signals 分支不可用，本轮仅运行官方源与 HF 候选"
+            echo "SIGNALS_PATH=" >> "$GITHUB_ENV"
+          fi
+          exit 0
       - name: 官方源自动发现并发布（无人工决策）
         id: publish
         run: |
           set -euo pipefail
-          OUT=$(python3 pipeline/frontier_auto.py --today "$(date +%F)" --state pipeline/frontier_auto_state.json)
+          ARGS=()
+          if [ -n "${SIGNALS_PATH:-}" ] && [ -s "${SIGNALS_PATH}" ]; then ARGS+=(--signals "${SIGNALS_PATH}"); fi
+          OUT=$(python3 pipeline/frontier_auto.py --today "$(date +%F)" --state pipeline/frontier_auto_state.json --candidates-out pipeline/frontier_candidates.json "${ARGS[@]}")
           echo "$OUT" | tail -n 1
           if echo "$OUT" | tail -n 1 | grep -q '"changed": true'; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
@@ -52,7 +76,7 @@ jobs:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          FILES="pipeline/frontier.approved.json miniprogram/data/frontier.js pipeline/frontier_auto_state.json"
+          FILES="pipeline/frontier.approved.json miniprogram/data/frontier.js pipeline/frontier_auto_state.json pipeline/frontier_candidates.json"
           git add $FILES
           git -c user.name="github-actions[bot]" -c user.email="github-actions[bot]@users.noreply.github.com" commit -q -m "frontier: auto publish official releases [skip-data]"
           for i in 1 2 3; do
@@ -63,11 +87,17 @@ jobs:
           echo "::error::push failed after retries"; exit 1
       - name: 仅更新状态（无内容变化）
         if: steps.publish.outputs.changed != 'true'
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          if [ -n "$(git status --porcelain -- pipeline/frontier_auto_state.json)" ]; then
-            git add pipeline/frontier_auto_state.json
-            git -c user.name="github-actions[bot]" -c user.email="github-actions[bot]@users.noreply.github.com" commit -q -m "frontier: state only [skip-data]"
-            git pull -q --rebase origin main || true
-            git push -q origin HEAD:main || true
+          if [ -n "$(git status --porcelain -- pipeline/frontier_auto_state.json pipeline/frontier_candidates.json)" ]; then
+            git add pipeline/frontier_auto_state.json pipeline/frontier_candidates.json
+            git -c user.name="github-actions[bot]" -c user.email="github-actions[bot]@users.noreply.github.com" commit -q -m "frontier: candidates/state only [skip-data]"
+            for i in 1 2 3; do
+              git pull -q --rebase origin main || true
+              if git push -q origin HEAD:main; then echo "frontier candidates/state updated"; exit 0; fi
+              sleep 3
+            done
+            echo "::error::state push failed after retries"; exit 1
           fi

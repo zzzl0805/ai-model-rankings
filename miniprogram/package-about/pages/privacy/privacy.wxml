@@ -88,6 +88,9 @@
         · GitHub 公开 API：提供开源项目的 Star、Forks、语言、许可证与最近推送时间；开源雷达由本站每日抓取公开数字字段，经微信云开发缓存下发，页面标注抓取日期，客户端不直接连接 GitHub；开源项目介绍由本站编写。
       </text>
       <text class="section-body">
+        · 公开数据来源：官方博客（含 Google DeepMind 可选官方自动源，仅 RSS/文章页元数据）与 Hugging Face Hub（仅候选/线索，不作为官方发布）；非 Hugging Face 或各厂商官方，无隶属或背书关系；不采集用户搜索词，搜索词仅本地过滤、不上传或写入公开候选池。
+      </text>
+      <text class="section-body">
         本小程序当前未接入第三方广告组件；如未来接入，会在本页面更新说明。
       </text>
     </view>

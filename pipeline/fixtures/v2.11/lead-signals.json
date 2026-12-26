@@ -1,0 +1,127 @@
+{
+  "schemaVersion": "1.0",
+  "observedAt": "2026-12-26T23:00:00+08:00",
+  "watchlist": [
+    "GPT-6.3 Astra",
+    "Gemini 4 Carbon",
+    "Claude Fable 5.2",
+    "Qwen4-35B-A3B"
+  ],
+  "sources": [
+    "hf",
+    "hn",
+    "github",
+    "news",
+    "cn_media",
+    "baidu_hot",
+    "openrouter",
+    "ranking_diff"
+  ],
+  "sourceErrors": [],
+  "coverage": {
+    "queried": [
+      "GPT-6.3 Astra"
+    ],
+    "skipped": []
+  },
+  "candidates": [
+    {
+      "query": "GPT-6.3 Astra",
+      "canonicalKey": "gpt63astra",
+      "score": 82.0,
+      "scoreNum": 8200,
+      "status": "new",
+      "signals": [
+        {
+          "query": "GPT-6.3 Astra",
+          "canonicalKey": "gpt63astra",
+          "source": "hn",
+          "metric": "stories_24h",
+          "value": 8,
+          "subScore": 60,
+          "at": "2026-12-26T22:00:00+08:00",
+          "url": "https://news.ycombinator.com/item?id=1"
+        }
+      ]
+    },
+    {
+      "query": "Claude Fable 5.2",
+      "canonicalKey": "claudefable52",
+      "score": 55.0,
+      "scoreNum": 5500,
+      "status": "rising",
+      "signals": [
+        {
+          "query": "Claude Fable 5.2",
+          "canonicalKey": "claudefable52",
+          "source": "news",
+          "metric": "items_24h",
+          "value": 4,
+          "subScore": 50,
+          "at": "2026-12-26T22:00:00+08:00",
+          "url": "https://news.google.com/rss/search?q=claude"
+        }
+      ]
+    },
+    {
+      "query": "Gemini 4 Carbon",
+      "canonicalKey": "gemini4carbon",
+      "score": 40.0,
+      "scoreNum": 4000,
+      "status": "new",
+      "signals": [
+        {
+          "query": "Gemini 4 Carbon",
+          "canonicalKey": "gemini4carbon",
+          "source": "cn_media",
+          "metric": "qbitai_items_24h",
+          "value": 2,
+          "subScore": 40,
+          "at": "2026-12-26T22:00:00+08:00",
+          "url": "https://www.qbitai.com/"
+        }
+      ]
+    },
+    {
+      "query": "GPT",
+      "canonicalKey": "gpt",
+      "score": 99.0,
+      "scoreNum": 9900,
+      "status": "new",
+      "signals": [
+        {
+          "query": "GPT",
+          "canonicalKey": "gpt",
+          "source": "baidu_hot",
+          "metric": "baidu_hot_rank",
+          "value": 1,
+          "subScore": 0,
+          "at": "2026-12-26T22:00:00+08:00",
+          "url": "https://www.baidu.com/s?wd=gpt"
+        }
+      ]
+    }
+  ],
+  "observing": [
+    {
+      "query": "Qwen/Qwen4-35B-A3B",
+      "canonicalKey": "qwen435ba3b",
+      "source": "hf",
+      "metric": "trending_new",
+      "value": 1540.0,
+      "subScore": 90,
+      "at": "2026-12-26T22:00:00+08:00",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+    },
+    {
+      "query": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "canonicalKey": "nemochonknano95ba7bpreview",
+      "source": "hf",
+      "metric": "trending_new",
+      "value": 980.0,
+      "subScore": 0,
+      "at": "2026-12-26T22:00:00+08:00",
+      "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview"
+    }
+  ]
+}

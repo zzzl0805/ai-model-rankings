@@ -117,6 +117,23 @@ def main():
             investor_ok += 1
     investor_signal_coverage = 1.0 if len(inv) == 1 and investor_ok == 1 else 0.0
 
+    # extra hard checks: Chinese title, absolute/lead fields absent, investor disclaimer/url
+    extra_fail = []
+    abs_re = re.compile(r"最强|第一|唯一|最佳|最便宜|推荐|No\.1|number one|most capable|state-of-the-art|state of the art|\bSOTA\b|\bbest\b", re.I)
+    for e in auto_events:
+        vis_auto = {k: e.get(k) for k in ("title","summaryZh","whyZh","subtitle","shortNew","shortUnique","what","whatsNew","unique","whyFrontier","valueLine","howToTry","limits","env","licenseNote","tags","lensCopy","investorLogic","marketSignal")}
+        if not re.search(r"[\u4e00-\u9fff]", str(e.get("title") or "")):
+            extra_fail.append(e.get("id") + ":title_no_cjk")
+        if abs_re.search(json.dumps(vis_auto, ensure_ascii=False)):
+            extra_fail.append(e.get("id") + ":absolute_claim")
+        if re.search(r"leadScore|leadSignals|leadOnly", json.dumps(e, ensure_ascii=False)):
+            extra_fail.append(e.get("id") + ":lead_field")
+        if "investor" in (e.get("audience") or []):
+            if "不构成投资建议" not in json.dumps(vis_auto, ensure_ascii=False):
+                extra_fail.append(e.get("id") + ":no_disclaimer")
+            if not fa.allowed_raw_url((e.get("marketSignal") or {}).get("sourceUrl", "")):
+                extra_fail.append(e.get("id") + ":marketSignal_url")
+
     # products + related IDs
     pids = {p.get("id") for p in products}
     rel_ok = all(rid in pids for e in events for rid in (e.get("relatedProductIds") or []))
@@ -171,7 +188,8 @@ def main():
         "golden": str(Path(args.golden).relative_to(ROOT)) if str(args.golden).startswith(str(ROOT)) else args.golden,
         "baseline": str(Path(args.baseline).relative_to(ROOT)) if str(args.baseline).startswith(str(ROOT)) else args.baseline,
         "metrics": rows, "pass": len(failed) == 0, "failed": failed, "cases": case_rows,
-        "summary": {"events": len(events), "autoEvents": len(auto_events), "products": len(products), "investor": len(inv)}
+        "summary": {"events": len(events), "autoEvents": len(auto_events), "products": len(products), "investor": len(inv)},
+        "extraChecks": {"pass": len(extra_fail) == 0, "failures": extra_fail}
     }
     out = Path(args.report)
     if not out.is_absolute():
@@ -182,8 +200,10 @@ def main():
     for name, r in rows.items():
         print("%s %-26s current=%s baseline=%s threshold=%s(%s)" % ("ok  " if r["pass"] else "FAIL", name, r["current"], r["baseline"], r["threshold"], r["direction"]))
     print("report:", out.relative_to(ROOT))
-    if failed:
-        print("L2_EVAL_FAILED", failed); sys.exit(1)
+    if extra_fail:
+        print("L2 extra checks failed", extra_fail)
+    if failed or extra_fail:
+        print("L2_EVAL_FAILED", failed, extra_fail); sys.exit(1)
     print("L2_EVAL_OK")
 
 if __name__ == "__main__":

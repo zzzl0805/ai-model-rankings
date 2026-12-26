@@ -22,7 +22,7 @@
 
 | 规则 | 触发文件（glob） | 必跑 suites |
 |---|---|---|
-| `frontier` | `pipeline/frontier_auto.py`、`frontier.approved.json`、`frontier_auto_state.json`、`miniprogram/data/frontier.js`、`pipeline/fixtures/v2.7/**`、`scripts/check_frontier*`、`miniprogram/utils/frontier-*`、`syncRankings/**`、`frontier-*.yml`、`tests/evals/eval_frontier_auto.py`、`tests/golden/**`、`tests/smoke/**` | `frontier-auto-unit`、`frontier-gate-negative`、`frontier-revision`、`frontier-golden`、`deploy-consistency`、`smoke` |
+| `frontier` | `pipeline/frontier_auto.py`、`frontier.approved.json`、`frontier_auto_state.json`、`frontier_candidates.json`、`miniprogram/data/frontier.js`、`pipeline/fixtures/v2.7/**`、`pipeline/fixtures/v2.11/**`、`pipeline/fetch_trend_signals.py`、`scripts/check_frontier*`、`scripts/check_frontier_multisource.py`、`miniprogram/utils/frontier-*`、`syncRankings/**`、`frontier-*.yml`、`tests/evals/eval_frontier_auto.py`、`tests/golden/**`、`tests/baselines/frontier_multisource_baseline.json`、`tests/smoke/**` | `frontier-auto-unit`、`frontier-multisource`、`frontier-gate-negative`、`frontier-revision`、`frontier-golden`、`deploy-consistency`、`smoke` |
 | `growth` | `pipeline/growth/**`、`growth_*.py`、`apply_growth_plan.py`、`landing-pages*.json`、`check_growth_plan.py`、`check_policy_loop.py` | `growth-plan`、`policy-loop`、`smoke` |
 | `trend` | `pipeline/fetch_trend_signals.py`、`pipeline/fixtures/v2.4.0/**`、`trendScan/**`、`check_trend_*`、`trend-signals.yml` | `trend-signals`、`trend-logic`、`growth-plan`、`smoke` |
 | `llm` | `pipeline/llm_*.py`、`llm_rules.json`、`strategy_input.py`、`check_llm_strategy.py`、`llm-strategy.yml` | `llm-strategy` |

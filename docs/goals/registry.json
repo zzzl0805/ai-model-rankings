@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "project": "ai-model-rankings",
-  "updatedAt": "2026-12-25",
+  "updatedAt": "2026-12-26",
   "ownerPolicy": {
     "goalIds": "append-only；修改/废弃必须新增决策记录，不原地改名",
     "orphanReview": "每季度或每次大版本前检查 requirements 是否仍指向有效 goal/capability 与验收测试",
@@ -239,7 +239,8 @@
       "evidenceSources": [
         "scripts/release.sh",
         "docs/ops/product-change-sop.md",
-        "docs/ops/chatgpt-scan-2026-12-21.md"
+        "docs/ops/chatgpt-scan-2026-12-21.md",
+        "scripts/check_frontier_multisource.py"
       ]
     }
   ],
@@ -249,9 +250,9 @@
       "name": "官方源前沿自动发现、本地化与发布",
       "owner": "product-data",
       "maturity": "mature",
-      "maturityNote": "4 官方源自动发布 + DeepSeek 中文翻译兜底 + 投资人/产品库自动更新已上线（2026-12-22）",
-      "inputContract": "官方 RSS/Sitemap/文章页（OpenAI/Google/Anthropic/DeepSeek）+ 既有 frontier approved/state + LLM 可选翻译",
-      "outputContract": "frontier.approved.json / frontier.js / frontier_auto_state.json：5 事件（2 gen + 2 eng + 1 investor）、15-20 产品、snapshot/中文/visible clean/provenance；状态可重放幂等",
+      "maturityNote": "4 required 官方源 + DeepMind optional 官方源自动发布 + DeepMind 模型规则/文章页元数据；HF 官方组织候选池 + 线索雷达（trend-signals）仅候选/佐证不自动发布；2+2 厂商候选级替换；失败隔离/候选池落盘（2026-12-26 v2.11）",
+      "inputContract": "官方源：OpenAI/Google/Anthropic/DeepSeek required + Google DeepMind optional（RSS + 文章页 og 元数据）；候选池：Hugging Face Hub 官方组织模型（仅候选）、trend-signals 线索雷达（仅候选/佐证、48h 新鲜度、顶层 sources 白名单）；既有 frontier approved/state + LLM 可选翻译",
+      "outputContract": "frontier.approved.json / frontier.js / frontier_auto_state.json：5 事件（2 gen + 2 eng + 1 investor，最终同厂商≤2）、15-20 产品、snapshot/中文/visible clean/provenance；frontier_candidates.json（official/platform/lead，≤100KB，autoPublishEligible 仅 official）；required 失败保留旧内容与 state 归档，optional/lead 失败不阻塞；状态可重放幂等",
       "goals": [
         "G-002",
         "G-004",
@@ -263,12 +264,15 @@
         "R-010",
         "R-011",
         "R-013",
-        "R-014"
+        "R-014",
+        "R-015"
       ],
       "gaps": [
-        "官方源覆盖仅 4 家，xAI/Mistral/Meta 未接入",
-        "LLM 翻译依赖外部 key；无 key 时走中文模板兜底（信息较泛）",
-        "真实 L4 业务指标（订阅/点击）尚未自动回写"
+        "官方源覆盖 5 家（xAI/Mistral/Meta/Moonshot 等暂无可稳定抓取的官方 RSS/页面，仅 HF 候选池/线索雷达）",
+        "Qwen 官方博客 RSS 已停更（最新 2025-09-23），本版移除自动源，仅 HF 候选/线索",
+        "HF/媒体线索不自动发布；页面线索 UI 未做",
+        "LLM 翻译依赖外部 key；无 key 走中文模板兜底",
+        "真实 L4 业务指标尚未自动回写"
       ],
       "acceptanceTests": [
         "goal-smoke",
@@ -276,6 +280,7 @@
         "frontier-gate-negative",
         "frontier-revision",
         "frontier-golden",
+        "frontier-multisource",
         "visual-tokens",
         "visual-golden"
       ],
@@ -957,6 +962,59 @@
       "baseline": "v2.9.1 电光蓝 #1D4ED8 + 近黑 #17181A + 深控件描边 #767B83 + 纯白大卡在 #F7F7F5 上；核心页 WXSS 510 处裸 hex/397 fallback；无运行时视觉 golden",
       "verification": "实现+本地验证：visual-tokens --self-test（tokens/31 对比度/零旧色零裸色 WXSS+WXML+UI JS/控件 control/图标像素/包体）、visual_style_golden 12 页 computed-style 基线 + 截图 /tmp（不入库）、quiet-ui/frontier-ui/subscription-quota/frontier-revision 通过、quick 13/13、full 19/19（3 e2e-only skipped）、check_pages 78/78 0 error、主包 2,021,625 B（余量 75,527 B）；Post-review 首轮 fail → 修复 → 复审 R2-01..R2-05 修复 → 最终 Post-review **pass**（0 must_fix）；check_pages 78/78 0 error；quick 13/13（20261226T142545Z）、full 19/19（20261226T142546Z）；v2.10.0 于 2026-12-26 上传体验版（主包 1,753,915 B / 总 1,852,512 B，manifest release-2.10.0；未提审）；流程优化 SOP v1.3/D-011 已落",
       "reviewAfter": "体验版对比截图检查刺眼/白块/蓝点是否明显降低；主观评分 <4/5 或 AA/热区/包体回退则迭代或回滚；后续新增 UI 先跑 tokens 契约与 visual golden；范围外 legacy 页已最小调色板对齐，结构重做另案"
+    },
+    {
+      "id": "R-015",
+      "title": "前沿多源候选 + 线索雷达进入候选池 + 失败隔离（v2.11）",
+      "goalIds": [
+        "G-002",
+        "G-004",
+        "G-005"
+      ],
+      "capabilityIds": [
+        "C-001",
+        "C-006"
+      ],
+      "status": "implemented",
+      "implementation": [
+        "pipeline/frontier_auto.py",
+        "pipeline/fixtures/v2.11/deepmind.rss",
+        "pipeline/fixtures/v2.11/deepmind_pages.json",
+        "pipeline/fixtures/v2.11/hf.json",
+        "pipeline/fixtures/v2.11/lead-signals.json",
+        "pipeline/fixtures/v2.11/lead-bad.json",
+        "scripts/check_frontier_multisource.py",
+        "scripts/build_frontier_seed.js",
+        "scripts/check_frontier.js",
+        "scripts/check_frontier_gate.js",
+        ".github/workflows/frontier-auto.yml",
+        "miniprogram/package-about/pages/about/about.wxml",
+        "miniprogram/package-about/pages/privacy/privacy.wxml",
+        "scripts/check_quiet_ui.js",
+        "testing/regression.config.json",
+        "tests/baselines/frontier_multisource_baseline.json"
+      ],
+      "tests": [
+        "frontier-auto-unit",
+        "frontier-multisource",
+        "frontier-golden",
+        "frontier-gate-negative",
+        "frontier-revision",
+        "quiet-ui",
+        "frontier-ui",
+        "goal-smoke"
+      ],
+      "releaseEvidence": [
+        "docs/features/v2.11-frontier-multisource-radar.md",
+        "docs/reviews/v2.11-frontier-multisource-radar.md",
+        "docs/ops/release.md#版本记录",
+        "reports/regression/latest-quick.json",
+        "reports/regression/latest-full.json",
+        "pipeline/output/release-2.11.0.json"
+      ],
+      "baseline": "v2.7：4 官方源、任一源失败整次停更、候选池不落盘、线索雷达只写 signals 分支不进入前沿；媒体/社区线索无法观测",
+      "verification": "Round 1–3 独立评审+红队（Round 3 N/N 4/4 approve_with_changes，0 blocker）；独立 Post-review 首轮 fail（PR-01..PR-10）→ 两轮修复（DeepMind cue/meta/模型、2+2 第三厂商、旧 investor 绑定、候选池 URL 保真/字节裁剪/死循环、seed 失败回滚、HF 多标签、lead 48h/URL 保留、§0–§7 清理）→ 最终 Post-review **pass**（0 must_fix）；v2.11 L2 suite（DeepMind 真实 fixture 4 正例/负例/UTM/deflate/单引号、HF 过滤/多标签/时区、lead 白名单/48h/score/URL、池 schema/≤100KB/原子写、2+11+1 第三厂商、required 逐一 fail closed 保 state、optional 不阻塞、seed 回滚、dry-run 不写、新源及 deepmind.google.blog 过 gate、curated 豁免、默认 seed 不一致失败）、v2.7 golden 不退化；quick 14/14（20261226T162120Z）、full 20/20（20261226T162122Z，3 e2e-only skipped）、check_pages 78/78 0 error、health_check 正常；v2.11.0 于 2026-12-27 上传体验版（主包 1,753,915 B / 总 1,853,223 B，manifest release-2.11.0；未提审）；live dry-run DeepMind ok 4，HF platform 候选，leadOnly 7/leadMatched",
+      "reviewAfter": "上线后 14 天看候选池 official/platform/lead 数量、DeepMind 是否产生新官方事件、required/optional 源成功率、最终 5 条 vendor≤2、lead 是否 0 次进入 approved/seed、订阅是否仅由真实官方内容变更触发；若 7 天仍无新官方发布，评估继续扩官方源或另案启用线索 UI"
     }
   ],
   "decisions": [
@@ -1025,6 +1083,12 @@
       "date": "2026-12-26",
       "decision": "优化固定验收流程（SOP v1.3）：UI 验收=tokens 契约 + 运行时 computed-style golden（自动）；截图只用于方向确认/异常排查，不逐页读图/不入库；check_pages 78 页 sweep 只在发版前跑一次；DevTools/automator 串行不并发；320/414 以静态规则+发版前可选抽查为准",
       "reason": "用户明确要求“固定流程相关的也要优化”；解决逐页截图验收效率低、主观及并发 DevTools 导致 golden 超时假失败的问题"
+    },
+    {
+      "id": "D-012",
+      "date": "2026-12-26",
+      "decision": "v2.11 多源候选与线索雷达：官方自动发布源 = 4 required + DeepMind optional（Qwen 博客 RSS 已停更移除）；HF 官方组织模型仅进入候选池 platform-candidate（autoPublishEligible=false，不进入事件/quote/产品/investor/订阅）；trend-signals 线索雷达仅进入 leadOnly/候选池与 lead 佐证（结构隔离、48h 新鲜度、顶层及嵌套 sources 白名单、不存媒体正文/搜索词）；候选池 frontier_candidates.json 每次写且 ≤100KB；required 失败才 fail closed 并保留 state 归档，optional/lead 失败不阻塞；2+2 两厂商时优先复用第三厂商旧 investor 或候选级替换补第三厂商，否则 fail closed；最终 5 条同厂商≤2",
+      "reason": "用户要求扩大候选源并让线索雷达进入；Round 1–3 独立评审/红队关闭 HF 自动发布事实错误、DeepMind 规则/空 desc、lead 隔离/隐私、2+2 持续停更、state 覆盖、门禁/URL allowlist 等 blocker 后冻结可信边界"
     }
   ]
 }

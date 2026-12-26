@@ -1,10 +1,10 @@
 {
   "project": "AI模型排行",
-  "currentVersion": "v2.10.0",
-  "stage": "v2.10.0 晨雾蓝灰 UI 细化已上传体验版（不提审）：降低刺眼/白块/蓝点密度 + 细节（渐变/tinted 边/柔影/分节条/CTA 层级）；新增 visual-tokens 契约 + visual_style_golden 运行时基线；流程优化（UI 验收不靠逐页截图）",
+  "currentVersion": "v2.11.0",
+  "stage": "v2.11.0 前沿多源候选 + 线索雷达进入已上传体验版（不提审）：required 4 + DeepMind optional 官方源；HF 官方组织候选池 + trend-signals 线索雷达仅候选/佐证；候选池 frontier_candidates.json；required fail closed 保 state 归档 / optional 不阻塞；2+2 厂商与最终 5 条 ≤2；about/privacy 公开数据来源与版本",
   "formalRelease": "v2.6.1 已发布（2026-12-26 13:26:49）",
-  "updatedAt": "2026-12-26",
-  "summary": "v2.10.0 已上传体验版（不提审）：Quiet Premium 晨雾蓝灰（bg #EEF3F5/surface #FCFEFD/blue #225E8E）替代纯白+电光蓝；核心 5 页 + 共享 62 页 + 7 个 legacy 页/海报/图标调色板对齐；新增 visual-tokens（L1 quick/release）与 visual-golden（L2 e2e，12 页 computed style 基线）并更新 SOP v1.3；Post-review pass；quick 13/13、full 19/19（3 e2e-only skipped）、check_pages 78/78 0 error；主包 2,021,625 B（余量 75,527 B）；上传主包 1,753,915 B / 总 1,852,512 B（manifest release-2.10.0）；v2.9.0 审核中（用户侧管理）；线上版本 v2.6.1。",
+  "updatedAt": "2026-12-27",
+  "summary": "v2.11.0 已上传体验版（不提审）：官方自动源 4→5（+Google DeepMind optional，专用模型/DENY/cue/文章页 og/gzip/UTC+8/canonical；Qwen RSS 停更移除）；候选池新增 HF 官方组织 12 org（仅 platform-candidate，autoPublishEligible=false，gpt/衍生/gated/private/时区过滤）与 trend-signals 线索雷达（仅 leadOnly/佐证，顶层+嵌套 source 白名单、拒绝搜索数据、严格48h、score/rawValue、URL 保留原样、泛词整 key）；候选池原子写≤100KB、dry-run 不写、seed 失败不写 state/candidates；required 失败保 state fallback/translations/published，optional/lead 不阻塞；2+2 优先复用第三厂商旧 investor 否则第三厂商候选替换，最终 5 条 vendor≤2；URL/门禁/翻译词表/测试/registry/文案同步（about v2.11.0、产品 15–20、非官方声明、privacy 分列 DeepMind 官方与 HF 候选）；Round 1–3 独立评审+红队与 Post-review 首轮 fail→两轮修复→最终 pass；quick 14/14、full 20/20（3 e2e-only skipped）、check_pages 78/78 0 error、health_check 正常；主包估算 2,021,625 B（余量 75,527 B）；上传主包 1,753,915 B / 总 1,853,223 B（manifest release-2.11.0）；v2.9.0 审核/线上状态由用户侧管理。",
   "tasks": [
     {
       "id": "frontier",

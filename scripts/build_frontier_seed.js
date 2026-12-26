@@ -5,8 +5,9 @@ const path = require('path');
 const { computeHash } = require('./lib/frontier-hash.js');
 
 const ROOT = path.resolve(__dirname, '..');
-const APPROVED = path.join(ROOT, 'pipeline', 'frontier.approved.json');
-const SEED = path.join(ROOT, 'miniprogram', 'data', 'frontier.js');
+function arg(n, d) { const i = process.argv.indexOf(n); return i >= 0 ? process.argv[i + 1] : d; }
+const APPROVED = path.resolve(ROOT, arg('--approved', path.join(ROOT, 'pipeline', 'frontier.approved.json')));
+const SEED = path.resolve(ROOT, arg('--out', path.join(ROOT, 'miniprogram', 'data', 'frontier.js')));
 
 function slimEvent(e) {
   const out = {};

@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "1.0",
+  "goalId": "G-002",
+  "capabilityIds": [
+    "C-001",
+    "C-006"
+  ],
+  "date": "2026-12-26",
+  "baselineBy": "v2.11 fixtures (2026-12-26); offline deterministic",
+  "metrics": {
+    "slotInvariants": {
+      "value": 1.0,
+      "threshold": 1.0,
+      "direction": "gte"
+    },
+    "vendorCapFinal5": {
+      "value": 1.0,
+      "threshold": 1.0,
+      "direction": "gte"
+    },
+    "leadIsolation": {
+      "value": 1.0,
+      "threshold": 1.0,
+      "direction": "gte"
+    },
+    "requiredFailClosedStatePreserved": {
+      "value": 1.0,
+      "threshold": 1.0,
+      "direction": "gte"
+    },
+    "candidatePoolMaxBytes": {
+      "value": 102400,
+      "threshold": 102400,
+      "direction": "lte"
+    }
+  },
+  "notes": "L2 suite scripts/check_frontier_multisource.py; v2.7 golden baseline remains separate."
+}

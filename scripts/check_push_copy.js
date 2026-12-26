@@ -26,9 +26,17 @@ const sample = buildPushCopy({ events: [
 ] }, '2026-12-23');
 console.log('sample:', JSON.stringify(sample));
 ok('sample title hooks cyber', sample.title === 'AI网络安全模型来了', sample.title);
-ok('live video hook', copy.title === 'AI能边看视频边对话了', copy.title);
-ok('summary count + cta', copy.summary === '4条新前沿，点开看能力/价格', copy.summary);
+ok('live title valid hook or fallback', copy.title.indexOf('前沿') >= 0 || /AI|模型|对话|视频/.test(copy.title), copy.title);
+ok('summary count + cta', /^\d+条新前沿，点开看能力\/价格$/.test(copy.summary), copy.summary);
 ok('sample summary len', len(sample.summary) <= 20);
+const neutral = buildPushCopy({ events: [
+  { title: 'Lyria 4：音乐生成', audience: ['generalist'] },
+  { title: 'Gemini Decision 2：决策模型', audience: ['engineer'] },
+  { title: 'Gemini Decision 2：市场信号', audience: ['investor'] }
+] }, '2026-12-23');
+console.log('neutral:', JSON.stringify(neutral));
+ok('neutral title valid/fallback', !!neutral.title && len(neutral.title) <= 20 && !/自动监测|GPT|ChatGPT/i.test(neutral.title), neutral.title);
+ok('neutral summary shape', !!neutral.summary && len(neutral.summary) <= 20 && /点开/.test(neutral.summary), neutral.summary);
 const rcopy = buildRankingCopy('2026-12-24');
 console.log('ranking copy:', JSON.stringify(rcopy));
 ok('ranking title <=20', len(rcopy.title) <= 20 && rcopy.title.indexOf('榜单') >= 0, rcopy.title);

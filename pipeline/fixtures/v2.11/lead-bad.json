@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "1.0",
+  "observedAt": "2026-12-26T23:00:00+08:00",
+  "watchlist": [
+    "GPT-6.3 Astra",
+    "Gemini 4 Carbon",
+    "Claude Fable 5.2",
+    "Qwen4-35B-A3B"
+  ],
+  "sources": [
+    "hf",
+    "hn",
+    "app_search"
+  ],
+  "sourceErrors": [],
+  "coverage": {
+    "queried": [
+      "GPT-6.3 Astra"
+    ],
+    "skipped": []
+  },
+  "candidates": [
+    {
+      "query": "用户搜索词",
+      "canonicalKey": "usearch",
+      "score": 50,
+      "scoreNum": 5000,
+      "signals": [
+        {
+          "source": "app_search",
+          "metric": "queries",
+          "value": 3,
+          "url": "https://example.com/search"
+        }
+      ]
+    }
+  ],
+  "observing": []
+}

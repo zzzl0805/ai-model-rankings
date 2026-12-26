@@ -7,7 +7,7 @@
     "C-001",
     "C-006"
   ],
-  "generatedAt": "2026-12-26T14:25:47+00:00",
+  "generatedAt": "2026-12-26T16:21:24+00:00",
   "golden": "tests/golden/frontier_auto_golden.json",
   "baseline": "testing/baselines/frontier_auto_baseline.json",
   "metrics": {
@@ -251,5 +251,9 @@
     "autoEvents": 5,
     "products": 19,
     "investor": 1
+  },
+  "extraChecks": {
+    "pass": true,
+    "failures": []
   }
 }

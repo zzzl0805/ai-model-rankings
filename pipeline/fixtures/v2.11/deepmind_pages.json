@@ -1,0 +1,38 @@
+{
+  "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/": {
+    "final": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+    "title": "",
+    "description": "",
+    "date": "2026-12-21T14:00:00+00:00"
+  },
+  "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/": {
+    "final": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+    "title": "Advancing frontier cyber defense with Gemini Titanium",
+    "description": "Gemini Titanium is our frontier cybersecurity model with state-of-the-art performance for cyber defense.",
+    "date": "2026-12-16T16:00:00+00:00"
+  },
+  "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/": {
+    "final": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+    "title": "Lyria 4: Evolving music generation into co-production",
+    "description": "Lyria 4, our best music model yet, brings deep musical understanding, studio-grade sound, and targeted editing to music AI.",
+    "date": "2026-12-15T18:00:00+00:00"
+  },
+  "https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research/": {
+    "final": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/",
+    "title": "How Gemini 4 is helping scientists accelerate their research",
+    "description": "See how Gemini 4 and Google Antigravity are accelerating discovery across quantum physics, protein biology, and scientific simulation.",
+    "date": "2026-12-15T17:30:00+00:00"
+  },
+  "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/": {
+    "final": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
+    "title": "Gemini Decision 2: A frontier decision model",
+    "description": "Gemini Decision 2: a faster, frontier Decisions API upgrade with big gains in long-context, multimodal, and routing tasks.",
+    "date": "2026-12-15T21:00:00+00:00"
+  },
+  "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/": {
+    "final": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+    "title": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
+    "description": "Today, we’re announcing Gemini Live 1 and Gemini Live Duplex 1, pushing the frontier of natural, real-time audio and video conversation.",
+    "date": "2026-12-16T20:00:00+00:00"
+  }
+}

@@ -5,8 +5,8 @@ const fs = require('fs');
 const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const MP = path.join(ROOT, 'miniprogram');
-const APPR = path.join(ROOT, 'pipeline', 'frontier.approved.json');
-const LOCAL = path.join(MP, 'data', 'frontier.js');
+const APPR = path.resolve(ROOT, (function () { const i = process.argv.indexOf('--approved'); return i >= 0 ? process.argv[i + 1] : path.join(ROOT, 'pipeline', 'frontier.approved.json'); })());
+const LOCAL = path.resolve(ROOT, (function () { const i = process.argv.indexOf('--seed'); return i >= 0 ? process.argv[i + 1] : path.join(MP, 'data', 'frontier.js'); })());
 const { verifyHash } = require(path.join(ROOT, 'scripts', 'lib', 'frontier-hash.js'));
 const rules = require(path.join(MP, 'utils', 'frontier-rules.js'));
 const source = require(path.join(MP, 'utils', 'frontier-source.js'));
@@ -43,6 +43,7 @@ function urlAllowed(u) {
   if (/^https:\/\/api-docs\.deepseek\.com\/news\/news261214\/?$/.test(u)) return true;
   if (/^https:\/\/claude\.com\/changelog\/claude-duet-out-of-research-preview\/?$/.test(u)) return true;
   if (/^https:\/\/deepmind\.google\/models\/model-cards\//.test(u)) return true;
+  if (/^https:\/\/deepmind\.google\/blog\/[a-z0-9-]+\/?$/.test(u)) return true;
   if (/^https:\/\/platform\.minimax\.io\/docs\/release-notes\/models$/.test(u)) return true;
   if (/^https:\/\/(simonwillison\.net|siliconangle\.com)\//.test(u)) return true;
   return false;
@@ -144,6 +145,13 @@ function validateContent() {
       assert(!/gpt|chatgpt/i.test(visText), e.id + ' auto event visible no GPT/ChatGPT');
       assert(!/自动监测/.test(visText), e.id + ' auto event visible no 自动监测 wording');
       assert(!/待补|演示数据|下载地址|安装包|应用商店|app store|google play|\.apk|\.dmg|\.exe|\/download|\/install/i.test(visText), e.id + ' auto event visible no promo/download');
+      assert(/[\u4e00-\u9fff]/.test(String(e.title || '')), e.id + ' auto event title Chinese');
+      assert(!/最强|第一|唯一|最佳|最便宜|推荐|No\.1|number one|most capable|state-of-the-art|state of the art|SOTA|\bbest\b/i.test(visText), e.id + ' auto event visible no absolute claims');
+      assert(!/leadScore|leadSignals|leadOnly/.test(JSON.stringify(e)), e.id + ' auto event no lead fields');
+      if (e.audience.indexOf('investor') >= 0) {
+        assert(urlAllowed((e.marketSignal || {}).sourceUrl), e.id + ' auto investor sourceUrl allowlist');
+        assert(/不构成投资建议/.test(JSON.stringify(vis)), e.id + ' auto investor disclaimer');
+      }
       const vl = e.verificationLog || {};
       assert(typeof vl.sourceUrl === 'string' && urlAllowed(vl.sourceUrl), e.id + ' auto provenance sourceUrl allowlist');
       assert(typeof vl.quote === 'string' && vl.quote.length > 0, e.id + ' auto provenance raw quote');

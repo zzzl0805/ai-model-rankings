@@ -388,7 +388,7 @@ function createSandbox() {
   ok('mine uses statusFor helper', /subscription\.statusFor/.test(read('miniprogram/pages/mine/mine.js')));
   ok('privacy quota wording max1 + send clear + permanent errors', privacy.indexOf('最多保留 1 次') >= 0 && privacy.indexOf('发送成功后清零') >= 0 && privacy.indexOf('其他永久错误也会清零') >= 0 && privacy.indexOf('最多保存 3 次') < 0);
   ok('privacy discloses lastWechatResult/status field', privacy.indexOf('最近提醒发送结果') >= 0 && privacy.indexOf('授权状态') >= 0 && privacy.indexOf('订阅记录另存于') >= 0);
-  ok('about version v2.10.0', about.indexOf('v2.10.0') >= 0 && about.indexOf('v2.9.1') < 0);
+  ok('about version v2.11.0', about.indexOf('v2.11.0') >= 0 && about.indexOf('v2.10.0') < 0);
   const frontierWxml = read('miniprogram/pages/frontier/frontier.wxml');
   ok('frontier four-state copy present (no misleading delivered)', ['更新提醒已开启', '本次提醒已送达', '上次提醒已送达', '提醒已失效', '提醒未开启', '重新开启提醒（1 次）', '开启提醒（1 次）', '发送后需重新授权'].every(function (x) { return frontierWxml.indexOf(x) >= 0; }));
   ok('mine grant saves local prefs before grant + pre-validates email', /subscription\.save\(prefs\)\.then\(function \(\) \{[\s\S]{0,120}subscription\.grantWechat\(\)/.test(read('miniprogram/pages/mine/mine.js')) && /请先修正或清空邮箱/.test(read('miniprogram/pages/mine/mine.js')));

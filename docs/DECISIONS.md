@@ -136,3 +136,20 @@
   - 平台预审未提交；2.5.10 对“按 Star 排序的第三方仓库目录”的定性仍未解决；只上传体验版、不提审。
   - 本地快照随包分发，停用开关不能清除已安装客户端内的内容；合规移除必须发版。
 - **后续**：平台预审结论/公开提审前，补 release tag + approvedHash 绑定、msgSecCheck、人工复核记录；若平台要求删除 app-like 仓库，按 seed→--approve→发版流程移除。
+
+
+---
+
+## ADR-011 v2.11 前沿多源候选 + 线索雷达进入候选池
+
+- **日期**：2026-12-26
+- **背景**：前沿内容 2026-12-22 后无更新；官方一手源仅 4 家；用户要求「候选源头要扩大，线索雷达也要进入」。Round 1/2 独立评审与红队指出 HF 自动发布/空 quote/衍生仓库、DeepMind 真实 feed gzip+空 desc、Qwen 源停更、lead 隔离、2+2 同厂商持续停更、state 覆盖等风险。
+- **决策**：
+  - 官方自动发布源 = required 4（OpenAI/Google/Anthropic/DeepSeek）+ optional Google DeepMind（专用模型/规则/文章页 og 元数据/预算）；Qwen 官方 RSS 因停更移除。
+  - Hugging Face 官方组织模型（12 家）**仅进入候选池** `platformCandidates`，`autoPublishEligible=false`，不生成事件/quote/产品/investor/订阅；强过滤（gpt/衍生/gated/private/旧/时区）。
+  - 线索雷达（trend-signals）**仅进入候选池** `leadOnly` 与 official 候选的 lead 佐证（leadScore/leadSignals 仅候选池），结构隔离、绝不进入 approved/seed/事件；输入做 48h/schema/顶层+嵌套 sources 白名单/搜索数据拒绝/泛词精确/上限/字节裁剪。
+  - 选稿：最终 5 条同厂商 ≤2；2+2 时优先复用第三厂商旧 investor，否则候选级替换补第三厂商，仍无则 fail closed；required 失败才 fail closed 并保留 state 归档，optional/lead 失败不阻塞；候选池每次写 `pipeline/frontier_candidates.json`（≤100KB 原子写，dry-run 不写）。
+  - 工作流非致命拉取 signals 分支（extraheader 不把 token 放 URL），两提交路径都带候选池并重试 push；URL/门禁/翻译词表/测试/registry/文案同步。
+- **理由**：扩大候选覆盖并让线索雷达可观测，同时保持前沿事件 100% 官方可回源与合规（GPT/绝对化/下载/投资免责/不存媒体正文/不碰用户搜索词）；避免任何单源失败导致整次停更或旧 state 被覆盖。
+- **代价/残余风险**：HF/媒体线索不自动发布，用户可见前沿仍需等待官方发布；DeepMind live 页面可能受上游限流；Qwen 等国产厂商仅靠 HF/lead 候选；候选池公开在 main（已清洗 GPT/无正文/无搜索词）。
+- **后续**：观察 14 天候选数量/成功率/订阅触发；如需页面展示线索，另案 UI 方案评审；如未来让 HF 自动发布须先补来源披露/衍生硬过滤/quote 契约评审。
