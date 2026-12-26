@@ -1,0 +1,47 @@
+#!/usr/bin/env node
+'use strict';
+const fs = require('fs');
+const path = require('path');
+const ROOT = path.resolve(__dirname, '..');
+const wxmlPath = path.join(ROOT, 'miniprogram/pages/frontier/frontier.wxml');
+const wxssPath = path.join(ROOT, 'miniprogram/pages/frontier/frontier.wxss');
+const jsPath = path.join(ROOT, 'miniprogram/pages/frontier/frontier.js');
+const wxml = fs.readFileSync(wxmlPath, 'utf8');
+const wxss = fs.readFileSync(wxssPath, 'utf8');
+const js = fs.readFileSync(jsPath, 'utf8');
+let fail = 0;
+function ok(n, c, d) { if (c) console.log('ok  ', n); else { fail++; console.error('FAIL', n, d || ''); } }
+
+// WXML required hooks (preserve existing behavior/gates)
+['lead-card', 'leadEvent', 'restEvents', 'onGrantWechat', 'openSearch', 'openWeekly', 'openEvent', 'openProduct', 'openLibrary', '完整产品库', '投资人仅展示市场信号'].forEach((s) => {
+  ok('wxml has ' + s, wxml.indexOf(s) >= 0);
+});
+ok('wxml no 自动监测', wxml.indexOf('自动监测') < 0);
+ok('wxml no old masthead gradient legacy', wxml.indexOf('FRONTIER RADAR') < 0);
+
+// Every class used in WXML has a CSS rule (allow dynamic/global classes)
+const classNames = new Set();
+wxml.replace(/class="([^"]+)"/g, (_, v) => { v.split('{{')[0].split(/\s+/).forEach((c) => { if (c) classNames.add(c); }); });
+const missing = [...classNames].filter((c) => wxss.indexOf('.' + c) < 0);
+ok('all static wxml classes styled', missing.length === 0, missing.join(','));
+ok('wxss has design tokens', wxss.indexOf('--brand: #2563EB') >= 0 && wxss.indexOf('--bg: #F3F6FB') >= 0);
+ok('wxss has hero and card hierarchy', wxss.indexOf('.lead-card') >= 0 && wxss.indexOf('.lead-title') >= 0 && wxss.indexOf('.card') >= 0);
+ok('wxss no serif legacy', !/Songti SC|STSong/.test(wxss));
+ok('wxss braces balanced', (wxss.match(/\{/g) || []).length === (wxss.match(/\}/g) || []).length);
+ok('js has lead/rest state', js.indexOf('leadEvent') >= 0 && js.indexOf('restEvents') >= 0);
+ok('js has slice for rest events', js.indexOf('events.slice(1)') >= 0);
+
+// Lightweight WXML tag balance check
+const tags = [];
+const re = /<\/?([a-zA-Z][\w-]*)(?:\s[^<>]*?)?\/?>/g;
+let m;
+while ((m = re.exec(wxml))) {
+  const raw = m[0], name = m[1];
+  if (raw.endsWith('/>')) continue;
+  if (raw[1] === '/') { const top = tags.pop(); if (top !== name) { ok('wxml tag balance ' + name, false, 'open=' + top); break; } }
+  else tags.push(name);
+}
+ok('wxml tag balance', tags.length === 0, tags.join(','));
+
+if (fail) { console.error('\nFRONTIER_UI_CHECK_FAILED ' + fail); process.exit(1); }
+console.log('\nFRONTIER_UI_CHECK_OK');

@@ -239,6 +239,32 @@
       "report": "stdout + regression report"
     },
     {
+      "id": "frontier-ui",
+      "layer": "L1",
+      "tier": "quick",
+      "required": true,
+      "command": [
+        "node",
+        "scripts/check_frontier_ui.js"
+      ],
+      "goalIds": [
+        "G-001",
+        "G-002"
+      ],
+      "capabilityIds": [
+        "C-001",
+        "C-006"
+      ],
+      "triggers": [
+        "miniprogram/pages/frontier/frontier.wxml",
+        "miniprogram/pages/frontier/frontier.wxss",
+        "miniprogram/pages/frontier/frontier.js"
+      ],
+      "baseline": "UI hooks/classes/tokens/tag balance",
+      "threshold": "all assertions pass",
+      "report": "stdout + regression report"
+    },
+    {
       "id": "frontier-golden",
       "layer": "L2",
       "tier": "full",
@@ -473,7 +499,8 @@
         "deploy-consistency",
         "smoke",
         "push-copy",
-        "email-template"
+        "email-template",
+        "frontier-ui"
       ]
     },
     {
@@ -560,7 +587,8 @@
       "suites": [
         "regression-contract",
         "smoke",
-        "deploy-consistency"
+        "deploy-consistency",
+        "frontier-ui"
       ]
     }
   ],

@@ -10,6 +10,8 @@ Page({
     events: [],
     products: [],
     filteredEvents: [],
+    restEvents: [],
+    leadEvent: null,
     filteredProducts: [],
     presets: [],
     lenses: [],
@@ -142,8 +144,12 @@ Page({
       var blob = [p.name, p.vendor, p.introZh, (p.capabilities || []).join(' ')].join(' ').toLowerCase();
       return blob.indexOf(q) >= 0;
     }).map(function (p) { return rules.decorateProduct(p, view, lenses); });
+    var leadEvent = events.length ? events[0] : null;
+    var restEvents = leadEvent ? events.slice(1) : [];
     this.setData({
       filteredEvents: events,
+      leadEvent: leadEvent,
+      restEvents: restEvents,
       filteredProducts: products,
       investorEmpty: view === 'investor' && events.length === 0
     });

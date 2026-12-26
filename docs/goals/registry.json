@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "project": "ai-model-rankings",
-  "updatedAt": "2026-12-22",
+  "updatedAt": "2026-12-25",
   "ownerPolicy": {
     "goalIds": "append-only；修改/废弃必须新增决策记录，不原地改名",
     "orphanReview": "每季度或每次大版本前检查 requirements 是否仍指向有效 goal/capability 与验收测试",
@@ -259,7 +259,8 @@
       ],
       "requirements": [
         "R-001",
-        "R-002"
+        "R-002",
+        "R-010"
       ],
       "gaps": [
         "官方源覆盖仅 4 家，xAI/Mistral/Meta 未接入",
@@ -403,7 +404,8 @@
         "G-005"
       ],
       "requirements": [
-        "R-009"
+        "R-009",
+        "R-010"
       ],
       "gaps": [
         "L4 真实指标回写仍需人工/后台快照",
@@ -711,6 +713,36 @@
       "baseline": "quick/full/e2e 一键回归基线（见 reports/regression）",
       "verification": "本任务一键回归跑通并给出基线",
       "reviewAfter": "每次版本迭代复盘：pulse matrix 是否漏套件、L2/L4 是否失真；每季度清理孤儿需求"
+    },
+    {
+      "id": "R-010",
+      "title": "前沿页 UI/UX 刷新（首屏转化竖切，v2.8）",
+      "goalIds": [
+        "G-001",
+        "G-002"
+      ],
+      "capabilityIds": [
+        "C-001",
+        "C-006"
+      ],
+      "status": "implemented",
+      "implementation": [
+        "miniprogram/pages/frontier/frontier.wxml",
+        "miniprogram/pages/frontier/frontier.wxss",
+        "miniprogram/pages/frontier/frontier.js",
+        "scripts/check_frontier_ui.js"
+      ],
+      "tests": [
+        "frontier-ui",
+        "goal-smoke",
+        "regression-runner-contract"
+      ],
+      "releaseEvidence": [
+        "docs/features/v2.8-frontier-ui-refresh.md"
+      ],
+      "baseline": "旧版多层 wxss 覆盖 + 同权卡片；新版单层 token + 头条大卡 + stats + 产品简介",
+      "verification": "静态 UI 门禁 + full regression 通过；真实视觉/转化指标待发版后验证",
+      "reviewAfter": "发版后 2 周看前沿页点击/订阅/回访；无提升则回滚或继续 A/B"
     }
   ],
   "decisions": [
