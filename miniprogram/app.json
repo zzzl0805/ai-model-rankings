@@ -65,7 +65,12 @@
     "pages/model-gemini-omni-1-2-flash/model-gemini-omni-1-2-flash",
     "pages/model-gemini-omni-1-1-flash/model-gemini-omni-1-1-flash",
     "pages/model-gemini-omni-flash/model-gemini-omni-flash",
-    "pages/model-kling-4-0-20261103/model-kling-4-0-20261103"
+    "pages/model-kling-4-0-20261103/model-kling-4-0-20261103",
+    "pages/model-muse-glimmer/model-muse-glimmer",
+    "pages/model-claude-opus-5-6/model-claude-opus-5-6",
+    "pages/model-claude-sonnet-5-6/model-claude-sonnet-5-6",
+    "pages/model-kimi-k3-2-flash/model-kimi-k3-2-flash",
+    "pages/model-dreamina-seedance-2-6/model-dreamina-seedance-2-6"
   ],
   "subpackages": [
     {

@@ -138,7 +138,7 @@
     }
   ],
   "modelRules": {
-    "maxModels": 31,
+    "maxModels": 32,
     "pinned": [
       {
         "name": "GPT-6.3 Astra (Max)",
@@ -209,6 +209,11 @@
         "name": "Gemini 4 Hydrogen (xHigh)",
         "slug": "gemini-4-hydrogen",
         "title": "Gemini 4 Hydrogen 排名与价格"
+      },
+      {
+        "name": "Muse Glimmer",
+        "slug": "muse-glimmer",
+        "title": "Muse Glimmer 排名与价格"
       }
     ],
     "topN": {

@@ -1,7 +1,7 @@
 {
-  "source": "/tmp/latest_rankings.json",
-  "lastUpdated": "2026-12-20",
-  "modelCount": 31,
+  "source": "/home/runner/work/_temp/data_repo/rankings.json",
+  "lastUpdated": "2026-12-26",
+  "modelCount": 32,
   "models": [
     {
       "name": "GPT-6.3 Astra (Max)",
@@ -74,6 +74,11 @@
       "title": "Gemini 4 Hydrogen 排名与价格"
     },
     {
+      "name": "Muse Glimmer",
+      "slug": "muse-glimmer",
+      "title": "Muse Glimmer 排名与价格"
+    },
+    {
       "name": "Gemini 4 Argon (High)",
       "slug": "gemini-4-argon",
       "title": "Gemini 4 Argon 排名与价格"
@@ -94,14 +99,14 @@
       "title": "Claude Fable 5.1 排名与价格"
     },
     {
-      "name": "Muse Spark 1.3 (Max)",
-      "slug": "muse-spark-1-3",
-      "title": "Muse Spark 1.3 排名与价格"
-    },
-    {
       "name": "Gemini 3.8 Flash (High)",
       "slug": "gemini-3-8-flash",
       "title": "Gemini 3.8 Flash 排名与价格"
+    },
+    {
+      "name": "Muse Spark 1.3 (Max)",
+      "slug": "muse-spark-1-3",
+      "title": "Muse Spark 1.3 排名与价格"
     },
     {
       "name": "Gemini Helium (xHigh)",
@@ -114,14 +119,19 @@
       "title": "Muse Spark 1.2 排名与价格"
     },
     {
-      "name": "Muse Spark 1.1",
-      "slug": "muse-spark-1-1",
-      "title": "Muse Spark 1.1 排名与价格"
+      "name": "Claude Opus 5.6 (Medium)",
+      "slug": "claude-opus-5-6",
+      "title": "Claude Opus 5.6 排名与价格"
     },
     {
-      "name": "Gemini 3.7 Flash (High)",
-      "slug": "gemini-3-7-flash",
-      "title": "Gemini 3.7 Flash 排名与价格"
+      "name": "Claude Sonnet 5.6 (Medium)",
+      "slug": "claude-sonnet-5-6",
+      "title": "Claude Sonnet 5.6 排名与价格"
+    },
+    {
+      "name": "Kimi K3.2 Flash (Max)",
+      "slug": "kimi-k3-2-flash",
+      "title": "Kimi K3.2 Flash 排名与价格"
     },
     {
       "name": "GPT-6.2 Astra (Max)",
@@ -139,6 +149,11 @@
       "title": "OpenAI-6 Astra 排名与价格"
     },
     {
+      "name": "Dreamina Seedance 2.6 (720p)",
+      "slug": "dreamina-seedance-2-6",
+      "title": "Dreamina Seedance 2.6 排名与价格"
+    },
+    {
       "name": "Gemini Omni 1.2 Flash",
       "slug": "gemini-omni-1-2-flash",
       "title": "Gemini Omni 1.2 Flash 排名与价格"
@@ -147,16 +162,6 @@
       "name": "Gemini Omni 1.1 Flash",
       "slug": "gemini-omni-1-1-flash",
       "title": "Gemini Omni 1.1 Flash 排名与价格"
-    },
-    {
-      "name": "Gemini Omni Flash",
-      "slug": "gemini-omni-flash",
-      "title": "Gemini Omni Flash 排名与价格"
-    },
-    {
-      "name": "kling-4.0-20261103",
-      "slug": "kling-4-0-20261103",
-      "title": "kling-4.0-20261103 排名与价格"
     }
   ]
 }
