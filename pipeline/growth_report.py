@@ -46,6 +46,7 @@ def build(search_daily, actions_doc, signals_doc, proposal_doc=None):
             "observing": len(sig.get("observing") or []),
             "searchQueries": len((latest or {}).get("queries") or []),
         },
+        "warnings": (actions_doc or {}).get("warnings") or [],
         "scoring": "搜一搜需求分（曝光档位 0/20/40/60/80/100，CTR≥8% +10 / <2% -10；无数据 0）+ 外部热度分（候选分 0-100），两路都有等权平均；动作加分 create_page +20 / rewrite_title +10；priority 0-100。",
         "actions": {"total": len(acts), "byAction": by_action, "top": top},
     }
@@ -60,6 +61,8 @@ def build(search_daily, actions_doc, signals_doc, proposal_doc=None):
     lines.append("- 目标：0 → 100 UV → 500 UV → 广告收入")
     lines.append("- 最新数据（%s）：访问人数 UV **%s**，打开次数 %s，累计用户 %s，新增 %s" % (m["date"], m["uv"], m["opens"], m["cumulativeUsers"], m["newUsers"]))
     lines.append("- 搜一搜搜索词数据：%s；收录页数：%s" % (m["searchStatus"], m["indexedPages"]))
+    if report.get("warnings"):
+        lines.append("- ⚠️ 数据告警：%s" % ", ".join(report["warnings"]))
     lines.append("")
     lines.append("## 输入状态")
     lines.append("- 外部/国内信号时间：%s" % report["inputs"]["signalsObservedAt"])

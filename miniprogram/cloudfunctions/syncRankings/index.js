@@ -16,7 +16,7 @@ try {
 const cloud = require('wx-server-sdk');
 const https = require('https');
 const { shouldUpload, isFrontierDowngrade } = require('./decision.js');
-const { buildPushCopy, buildRankingCopy, buildRankingItems } = require('./push-copy.js');
+const { buildPushCopy, buildRankingCopy, buildRankingItems, buildRankingSignature } = require('./push-copy.js');
 
 cloud.init({ env: cloud.DYNAMIC_CURRENT_ENV });
 const db = cloud.database();
@@ -108,7 +108,7 @@ async function downloadCloudFile(fileID) {
   return JSON.parse(buf.toString('utf-8'));
 }
 
-async function updatePointer(fileID, lastUpdated, radarRevision, radarUpdated, radarDisabled, frontierRevision, frontierContentHash, pendingDispatchRevision, pendingRankingRevision, pendingDispatchCursor, pendingRankingCursor) {
+async function updatePointer(fileID, lastUpdated, radarRevision, radarUpdated, radarDisabled, frontierRevision, frontierContentHash, pendingDispatchRevision, pendingRankingRevision, pendingDispatchCursor, pendingRankingCursor, rankingSignature) {
   const meta = {
     fileID: fileID,
     lastUpdated: lastUpdated || '',
@@ -121,6 +121,7 @@ async function updatePointer(fileID, lastUpdated, radarRevision, radarUpdated, r
     pendingRankingRevision: pendingRankingRevision || '',
     pendingDispatchCursor: Number(pendingDispatchCursor) || 0,
     pendingRankingCursor: Number(pendingRankingCursor) || 0,
+    rankingSignature: rankingSignature || '',
     updateTime: new Date(),
     lastCheckedAt: new Date(),
   };
@@ -275,6 +276,7 @@ exports.main = async (event, context) => {
       frontierRevision: cur ? (cur.frontierRevision || '') : '',
       hasFrontier: !!(cur && (cur.frontierRevision || cur.frontierContentHash)),
     };
+    const rankingSignature = buildRankingSignature(parsed);
     const frontierDebug = parsed.frontier ? { schema: parsed.frontier.schemaVersion, events: (parsed.frontier.events || []).length, products: (parsed.frontier.products || []).length, hash: String(parsed.frontier.contentHash || '').slice(0, 8) } : { present: false };
     const incInfo = {
       lastUpdated: lastUpdated, radarRevision: radarRevision, hasRadar: hasRadar,
@@ -349,7 +351,9 @@ exports.main = async (event, context) => {
         else if (retryInfo.ok && retryInfo.hasMore) await setCursor('pendingRankingCursor', retryInfo.nextCursor);
       }
       try {
-        await db.collection('rankings').doc('current').update({ data: { lastCheckedAt: new Date() } });
+        const patch = { lastCheckedAt: new Date() };
+        if (rankingSignature && (!cur.rankingSignature || cur.rankingSignature !== rankingSignature)) patch.rankingSignature = rankingSignature;
+        await db.collection('rankings').doc('current').update({ data: patch });
       } catch (e2) {}
       return { code: 0, msg: '已是最新，跳过上传', lastUpdated: lastUpdated,
                radarRevision: radarRevision, radarUpdated: radarUpdated,
@@ -368,13 +372,13 @@ exports.main = async (event, context) => {
 
     // 4. 更新数据库指针（小程序端 getRankings 据此拉取）
     const frontierChanged = !!(frontierRevision && (!cur || cur.frontierRevision !== frontierRevision));
-    const rankingChanged = !!(cur && cur.lastUpdated && lastUpdated && cur.lastUpdated !== lastUpdated);
+    const rankingChanged = !!(cur && cur.lastUpdated && lastUpdated && cur.lastUpdated !== lastUpdated && cur.rankingSignature && rankingSignature !== cur.rankingSignature);
     const pendingRev = frontierChanged ? frontierRevision : ((cur && cur.pendingDispatchRevision) || '');
     const pendingRanking = frontierChanged ? '' : (rankingChanged ? ('ranking:' + lastUpdated) : ((cur && cur.pendingRankingRevision) || ''));
     const pendingCursor = frontierChanged ? 0 : Number((cur && cur.pendingDispatchCursor) || 0);
     const pendingRankingCursor = frontierChanged ? 0 : (rankingChanged ? 0 : Number((cur && cur.pendingRankingCursor) || 0));
     await updatePointer(up.fileID, lastUpdated, radarRevision, radarUpdated,
-      cur ? cur.radarDisabled === true : false, frontierRevision, frontierContentHash, pendingRev, pendingRanking, pendingCursor, pendingRankingCursor);
+      cur ? cur.radarDisabled === true : false, frontierRevision, frontierContentHash, pendingRev, pendingRanking, pendingCursor, pendingRankingCursor, rankingSignature);
 
     // 前沿内容版本变化优先；否则排行/价格数据日期变化时触发榜单提醒；分批发送 + pending 重试
     let dispatchInfo = null;

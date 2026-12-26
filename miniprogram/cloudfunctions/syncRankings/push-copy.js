@@ -75,4 +75,8 @@ function buildRankingItems(parsed) {
   }
   return out;
 }
-module.exports = { buildPushCopy: buildPushCopy, buildRankingCopy: buildRankingCopy, buildRankingItems: buildRankingItems, sanitizeRankingText: sanitizeRankingText, shortModel: shortModel, clampChars: clampChars, hookFor: hookFor };
+function buildRankingSignature(parsed) {
+  var items = buildRankingItems(parsed);
+  return JSON.stringify(items.map(function (x) { return x.title; }));
+}
+module.exports = { buildPushCopy: buildPushCopy, buildRankingCopy: buildRankingCopy, buildRankingItems: buildRankingItems, buildRankingSignature: buildRankingSignature, sanitizeRankingText: sanitizeRankingText, shortModel: shortModel, clampChars: clampChars, hookFor: hookFor };

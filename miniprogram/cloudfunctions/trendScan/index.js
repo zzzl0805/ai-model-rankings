@@ -314,19 +314,35 @@ async function processCandidates(doc, nowMs, nowSec) {
     created++;
   }
 
-  // observing（独立命名空间，不占 20、不发邮件）
+  // observing（独立命名空间，不占 20、不发邮件；按 canonicalKey upsert，避免每天重复堆积）
   for (const raw of (doc.observing || []).slice(0, L.MAX_OBSERVING)) {
     const o = L.validateObserving(raw);
     if (!o) continue;
-    const id = L.sha1_40('obs|' + o.canonicalKey + '|' + today);
-    const exists = await getDoc(COLL.cand, id);
-    if (exists) continue;
+    let obsRows = { data: [] };
+    try {
+      obsRows = await db.collection(COLL.cand).where({ type: 'observing', canonicalKey: o.canonicalKey }).limit(10).get();
+    } catch (e) { logErr('obs_query', e.message); }
+    const existing = obsRows.data || [];
+    if (existing.length) {
+      const keep = existing[0];
+      await updateCandidate(keep._id, {
+        query: o.query, date: today, observedDate, lastSeenAt: new Date(nowMs),
+        source: o.source || 'openrouter', url: o.url,
+      });
+      // 清掉历史按日期重复的旧 observing 行
+      for (let i = 1; i < existing.length; i++) {
+        try { await db.collection(COLL.cand).doc(existing[i]._id).remove(); } catch (e) {}
+      }
+      updated++;
+      continue;
+    }
     const candId = L.sha1_40(o.canonicalKey + '|' + today);
     if (await getDoc(COLL.cand, candId)) continue;
+    const id = L.sha1_40('obs|' + o.canonicalKey);
     await setDoc(COLL.cand, id, {
       type: 'observing', query: o.query, canonicalKey: o.canonicalKey, date: today, observedDate,
       score: 0, scoreNum: 0, status: 'observing', signals: [], evidence: [], suggestedAction: 'observe',
-      source: 'openrouter', url: o.url, createdAt: new Date(nowMs), lastSeenAt: new Date(nowMs),
+      source: o.source || 'openrouter', url: o.url, createdAt: new Date(nowMs), lastSeenAt: new Date(nowMs),
       highAlerted: false, digestDate: '',
     });
   }

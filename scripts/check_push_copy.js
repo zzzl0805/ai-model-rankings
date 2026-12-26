@@ -2,7 +2,7 @@
 'use strict';
 const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
-const { buildPushCopy, buildRankingCopy, buildRankingItems } = require(path.join(ROOT, 'miniprogram/cloudfunctions/syncRankings/push-copy.js'));
+const { buildPushCopy, buildRankingCopy, buildRankingItems, buildRankingSignature } = require(path.join(ROOT, 'miniprogram/cloudfunctions/syncRankings/push-copy.js'));
 const frontier = require(path.join(ROOT, 'pipeline/frontier.approved.json'));
 let fail = 0;
 function ok(n, c, d) { if (c) console.log('ok  ', n); else { fail++; console.error('FAIL', n, d || ''); } }
@@ -44,5 +44,10 @@ console.log('ranking items:', JSON.stringify(ritems));
 ok('ranking items 1-5', ritems.length >= 1 && ritems.length <= 5);
 ok('ranking items sanitized', ritems.length > 0 && !/GPT|ChatGPT/i.test(JSON.stringify(ritems)), JSON.stringify(ritems));
 ok('ranking items have rank/elo', ritems[0].title.indexOf('文本榜 #1') >= 0 && ritems[0].subtitle.indexOf('Elo 1550') >= 0, JSON.stringify(ritems[0]));
+const sigA = buildRankingSignature({ data: { text: { overall: [{ rank: 1, name: 'A' }, { rank: 2, name: 'B' }] } } });
+const sigB = buildRankingSignature({ data: { text: { overall: [{ rank: 1, name: 'A' }, { rank: 2, name: 'B' }] } } });
+const sigC = buildRankingSignature({ data: { text: { overall: [{ rank: 1, name: 'C' }, { rank: 2, name: 'B' }] } } });
+ok('ranking signature stable when top same', sigA === sigB);
+ok('ranking signature changes when top changes', sigA !== sigC);
 if (fail) { console.error('\nPUSH_COPY_CHECK_FAILED ' + fail); process.exit(1); }
 console.log('\nPUSH_COPY_CHECK_OK');

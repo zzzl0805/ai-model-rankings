@@ -10,9 +10,16 @@ import os
 import re
 import sys
 import unicodedata
-from datetime import datetime
+from datetime import datetime, timezone
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, 'pipeline'))
+try:
+    from model_match import rankings_index, query_keys, find_rankings_model
+except Exception:
+    rankings_index = None
+    query_keys = None
+    find_rankings_model = None
 PIPE = os.path.join(ROOT, "pipeline")
 sys.path.insert(0, PIPE)
 try:
@@ -75,7 +82,7 @@ def load_policy(path=None):
     return load_json(path or os.path.join(PIPE, 'growth', 'policy.json')) or {}
 
 
-def build_actions(search_daily, signals_doc, landing_path, today=None, policy=None):
+def build_actions(search_daily, signals_doc, landing_path, today=None, policy=None, rankings=None):
     policy = policy if policy is not None else load_policy()
     blend = policy.get('blend') or {'search': 0.5, 'external': 0.5}
     boosts = policy.get('actionBoosts') or {'create_page': 20, 'rewrite_title': 10}
@@ -90,6 +97,19 @@ def build_actions(search_daily, signals_doc, landing_path, today=None, policy=No
         # 取 <= today 的最新一条（按日期字符串）
         ds = sorted([e for e in entries if e.get("date") and (not today or e["date"] <= today)], key=lambda x: x["date"])
         latest = ds[-1] if ds else None
+    warnings = []
+    ref_today = today or datetime.now(timezone.utc).strftime('%Y-%m-%d')
+    if not latest:
+        warnings.append('search_daily_missing')
+    else:
+        if latest.get('status') == 'no_data':
+            warnings.append('search_daily_no_data')
+        try:
+            age = (datetime.strptime(ref_today[:10], '%Y-%m-%d') - datetime.strptime(latest.get('date'), '%Y-%m-%d')).days
+            if age > 3:
+                warnings.append('search_daily_stale_%dd' % age)
+        except Exception:
+            warnings.append('search_daily_bad_date')
     search_queries = []
     if latest and latest.get("status") != "no_data":
         for q in latest.get("queries") or []:
@@ -112,6 +132,27 @@ def build_actions(search_daily, signals_doc, landing_path, today=None, policy=No
         ext.append({"query": c["query"], "key": canonical_key(c.get("canonicalKey") or c["query"]),
                     "score": c.get("score"), "scoreNum": c.get("scoreNum"), "signals": c.get("signals") or [],
                     "evidence": c.get("evidence") or [], "source": "external"})
+    # observing：仅当 org/model 归一后能在榜单匹配到模型时进入动作队列（避免无榜单数据造空页）
+    if rankings and find_rankings_model:
+        ext_keys = {e['key'] for e in ext}
+        for o in (signals_doc or {}).get("observing") or []:
+            if not isinstance(o, dict) or not o.get("query"):
+                continue
+            q = o['query']
+            if find_rankings_model(rankings, q) is None:
+                continue
+            ck = canonical_key(q)
+            if ck in ext_keys:
+                continue
+            ext.append({"query": q, "key": ck, "score": 10, "scoreNum": 1000,
+                        "signals": [{"source": o.get("source") or "observing", "metric": "observing"}],
+                        "evidence": ["observing: source=%s" % (o.get("source") or "")],
+                        "source": "observing"})
+            ext_keys.add(ck)
+    if search_queries:
+        pass
+    elif latest is not None:
+        warnings.append('search_queries_empty')
 
     # 合并
     merged = {}
@@ -232,6 +273,7 @@ def build_actions(search_daily, signals_doc, landing_path, today=None, policy=No
         "searchStatus": latest.get("status") if latest else "no_data",
         "uv": latest.get("uv") if latest else None,
         "indexedPages": latest.get("indexedPages") if latest else None,
+        "warnings": warnings,
         "actions": actions,
     }
 
@@ -241,11 +283,12 @@ def main():
     ap.add_argument("--search-daily", default=os.path.join(PIPE, "growth", "search-daily.json"))
     ap.add_argument("--signals", default="")
     ap.add_argument("--landing", default=os.path.join(PIPE, "landing-pages.json"))
+    ap.add_argument("--rankings", default="")
     ap.add_argument("--out", default=os.path.join(PIPE, "growth", "actions.json"))
     ap.add_argument("--today", default="")
     ap.add_argument("--policy", default=os.path.join(PIPE, "growth", "policy.json"))
     args = ap.parse_args()
-    out = build_actions(load_json(args.search_daily), load_json(args.signals) if args.signals else {}, args.landing, args.today or None, load_json(args.policy) or {})
+    out = build_actions(load_json(args.search_daily), load_json(args.signals) if args.signals else {}, args.landing, args.today or None, load_json(args.policy) or {}, load_json(args.rankings) if args.rankings else None)
     tmp = args.out + ".tmp"
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
     with open(tmp, "w", encoding="utf-8") as f:

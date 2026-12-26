@@ -71,7 +71,7 @@ jobs:
       - name: 生成增长动作队列（每日数据飞轮）
         run: |
           set -euo pipefail
-          python3 pipeline/growth_plan.py --signals $RUNNER_TEMP/signals_repo/trend-signals.json --search-daily pipeline/growth/search-daily.json --out $RUNNER_TEMP/signals_repo/growth-actions.json
+          python3 pipeline/growth_plan.py --signals $RUNNER_TEMP/signals_repo/trend-signals.json --search-daily pipeline/growth/search-daily.json --rankings $RUNNER_TEMP/data_repo/rankings.json --out $RUNNER_TEMP/signals_repo/growth-actions.json
           python3 - <<PY
           import json
           d=json.load(open('$RUNNER_TEMP/signals_repo/growth-actions.json',encoding='utf-8'))

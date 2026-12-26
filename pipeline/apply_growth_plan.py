@@ -13,6 +13,7 @@ PIPE = os.path.join(ROOT, "pipeline")
 sys.path.insert(0, PIPE)
 try:
     from fetch_trend_signals import canonical_key, base_name
+    from model_match import find_rankings_model
 except Exception:
     def base_name(n): return re.sub(r"\s*\([^()]*\)\s*$", "", str(n or "")).strip()
     def canonical_key(s): return re.sub(r"[^a-z0-9一-鿿]+", "", str(s or "").lower())
@@ -29,6 +30,12 @@ def load_json(p, d=None):
 
 
 def find_model(rankings, key, query):
+    try:
+        found = find_rankings_model(rankings, query)
+        if found:
+            return found
+    except Exception:
+        pass
     data = (rankings or {}).get("data") or {}
     want = {key, canonical_key(sanitize_gpt(query))}
     for cat, dims in data.items():

@@ -49,5 +49,26 @@ sd3 = {"entries": [{"date": "2026-12-21", "status": "ok", "queries": [{"query": 
 d = gp.build_actions(sd3, {}, lp, today="2026-12-20")
 ok("future snapshot ignored", d["actions"] == [])
 
+# 7 stale search warning
+d = gp.build_actions({"entries": [{"date": "2026-12-20", "status": "no_data", "queries": []}]}, {}, lp, today="2026-12-25")
+ok("stale/no_data warnings", "search_daily_no_data" in d["warnings"] and any(w.startswith("search_daily_stale_") for w in d["warnings"]) and "search_queries_empty" in d["warnings"], str(d.get("warnings")))
+
+# 8 observing promoted only when normalized name matches rankings
+rankings = {"data": {"text": {"overall": [{"name": "DeepSeek-V4.1-Flash", "rank": 2}, {"name": "Gemini 4 Carbon", "rank": 1}]}}}
+sig_obs = {"candidates": [], "observing": [
+  {"query": "deepseek-ai/DeepSeek-V4.1-Flash-1214", "source": "hf"},
+  {"query": "mistralai/UnknownModel:free", "source": "openrouter"}
+]}
+d = gp.build_actions({"entries": [{"date": "2026-12-24", "status": "ok", "queries": []}]}, sig_obs, lp, today="2026-12-25", rankings=rankings)
+qs = [a["query"] for a in d["actions"]]
+ok("observing matched rankings promoted", any("DeepSeek-V4.1-Flash-1214" in q for q in qs) and not any("UnknownModel" in q for q in qs), str(qs))
+a = [x for x in d["actions"] if "DeepSeek" in x["query"]][0]
+ok("matched observing -> create_page auto", a["action"] == "create_page" and a["autoApplicable"] is True, str(a))
+
+# 9 apply_growth_plan find_model normalizes org/model and :free suffix
+spec2 = importlib.util.spec_from_file_location("agp", os.path.join(ROOT, "pipeline", "apply_growth_plan.py"))
+agp = importlib.util.module_from_spec(spec2); spec2.loader.exec_module(agp)
+ok("apply find_model normalized", agp.find_model(rankings, "deepseekv41flash1214", "deepseek-ai/DeepSeek-V4.1-Flash-1214") == "DeepSeek-V4.1-Flash")
+
 if fails: print("FAILED", len(fails)); sys.exit(1)
 print("ALL OK")
