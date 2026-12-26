@@ -15,6 +15,21 @@
       "after": null,
       "effect": null,
       "status": "pending"
+    },
+    {
+      "id": "4e3708199c99f746",
+      "createdDate": "2026-12-26",
+      "query": "Qwen/Qwen4-35B-A3B",
+      "canonicalKey": "qwenqwen435ba3b",
+      "action": "create_page",
+      "reason": "no_page_for_query",
+      "sources": [
+        "external"
+      ],
+      "before": null,
+      "after": null,
+      "effect": null,
+      "status": "pending"
     }
   ]
 }
