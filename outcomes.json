@@ -75,6 +75,21 @@
       "after": null,
       "effect": null,
       "status": "pending"
+    },
+    {
+      "id": "db4e4055c5598007",
+      "createdDate": "2026-12-27",
+      "query": "openai/gpt-oss-120b:tee",
+      "canonicalKey": "gptoss120btee",
+      "action": "create_page",
+      "reason": "no_page_for_query",
+      "sources": [
+        "external"
+      ],
+      "before": null,
+      "after": null,
+      "effect": null,
+      "status": "pending"
     }
   ]
 }
