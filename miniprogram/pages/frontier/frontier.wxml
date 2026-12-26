@@ -4,7 +4,7 @@
       <text class="q-wordmark">前沿雷达</text>
       <view class="q-nav-actions">
         <text class="q-weekly" bindtap="openWeekly">周报</text>
-        <text class="q-datepill">{{updated}}</text>
+        <text wx:if="{{updated}}" class="q-datepill">{{updated}}</text>
       </view>
     </view>
     <view class="q-subrow">
@@ -21,10 +21,10 @@
 
     <view wx:if="{{wechatReminderEnabled && wechatTemplateId}}" class="reminder-bar {{wechatQuota > 0 ? 'on' : ''}}">
       <view class="reminder-copy">
-        <text class="reminder-title">{{wechatQuota > 0 ? '更新提醒已开启' : '本次提醒已送达'}}</text>
-        <text class="reminder-sub">{{wechatQuota > 0 ? '剩余 ' + wechatQuota + ' 次' : '点一下，继续接收下次前沿更新'}}</text>
+        <text class="reminder-title">{{wechatQuota > 0 ? '更新提醒已开启' : (wechatState === 'sent' ? '本次提醒已送达' : (wechatState === 'sent_stale' ? '上次提醒已送达' : (wechatState === 'invalid' ? '提醒已失效' : '提醒未开启')))}}</text>
+        <text class="reminder-sub">{{wechatQuota > 0 ? '剩余 1 次 · 发送后需重新授权' : (wechatState === 'sent' ? '发送 1 次后需重新授权，点一下继续' : (wechatState === 'invalid' ? '重新授权后可接收下一次更新' : '每次授权提醒 1 次，发送后需重新授权'))}}</text>
       </view>
-      <view wx:if="{{wechatQuota === 0}}" class="reminder-btn {{wechatReminderBusy ? 'busy' : ''}}" bindtap="onGrantWechat">{{wechatReminderBusy ? '授权中…' : '继续提醒我（1 次）'}}</view>
+      <view wx:if="{{wechatQuota === 0}}" class="reminder-btn {{wechatReminderBusy ? 'busy' : ''}}" bindtap="onGrantWechat">{{wechatReminderBusy ? '授权中…' : (wechatState === 'sent' ? '继续提醒我（1 次）' : (wechatState === 'invalid' ? '重新开启提醒（1 次）' : '开启提醒（1 次）'))}}</view>
       <text wx:else class="reminder-quota">已开启</text>
     </view>
 

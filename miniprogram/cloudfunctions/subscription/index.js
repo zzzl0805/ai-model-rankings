@@ -11,6 +11,7 @@ try {
 const cloud = require('wx-server-sdk');
 const crypto = require('crypto');
 const https = require('https');
+const quota = require('./quota.js');
 const { buildUpdateEmail } = require('./email-template.js');
 
 cloud.init({ env: cloud.DYNAMIC_CURRENT_ENV });
@@ -34,7 +35,7 @@ function isActive(d) {
   if (!d) return false;
   const channels = Array.isArray(d.channels) ? d.channels : [];
   const hasEmail = channels.indexOf('email') >= 0 && !!d.emailVerified && !!cleanEmail(d.email);
-  const hasWechat = channels.indexOf('wechat') >= 0 && (d.wechatQuota || 0) > 0;
+  const hasWechat = channels.indexOf('wechat') >= 0 && quota.normalizeWechatQuota(d.wechatQuota) > 0;
   return hasEmail || hasWechat;
 }
 
@@ -147,41 +148,126 @@ async function sendWechatNative(opts) {
   return { ok: true };
 }
 
-async function getDoc(openid) {
+function isMissingCollection(e) {
+  return e && (e.errCode === -502003 || String(e.message || '').indexOf('not exist') >= 0);
+}
+function normalizeDoc(doc) {
+  if (!doc) return null;
+  const d = Object.assign({}, doc);
+  delete d._id; delete d._openid;
+  if (Object.prototype.hasOwnProperty.call(d, 'wechatQuota')) d.wechatQuota = quota.normalizeWechatQuota(d.wechatQuota);
+  return d;
+}
+async function getDocRaw(openid) {
   try {
     const r = await db.collection('subscriptions').doc(openid).get();
-    if (r && r.data) { const d = Object.assign({}, r.data); delete d._id; delete d._openid; return d; }
+    if (r && r.data) {
+      const d = Object.assign({}, r.data);
+      delete d._id; delete d._openid;
+      return d;
+    }
     return null;
   } catch (e) {
-    if (e.errCode === -502003 || String(e.message || '').indexOf('not exist') >= 0) {
+    if (isMissingCollection(e)) {
       try { await db.createCollection('subscriptions'); } catch (e2) {}
     }
     return null;
   }
 }
+async function getDoc(openid) {
+  return normalizeDoc(await getDocRaw(openid));
+}
 async function setDoc(openid, data) {
+  const clean = normalizeDoc(data) || {};
+  clean.wechatQuota = quota.normalizeWechatQuota(clean.wechatQuota);
   try {
-    await db.collection('subscriptions').doc(openid).set({ data: data });
+    await db.collection('subscriptions').doc(openid).set({ data: clean });
   } catch (e) {
-    if (e.errCode === -502003 || String(e.message || '').indexOf('not exist') >= 0) {
+    if (isMissingCollection(e)) {
       try { await db.createCollection('subscriptions'); } catch (e2) {}
-      await db.collection('subscriptions').doc(openid).set({ data: data });
+      await db.collection('subscriptions').doc(openid).set({ data: clean });
     } else throw e;
+  }
+}
+async function updateDoc(openid, fields) {
+  const patch = Object.assign({}, fields || {});
+  if (Object.prototype.hasOwnProperty.call(patch, 'wechatQuota')) patch.wechatQuota = quota.normalizeWechatQuota(patch.wechatQuota);
+  if (!Object.keys(patch).length) return { updated: 0 };
+  try {
+    const r = await db.collection('subscriptions').doc(openid).update({ data: patch });
+    return { updated: (r && r.stats && Number(r.stats.updated)) || 0 };
+  } catch (e) {
+    if (isMissingCollection(e)) {
+      try { await db.createCollection('subscriptions'); } catch (e2) {}
+      return { updated: 0 };
+    }
+    throw e;
+  }
+}
+async function mutateDoc(openid, mutator) {
+  const applyResult = function (cur, res) {
+    if (res && res.error && !res.data) return { error: res.error };
+    if (res && res.delete) return { deleted: true };
+    const next = normalizeDoc(res && res.data ? res.data : cur || {}) || {};
+    if (next.wechatQuota === undefined) next.wechatQuota = 0;
+    return { data: next, error: res && res.error };
+  };
+  try {
+    return await db.runTransaction(async function (t) {
+      let cur = null;
+      try {
+        const r = await t.collection('subscriptions').doc(openid).get();
+        cur = r && r.data ? normalizeDoc(r.data) : null;
+      } catch (e0) { cur = null; }
+      const res = await mutator(cur);
+      const applied = applyResult(cur, res);
+      if (applied.error && !applied.data) return applied;
+      if (applied.deleted) {
+        if (cur) { try { await t.collection('subscriptions').doc(openid).remove(); } catch (e1) {} }
+        return applied;
+      }
+      await t.collection('subscriptions').doc(openid).set({ data: applied.data });
+      return applied;
+    });
+  } catch (e) {
+    // 事务不可用时的回退：同样基于最新读取结果应用 mutator（保留其他字段）
+    const cur = await getDoc(openid);
+    const res = await mutator(cur);
+    const applied = applyResult(cur, res);
+    if (applied.error && !applied.data) return applied;
+    if (applied.deleted) {
+      if (cur) { try { await db.collection('subscriptions').doc(openid).remove(); } catch (e2) {} }
+      return applied;
+    }
+    await setDoc(openid, applied.data);
+    return applied;
   }
 }
 function publicPrefs(doc) {
   const d = Object.assign(defaultPrefs(), doc || {});
+  const topics = Array.isArray(d.topics) ? d.topics : [];
+  const channels = Array.isArray(d.channels) ? d.channels : [];
+  const subscribed = !!(topics.length || channels.length);
+  const q = quota.normalizeWechatQuota(d.wechatQuota);
+  let wechatState = 'none';
+  if (q > 0) wechatState = 'granted';
+  else if (d.lastWechatResult === 'invalid') wechatState = 'invalid';
+  else if (d.lastWechatResult === 'sent' || d.lastWechatDate) wechatState = 'sent';
   return {
-    topics: d.topics || [],
-    channels: d.channels || [],
+    topics: topics,
+    channels: channels,
     preferredChannel: d.preferredChannel || 'email',
     email: d.email || '',
     emailVerified: !!d.emailVerified,
     emailPending: !!d.emailPending,
     active: isActive(d),
-    wechatQuota: d.wechatQuota || 0,
+    subscribed: subscribed,
+    wechatQuota: q,
+    wechatState: wechatState,
+    lastWechatResult: d.lastWechatResult || '',
     lastEmailDate: d.lastEmailDate || '',
     lastWechatDate: d.lastWechatDate || '',
+    lastWechatRevision: d.lastWechatRevision || '',
     lastDispatchRevision: d.lastDispatchRevision || '',
   };
 }
@@ -204,10 +290,18 @@ exports.main = async (event) => {
   if (!openid && action !== 'dispatch') return { code: -1, msg: 'no openid' };
 
   if (action === 'get') {
-    const doc = await getDoc(openid);
+    const raw = await getDocRaw(openid);
+    if (raw && Object.prototype.hasOwnProperty.call(raw, 'wechatQuota')) {
+      const rawNum = Number(raw.wechatQuota);
+      const norm = quota.normalizeWechatQuota(raw.wechatQuota);
+      if (!isFinite(rawNum) || norm !== rawNum) {
+        try { await updateDoc(openid, { wechatQuota: norm }); } catch (e) {}
+        raw.wechatQuota = norm;
+      }
+    }
     return {
       code: 0,
-      data: publicPrefs(doc),
+      data: publicPrefs(raw),
       config: {
         emailConfigured: mailConfigured(),
         wechatTemplateId: process.env.WX_TEMPLATE_ID || '',
@@ -216,64 +310,69 @@ exports.main = async (event) => {
   }
 
   if (action === 'save') {
-    const doc = await getDoc(openid) || {};
-    const rawEmail = String(event.email == null ? (doc.email || '') : event.email).trim();
-    const nextEmail = cleanEmail(rawEmail);
-    if (rawEmail && !nextEmail) return { code: -2, msg: '邮箱格式不正确' };
-    const topics = cleanTopics(event.topics);
-    const channels = cleanChannels(event.channels);
-    const wantsEmail = channels.indexOf('email') >= 0;
-    if (wantsEmail && !nextEmail) return { code: -2, msg: '请先填写邮箱再选择邮箱渠道' };
-    const emailChanged = nextEmail !== (doc.email || '');
-    const emailVerified = emailChanged ? false : !!doc.emailVerified;
-    // 空偏好不建记录；已有记录则删除
-    if (!topics.length && !channels.length && !nextEmail) {
-      try { await db.collection('subscriptions').doc(openid).remove(); } catch (e) {}
-      return { code: 0, data: publicPrefs(null) };
-    }
-    const verifyReset = emailChanged ? {
-      emailVerifyCode: '',
-      emailVerifyExpires: 0,
-      emailVerifySentAt: 0,
-      emailVerifyAttempts: 0,
-    } : {};
-    const data = Object.assign({}, doc, verifyReset, {
-      topics,
-      channels,
-      preferredChannel: event.preferredChannel === 'wechat' ? 'wechat' : 'email',
-      email: nextEmail,
-      emailVerified,
-      emailPending: wantsEmail && !emailVerified,
-      wechatQuota: doc.wechatQuota || 0,
-      createdAt: doc.createdAt || new Date(),
-      updatedAt: new Date(),
+    const res = await mutateDoc(openid, function (cur) {
+      const doc = cur || {};
+      const rawEmail = String(event.email == null ? (doc.email || '') : event.email).trim();
+      const nextEmail = cleanEmail(rawEmail);
+      if (rawEmail && !nextEmail) return { error: { code: -2, msg: '邮箱格式不正确' } };
+      const topics = cleanTopics(event.topics);
+      const channels = cleanChannels(event.channels);
+      const wantsEmail = channels.indexOf('email') >= 0;
+      if (wantsEmail && !nextEmail) return { error: { code: -2, msg: '请先填写邮箱再选择邮箱渠道' } };
+      const emailChanged = nextEmail !== (doc.email || '');
+      const emailVerified = emailChanged ? false : !!doc.emailVerified;
+      // 空偏好不建记录；已有记录则删除
+      if (!topics.length && !channels.length && !nextEmail) return { delete: true };
+      const verifyReset = emailChanged ? {
+        emailVerifyCode: '',
+        emailVerifyExpires: 0,
+        emailVerifySentAt: 0,
+        emailVerifyAttempts: 0,
+      } : {};
+      const data = Object.assign({}, doc, verifyReset, {
+        topics,
+        channels,
+        preferredChannel: event.preferredChannel === 'wechat' ? 'wechat' : 'email',
+        email: nextEmail,
+        emailVerified,
+        emailPending: wantsEmail && !emailVerified,
+        wechatQuota: quota.normalizeWechatQuota(doc.wechatQuota),
+        createdAt: doc.createdAt || new Date(),
+        updatedAt: new Date(),
+      });
+      return { data: data };
     });
-    await setDoc(openid, data);
-    return { code: 0, data: publicPrefs(data) };
+    if (res.error) return res.error;
+    return { code: 0, data: publicPrefs(res.deleted ? null : res.data) };
   }
 
   if (action === 'requestEmailVerify') {
-    const doc = await getDoc(openid) || {};
-    const email = cleanEmail(event.email) || doc.email;
-    if (!email) return { code: -2, msg: '请先填写邮箱' };
-    if (!mailConfigured()) return { code: -3, msg: '邮箱服务未配置' };
-    if (doc.emailVerifySentAt && Date.now() - doc.emailVerifySentAt < 60 * 1000) return { code: -5, msg: '验证码发送过于频繁，请稍后再试' };
-    const code = String(100000 + crypto.randomBytes(3).readUIntBE(0, 3) % 900000);
-    const channels = Array.isArray(doc.channels) ? doc.channels : [];
-    const data = Object.assign({}, doc, {
-      email: email,
-      emailVerified: false,
-      emailPending: channels.indexOf('email') >= 0,
-      emailVerifyCode: code,
-      emailVerifyExpires: Date.now() + 24 * 3600 * 1000,
-      emailVerifySentAt: Date.now(),
-      emailVerifyAttempts: 0,
-      createdAt: doc.createdAt || new Date(),
-      updatedAt: new Date(),
+    let sentCode = '';
+    const res = await mutateDoc(openid, function (cur) {
+      const doc = cur || {};
+      const email = cleanEmail(event.email) || cleanEmail(doc.email);
+      if (!email) return { error: { code: -2, msg: '请先填写邮箱' } };
+      if (!mailConfigured()) return { error: { code: -3, msg: '邮箱服务未配置' } };
+      if (doc.emailVerifySentAt && Date.now() - doc.emailVerifySentAt < 60 * 1000) return { error: { code: -5, msg: '验证码发送过于频繁，请稍后再试' } };
+      const code = String(100000 + crypto.randomBytes(3).readUIntBE(0, 3) % 900000);
+      sentCode = code;
+      const channels = Array.isArray(doc.channels) ? doc.channels : [];
+      const data = Object.assign({}, doc, {
+        email: email,
+        emailVerified: false,
+        emailPending: channels.indexOf('email') >= 0,
+        emailVerifyCode: code,
+        emailVerifyExpires: Date.now() + 24 * 3600 * 1000,
+        emailVerifySentAt: Date.now(),
+        emailVerifyAttempts: 0,
+        createdAt: doc.createdAt || new Date(),
+        updatedAt: new Date(),
+      });
+      return { data: data };
     });
-    await setDoc(openid, data);
+    if (res.error) return res.error;
     try {
-      await sendMail(email, 'AI模型排行 · 邮箱验证码', '你的验证码是 ' + code + '，24 小时内有效。如非本人操作请忽略。');
+      await sendMail(cleanEmail(event.email) || res.data.email, 'AI模型排行 · 邮箱验证码', '你的验证码是 ' + sentCode + '，24 小时内有效。如非本人操作请忽略。');
       return { code: 0, msg: '验证码已发送' };
     } catch (e) {
       return { code: -4, msg: '发送失败：' + (e.message || e) };
@@ -281,44 +380,56 @@ exports.main = async (event) => {
   }
 
   if (action === 'verifyEmail') {
-    const doc = await getDoc(openid) || {};
     const code = String(event.code || '').trim();
-    if (!doc.emailVerifyCode || !doc.emailVerifyExpires || Date.now() > doc.emailVerifyExpires) return { code: -2, msg: '验证码已过期' };
-    if ((doc.emailVerifyAttempts || 0) >= 5) return { code: -5, msg: '验证码错误次数过多，请重新获取' };
-    if (code !== String(doc.emailVerifyCode)) {
-      const failed = Object.assign({}, doc, { emailVerifyAttempts: (doc.emailVerifyAttempts || 0) + 1, updatedAt: new Date() });
-      await setDoc(openid, failed);
-      return { code: -3, msg: '验证码不对' };
-    }
-    const channels = Array.isArray(doc.channels) ? doc.channels.slice() : [];
-    if (doc.emailPending && channels.indexOf('email') < 0) channels.push('email');
-    const data = Object.assign({}, doc, {
-      channels: channels,
-      emailVerified: true,
-      emailPending: false,
-      emailVerifyCode: '',
-      emailVerifyExpires: 0,
-      emailVerifyAttempts: 0,
-      createdAt: doc.createdAt || new Date(),
-      updatedAt: new Date(),
+    const res = await mutateDoc(openid, function (cur) {
+      const doc = cur || {};
+      if (!doc.emailVerifyCode || !doc.emailVerifyExpires || Date.now() > doc.emailVerifyExpires) return { error: { code: -2, msg: '验证码已过期' } };
+      if ((doc.emailVerifyAttempts || 0) >= 5) return { error: { code: -5, msg: '验证码错误次数过多，请重新获取' } };
+      if (code !== String(doc.emailVerifyCode)) {
+        return { data: Object.assign({}, doc, { emailVerifyAttempts: (doc.emailVerifyAttempts || 0) + 1, updatedAt: new Date() }), error: { code: -3, msg: '验证码不对' } };
+      }
+      const channels = Array.isArray(doc.channels) ? doc.channels.slice() : [];
+      if (doc.emailPending && channels.indexOf('email') < 0) channels.push('email');
+      const data = Object.assign({}, doc, {
+        channels: channels,
+        emailVerified: true,
+        emailPending: false,
+        emailVerifyCode: '',
+        emailVerifyExpires: 0,
+        emailVerifyAttempts: 0,
+        createdAt: doc.createdAt || new Date(),
+        updatedAt: new Date(),
+      });
+      return { data: data };
     });
-    await setDoc(openid, data);
-    return { code: 0, data: publicPrefs(data) };
+    if (res.error) return res.error;
+    return { code: 0, data: publicPrefs(res.data) };
   }
 
   if (action === 'grantWechat') {
-    const doc = await getDoc(openid) || {};
-    const q = Math.min(3, (doc.wechatQuota || 0) + 1);
-    const data = Object.assign({}, doc, { wechatQuota: q, updatedAt: new Date() });
-    await setDoc(openid, data);
-    return { code: 0, data: publicPrefs(data) };
+    const res = await mutateDoc(openid, function (cur) {
+      const doc = cur || {};
+      const data = Object.assign({}, doc, {
+        wechatQuota: quota.grantWechatQuota(),
+        lastWechatResult: 'granted',
+        wechatGrantSeq: (Number(doc.wechatGrantSeq) || 0) + 1,
+        createdAt: doc.createdAt || new Date(),
+        updatedAt: new Date(),
+      });
+      return { data: data };
+    });
+    if (res.error) return res.error;
+    return { code: 0, data: publicPrefs(res.data) };
   }
 
   if (action === 'unsubscribe') {
-    const doc = await getDoc(openid) || {};
-    const data = Object.assign({}, doc, { channels: [], emailPending: false, updatedAt: new Date() });
-    await setDoc(openid, data);
-    return { code: 0, data: publicPrefs(data) };
+    const res = await mutateDoc(openid, function (cur) {
+      const doc = cur || {};
+      const data = Object.assign({}, doc, { channels: [], emailPending: false, updatedAt: new Date() });
+      return { data: data };
+    });
+    if (res.error) return res.error;
+    return { code: 0, data: publicPrefs(res.data) };
   }
 
   if (action === 'cleanupInvalid') {
@@ -335,7 +446,7 @@ exports.main = async (event) => {
       skip += 100;
       if (skip > 1000) break;
     }
-    let removed = 0, kept = 0;
+    let removed = 0, kept = 0, normalized = 0;
     for (const row of all) {
       const channels = Array.isArray(row.channels) ? row.channels : [];
       const topics = Array.isArray(row.topics) ? row.topics : [];
@@ -343,9 +454,17 @@ exports.main = async (event) => {
       const badEmail = channels.indexOf('email') >= 0 && !cleanEmail(row.email);
       if (badEmpty || badEmail) {
         try { await db.collection('subscriptions').doc(row._id).remove(); removed++; } catch (e) {}
-      } else kept++;
+      } else {
+        kept++;
+        if (Object.prototype.hasOwnProperty.call(row, 'wechatQuota')) {
+          const norm = quota.normalizeWechatQuota(row.wechatQuota);
+          if (Number(row.wechatQuota) !== norm || !isFinite(Number(row.wechatQuota))) {
+            try { await updateDoc(row._id, { wechatQuota: norm }); normalized++; } catch (e) {}
+          }
+        }
+      }
     }
-    return { code: 0, removed: removed, kept: kept };
+    return { code: 0, removed: removed, kept: kept, normalized: normalized };
   }
 
   if (action === 'dispatch') {
@@ -377,19 +496,12 @@ exports.main = async (event) => {
       if (/mail HTTP 4\d\d\b/i.test(msg)) return false;
       return true;
     };
-    const retryableWx = function (e, msg) {
-      const code = e && e.wxCode;
-      if (code === 43101) return false;
-      if ([40003, 40037, 41028, 41030, 47003].indexOf(code) >= 0) return false;
-      if (/wx (43101|40003|40037|41028|41030|47003)\b/.test(msg) || /invalid openid|invalid template|argument invalid/i.test(msg)) return false;
-      return true;
-    };
     const processOne = async function (raw) {
       const out = { sentEmail: 0, sentWechat: 0, skipped: 0, retryable: 0, permanent: 0, failed: 0, errors: [] };
       const oid = raw._id;
       if (!oid) return out;
-      const d = Object.assign({}, raw);
-      delete d._id; delete d._openid;
+      const d = normalizeDoc(raw) || {};
+      const origGrantSeq = Number(raw.wechatGrantSeq) || 0;
       const topics = Array.isArray(d.topics) ? d.topics : [];
       const topicMatch = kind === 'ranking'
         ? topics.indexOf('ranking') >= 0
@@ -397,8 +509,10 @@ exports.main = async (event) => {
       if (!topicMatch) { out.skipped++; return out; }
       if (d.lastDispatchRevision === revision) { out.skipped++; return out; }
       let didAny = false, docRetryable = 0, docPermanent = 0, docErr = [];
+      let emailSucceeded = false, emailPermanent = false;
+      let wechatSucceeded = false, wechatPermanent = false, wechatRetryable = false;
       const hasEmail = Array.isArray(d.channels) && d.channels.indexOf('email') >= 0 && d.emailVerified && !!d.email;
-      const hasWechat = Array.isArray(d.channels) && d.channels.indexOf('wechat') >= 0 && (d.wechatQuota || 0) > 0 && !!tmpl;
+      const hasWechat = Array.isArray(d.channels) && d.channels.indexOf('wechat') >= 0 && quota.normalizeWechatQuota(d.wechatQuota) > 0 && !!tmpl;
       const emailDoneRev = d.lastEmailRevision === revision;
       const wechatDoneRev = d.lastWechatRevision === revision;
       const emailEligible = hasEmail && !emailDoneRev && d.lastEmailDate !== today;
@@ -407,10 +521,10 @@ exports.main = async (event) => {
         try {
           const mail = buildUpdateEmail({ kind: kind, title: title, summary: summary, date: dateText, items: event.items || [], frontierItems: event.frontierItems || [] });
           await sendMail(d.email, mail.subject, mail.text, mail.html);
-          d.lastEmailDate = today; d.lastEmailRevision = revision; out.sentEmail++; didAny = true;
+          d.lastEmailDate = today; d.lastEmailRevision = revision; emailSucceeded = true; out.sentEmail++; didAny = true;
         } catch (e) {
           const msg = (e && e.message) || String(e);
-          if (retryableMail(msg)) docRetryable++; else docPermanent++;
+          if (retryableMail(msg)) docRetryable++; else { docPermanent++; emailPermanent = true; }
           docErr.push('email:' + msg.slice(0, 120));
         }
       }
@@ -430,11 +544,16 @@ exports.main = async (event) => {
           };
           if (process.env.WX_APP_SECRET) await sendWechatNative(wxOpts);
           else await cloud.openapi.subscribeMessage.send(wxOpts);
-          d.wechatQuota = Math.max(0, (d.wechatQuota || 0) - 1); d.lastWechatDate = today; d.lastWechatRevision = revision; out.sentWechat++; didAny = true;
+          d.wechatQuota = quota.afterWechatSend(); d.lastWechatDate = today; d.lastWechatRevision = revision; d.lastWechatResult = 'sent';
+          wechatSucceeded = true; out.sentWechat++; didAny = true;
         } catch (e) {
           const msg = (e && (e.errMsg || e.message)) || String(e);
-          if ((e && e.wxCode === 43101) || String(msg).indexOf('43101') >= 0) d.wechatQuota = 0;
-          if (retryableWx(e, msg)) docRetryable++; else docPermanent++;
+          if (quota.isPermanentWxError(e, msg)) {
+            d.wechatQuota = quota.afterWechatInvalid(); d.lastWechatResult = 'invalid';
+            wechatPermanent = true; docPermanent++;
+          } else {
+            wechatRetryable = true; docRetryable++;
+          }
           docErr.push('wechat:' + msg.slice(0, 120));
         }
       }
@@ -442,10 +561,30 @@ exports.main = async (event) => {
       const wechatSettled = !hasWechat || wechatDoneRev || d.lastWechatDate === today || (d.lastWechatRevision === revision);
       const allSettled = emailSettled && wechatSettled && (hasEmail || hasWechat);
       const resolved = docRetryable === 0 && (didAny || allSettled || docPermanent > 0);
-      if (resolved) d.lastDispatchRevision = revision;
       if (didAny || docErr.length || resolved) {
-        try { await setDoc(oid, d); }
-        catch (e) { docRetryable++; docErr.push('db:' + ((e && e.message) || 'write failed').slice(0, 80)); }
+        try {
+          const applied = await mutateDoc(oid, function (cur) {
+            // 并发删除（用户关闭全部主题/渠道保存）后不复活记录：直接返回 delete，不新建文档
+            if (!cur) return { delete: true };
+            const doc = cur || {};
+            const next = Object.assign({}, doc);
+            const seqChanged = (Number(doc.wechatGrantSeq) || 0) !== origGrantSeq;
+            if (emailSucceeded) { next.lastEmailDate = today; next.lastEmailRevision = revision; }
+            if (emailPermanent) { next.lastEmailRevision = revision; }
+            if (wechatSucceeded) {
+              next.lastWechatDate = today; next.lastWechatRevision = revision;
+              if (!seqChanged) { next.wechatQuota = quota.afterWechatSend(); next.lastWechatResult = 'sent'; }
+            } else if (wechatPermanent) {
+              if (!seqChanged) { next.wechatQuota = quota.afterWechatInvalid(); next.lastWechatResult = 'invalid'; }
+            } else if (wechatRetryable) {
+              if (!seqChanged) next.wechatQuota = quota.normalizeWechatQuota(doc.wechatQuota);
+            }
+            if (resolved) next.lastDispatchRevision = revision;
+            next.updatedAt = new Date();
+            return { data: next };
+          });
+          if (applied && applied.error && !applied.data) throw new Error(applied.error.msg || 'mutate failed');
+        } catch (e) { docRetryable++; docErr.push('db:' + ((e && e.message) || 'write failed').slice(0, 80)); }
       }
       out.retryable = docRetryable; out.permanent = docPermanent;
       out.failed = (docRetryable || docPermanent) ? 1 : 0;

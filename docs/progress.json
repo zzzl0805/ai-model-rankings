@@ -1,10 +1,10 @@
 {
   "project": "AI模型排行",
-  "currentVersion": "v2.9.0",
-  "stage": "v2.9.0 Quiet Premium UI + 隐私政策修订已上传体验版（不提审）；提审前需在 MP 后台更新《用户隐私保护指引》（邮箱/订阅消息/Resend 境外）",
-  "formalRelease": "v2.6.0 已通过审核",
+  "currentVersion": "v2.9.1",
+  "stage": "v2.9.1 已知 BUG 修复已上传体验版（不提审）：前沿内容日期改为内容版本日（内容 12-22）；微信提醒同一时间最多 1 次 + 四态状态；subscription 云函数已部署（Active/30s/Nodejs16.13）",
+  "formalRelease": "v2.6.1 已发布（2026-12-26 13:26:49）",
   "updatedAt": "2026-12-26",
-  "summary": "v2.9.0 已上传体验版（不提审）：Quiet Premium 全站 UI + 隐私政策重写 + subscription 云函数修复；78/78 页 0 error、full regression 17/17、主包余量 78,377 B；正式版仍 v2.6.0。",
+  "summary": "v2.9.1 已上传体验版（不提审）：修复前沿顶部日期错取排行榜 lastUpdated 的口径 BUG（改显示内容版本日 内容 12-22）与微信提醒额度累积到 3 的 BUG（上限 1、发送成功清零、永久错误 invalid 可重授权）；subscription 云函数已部署；check_pages 78/78 0 error、quick 12/12、full 18/18（2 e2e-only skipped）、主包 2,025,483 B（余量 71,669 B）；v2.9.0 审核中（用户侧管理）；线上版本 v2.6.1。",
   "tasks": [
     {
       "id": "frontier",
@@ -205,18 +205,12 @@
       "detail": "单一系统无衬线 + #F7F7F5/#1D4ED8/≤5%琥珀；4 tab + 模型详情 + 前沿分包 + 57 SEO 共享样式；8 tab + 5 action 线性图标；quiet-ui/check_package_size 门禁；隐私政策不一致列为上传硬停止"
     }
   ],
-  "blockers": [
-    {
-      "id": "mp-privacy-guide",
-      "title": "提审前更新平台《用户隐私保护指引》",
-      "detail": "in-app 隐私政策已更新并修订阅云函数已部署；提审前需在微信公众平台《用户隐私保护指引》声明邮箱/订阅消息/Resend 第三方接收方与跨境；本轮仅上传体验版"
-    }
-  ],
+  "blockers": [],
   "next": [
     {
-      "id": "fix-privacy-before-upload",
-      "title": "更新隐私政策与平台隐私指引",
-      "detail": "订阅按 openid 存邮箱，privacy.wxml 仍写不收集邮箱；更新前禁止上传/提审"
+      "id": "verify-v291-exp",
+      "title": "体验 v2.9.1 修复",
+      "detail": "检查前沿顶部日期胶囊显示「内容 12-22」（不再显示排行榜数据日期）；微信提醒开启后最多剩余 1 次，发送后需重新授权；我的页微信提醒状态/待续订显示正确"
     },
     {
       "id": "ui-review-v29",
@@ -232,7 +226,7 @@
   "currentVersionFeatures": [
     "Quiet Premium 统一视觉与 AA",
     "4 tab + 详情 + 前沿资讯",
-    "73 页 0 error"
+    "78 页 0 error"
   ],
   "nextVersion": {
     "version": "v2.6",
@@ -241,17 +235,32 @@
   },
   "versions": [
     {
+      "version": "v2.9.1",
+      "title": "前沿内容日期口径与微信提醒单次额度修复",
+      "status": "体验版已上传（不提审）",
+      "notes": [
+        "前沿日期改为内容版本日期（frontierRevision → contentReviewedAt → updated；无日期隐藏胶囊），不再取 rankings.lastUpdated；显示「内容 MM-DD」",
+        "微信提醒 wechatQuota 硬上限 1；get/save/verifyEmail/requestEmailVerify/unsubscribe/grantWechat/dispatch/cleanupInvalid 全路径归一化；grantWechat 幂等、dispatch 成功清零、永久错误（43101/40003/40037/41028/41030/47003）清零并 invalid 可重授权；并发 grant 用 wechatGrantSeq 保护",
+        "微信提醒状态四态（granted/sent/sent_stale/invalid/none）；frontier 提醒条/我的页状态不再误报「已送达/已开启」；一次性文案含「发送后需再授权」；my 页授权前保存本地偏好",
+        "隐私政策字段补最近提醒发送结果/授权状态/授权序号；额度口径改最多保留 1 次（存量 3→1，多余授权不再计数）；about v2.9.1",
+        "check_subscription_quota --self-test（VM action 沙盒 + native HTTPS 假实现 + 混合渠道/并发）；check_frontier_revision 加 getContentDate + 页面 load 级测试；release.sh 接入两项",
+        "独立 Post-review pass（P2/P3 已修复）；quick 12/12、full 18/18（2 e2e-only skipped）；check_pages 78/78 0 error；主包 2,025,483 B（余量 71,669 B）",
+        "subscription 云函数已部署（Active/30s/Nodejs16.13）；2026-12-26 上传体验版成功：主包 1,758,307 B / 总 1,857,084 B（manifest release-2.9.1）；不提审"
+      ]
+    },
+    {
       "version": "v2.9.0",
       "title": "Quiet Premium 全站 UI 刷新",
-      "status": "体验版已上传（不提审）",
+      "status": "审核中（2026-12-26 19:15:38 提审）",
       "notes": [
         "单一系统无衬线；浅灰白底/白卡/蓝交互/≤5%琥珀",
         "4 tab + 详情 + 前沿分包 + 57 SEO 页",
-        "隐私政策不一致未关闭前禁止上传",
+        "平台《用户隐私保护指引》现网版/提审版已更新：相册（仅写入）、剪切板、邮箱、Resend SDK",
         "78/78 页 0 error（rebase auto-growth +5 落地页）",
         "主包 2,018,775 B（余量 78,377 B）",
         "隐私政策修订、subscription 云函数已部署",
-        "2026-12-26 上传成功：主包 1,748,914 B / 总 1,847,291 B（manifest release-2.9.0）"
+        "2026-12-26 上传成功：主包 1,748,914 B / 总 1,847,291 B（manifest release-2.9.0）",
+        "2026-12-26 19:15:38 提交审核；审核版本 2.9.0 审核中；线上版本 v2.6.1"
       ]
     },
     {

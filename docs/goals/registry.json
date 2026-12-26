@@ -261,7 +261,8 @@
         "R-001",
         "R-002",
         "R-010",
-        "R-011"
+        "R-011",
+        "R-013"
       ],
       "gaps": [
         "官方源覆盖仅 4 家，xAI/Mistral/Meta 未接入",
@@ -350,7 +351,8 @@
       ],
       "requirements": [
         "R-005",
-        "R-012"
+        "R-012",
+        "R-013"
       ],
       "gaps": [
         "缺少 dispatch 通道级仿真的自动化回归套件",
@@ -359,6 +361,7 @@
       ],
       "acceptanceTests": [
         "frontier-revision",
+        "subscription-quota",
         "goal-smoke",
         "health-check-cloud"
       ],
@@ -379,7 +382,8 @@
       "requirements": [
         "R-006",
         "R-011",
-        "R-012"
+        "R-012",
+        "R-013"
       ],
       "gaps": [
         "审核驳回原因尚未结构化回写到 registry",
@@ -387,6 +391,7 @@
       ],
       "acceptanceTests": [
         "frontier-gate-negative",
+        "subscription-quota",
         "goal-smoke",
         "health-check-cloud",
         "deploy-consistency"
@@ -809,7 +814,7 @@
         "reports/regression/20261226T090604Z-full.json"
       ],
       "baseline": "v2.8 分层旧 CSS（深色 masthead、金/蓝/纸色 token 分裂、9–10px 合规脚注 2.37:1）；目标 Quiet Premium 单一 token + 系统无衬线 + AA + 浅色导航",
-      "verification": "本地验证 + 上传：quiet-ui（含 --self-test）/frontier-ui 通过、check_pages 78/78 0 error、full regression 17/17（2 e2e-only skipped）；v2.9.0 于 2026-12-26 上传体验版（总 1,847,291 B，主包 1,748,914 B），未提审；待平台隐私指引更新后提审",
+      "verification": "本地验证 + 上传 + 提审：quiet-ui（含 --self-test）/frontier-ui 通过、check_pages 78/78 0 error、full regression 17/17（2 e2e-only skipped）；v2.9.0 于 2026-12-26 上传（总 1,847,291 B，主包 1,748,914 B），平台《用户隐私保护指引》现网版与提审版均已更新，2026-12-26 19:15:38 提交审核（审核中）",
       "reviewAfter": "发版后 2 周看首屏点击/订阅/回访与可读性反馈；无提升则回滚或继续 A/B"
     },
     {
@@ -842,8 +847,52 @@
         "docs/ops/release.md#版本记录"
       ],
       "baseline": "旧隐私写“不收集邮箱”但订阅按 openid 存 email/偏好；emailChanged 未清旧验证码；cleanupInvalid 无服务端守卫且删除条件过宽",
-      "verification": "合规/SEO 与红队均 approve（无 must_change）；privacy/about 已按订阅实现重写；subscription 云函数已部署（cleanupInvalid wx_server 守卫 + verifyReset + 删除条件对齐），超时 30s 保持；quiet-ui/self-test + full 17/17 + check_pages 78/78；v2.9.0 已上传体验版；平台《用户隐私保护指引》需提审前由用户在 MP 后台更新",
+      "verification": "合规/SEO 与红队均 approve（无 must_change）；privacy/about 已按订阅实现重写；subscription 云函数已部署（cleanupInvalid wx_server 守卫 + verifyReset + 删除条件对齐），超时 30s 保持；quiet-ui/self-test + full 17/17 + check_pages 78/78；v2.9.0 已上传并提审；平台《用户隐私保护指引》现网版/提审版均已更新（相册写入、剪切板、邮箱、Resend SDK），提审版本隐私指引已确认",
       "reviewAfter": "提审前确认平台隐私指引已声明邮箱/订阅消息/第三方接收方与跨境；上线后检查订阅授权、删除请求 7 个工作日闭环"
+    },
+    {
+      "id": "R-013",
+      "title": "前沿内容日期口径与微信提醒单次额度（v2.9.1）",
+      "goalIds": [
+        "G-002",
+        "G-004",
+        "G-005"
+      ],
+      "capabilityIds": [
+        "C-001",
+        "C-004",
+        "C-005"
+      ],
+      "status": "implemented",
+      "implementation": [
+        "miniprogram/utils/frontier-source.js",
+        "miniprogram/pages/frontier/frontier.js",
+        "miniprogram/pages/frontier/frontier.wxml",
+        "miniprogram/cloudfunctions/subscription/quota.js",
+        "miniprogram/cloudfunctions/subscription/index.js",
+        "miniprogram/utils/subscription.js",
+        "miniprogram/pages/mine/mine.js",
+        "miniprogram/pages/mine/mine.wxml",
+        "miniprogram/package-about/pages/privacy/privacy.wxml",
+        "scripts/check_subscription_quota.js",
+        "scripts/check_frontier_revision.js"
+      ],
+      "tests": [
+        "subscription-quota",
+        "frontier-revision",
+        "quiet-ui",
+        "frontier-ui",
+        "goal-smoke"
+      ],
+      "releaseEvidence": [
+        "docs/features/v2.9.1-bugfixes.md",
+        "docs/reviews/v2.9.1-bugfixes.md",
+        "docs/ops/release.md#版本记录",
+        "reports/regression/20261226T124133Z-full.json"
+      ],
+      "baseline": "前沿顶部日期取排行榜 lastUpdated（2026-12-26）而非内容版本日期（2026-12-22.10）；微信提醒 grantWechat 上限 3 且 mine 可重复授权；quota=0 文案误报已送达",
+      "verification": "Round 2 delta 4/4 approve_with_changes（0 blocker）；独立 Post-review pass（P2/P3 已修复）；check_subscription_quota --self-test（纯函数+VM action 沙盒：legacy 3→1、get/save/verifyEmail/unsubscribe/requestEmailVerify/grantWechat/cleanupInvalid、dispatch 成功/43101/47003/可重试/并发 grant/并发删除/混合渠道/native HTTPS 路径）、check_frontier_revision（getContentDate + frontier load 级日期测试）、check_quiet_ui --self-test、check_frontier_ui、check_package_size（2,025,483 B，余量 71,669 B）；quick 12/12、full 18/18（2 e2e-only skipped）；check_pages 78/78 0 error；subscription 云函数已部署（Active/30s/Nodejs16.13）；v2.9.1 于 2026-12-26 上传体验版（主包 1,758,307 B / 总 1,857,084 B，manifest release-2.9.1；未提审）",
+      "reviewAfter": "上线后检查前沿日期与 frontierRevision 内容版本一致、微信提醒最多显示剩余 1 次且发送成功清零；连续多日无合格新发布导致内容停在旧日期时，评估“最近检查/暂无新发布”提示或另案扩展官方源（xAI/Mistral/Meta 未接入，不改本轮选稿规则）"
     }
   ],
   "decisions": [
@@ -894,6 +943,12 @@
       "date": "2026-12-26",
       "decision": "订阅隐私政策按实现事实披露（openid/邮箱/验证码临时字段/发送去重），并修 cleanupInvalid 守卫与 emailChanged 重置验证码；平台隐私指引更新前不上传/提审（本轮用户明确要求先改隐私政策再上传体验版，提审前需确认平台指引）",
       "reason": "合规评审与红队指出旧政策与订阅实现矛盾、验证码可串用与任意客户端可清理"
+    },
+    {
+      "id": "D-009",
+      "date": "2026-12-26",
+      "decision": "平台《用户隐私保护指引》按订阅实现更新：相册（仅写入）、剪切板、邮箱用途，另列 Resend 第三方 SDK；同步填写并提交提审版本隐私指引，随后提交 v2.9.0 审核",
+      "reason": "非第三方小程序无 setPrivacySetting API，须在 MP 后台更新；提审前必须完成平台指引，审核通过后正式发布"
     }
   ]
 }

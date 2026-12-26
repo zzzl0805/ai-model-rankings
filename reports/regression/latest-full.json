@@ -1,36 +1,91 @@
 {
   "schemaVersion": "1.0",
   "runner": "scripts/regression_runner.py",
-  "runId": "20261226T090604Z",
+  "runId": "20261226T124133Z",
   "tier": "full",
   "label": "",
-  "startedAt": "2026-12-26T09:06:04+00:00",
-  "endedAt": "2026-12-26T09:06:06+00:00",
-  "durationMs": 1427,
+  "startedAt": "2026-12-26T12:41:33+00:00",
+  "endedAt": "2026-12-26T12:41:35+00:00",
+  "durationMs": 1523,
   "configPath": "testing/regression.config.json",
   "projectRoot": "/Users/hanzilong/Code/ai-model-rankings",
   "source": {
-    "commitBefore": "f6edd83970209a3916ceda8c11ffd1435e01e3a6",
-    "commitAfter": "f6edd83970209a3916ceda8c11ffd1435e01e3a6",
+    "commitBefore": "8f52254e15d56a32a28c4ee580ff6cd12cbea267",
+    "commitAfter": "8f52254e15d56a32a28c4ee580ff6cd12cbea267",
     "dirtyBefore": true,
     "dirtyAfter": true,
     "dirtyFilesBefore": [
-      "M docs/features/v2.9-quiet-premium-ui.md",
+      "M docs/features/v2.2-push-strategy.md",
+      " M docs/features/v2.9-quiet-premium-ui.md",
+      " M docs/goals/registry.json",
       " M docs/ops/release.md",
-      " M scripts/check_pages.js",
-      " M scripts/check_quiet_ui.js"
+      " M docs/progress.json",
+      " M docs/reviews/v2.9-quiet-premium-ui.md",
+      " M miniprogram/cloudfunctions/subscription/index.js",
+      " M miniprogram/package-about/pages/about/about.wxml",
+      " M miniprogram/package-about/pages/privacy/privacy.wxml",
+      " M miniprogram/pages/frontier/frontier.js",
+      " M miniprogram/pages/frontier/frontier.wxml",
+      " M miniprogram/pages/mine/mine.js",
+      " M miniprogram/pages/mine/mine.wxml",
+      " M miniprogram/pages/mine/mine.wxss",
+      " M miniprogram/utils/frontier-source.js",
+      " M miniprogram/utils/subscription.js",
+      " M reports/regression/frontier_auto_eval.json",
+      " M reports/regression/latest-full.json",
+      " M reports/regression/latest-quick.json",
+      " M scripts/check_frontier_revision.js",
+      " M scripts/check_quiet_ui.js",
+      " M scripts/release.sh",
+      " M testing/regression.config.json",
+      "?? docs/features/v2.9.1-bugfixes.md",
+      "?? docs/reviews/v2.9.1-bugfixes.md",
+      "?? miniprogram/cloudfunctions/subscription/quota.js",
+      "?? reports/regression/20261226T121815Z-quick.json",
+      "?? reports/regression/20261226T121912Z-full.json",
+      "?? reports/regression/20261226T122112Z-quick.json",
+      "?? reports/regression/20261226T123014Z-quick.json",
+      "?? reports/regression/20261226T123015Z-full.json",
+      "?? scripts/check_subscription_quota.js"
     ],
     "dirtyFilesAfter": [
-      "M docs/features/v2.9-quiet-premium-ui.md",
+      "M docs/features/v2.2-push-strategy.md",
+      " M docs/features/v2.9-quiet-premium-ui.md",
+      " M docs/goals/registry.json",
       " M docs/ops/release.md",
+      " M docs/progress.json",
+      " M docs/reviews/v2.9-quiet-premium-ui.md",
+      " M miniprogram/cloudfunctions/subscription/index.js",
+      " M miniprogram/package-about/pages/about/about.wxml",
+      " M miniprogram/package-about/pages/privacy/privacy.wxml",
+      " M miniprogram/pages/frontier/frontier.js",
+      " M miniprogram/pages/frontier/frontier.wxml",
+      " M miniprogram/pages/mine/mine.js",
+      " M miniprogram/pages/mine/mine.wxml",
+      " M miniprogram/pages/mine/mine.wxss",
+      " M miniprogram/utils/frontier-source.js",
+      " M miniprogram/utils/subscription.js",
       " M reports/regression/frontier_auto_eval.json",
-      " M scripts/check_pages.js",
-      " M scripts/check_quiet_ui.js"
+      " M reports/regression/latest-full.json",
+      " M reports/regression/latest-quick.json",
+      " M scripts/check_frontier_revision.js",
+      " M scripts/check_quiet_ui.js",
+      " M scripts/release.sh",
+      " M testing/regression.config.json",
+      "?? docs/features/v2.9.1-bugfixes.md",
+      "?? docs/reviews/v2.9.1-bugfixes.md",
+      "?? miniprogram/cloudfunctions/subscription/quota.js",
+      "?? reports/regression/20261226T121815Z-quick.json",
+      "?? reports/regression/20261226T121912Z-full.json",
+      "?? reports/regression/20261226T122112Z-quick.json",
+      "?? reports/regression/20261226T123014Z-quick.json",
+      "?? reports/regression/20261226T123015Z-full.json",
+      "?? scripts/check_subscription_quota.js"
     ]
   },
   "environment": {
-    "isolatedTmpDir": "/var/folders/wl/cvb_cd491pq1tymrkftyn5nr0000gn/T/regression-20261226T090604Z-p63q32ny",
-    "tmpRoot": "/var/folders/wl/cvb_cd491pq1tymrkftyn5nr0000gn/T/regression-root-20261226T090604Z-fzd8ohel",
+    "isolatedTmpDir": "/var/folders/wl/cvb_cd491pq1tymrkftyn5nr0000gn/T/regression-20261226T124133Z-s_x4dl6y",
+    "tmpRoot": "/var/folders/wl/cvb_cd491pq1tymrkftyn5nr0000gn/T/regression-root-20261226T124133Z-9gyp5g93",
     "note": "child suites receive isolated TMPDIR; repo real-data snapshot compared before/after"
   },
   "snapshot": {
@@ -62,8 +117,8 @@
       },
       "docs/progress.json": {
         "exists": true,
-        "sha256": "4e078f4f8d6052e74be1aa3f9ecc0a0ac8602b4ad2dd4adb6abf821b21dbc288",
-        "size": 28155
+        "sha256": "4c58336baeef4cc13bcc8e353b4edc668f696c061be451811783d6a21cbe9ef6",
+        "size": 28366
       }
     },
     "after": {
@@ -94,8 +149,8 @@
       },
       "docs/progress.json": {
         "exists": true,
-        "sha256": "4e078f4f8d6052e74be1aa3f9ecc0a0ac8602b4ad2dd4adb6abf821b21dbc288",
-        "size": 28155
+        "sha256": "4c58336baeef4cc13bcc8e353b4edc668f696c061be451811783d6a21cbe9ef6",
+        "size": 28366
       }
     },
     "changed": [],
@@ -113,6 +168,7 @@
       "frontier-auto-unit",
       "frontier-gate-negative",
       "frontier-revision",
+      "subscription-quota",
       "radar-sync",
       "deploy-consistency",
       "push-copy",
@@ -135,6 +191,7 @@
       "frontier-auto-unit",
       "frontier-gate-negative",
       "frontier-revision",
+      "subscription-quota",
       "radar-sync",
       "deploy-consistency",
       "push-copy",
@@ -184,8 +241,8 @@
       ],
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 19,
-      "stdoutTail": "ok   unique goal IDs\nok   unique capability IDs\nok   unique requirement IDs\nok   vision exists\nok   G-001 has baseline/targets/owner\nok   G-002 has baseline/targets/owner\nok   G-003 has baseline/targets/owner\nok   G-004 has baseline/targets/owner\nok   G-005 has baseline/targets/owner\nok   C-001 fields\nok   C-001 goals valid\nok   C-001 requirements valid\nok   C-002 fields\nok   C-002 goals valid\nok   C-002 requirements valid\nok   C-003 fields\nok   C-003 goals valid\nok   C-003 requirements valid\nok   C-004 fields\nok   C-004 goals valid\nok   C-004 requirements valid\nok   C-005 fields\nok   C-005 goals valid\nok   C-005 requirements valid\nok   C-006 fields\nok   C-006 goals valid\nok   C-006 requirements valid\nok   R-001 trace complete\nok   R-001 goals/caps valid\nok   R-001 not orphan\nok   R-002 trace complete\nok   R-002 goals/caps valid\nok   R-002 not orphan\nok   R-003 trace complete\nok   R-003 goals/caps valid\nok   R-003 not orphan\nok   R-004 trace complete\nok   R-004 goals/caps valid\nok   R-004 not orphan\nok   R-005 trace complete\nok   R-005 goals/caps valid\nok   R-005 not orphan\nok   R-006 trace complete\nok   R-006 goals/caps valid\nok   R-006 not orphan\nok   R-007 trace complete\nok   R-007 goals/caps valid\nok   R-007 not orphan\nok   R-008 trace complete\nok   R-008 goals/caps valid\nok   R-008 not orphan\nok   R-009 trace complete\nok   R-009 goals/caps valid\nok   R-009 not orphan\nok   R-010 trace complete\nok   R-010 goals/caps valid\nok   R-010 not orphan\nok   R-011 trace complete\nok   R-011 goals/caps valid\nok   R-011 not orphan\nok   R-012 trace complete\nok   R-012 goals/caps valid\nok   R-012 not orphan\nok   unique suite IDs\nok   suite regression-contract metadata\nok   suite regression-contract goal/cap valid\nok   suite frontier-auto-unit metadata\nok   suite frontier-auto-unit goal/cap valid\nok   suite frontier-gate-negative metadata\nok   suite frontier-gate-negative goal/cap valid\nok   suite frontier-revision metadata\nok   suite frontier-revision goal/cap valid\nok   suite radar-sync metadata\nok   suite radar-sync goal/cap valid\nok   suite deploy-consistency metadata\nok   suite deploy-consistency goal/cap valid\nok   suite push-copy metadata\nok   suite push-copy goal/cap valid\nok   suite email-template metadata\nok   suite email-template goal/cap valid\nok   suite frontier-ui metadata\nok   suite frontier-ui goal/cap valid\nok   suite quiet-ui metadata\nok   suite quiet-ui goal/cap valid\nok   suite frontier-golden metadata\nok   suite frontier-golden goal/cap valid\nok   suite growth-plan metadata\nok   suite growth-plan goal/cap valid\nok   suite policy-loop metadata\nok   suite policy-loop goal/cap valid\nok   suite trend-signals metadata\nok   suite trend-signals goal/cap valid\nok   suite trend-logic metadata\nok   suite trend-logic goal/cap valid\nok   suite llm-strategy metadata\nok   suite llm-strategy goal/cap valid\nok   suite goal-review metadata\nok   suite goal-review goal/cap valid\nok   suite health-check-cloud metadata\nok   suite health-check-cloud goal/cap valid\nok   pulse frontier suites valid\nok   pulse frontier has match\nok   pulse growth suites valid\nok   pulse growth has match\nok   pulse trend suites valid\nok   pulse trend has match\nok   pulse llm suites valid\nok   pulse llm has match\nok   pulse data-sync suites valid\nok   pulse data-sync has match\nok   pulse meta suites valid\nok   pulse meta has match\nok   pulse ui suites valid\nok   pulse ui has match\nok   smoke test discovered\nok   test_goal_smoke.py metadata goal_ids\nok   test_goal_smoke.py metadata capability_ids\nok   test_goal_smoke.py metadata triggers\nok   test_goal_smoke.py metadata baseline\nok   test_goal_smoke.py metadata threshold\nok   test_goal_smoke.py metadata report\nok   test_goal_smoke.py goal_ids valid\nok   golden goal/cap valid\nok   baseline goal/cap valid\nok   golden cases non-empty\nok   baseline thresholds present\nok   docs: 无目标无验收 rule present\nREGRESSION_CONTRACT_OK\n",
+      "durationMs": 21,
+      "stdoutTail": "ok   G-002 has baseline/targets/owner\nok   G-003 has baseline/targets/owner\nok   G-004 has baseline/targets/owner\nok   G-005 has baseline/targets/owner\nok   C-001 fields\nok   C-001 goals valid\nok   C-001 requirements valid\nok   C-002 fields\nok   C-002 goals valid\nok   C-002 requirements valid\nok   C-003 fields\nok   C-003 goals valid\nok   C-003 requirements valid\nok   C-004 fields\nok   C-004 goals valid\nok   C-004 requirements valid\nok   C-005 fields\nok   C-005 goals valid\nok   C-005 requirements valid\nok   C-006 fields\nok   C-006 goals valid\nok   C-006 requirements valid\nok   R-001 trace complete\nok   R-001 goals/caps valid\nok   R-001 not orphan\nok   R-002 trace complete\nok   R-002 goals/caps valid\nok   R-002 not orphan\nok   R-003 trace complete\nok   R-003 goals/caps valid\nok   R-003 not orphan\nok   R-004 trace complete\nok   R-004 goals/caps valid\nok   R-004 not orphan\nok   R-005 trace complete\nok   R-005 goals/caps valid\nok   R-005 not orphan\nok   R-006 trace complete\nok   R-006 goals/caps valid\nok   R-006 not orphan\nok   R-007 trace complete\nok   R-007 goals/caps valid\nok   R-007 not orphan\nok   R-008 trace complete\nok   R-008 goals/caps valid\nok   R-008 not orphan\nok   R-009 trace complete\nok   R-009 goals/caps valid\nok   R-009 not orphan\nok   R-010 trace complete\nok   R-010 goals/caps valid\nok   R-010 not orphan\nok   R-011 trace complete\nok   R-011 goals/caps valid\nok   R-011 not orphan\nok   R-012 trace complete\nok   R-012 goals/caps valid\nok   R-012 not orphan\nok   R-013 trace complete\nok   R-013 goals/caps valid\nok   R-013 not orphan\nok   unique suite IDs\nok   suite regression-contract metadata\nok   suite regression-contract goal/cap valid\nok   suite frontier-auto-unit metadata\nok   suite frontier-auto-unit goal/cap valid\nok   suite frontier-gate-negative metadata\nok   suite frontier-gate-negative goal/cap valid\nok   suite frontier-revision metadata\nok   suite frontier-revision goal/cap valid\nok   suite subscription-quota metadata\nok   suite subscription-quota goal/cap valid\nok   suite radar-sync metadata\nok   suite radar-sync goal/cap valid\nok   suite deploy-consistency metadata\nok   suite deploy-consistency goal/cap valid\nok   suite push-copy metadata\nok   suite push-copy goal/cap valid\nok   suite email-template metadata\nok   suite email-template goal/cap valid\nok   suite frontier-ui metadata\nok   suite frontier-ui goal/cap valid\nok   suite quiet-ui metadata\nok   suite quiet-ui goal/cap valid\nok   suite frontier-golden metadata\nok   suite frontier-golden goal/cap valid\nok   suite growth-plan metadata\nok   suite growth-plan goal/cap valid\nok   suite policy-loop metadata\nok   suite policy-loop goal/cap valid\nok   suite trend-signals metadata\nok   suite trend-signals goal/cap valid\nok   suite trend-logic metadata\nok   suite trend-logic goal/cap valid\nok   suite llm-strategy metadata\nok   suite llm-strategy goal/cap valid\nok   suite goal-review metadata\nok   suite goal-review goal/cap valid\nok   suite health-check-cloud metadata\nok   suite health-check-cloud goal/cap valid\nok   pulse frontier suites valid\nok   pulse frontier has match\nok   pulse subscription suites valid\nok   pulse subscription has match\nok   pulse growth suites valid\nok   pulse growth has match\nok   pulse trend suites valid\nok   pulse trend has match\nok   pulse llm suites valid\nok   pulse llm has match\nok   pulse data-sync suites valid\nok   pulse data-sync has match\nok   pulse meta suites valid\nok   pulse meta has match\nok   pulse ui suites valid\nok   pulse ui has match\nok   smoke test discovered\nok   test_goal_smoke.py metadata goal_ids\nok   test_goal_smoke.py metadata capability_ids\nok   test_goal_smoke.py metadata triggers\nok   test_goal_smoke.py metadata baseline\nok   test_goal_smoke.py metadata threshold\nok   test_goal_smoke.py metadata report\nok   test_goal_smoke.py goal_ids valid\nok   golden goal/cap valid\nok   baseline goal/cap valid\nok   golden cases non-empty\nok   baseline thresholds present\nok   docs: 无目标无验收 rule present\nREGRESSION_CONTRACT_OK\n",
       "stderrTail": ""
     },
     {
@@ -215,7 +272,7 @@
       ],
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 69,
+      "durationMs": 90,
       "stdoutTail": "ok sanitize Introducing GPT‑6.\nok sanitize GPT-Live-1.2 bring\nok sanitize ChatGPT/GPT\nok sanitize keeps fullwidth colon\nok model name Introducing GPT‑6.2 Cy\nok model name Introducing GPT-Live-1\nok model name Introducing Claude Opu\nok model name Introducing EmbeddingG\nok model name Advancing frontier cyb\nok model name Create and edit images\nok model name DeepSeek-V4.1-Flash-12\nok model name Meet Skydive\nok all fixture sources ok\nok openai accept Cyber\nok openai accept Live\nok openai accept Meet Skydive\nok openai reject Voyager program\nok openai reject Safety partnership\nok openai reject customer story\nok openai reject Academy/programs/courses\nok google accept EmbeddingGemma\nok google accept Gemini Titanium\nok google accept Nano Banana 3\nok google reject tips/Finance\nok anthropic accept Opus/Sonnet only\nok anthropic reject old datePublished despite lastmod\nok anthropic reject constitution\nok anthropic reject MHS arm\nok anthropic date exact\nok deepseek accept news261214\nok deepseek date exact\nok deepseek reject pricing update\nok anthropic root priority despite older lastmod\nok full plan changed\nok 5 events\nok 4 non-investor auto + 1 auto investor\nok 2 generalist + 2 engineer + 1 investor\nok products auto-updated 15-20\nok relatedProductIds resolve\nok state published has no productId\nok exact non-investor selected ids\nok auto investor event\nok evt_auto_claudeopus56sonnet56 snapshot/status\nok evt_auto_claudeopus56sonnet56 publishedAt exact\nok evt_auto_claudeopus56sonnet56 visible no GPT\nok evt_auto_claudeopus56sonnet56 disclosure\nok evt_auto_claudeopus56sonnet56 visible no 自动监测\nok evt_auto_claudeopus56sonnet56 lensCopy clean Chinese\nok evt_auto_claudeopus56sonnet56 provenance\nok evt_auto_openailive12 snapshot/status\nok evt_auto_openailive12 publishedAt exact\nok evt_auto_openailive12 visible no GPT\nok evt_auto_openailive12 disclosure\nok evt_auto_openailive12 visible no 自动监测\nok evt_auto_openailive12 lensCopy clean Chinese\nok evt_auto_openailive12 provenance\nok evt_auto_openailive12 raw quote keeps GPT, display url safe\nok evt_auto_openai62cyber snapshot/status\nok evt_auto_openai62cyber publishedAt exact\nok evt_auto_openai62cyber visible no GPT\nok evt_auto_openai62cyber disclosure\nok evt_auto_openai62cyber visible no 自动监测\nok evt_auto_openai62cyber lensCopy clean Chinese\nok evt_auto_openai62cyber provenance\nok evt_auto_openai62cyber raw quote keeps GPT, display url safe\nok evt_auto_embeddinggemma snapshot/status\nok evt_auto_embeddinggemma publishedAt exact\nok evt_auto_embeddinggemma visible no GPT\nok evt_auto_embeddinggemma disclosure\nok evt_auto_embeddinggemma visible no 自动监测\nok evt_auto_embeddinggemma lensCopy clean Chinese\nok evt_auto_embeddinggemma provenance\nok evt_auto_inv_claudeopus56sonnet56 snapshot/status\nok evt_auto_inv_claudeopus56sonnet56 publishedAt exact\nok evt_auto_inv_claudeopus56sonnet56 visible no GPT\nok evt_auto_inv_claudeopus56sonnet56 disclosure\nok evt_auto_inv_claudeopus56sonnet56 visible no 自动监测\nok evt_auto_inv_claudeopus56sonnet56 lensCopy clean Chinese\nok evt_auto_inv_claudeopus56sonnet56 provenance\nok Live date from Beijing pubDate\nok Cyber publishedAt 2026-12-21\nok EmbeddingGemma publishedAt Beijing 2026-12-18\nok run twice changed=false\nok day2 changed=false\nok timestamps frozen day2\nok N=0 unchanged\nok N=1 valid 5/2/2/1\nok N=2 valid 5/2/2/1\nok N=3 valid 5/2/2/1\nok N=4 valid 5/2/2/1\nok fallback archived 4 curated\nok fallback low-N after window\nok fallback uses curated archive + new auto\nok source failure keeps old\nok vendor cap <=2\nok google canonical source url allowed\nok source url rejects foreign\nok raw url rejects query\nok display url openai news allowed\nok anthropic top-level allowed\n\nFRONTIER_AUTO_CHECK_OK\n",
       "stderrTail": ""
     },
@@ -250,7 +307,7 @@
       ],
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 776,
+      "durationMs": 796,
       "stdoutTail": "case: baseline\nok baseline passes\ncase: missing subtitle\nok negative rejected\ncase: visible 自动监测 in subtitle\nok negative rejected\ncase: weak limits disclosure\nok negative rejected\ncase: non-empty updated\nok negative rejected\ncase: visible 自动监测 in source name\nok negative rejected\ncase: missing tags\nok negative rejected\ncase: visible GPT\nok negative rejected\ncase: old auto contentStatus verified\nok negative rejected\ncase: missing payloadHash\nok negative rejected\ncase: missing lensCopy headline\nok negative rejected\ncase: missing lensCopy why\nok negative rejected\ncase: too many products >20\nok negative rejected\ncase: prod_auto product\nok negative rejected\nok 20-product seed size 44849\nok auto workflow name matches publish trigger\nok publish checks out ref main\nok shared concurrency data-branch-publish\nok update-data no frontier workflow_run\nok update-data skip-data filter\nok update-data no approved injection\nok publish TZ Shanghai\nok auto TZ Shanghai\n\nFRONTIER_GATE_CHECK_OK\n",
       "stderrTail": ""
     },
@@ -271,9 +328,12 @@
       ],
       "triggers": [
         "miniprogram/cloudfunctions/syncRankings/decision.js",
-        "miniprogram/utils/frontier-source.js"
+        "miniprogram/utils/frontier-source.js",
+        "miniprogram/pages/frontier/frontier.js",
+        "miniprogram/pages/frontier/frontier.wxml",
+        "scripts/check_frontier_revision.js"
       ],
-      "baseline": "numeric revision compare (.9 < .10, dates, hash)",
+      "baseline": "numeric revision compare (.9 < .10, dates, hash) + content date & page load test (v2.9.1)",
       "threshold": "all assertions pass",
       "report": "stdout + regression report",
       "command": [
@@ -282,8 +342,44 @@
       ],
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 20,
-      "stdoutTail": "ok cloud .10 > .9\nok cloud .2 < .10\nok cloud newer date\nok cloud equal\nok cloud downgrade true\nok cloud downgrade false\nok client comparator exported\nok client .10 > .9\nok client .2 < .10\nok client newer date wins\n\nFRONTIER_REVISION_CHECK_OK\n",
+      "durationMs": 29,
+      "stdoutTail": "ok cloud .10 > .9\nok cloud .2 < .10\nok cloud newer date\nok cloud equal\nok cloud downgrade true\nok cloud downgrade false\nok client comparator exported\nok client .10 > .9\nok client .2 < .10\nok client newer date wins\nok getContentDate exported\nok contentDate revision primary over contentReviewedAt\nok contentDate contentReviewedAt fallback\nok contentDate updated fallback\nok contentDate ignores autoUpdatedAt/events\nok contentDate rejects invalid formats\nok contentDate empty/null safe\nok seed/approved contentDate equal & valid\nok seed contentDate equals version date from frontierRevision\nok frontier page registered\nok frontier load uses content date not rankings lastUpdated\nok frontier load follows newer cloud frontier (revision date)\nok frontier load hides date when none (no data-date fallback)\nok frontier wxml hides date pill when no content date\nok frontier js uses getContentDate slice(5) and no getDataDate\n\nFRONTIER_REVISION_CHECK_OK\n",
+      "stderrTail": ""
+    },
+    {
+      "id": "subscription-quota",
+      "layer": "L1",
+      "tier": "quick",
+      "required": true,
+      "autoDiscovered": false,
+      "goalIds": [
+        "G-004",
+        "G-005"
+      ],
+      "capabilityIds": [
+        "C-004",
+        "C-005"
+      ],
+      "triggers": [
+        "miniprogram/cloudfunctions/subscription/**",
+        "miniprogram/utils/subscription.js",
+        "miniprogram/pages/mine/**",
+        "miniprogram/pages/frontier/**",
+        "miniprogram/package-about/pages/privacy/privacy.wxml",
+        "scripts/check_subscription_quota.js"
+      ],
+      "baseline": "wechatQuota cap 3 + quota=0 文案歧义 (v2.9.0)",
+      "threshold": "quota ≤1 all paths; action sandbox + self-test pass",
+      "report": "stdout + regression report",
+      "command": [
+        "node",
+        "scripts/check_subscription_quota.js",
+        "--self-test"
+      ],
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 26,
+      "stdoutTail": "ok MAX_WECHAT_QUOTA = 1\nok normalize 0 -> 0\nok normalize 1 -> 1\nok normalize 2 -> 1\nok normalize 3 -> 1\nok normalize 99 -> 1\nok normalize -1 -> 0\nok normalize 0.9 -> 0\nok normalize 1.9 -> 1\nok normalize 3 -> 1\nok normalize 0 -> 0\nok normalize -2 -> 0\nok normalize abc -> 0\nok normalize null -> 0\nok normalize undefined -> 0\nok normalize NaN -> 0\nok normalize Infinity -> 0\nok normalize true -> 0\nok normalize [object Object] -> 0\nok grantWechatQuota() = 1\nok afterWechatSend() = 0\nok afterWechatInvalid() = 0\nok wxErrorCode wxCode 43101\nok wxErrorCode errCode 47003\nok wxErrorCode msg fallback\nok permanent 43101/40003/40037/41028/41030/47003\nok retryable network not permanent\nok clamp client 3 -> 1\nok normalize legacy quota3/state\nok normalize old sent payload\nok normalize rollback mixed granted+date\nok normalize invalid payload\nok normalize subscribed derived\nok statusFor subscribed-pending-renewal\nok statusFor pending email wins\nok statusFor empty is unsubscribed\nok statusFor active is subscribed\nok get legacy 3 returns 1/granted\nok get persists quota 1\nok save legacy 3 -> db 1\nok save wechat-only sent: active=false subscribed=true (not 未订阅)\nok verifyEmail normalizes legacy 3 -> 1\nok verifyEmail wrong code persisted normalized + attempts\nok unsubscribe normalizes legacy 3 -> 1\nok grantWechat sets 1/granted\nok grantWechat twice still 1 (no accumulation)\nok cleanupInvalid normalizes kept 3 -> 1 + removes badEmpty\nok dispatch success -> quota 0 / sent / lastRevision\nok get after success -> wechatState sent\nok dispatch legacy 3 -> quota 0 sent\nok dispatch 43101 -> quota 0 invalid\nok get after 43101 -> wechatState invalid\nok dispatch errCode 47003 permanent -> quota 0 invalid\nok dispatch retryable keeps quota 1 & no revision settled\nok dispatch retry succeeds -> quota 0 sent\nok dispatch concurrent grant preserved (quota 1 granted)\nok requestEmailVerify legacy 3 -> 1 + code saved\nok mixed email ok + wechat retryable: email settled, quota stays 1, no revision settle\nok mixed retry sends only wechat, no duplicate email, settles\nok mixed email permanent + wechat retryable: email revision marked, quota 1, no dispatch settle\nok mixed retry skips permanent email, sends wechat, settles\nok mixed email ok + wechat permanent: email sent, quota 0 invalid, settled\nok dispatch does not resurrect concurrently deleted record\nok native send success -> quota 0 sent + called native\nok native 43101 -> quota 0 invalid\nok native 47003 permanent -> quota 0 invalid\nok native retryable HTTP 500 -> quota 1, no revision settled\nok grantWechat uses quota.grantWechatQuota() and no Math.min(3\nok dispatch success uses afterWechatSend and not -1 decrement\nok get/cleanup use updateDoc/mutateDoc normalization not setDoc(full)\nok mine wxml branch order (template -> quota>0 readonly -> else bind)\nok mine only one bindtap=onGrantWechat and in else branch\nok mine one-time copy present\nok mine uses statusFor helper\nok privacy quota wording max1 + send clear + permanent errors\nok privacy discloses lastWechatResult/status field\nok about version v2.9.1\nok frontier four-state copy present (no misleading delivered)\nok mine grant saves local prefs before grant + pre-validates email\nok mine wechat row respects channel off + status not hardcoded after grant\nok privacy discloses wechatGrantSeq (授权序号)\nok self-test old grant/dispatch detected\nok self-test old privacy detected\n\nSUBSCRIPTION_QUOTA_CHECK_OK\n",
       "stderrTail": ""
     },
     {
@@ -313,7 +409,7 @@
       ],
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 22,
+      "durationMs": 23,
       "stdoutTail": "OK   fresh run -> radar, stale=false\nOK   lastUpdated 位于前 80 字节\nOK   radar 位于末尾\nOK   no run -> stale=true\nOK   run.ok=false -> stale=true\nOK   no radar -> 不挂 radar\nOK   empty radar -> 不挂 radar\nOK   disabled -> 不挂 radar\nOK   snapshot hash mismatch -> 不挂 radar\nOK   snapshot hash match -> 挂 radar\nOK   旧 revision 不上传\nOK   新 revision 上传\nOK   current 无 radar -> 上传\nOK   同日期无 radar -> 跳过\nOK   模型数据更新优先 -> 上传\nOK   空指针 -> 上传\nOK   seed items = 60\nOK   seed contentHash = Node line-based 重算\nOK   seed 每条 item contentHash 正确\nOK   seed 有内容复核记录\nOK   approved contentHash = seed\nOK   approved 内容字段 = seed（repo/category/noteZh/introZh/reviewedAt）\nOK   分包快照 contentHash = seed\nOK   workflow 调用 --ci\nOK   workflow 使用 --approved 内容真值\nOK   workflow 使用 --fallback\nOK   workflow 使用 merge-radar helper\nOK   workflow 注入 GITHUB_TOKEN\nOK   workflow 读取 run marker\nOK   syncRankings 使用 shouldUpload\nOK   syncRankings 写 radarRevision\nOK   syncRankings 支持 radarDisabled\nOK   getRankings 返回 radarUpdated\nOK   getRankings 返回 radarDisabled\nOK   uploadRankings 接收 radarRevision\nOK   uploadRankings 接收 radarEnabled\nOK   fetch 支持 --approved\nOK   fetch 支持 --approve\nOK   fetch 支持故障注入\nOK   fetch 校验 seed vs approved\n\nRADAR_SYNC_OK\n",
       "stderrTail": ""
     },
@@ -345,8 +441,8 @@
       ],
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 47,
-      "stdoutTail": "commit=f6edd83 dirty=True frontier=2.0.1e:2026-12-22.10:a5044a42266a events=5 products=19\nDEPLOY_CONSISTENCY_OK\n",
+      "durationMs": 48,
+      "stdoutTail": "commit=8f52254 dirty=True frontier=2.0.1e:2026-12-22.10:a5044a42266a events=5 products=19\nDEPLOY_CONSISTENCY_OK\n",
       "stderrTail": ""
     },
     {
@@ -378,7 +474,7 @@
       ],
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 19,
+      "durationMs": 20,
       "stdoutTail": "copy: {\"title\":\"AI能边看视频边对话了\",\"summary\":\"4条新前沿，点开看能力/价格\",\"date\":\"2026-12-23\",\"page\":\"pages/frontier/frontier\"}\nok   title non-empty\nok   title <=20 chars\nok   title is hook or 前沿\nok   title no 自动监测/GPT/ChatGPT\nok   summary non-empty\nok   summary <=20 chars\nok   summary has click hook\nok   summary no 自动监测/GPT/ChatGPT\nok   page frontier\nok   date passed\nsample: {\"title\":\"AI网络安全模型来了\",\"summary\":\"2条新前沿，点开看能力/价格\",\"date\":\"2026-12-23\",\"page\":\"pages/frontier/frontier\"}\nok   sample title hooks cyber\nok   live video hook\nok   summary count + cta\nok   sample summary len\nranking copy: {\"title\":\"AI榜单今日更新，谁变了？\",\"summary\":\"排名/价格/选型，点开看\",\"date\":\"2026-12-24\",\"page\":\"pages/index/index\"}\nok   ranking title <=20\nok   ranking summary <=20\nok   ranking page\nok   ranking copy no forbidden\nranking items: [{\"title\":\"OpenAI-6.3 Astra (Max) · 文本榜 #1\",\"subtitle\":\"OpenAI · Elo 1550 · ↑2\"},{\"title\":\"Gemini 4 Carbon (High) · 文本榜 #2\",\"subtitle\":\"Google · Elo 1527\"},{\"title\":\"Claude Fable 5.2 · WebDev 榜 #1\",\"subtitle\":\"Anthropic · Elo 1500\"},{\"title\":\"DeepSeek V4.1 · Agent 榜 #1\",\"subtitle\":\"DeepSeek · Elo 1490\"}]\nok   ranking items 1-5\nok   ranking items sanitized\nok   ranking items have rank/elo\nok   ranking signature stable when top same\nok   ranking signature changes when top changes\n\nPUSH_COPY_CHECK_OK\n",
       "stderrTail": ""
     },
@@ -443,7 +539,7 @@
       ],
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 19,
+      "durationMs": 20,
       "stdoutTail": "ok   wxml has lead-card\nok   wxml has leadEvent\nok   wxml has restEvents\nok   wxml has onGrantWechat\nok   wxml has openSearch\nok   wxml has openWeekly\nok   wxml has openEvent\nok   wxml has openProduct\nok   wxml has openLibrary\nok   wxml has 完整产品库\nok   wxml has 投资人仅展示市场信号\nok   wxml no 自动监测\nok   wxml no old masthead gradient legacy\nok   all static wxml classes styled\nok   wxss uses Quiet Premium tokens\nok   wxss no dark masthead\nok   wxss has quiet card/lead hierarchy\nok   wxss has hero and card hierarchy\nok   wxss no serif legacy\nok   wxss braces balanced\nok   wxss declarations well-formed\nok   js has lead/rest state\nok   js has slice for rest events\nok   wxml tag balance\n\nFRONTIER_UI_CHECK_OK\n",
       "stderrTail": ""
     },
@@ -492,7 +588,7 @@
       "status": "pass",
       "exitCode": 0,
       "durationMs": 61,
-      "stdoutTail": "PACKAGE_SIZE_OK files=362 bytes=2018775 limit=2097152 headroom=78377\n\nQUIET_UI_CHECK_OK\n",
+      "stdoutTail": "PACKAGE_SIZE_OK files=362 bytes=2025483 limit=2097152 headroom=71669\n\nQUIET_UI_CHECK_OK\n",
       "stderrTail": ""
     },
     {
@@ -525,7 +621,7 @@
       ],
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 55,
+      "durationMs": 56,
       "stdoutTail": "L2 frontier-golden goal=G-002\nok   classificationF1           current=1.0 baseline=1.0 threshold=1.0(gte)\nok   selectionExactMatch        current=1.0 baseline=1.0 threshold=1.0(gte)\nok   slotInvariants             current=1.0 baseline=1.0 threshold=1.0(gte)\nok   localizationCoverage       current=1.0 baseline=1.0 threshold=1.0(gte)\nok   provenanceCoverage         current=1.0 baseline=1.0 threshold=1.0(gte)\nok   investorSignalCoverage     current=1.0 baseline=1.0 threshold=1.0(gte)\nok   productRangeValid          current=1.0 baseline=1.0 threshold=1.0(gte)\nok   forbiddenVisibleCount      current=0 baseline=0 threshold=0(eq)\nok   maxSelectedAgeDays         current=4 baseline=4 threshold=7(lte)\nok   modelExtractionExact       current=1.0 baseline=1.0 threshold=1.0(gte)\nreport: reports/regression/frontier_auto_eval.json\nL2_EVAL_OK\n",
       "stderrTail": ""
     },
@@ -555,7 +651,7 @@
       ],
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 34,
+      "durationMs": 35,
       "stdoutTail": "ok no_data no actions\nok external no page create_page\nok covered title monitor\nok low ctr rewrite_title\nok search gap observe not auto\nok search gap >=20 auto create_page\nok future snapshot ignored\nok stale/no_data warnings\nok observing matched rankings promoted\nok matched observing -> create_page auto\nok apply find_model normalized\nALL OK\n",
       "stderrTail": ""
     },
@@ -615,7 +711,7 @@
       ],
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 73,
+      "durationMs": 74,
       "stdoutTail": "ok canonical GPT-6.3 Astra (Max)\nok canonical OpenAI GPT-6.3 Astra\nok canonical   DeepSeek  V3.2 \nok canonical DeepSeek-V3.2\nok canonical Anthropic Claude 4.6\nok canonical Claude Duet\nok canonical Gemini 4 Carbon (High)\nok canonical Qwen4-Max (xHigh)\nok canonical GLM-5.4 (Max)\nok canonical ＧＰＴ－６．３　Ａｓｔｒａ\nok canonical Kimi K3.1 Pro\nok canonical openai/gpt-6.3-astra\nok hf 50 alone not candidate\nok exact 65 candidate\nok 2 sources candidate even <60\nok 2 sources over threshold\nok ranking100+hf50 <60 and one source\nok score cap <=100\nok hf delta 49\nok hf delta 50\nok hf delta 199\nok hf delta 200\nok hf delta 499\nok hf delta 500\nok hf no baseline no score\nok hn 1/50\nok hn 2/0\nok hn 1/100\nok hn 3/0\nok hn 1/300\nok hn budget skipped+error\nok hn budget by fake clock\nok github stars 19\nok github stars 20\nok github stars 100\nok github no token skip\nok github unrelated filtered\nok diff rising b delta3 ->60\nok diff c delta2 no rising\nok diff new model d\nok diff first run baseline no signals\nok diff new category baseline no new candidates\nok diff shrink protected\nok openrouter first run baseline no observing\nok openrouter new observing\nok openrouter truncated suppress\nok state trimmed <=300KB\nok state keeps top20\nok news count 1\nok news count 2\nok news count 5\nok news old items ignored\nok news bad xml error\nok hf discovery skips watchlist\nok baidu watchlist match\nok baidu domestic AI observing\nok baidu timeout error\nok cn_media 1\nok cn_media 2\nok cn_media 3\nok fixture cli exits 0\nok fixture observedAt fixed\nok fixture candidates\nok fixture top candidate\nok fixture observing\n\nALL OK\n",
       "stderrTail": ""
     },
@@ -676,7 +772,7 @@
       ],
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 100,
+      "durationMs": 109,
       "stdoutTail": "ok forbidden key scan\nok pii phone detected\nok mock proposal valid\nok empty evidence/summary rejected\nok ungrounded number drops\nok banned word drops item\nok pointer previous rejected\nok pointer valid\nok disabled zero call no proposal\nok mock ok writes proposal\nok missing config disabled keeps last-good\nok pages capped 40\nok date digits allowed\nok phone blocked\nALL OK\n",
       "stderrTail": ""
     },
@@ -738,8 +834,8 @@
     }
   ],
   "summary": {
-    "total": 17,
-    "passed": 17,
+    "total": 18,
+    "passed": 18,
     "failed": 0,
     "skipped": 2,
     "gateOk": true

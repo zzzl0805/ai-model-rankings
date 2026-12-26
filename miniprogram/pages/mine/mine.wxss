@@ -288,6 +288,13 @@ page {
   background: var(--q-soft-2, #F5F5F3);
   color: var(--q-muted, #66696F);
 }
+.sub-btn.on {
+  background: var(--q-blue-soft, #EEF4FF);
+  color: var(--q-blue, #1D4ED8);
+}
+.sub-btn.busy {
+  opacity: .65;
+}
 .sub-save {
   margin-top: 14px;
   min-height: 46px;

@@ -42,7 +42,7 @@
         <view class="sub-row {{subChannelMap.wechat ? 'on' : ''}}" data-id="wechat" bindtap="onToggleChannel">
           <view class="sub-row-main">
             <text class="sub-row-title">微信提醒</text>
-            <text class="sub-row-desc">每次授权 1 条 · 剩 {{subWechatQuota}} 次</text>
+            <text class="sub-row-desc">{{!subChannelMap.wechat ? '已关闭 · 不接收提醒' : (!subWechatTemplateId ? '模板待配置' : (subWechatQuota > 0 ? '已开启 1 次 · 发送后需再授权' : (subWechatState === 'invalid' ? '授权已失效 · 请重新开启' : '每次授权 1 次 · 发送后需再授权')))}}</text>
           </view>
           <view class="sub-switch {{subChannelMap.wechat ? 'on' : ''}}"><view class="sub-switch-knob"></view></view>
         </view>
@@ -60,7 +60,9 @@
       </view>
 
       <view wx:if="{{subChannelMap.wechat}}" class="sub-wechat-action">
-        <view class="sub-btn {{subWechatTemplateId ? '' : 'disabled'}}" bindtap="onGrantWechat">{{subWechatTemplateId ? '更新时提醒我（1 次）' : '微信提醒待配置模板'}}</view>
+        <view wx:if="{{!subWechatTemplateId}}" class="sub-btn disabled">微信提醒待配置模板</view>
+        <view wx:elif="{{subWechatQuota > 0}}" class="sub-btn on">已开启 1 次提醒</view>
+        <view wx:else class="sub-btn {{subWechatBusy ? 'busy' : ''}}" bindtap="onGrantWechat">{{subWechatBusy ? '授权中…' : (subWechatState === 'invalid' ? '重新开启提醒（1 次）' : '更新时提醒我（1 次）')}}</view>
       </view>
 
       <view class="sub-save {{subDirty ? 'dirty' : 'saved'}}" bindtap="onSaveSubscription">

@@ -48,6 +48,29 @@ function pickNewer() {
   return { data: cloud, source: '云端' };
 }
 
+function validYmd(s) {
+  var v = String(s || '');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) return '';
+  var parts = v.split('-');
+  var d = new Date(Date.UTC(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2])));
+  if (d.getUTCFullYear() !== Number(parts[0]) || d.getUTCMonth() !== Number(parts[1]) - 1 || d.getUTCDate() !== Number(parts[2])) return '';
+  return v;
+}
+
+// 前沿内容版本日期：frontierRevision 版本日期为主源，其次 contentReviewedAt/updated；无则返回 ''（不拿榜单数据日或事件发布日充当内容日）。
+function getContentDate(f) {
+  f = f || {};
+  var rev = String(f.frontierRevision || '');
+  var m = rev.match(/:(\d{4}-\d{2}-\d{2})\./);
+  var d = m ? validYmd(m[1]) : '';
+  if (d) return d;
+  d = validYmd(f.contentReviewedAt);
+  if (d) return d;
+  d = validYmd(f.updated);
+  if (d) return d;
+  return '';
+}
+
 function getFrontier() {
   return meta.sanitizeVisible(pickNewer().data);
 }
@@ -99,6 +122,7 @@ module.exports = {
   compareFrontierRevision: compareFrontierRevision,
   validFrontier: validFrontier,
   getFrontier: getFrontier,
+  getContentDate: getContentDate,
   getSourceLabel: getSourceLabel,
   getDataDate: getDataDate,
   getCloudState: getCloudState,

@@ -127,10 +127,43 @@
       ],
       "triggers": [
         "miniprogram/cloudfunctions/syncRankings/decision.js",
-        "miniprogram/utils/frontier-source.js"
+        "miniprogram/utils/frontier-source.js",
+        "miniprogram/pages/frontier/frontier.js",
+        "miniprogram/pages/frontier/frontier.wxml",
+        "scripts/check_frontier_revision.js"
       ],
-      "baseline": "numeric revision compare (.9 < .10, dates, hash)",
+      "baseline": "numeric revision compare (.9 < .10, dates, hash) + content date & page load test (v2.9.1)",
       "threshold": "all assertions pass",
+      "report": "stdout + regression report"
+    },
+    {
+      "id": "subscription-quota",
+      "layer": "L1",
+      "tier": "quick",
+      "required": true,
+      "command": [
+        "node",
+        "scripts/check_subscription_quota.js",
+        "--self-test"
+      ],
+      "goalIds": [
+        "G-004",
+        "G-005"
+      ],
+      "capabilityIds": [
+        "C-004",
+        "C-005"
+      ],
+      "triggers": [
+        "miniprogram/cloudfunctions/subscription/**",
+        "miniprogram/utils/subscription.js",
+        "miniprogram/pages/mine/**",
+        "miniprogram/pages/frontier/**",
+        "miniprogram/package-about/pages/privacy/privacy.wxml",
+        "scripts/check_subscription_quota.js"
+      ],
+      "baseline": "wechatQuota cap 3 + quota=0 文案歧义 (v2.9.0)",
+      "threshold": "quota ≤1 all paths; action sandbox + self-test pass",
       "report": "stdout + regression report"
     },
     {
@@ -546,7 +579,28 @@
         "push-copy",
         "email-template",
         "frontier-ui",
-        "quiet-ui"
+        "quiet-ui",
+        "subscription-quota"
+      ]
+    },
+    {
+      "id": "subscription",
+      "layer": "L3",
+      "match": [
+        "miniprogram/cloudfunctions/subscription/**",
+        "miniprogram/utils/subscription.js",
+        "miniprogram/pages/mine/**",
+        "miniprogram/package-about/pages/privacy/**",
+        "scripts/check_subscription_quota.js",
+        "scripts/check_push_copy.js",
+        "scripts/check_email_template.js"
+      ],
+      "suites": [
+        "subscription-quota",
+        "quiet-ui",
+        "push-copy",
+        "email-template",
+        "smoke"
       ]
     },
     {
@@ -652,11 +706,17 @@
         "scripts/check_quiet_ui.js",
         "scripts/check_package_size.js",
         "scripts/check_frontier_ui.js",
-        "miniprogram/package-about/**"
+        "miniprogram/package-about/**",
+        "miniprogram/utils/subscription.js",
+        "miniprogram/utils/frontier-source.js",
+        "scripts/check_subscription_quota.js",
+        "scripts/check_frontier_revision.js"
       ],
       "suites": [
         "quiet-ui",
         "frontier-ui",
+        "subscription-quota",
+        "frontier-revision",
         "smoke"
       ]
     }

@@ -23,6 +23,8 @@ release.sh 是排他入口，按顺序执行：
 7. `check_frontier`（前沿数据/三视角/契约）
 7.1 `check_quiet_ui`（Quiet Premium tokens/AA/绑定/共享类/固定文案/图标/路由/包体）
 7.2 `check_frontier_ui`（前沿页 UI hooks/类/声明格式）
+7.3 `check_subscription_quota --self-test`（v2.9.1：微信提醒额度 ≤1/四态状态/隐私字段/action 沙盒）
+7.4 `check_frontier_revision`（v2.9.1：前沿内容日期口径 + frontier 页面 load 级日期测试）
 8. `check_pages`（app.json + subpackages 动态生成页数（当前 78 页），0 console error）
 7. `health_check --cloud`
 8. 主包体积（逐文件 `st_size` 求和，排除 subpackage/cloudfunctions/packOptions.ignore，<2MB）
@@ -191,7 +193,8 @@ cli cloud functions deploy --env cloud1-d7g5tmh916383e8b5 \
 | v2.0.0-walk1 | 2026-12-14 上传（体验版，不提审） | 4-tab Walking Skeleton：前沿/排行/选型/我的；5 事件+5 产品；三视角；事件/产品/搜索/周摘要；50 页；主包 1.5MB / 前沿分包 14.6KB / 雷达分包 52.2KB |
 | v2.0.0-walk2 | 2026-12-14 上传（体验版，不提审） | **排行第一 tab**；前沿第二；前沿标识「体验版种子/非正式发布」；50 页；主包 1.5MB |
 | v2.4.0 | 2026-12-20 云函数/Workflow 上线（无需重传小程序） | 热词监测（外部公开信号）：trend-signals.yml 每小时采集 HF/HN/GitHub/OpenRouter + 榜单 diff → signals 分支/整点 tag → trendScan（唯一写 search_candidates，30 分钟 timer，管理员邮件）；不采集任何用户数据；probe 三域名 ok；真实 smoke 产出 signals 且 trendScan 读到 tag、写入候选并发送 1 封测试邮件 |
-| v2.9.0 | 2026-12-26 上传（体验版，不提审） | Quiet Premium 全站 UI 刷新：4 tab + 模型详情 + 前沿分包 + 共享 SEO 落地页；隐私政策按订阅实现重写（openid/邮箱/验证码临时字段/Resend 境外/删除路径）并修 subscription 云函数（cleanupInvalid wx_server 守卫、emailChanged 清验证码、无主题/渠道/邮箱即删）；auto-growth 后 78/78 页 0 error；full regression 17/17；主包估算 1.925MB / 上传主包 1.75MB；新增 quiet-ui + check_package_size 门禁；提审前需在 MP 后台更新《用户隐私保护指引》 |
+| v2.9.1 | 2026-12-26 上传（体验版，不提审） | **已知 BUG 修复**：前沿顶部日期改内容版本日 `内容 MM-DD`（不再取排行榜 `lastUpdated`；无日期隐藏；`getContentDate` revision→contentReviewedAt→updated）；微信提醒额度上限 3→1（`quota.js`、全路径归一化、grant 幂等、dispatch 成功清零、永久错误 invalid 可重授权、并发 grant seq 保护、四态状态、一次性文案、save-before-grant）；隐私字段补发送结果/授权状态/授权序号；about v2.9.1；新增 `subscription-quota` suite + `check_frontier_revision` 日期/load 级测试并接入 release.sh；Post-review pass；quick 12/12、full 18/18（2 e2e-only skipped）、check_pages 78/78 0 error；subscription 云函数已部署（Active/30s/Nodejs16.13）；上传主包 1,758,307 B / 总 1,857,084 B（manifest release-2.9.1）；未提审 |
+| v2.9.0 | 2026-12-26 上传体验版 → 19:15:38 提交审核（审核中） | Quiet Premium 全站 UI 刷新：4 tab + 模型详情 + 前沿分包 + 共享 SEO 落地页；隐私政策按订阅实现重写（openid/邮箱/验证码临时字段/Resend 境外/删除路径）并修 subscription 云函数（cleanupInvalid wx_server 守卫、emailChanged 清验证码、无主题/渠道/邮箱即删）；auto-growth 后 78/78 页 0 error；full regression 17/17；主包估算 1.925MB / 上传主包 1.75MB；新增 quiet-ui + check_package_size 门禁；MP 后台《用户隐私保护指引》现网版与提审版已更新（相册写入/剪切板/邮箱/Resend SDK），已提交审核；线上版本 2.6.1 |
 | v2.8.0 | 2026-12-26 上传（体验版，不提审） | 前沿页 UI 刷新：深色头条大卡 + 白卡列表层级 + 产品库中文简介；单层 design tokens；保留全部筛选/订阅/搜索/详情交互；73/73 页 0 error；主包估算 1.955MB / 上传主包 1.78MB；release.sh 全门禁通过 |
 | v2.6.1 | 2026-12-21 上传（体验版，待提审） | 订阅校验：服务端拒绝空邮箱/非法邮箱/邮箱渠道无邮箱；未验证邮箱 active=false（emailPending）；验证码成功后才激活订阅；空偏好删除记录；清理 3 条无效订阅，保留 1 条已验证；mine.js 待验证/订阅成功提示；73/73 页 0 error |
 | v2.6.0 | 2026-12-21 上传（体验版，审核整改重提） | 审核整改：移除 frontier 中 ChatGPT/Codex 服务指引与试用文案；清洗 catalog/profiles/frontier/radar 可见字段为 OpenAI；重算 frontier/radar 内容 hash；73/73 页 0 error；release.sh 全门禁通过 |

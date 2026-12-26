@@ -26,6 +26,8 @@ Page({
     subscribedLenses: [],
     wechatReminderEnabled: false,
     wechatQuota: 0,
+    wechatState: 'none',
+    wechatLastRevision: '',
     wechatTemplateId: '',
     wechatReminderBusy: false,
     investorEmpty: false,
@@ -48,17 +50,25 @@ Page({
   loadSubscription: function () {
     var that = this;
     subscription.load().then(function (r) {
-      var topics = (r.prefs && r.prefs.topics) || [];
+      var p = r.prefs || subscription.emptyPrefs();
+      var topics = p.topics || [];
       var lenses = [];
       if (topics.indexOf('frontier_generalist') >= 0) lenses.push('generalist');
       if (topics.indexOf('frontier_engineer') >= 0) lenses.push('engineer');
       if (topics.indexOf('frontier_investor') >= 0) lenses.push('investor');
-      var channels = (r.prefs && r.prefs.channels) || [];
+      var channels = p.channels || [];
       var cfg = r.config || {};
+      var f = source.getFrontier();
+      var q = subscription.clampWechatQuota(p.wechatQuota);
+      var state = p.wechatState || (q > 0 ? 'granted' : (p.lastWechatDate ? 'sent' : 'none'));
+      if (state === 'granted' && q === 0) state = (p.lastWechatResult === 'invalid' ? 'invalid' : (p.lastWechatDate ? 'sent' : 'none'));
+      if (state === 'sent' && p.lastWechatRevision && f.frontierRevision && p.lastWechatRevision !== f.frontierRevision) state = 'sent_stale';
       that.setData({
         subscribedLenses: lenses,
         wechatReminderEnabled: channels.indexOf('wechat') >= 0,
-        wechatQuota: (r.prefs && r.prefs.wechatQuota) || 0,
+        wechatQuota: q,
+        wechatState: state,
+        wechatLastRevision: p.lastWechatRevision || '',
         wechatTemplateId: cfg.wechatTemplateId || '',
       });
       that.apply();
@@ -67,8 +77,9 @@ Page({
   onGrantWechat: function () {
     var that = this;
     if (this.data.wechatReminderBusy) return;
+    if (this.data.wechatQuota >= 1) return;
     var tmpl = this.data.wechatTemplateId;
-    if (!tmpl) return wx.showToast({ title: '微信提醒暂不可用', icon: 'none' });
+    if (!tmpl) return wx.showToast({ title: '提醒暂不可用', icon: 'none' });
     if (!wx.requestSubscribeMessage) return wx.showToast({ title: '当前版本不支持订阅消息', icon: 'none' });
     this.setData({ wechatReminderBusy: true });
     wx.requestSubscribeMessage({
@@ -76,7 +87,11 @@ Page({
       success: function (res) {
         if (res[tmpl] === 'accept') {
           subscription.grantWechat().then(function (data) {
-            that.setData({ wechatReminderBusy: false, wechatQuota: (data && data.wechatQuota) || 0 });
+            var p = subscription.normalizePrefs(data);
+            var f = source.getFrontier();
+            var state = p.wechatState;
+            if (state === 'sent' && p.lastWechatRevision && f.frontierRevision && p.lastWechatRevision !== f.frontierRevision) state = 'sent_stale';
+            that.setData({ wechatReminderBusy: false, wechatQuota: p.wechatQuota, wechatState: state, wechatLastRevision: p.lastWechatRevision });
             wx.showToast({ title: '已开启 1 次提醒', icon: 'success' });
           }).catch(function () {
             that.setData({ wechatReminderBusy: false });
@@ -104,9 +119,10 @@ Page({
       return ({ verified: 1, snapshot: 1, repo: 1 })[e.contentStatus];
     });
     var products = f.products || [];
+    var contentDate = source.getContentDate(f);
     this.setData({
-      updated: source.getDataDate() || f.updated || '',
-      contentUpdated: f.updated || '',
+      updated: contentDate ? '内容 ' + contentDate.slice(5) : '',
+      contentUpdated: contentDate,
       presets: f.presets || [],
       lenses: f.lenses || [],
       events: events,

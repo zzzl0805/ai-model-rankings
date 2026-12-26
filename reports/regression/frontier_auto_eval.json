@@ -7,7 +7,7 @@
     "C-001",
     "C-006"
   ],
-  "generatedAt": "2026-12-26T09:06:05+00:00",
+  "generatedAt": "2026-12-26T12:41:34+00:00",
   "golden": "tests/golden/frontier_auto_golden.json",
   "baseline": "testing/baselines/frontier_auto_baseline.json",
   "metrics": {

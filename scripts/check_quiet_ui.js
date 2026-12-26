@@ -34,6 +34,12 @@ const FIXED_COPY = {
     '查看完整产品库（60+）',
     '更新提醒已开启',
     '本次提醒已送达',
+    '上次提醒已送达',
+    '提醒已失效',
+    '提醒未开启',
+    '重新开启提醒（1 次）',
+    '开启提醒（1 次）',
+    '发送后需重新授权',
     '继续提醒我（1 次）'
   ],
   'miniprogram/pages/index/index.wxml': [
@@ -81,7 +87,7 @@ const FIXED_COPY = {
     '<text class="hero-title">{{heroTitle}}</text>'
   ],
   'miniprogram/package-about/pages/about/about.wxml': [
-    'v2.9.0',
+    'v2.9.1',
     '5 条已回源前沿事件、19 个产品数据记录；关注者/工程师/投资人三视角；投资人仅展示市场信号，不构成投资建议',
     '投资人视角仅展示市场信号，不构成投资建议',
     '订阅隐私说明（更新于 2026-12-26）',
@@ -95,7 +101,9 @@ const FIXED_COPY = {
     '过期或未使用的验证码字段可能保留至下次获取验证码或删除订阅记录时清除',
     'Resend（境外邮件发送服务）',
     '关闭渠道不会自动删除已保存的订阅记录',
-    '第三方通道日志按其各自政策处理'
+    '第三方通道日志按其各自政策处理',
+    '同一时间最多保留 1 次',
+    '最近提醒发送结果/授权状态'
   ]
 };
 
@@ -455,6 +463,14 @@ ok('subscription email change resets verify fields', /verifyReset/.test(subFn) &
 ok('cleanupInvalid server guard + tightened', /action === 'cleanupInvalid'[\s\S]{0,400}wx_server/.test(subFn) &&
   /badEmpty = !channels\.length && !topics\.length && !cleanEmail\(row\.email\);/.test(subFn) &&
   /if \(!topics\.length && !channels\.length && !nextEmail\)/.test(subFn));
+ok('subscription quota asks helper (max 1) + permanent errors + wechatState', /require\('\.\/quota\.js'\)/.test(subFn) &&
+  /action === 'grantWechat'[\s\S]{0,320}quota\.grantWechatQuota\(\)/.test(subFn) &&
+  !/Math\.min\(3/.test(subFn) && /isPermanentWxError/.test(subFn) && /wechatState/.test(subFn));
+ok('frontier content date uses revision/contentReviewedAt not data date', /getContentDate/.test(read('miniprogram/pages/frontier/frontier.js')) &&
+  !/source\.getDataDate\(\)/.test(read('miniprogram/pages/frontier/frontier.js')) &&
+  /wx:if="\{\{updated\}\}"/.test(read('miniprogram/pages/frontier/frontier.wxml')));
+ok('mine wechat state machine + one-time copy', /subWechatQuota > 0/.test(read('miniprogram/pages/mine/mine.wxml')) &&
+  /subWechatState/.test(read('miniprogram/pages/mine/mine.wxml')) && /发送后需再授权/.test(read('miniprogram/pages/mine/mine.wxml')));
 
 /* 6. Reachability */
 ok('calculator entry reachable', read('miniprogram/pages/recommend/recommend.wxml').indexOf('bindtap="goCalculator"') >= 0 &&
