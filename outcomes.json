@@ -1,4 +1,20 @@
 {
   "schemaVersion": "1.0",
-  "actions": []
+  "actions": [
+    {
+      "id": "1d91d0f2734822a2",
+      "createdDate": "2026-12-26",
+      "query": "meta-models/Muse-Glimmer-1.5-30B",
+      "canonicalKey": "metamodelsmuseglimmer1530b",
+      "action": "create_page",
+      "reason": "no_page_for_query",
+      "sources": [
+        "external"
+      ],
+      "before": null,
+      "after": null,
+      "effect": null,
+      "status": "pending"
+    }
+  ]
 }
