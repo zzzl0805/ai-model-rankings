@@ -281,7 +281,7 @@ manifest_gate() {
 
 do_upload() {
   : > "$UPLOAD_CALLED_FILE"
-  local rc=0
+  local rc=0 upload_ok=0
   set +e
   "$CLI" upload \
     --version "$VERSION" \
@@ -290,8 +290,27 @@ do_upload() {
     --info-output "$UPLOAD_INFO" 2>&1 | tee "$UPLOAD_LOG"
   rc=${PIPESTATUS[0]}
   set -e
+  # WeChat CLI can exit 0 even when upload fails (e.g. runtimeid error).
+  # Require a clean log plus a size report before treating the upload as real.
+  if [ "$rc" -eq 0 ] \
+    && ! grep -qE '✖ Upload|\[error\]' "$UPLOAD_LOG" \
+    && node - "$UPLOAD_INFO" <<'NODE'
+const fs = require('fs');
+try {
+  const d = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
+  const total = d && d.size && Number(d.size.total);
+  process.exit(total > 0 ? 0 : 1);
+} catch (e) {
+  process.exit(1);
+}
+NODE
+  then
+    upload_ok=1
+  else
+    rc=1
+  fi
   printf '%s\n' "$rc" > "$UPLOAD_EXIT_FILE"
-  if [ "$rc" -eq 0 ]; then
+  if [ "$upload_ok" -eq 1 ]; then
     printf '1\n' > "$UPLOAD_OK_FILE"
   fi
   return "$rc"
