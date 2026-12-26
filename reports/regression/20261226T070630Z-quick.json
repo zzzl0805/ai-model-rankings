@@ -1,0 +1,545 @@
+{
+  "schemaVersion": "1.0",
+  "runner": "scripts/regression_runner.py",
+  "runId": "20261226T070630Z",
+  "tier": "quick",
+  "label": "",
+  "startedAt": "2026-12-26T07:06:30+00:00",
+  "endedAt": "2026-12-26T07:06:31+00:00",
+  "durationMs": 1104,
+  "configPath": "testing/regression.config.json",
+  "projectRoot": "/Users/hanzilong/Code/ai-model-rankings",
+  "source": {
+    "commitBefore": "cca9035dde3a47079f4e6a32d758652104249b05",
+    "commitAfter": "cca9035dde3a47079f4e6a32d758652104249b05",
+    "dirtyBefore": true,
+    "dirtyAfter": true,
+    "dirtyFilesBefore": [
+      "M docs/features/v2.8-frontier-ui-refresh.md",
+      " M docs/goals/registry.json",
+      " M docs/ops/release.md",
+      " M docs/progress.json"
+    ],
+    "dirtyFilesAfter": [
+      "M docs/features/v2.8-frontier-ui-refresh.md",
+      " M docs/goals/registry.json",
+      " M docs/ops/release.md",
+      " M docs/progress.json"
+    ]
+  },
+  "environment": {
+    "isolatedTmpDir": "/var/folders/wl/cvb_cd491pq1tymrkftyn5nr0000gn/T/regression-20261226T070630Z-w1fjctf4",
+    "tmpRoot": "/var/folders/wl/cvb_cd491pq1tymrkftyn5nr0000gn/T/regression-root-20261226T070630Z-8f0u0oyb",
+    "note": "child suites receive isolated TMPDIR; repo real-data snapshot compared before/after"
+  },
+  "snapshot": {
+    "before": {
+      "pipeline/frontier.approved.json": {
+        "exists": true,
+        "sha256": "486a23b3175f3de4e575ff195d34d563dfcb386c62243827819848cf6e43ab88",
+        "size": 69426
+      },
+      "miniprogram/data/frontier.js": {
+        "exists": true,
+        "sha256": "96768f67815e3f1eb0a8e94dee608abe177e1facd0036d9befc029704b8a74d7",
+        "size": 43421
+      },
+      "pipeline/frontier_auto_state.json": {
+        "exists": true,
+        "sha256": "79bf7d96dcd8244ae66d65b19a84b0d0328822994c2d18bc3903df7f10b16aa9",
+        "size": 28074
+      },
+      "pipeline/growth/search-daily.json": {
+        "exists": true,
+        "sha256": "ab517dbef694efb30f2afe8eb73a2a1581dd6486ba3fd5e64de6e4e42b95c5d4",
+        "size": 870
+      },
+      "miniprogram/data/rankings.js": {
+        "exists": true,
+        "sha256": "98aa1f6986158836345e89fffa100c6310458e96c46969e64bd93e5f52cbfc9c",
+        "size": 918782
+      },
+      "docs/progress.json": {
+        "exists": true,
+        "sha256": "77d09c510f4d0243e0b561291f78d4684827c44b52b9a0c06118dd9855ef8fa9",
+        "size": 26704
+      }
+    },
+    "after": {
+      "pipeline/frontier.approved.json": {
+        "exists": true,
+        "sha256": "486a23b3175f3de4e575ff195d34d563dfcb386c62243827819848cf6e43ab88",
+        "size": 69426
+      },
+      "miniprogram/data/frontier.js": {
+        "exists": true,
+        "sha256": "96768f67815e3f1eb0a8e94dee608abe177e1facd0036d9befc029704b8a74d7",
+        "size": 43421
+      },
+      "pipeline/frontier_auto_state.json": {
+        "exists": true,
+        "sha256": "79bf7d96dcd8244ae66d65b19a84b0d0328822994c2d18bc3903df7f10b16aa9",
+        "size": 28074
+      },
+      "pipeline/growth/search-daily.json": {
+        "exists": true,
+        "sha256": "ab517dbef694efb30f2afe8eb73a2a1581dd6486ba3fd5e64de6e4e42b95c5d4",
+        "size": 870
+      },
+      "miniprogram/data/rankings.js": {
+        "exists": true,
+        "sha256": "98aa1f6986158836345e89fffa100c6310458e96c46969e64bd93e5f52cbfc9c",
+        "size": 918782
+      },
+      "docs/progress.json": {
+        "exists": true,
+        "sha256": "77d09c510f4d0243e0b561291f78d4684827c44b52b9a0c06118dd9855ef8fa9",
+        "size": 26704
+      }
+    },
+    "changed": [],
+    "classification": null
+  },
+  "pulse": {
+    "changedSince": null,
+    "changedFiles": [],
+    "triggeredRules": [],
+    "triggeredSuites": []
+  },
+  "suites": {
+    "selected": [
+      "regression-contract",
+      "frontier-auto-unit",
+      "frontier-gate-negative",
+      "frontier-revision",
+      "radar-sync",
+      "deploy-consistency",
+      "push-copy",
+      "email-template",
+      "frontier-ui",
+      "smoke:test_goal_smoke"
+    ],
+    "autoDiscoveredSmoke": [
+      "smoke:test_goal_smoke"
+    ],
+    "all": [
+      "regression-contract",
+      "frontier-auto-unit",
+      "frontier-gate-negative",
+      "frontier-revision",
+      "radar-sync",
+      "deploy-consistency",
+      "push-copy",
+      "email-template",
+      "frontier-ui",
+      "frontier-golden",
+      "growth-plan",
+      "policy-loop",
+      "trend-signals",
+      "trend-logic",
+      "llm-strategy",
+      "goal-review",
+      "health-check-cloud",
+      "smoke:test_goal_smoke"
+    ]
+  },
+  "results": [
+    {
+      "id": "regression-contract",
+      "layer": "L1",
+      "tier": "quick",
+      "required": true,
+      "autoDiscovered": false,
+      "goalIds": [
+        "G-001",
+        "G-002",
+        "G-003",
+        "G-004",
+        "G-005"
+      ],
+      "capabilityIds": [
+        "C-006"
+      ],
+      "triggers": [
+        "docs/goals/registry.json",
+        "testing/regression.config.json",
+        "scripts/regression_runner.py",
+        "tests/**"
+      ],
+      "baseline": "registry/golden/baseline 交叉一致",
+      "threshold": "0 dangling / 0 missing metadata",
+      "report": "stdout + regression JSON",
+      "command": [
+        "python3",
+        "tests/l1/test_regression_contract.py"
+      ],
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 22,
+      "stdoutTail": "ok   unique goal IDs\nok   unique capability IDs\nok   unique requirement IDs\nok   vision exists\nok   G-001 has baseline/targets/owner\nok   G-002 has baseline/targets/owner\nok   G-003 has baseline/targets/owner\nok   G-004 has baseline/targets/owner\nok   G-005 has baseline/targets/owner\nok   C-001 fields\nok   C-001 goals valid\nok   C-001 requirements valid\nok   C-002 fields\nok   C-002 goals valid\nok   C-002 requirements valid\nok   C-003 fields\nok   C-003 goals valid\nok   C-003 requirements valid\nok   C-004 fields\nok   C-004 goals valid\nok   C-004 requirements valid\nok   C-005 fields\nok   C-005 goals valid\nok   C-005 requirements valid\nok   C-006 fields\nok   C-006 goals valid\nok   C-006 requirements valid\nok   R-001 trace complete\nok   R-001 goals/caps valid\nok   R-001 not orphan\nok   R-002 trace complete\nok   R-002 goals/caps valid\nok   R-002 not orphan\nok   R-003 trace complete\nok   R-003 goals/caps valid\nok   R-003 not orphan\nok   R-004 trace complete\nok   R-004 goals/caps valid\nok   R-004 not orphan\nok   R-005 trace complete\nok   R-005 goals/caps valid\nok   R-005 not orphan\nok   R-006 trace complete\nok   R-006 goals/caps valid\nok   R-006 not orphan\nok   R-007 trace complete\nok   R-007 goals/caps valid\nok   R-007 not orphan\nok   R-008 trace complete\nok   R-008 goals/caps valid\nok   R-008 not orphan\nok   R-009 trace complete\nok   R-009 goals/caps valid\nok   R-009 not orphan\nok   R-010 trace complete\nok   R-010 goals/caps valid\nok   R-010 not orphan\nok   unique suite IDs\nok   suite regression-contract metadata\nok   suite regression-contract goal/cap valid\nok   suite frontier-auto-unit metadata\nok   suite frontier-auto-unit goal/cap valid\nok   suite frontier-gate-negative metadata\nok   suite frontier-gate-negative goal/cap valid\nok   suite frontier-revision metadata\nok   suite frontier-revision goal/cap valid\nok   suite radar-sync metadata\nok   suite radar-sync goal/cap valid\nok   suite deploy-consistency metadata\nok   suite deploy-consistency goal/cap valid\nok   suite push-copy metadata\nok   suite push-copy goal/cap valid\nok   suite email-template metadata\nok   suite email-template goal/cap valid\nok   suite frontier-ui metadata\nok   suite frontier-ui goal/cap valid\nok   suite frontier-golden metadata\nok   suite frontier-golden goal/cap valid\nok   suite growth-plan metadata\nok   suite growth-plan goal/cap valid\nok   suite policy-loop metadata\nok   suite policy-loop goal/cap valid\nok   suite trend-signals metadata\nok   suite trend-signals goal/cap valid\nok   suite trend-logic metadata\nok   suite trend-logic goal/cap valid\nok   suite llm-strategy metadata\nok   suite llm-strategy goal/cap valid\nok   suite goal-review metadata\nok   suite goal-review goal/cap valid\nok   suite health-check-cloud metadata\nok   suite health-check-cloud goal/cap valid\nok   pulse frontier suites valid\nok   pulse frontier has match\nok   pulse growth suites valid\nok   pulse growth has match\nok   pulse trend suites valid\nok   pulse trend has match\nok   pulse llm suites valid\nok   pulse llm has match\nok   pulse data-sync suites valid\nok   pulse data-sync has match\nok   pulse meta suites valid\nok   pulse meta has match\nok   smoke test discovered\nok   test_goal_smoke.py metadata goal_ids\nok   test_goal_smoke.py metadata capability_ids\nok   test_goal_smoke.py metadata triggers\nok   test_goal_smoke.py metadata baseline\nok   test_goal_smoke.py metadata threshold\nok   test_goal_smoke.py metadata report\nok   test_goal_smoke.py goal_ids valid\nok   golden goal/cap valid\nok   baseline goal/cap valid\nok   golden cases non-empty\nok   baseline thresholds present\nok   docs: 无目标无验收 rule present\nREGRESSION_CONTRACT_OK\n",
+      "stderrTail": ""
+    },
+    {
+      "id": "frontier-auto-unit",
+      "layer": "L1",
+      "tier": "quick",
+      "required": true,
+      "autoDiscovered": false,
+      "goalIds": [
+        "G-002"
+      ],
+      "capabilityIds": [
+        "C-001",
+        "C-006"
+      ],
+      "triggers": [
+        "pipeline/frontier_auto.py",
+        "pipeline/fixtures/v2.7/**",
+        "scripts/check_frontier_auto.py"
+      ],
+      "baseline": "tests/baselines/frontier_auto_baseline.json",
+      "threshold": "all assertions pass",
+      "report": "stdout + regression report",
+      "command": [
+        "python3",
+        "scripts/check_frontier_auto.py"
+      ],
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 88,
+      "stdoutTail": "ok sanitize Introducing GPT‑6.\nok sanitize GPT-Live-1.2 bring\nok sanitize ChatGPT/GPT\nok sanitize keeps fullwidth colon\nok model name Introducing GPT‑6.2 Cy\nok model name Introducing GPT-Live-1\nok model name Introducing Claude Opu\nok model name Introducing EmbeddingG\nok model name Advancing frontier cyb\nok model name Create and edit images\nok model name DeepSeek-V4.1-Flash-12\nok model name Meet Skydive\nok all fixture sources ok\nok openai accept Cyber\nok openai accept Live\nok openai accept Meet Skydive\nok openai reject Voyager program\nok openai reject Safety partnership\nok openai reject customer story\nok openai reject Academy/programs/courses\nok google accept EmbeddingGemma\nok google accept Gemini Titanium\nok google accept Nano Banana 3\nok google reject tips/Finance\nok anthropic accept Opus/Sonnet only\nok anthropic reject old datePublished despite lastmod\nok anthropic reject constitution\nok anthropic reject MHS arm\nok anthropic date exact\nok deepseek accept news261214\nok deepseek date exact\nok deepseek reject pricing update\nok anthropic root priority despite older lastmod\nok full plan changed\nok 5 events\nok 4 non-investor auto + 1 auto investor\nok 2 generalist + 2 engineer + 1 investor\nok products auto-updated 15-20\nok relatedProductIds resolve\nok state published has no productId\nok exact non-investor selected ids\nok auto investor event\nok evt_auto_claudeopus56sonnet56 snapshot/status\nok evt_auto_claudeopus56sonnet56 publishedAt exact\nok evt_auto_claudeopus56sonnet56 visible no GPT\nok evt_auto_claudeopus56sonnet56 disclosure\nok evt_auto_claudeopus56sonnet56 visible no 自动监测\nok evt_auto_claudeopus56sonnet56 lensCopy clean Chinese\nok evt_auto_claudeopus56sonnet56 provenance\nok evt_auto_openailive12 snapshot/status\nok evt_auto_openailive12 publishedAt exact\nok evt_auto_openailive12 visible no GPT\nok evt_auto_openailive12 disclosure\nok evt_auto_openailive12 visible no 自动监测\nok evt_auto_openailive12 lensCopy clean Chinese\nok evt_auto_openailive12 provenance\nok evt_auto_openailive12 raw quote keeps GPT, display url safe\nok evt_auto_openai62cyber snapshot/status\nok evt_auto_openai62cyber publishedAt exact\nok evt_auto_openai62cyber visible no GPT\nok evt_auto_openai62cyber disclosure\nok evt_auto_openai62cyber visible no 自动监测\nok evt_auto_openai62cyber lensCopy clean Chinese\nok evt_auto_openai62cyber provenance\nok evt_auto_openai62cyber raw quote keeps GPT, display url safe\nok evt_auto_embeddinggemma snapshot/status\nok evt_auto_embeddinggemma publishedAt exact\nok evt_auto_embeddinggemma visible no GPT\nok evt_auto_embeddinggemma disclosure\nok evt_auto_embeddinggemma visible no 自动监测\nok evt_auto_embeddinggemma lensCopy clean Chinese\nok evt_auto_embeddinggemma provenance\nok evt_auto_inv_claudeopus56sonnet56 snapshot/status\nok evt_auto_inv_claudeopus56sonnet56 publishedAt exact\nok evt_auto_inv_claudeopus56sonnet56 visible no GPT\nok evt_auto_inv_claudeopus56sonnet56 disclosure\nok evt_auto_inv_claudeopus56sonnet56 visible no 自动监测\nok evt_auto_inv_claudeopus56sonnet56 lensCopy clean Chinese\nok evt_auto_inv_claudeopus56sonnet56 provenance\nok Live date from Beijing pubDate\nok Cyber publishedAt 2026-12-21\nok EmbeddingGemma publishedAt Beijing 2026-12-18\nok run twice changed=false\nok day2 changed=false\nok timestamps frozen day2\nok N=0 unchanged\nok N=1 valid 5/2/2/1\nok N=2 valid 5/2/2/1\nok N=3 valid 5/2/2/1\nok N=4 valid 5/2/2/1\nok fallback archived 4 curated\nok fallback low-N after window\nok fallback uses curated archive + new auto\nok source failure keeps old\nok vendor cap <=2\nok google canonical source url allowed\nok source url rejects foreign\nok raw url rejects query\nok display url openai news allowed\nok anthropic top-level allowed\n\nFRONTIER_AUTO_CHECK_OK\n",
+      "stderrTail": ""
+    },
+    {
+      "id": "frontier-gate-negative",
+      "layer": "L1",
+      "tier": "quick",
+      "required": true,
+      "autoDiscovered": false,
+      "goalIds": [
+        "G-002",
+        "G-005"
+      ],
+      "capabilityIds": [
+        "C-001",
+        "C-005",
+        "C-006"
+      ],
+      "triggers": [
+        "scripts/check_frontier.js",
+        "scripts/build_frontier_seed.js",
+        "pipeline/frontier.approved.json",
+        "miniprogram/data/frontier.js",
+        "miniprogram/utils/frontier-*.js"
+      ],
+      "baseline": "gate 负向 fixture + 20 产品尺寸 + workflow 契约",
+      "threshold": "baseline pass; negatives rejected; seed <=48KB",
+      "report": "stdout + regression report",
+      "command": [
+        "node",
+        "scripts/check_frontier_gate.js"
+      ],
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 797,
+      "stdoutTail": "case: baseline\nok baseline passes\ncase: missing subtitle\nok negative rejected\ncase: visible 自动监测 in subtitle\nok negative rejected\ncase: weak limits disclosure\nok negative rejected\ncase: non-empty updated\nok negative rejected\ncase: visible 自动监测 in source name\nok negative rejected\ncase: missing tags\nok negative rejected\ncase: visible GPT\nok negative rejected\ncase: old auto contentStatus verified\nok negative rejected\ncase: missing payloadHash\nok negative rejected\ncase: missing lensCopy headline\nok negative rejected\ncase: missing lensCopy why\nok negative rejected\ncase: too many products >20\nok negative rejected\ncase: prod_auto product\nok negative rejected\nok 20-product seed size 44849\nok auto workflow name matches publish trigger\nok publish checks out ref main\nok shared concurrency data-branch-publish\nok update-data no frontier workflow_run\nok update-data skip-data filter\nok update-data no approved injection\nok publish TZ Shanghai\nok auto TZ Shanghai\n\nFRONTIER_GATE_CHECK_OK\n",
+      "stderrTail": ""
+    },
+    {
+      "id": "frontier-revision",
+      "layer": "L1",
+      "tier": "quick",
+      "required": true,
+      "autoDiscovered": false,
+      "goalIds": [
+        "G-002",
+        "G-003"
+      ],
+      "capabilityIds": [
+        "C-001",
+        "C-002",
+        "C-006"
+      ],
+      "triggers": [
+        "miniprogram/cloudfunctions/syncRankings/decision.js",
+        "miniprogram/utils/frontier-source.js"
+      ],
+      "baseline": "numeric revision compare (.9 < .10, dates, hash)",
+      "threshold": "all assertions pass",
+      "report": "stdout + regression report",
+      "command": [
+        "node",
+        "scripts/check_frontier_revision.js"
+      ],
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 20,
+      "stdoutTail": "ok cloud .10 > .9\nok cloud .2 < .10\nok cloud newer date\nok cloud equal\nok cloud downgrade true\nok cloud downgrade false\nok client comparator exported\nok client .10 > .9\nok client .2 < .10\nok client newer date wins\n\nFRONTIER_REVISION_CHECK_OK\n",
+      "stderrTail": ""
+    },
+    {
+      "id": "radar-sync",
+      "layer": "L1",
+      "tier": "quick",
+      "required": true,
+      "autoDiscovered": false,
+      "goalIds": [
+        "G-003"
+      ],
+      "capabilityIds": [
+        "C-002"
+      ],
+      "triggers": [
+        "pipeline/radar*",
+        "scripts/lib/merge-radar.js",
+        "miniprogram/cloudfunctions/syncRankings/**",
+        "miniprogram/cloudfunctions/getRankings/**"
+      ],
+      "baseline": "scripts/check_radar_sync.js baseline assertions",
+      "threshold": "all assertions pass",
+      "report": "stdout + regression report",
+      "command": [
+        "node",
+        "scripts/check_radar_sync.js"
+      ],
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 21,
+      "stdoutTail": "OK   fresh run -> radar, stale=false\nOK   lastUpdated 位于前 80 字节\nOK   radar 位于末尾\nOK   no run -> stale=true\nOK   run.ok=false -> stale=true\nOK   no radar -> 不挂 radar\nOK   empty radar -> 不挂 radar\nOK   disabled -> 不挂 radar\nOK   snapshot hash mismatch -> 不挂 radar\nOK   snapshot hash match -> 挂 radar\nOK   旧 revision 不上传\nOK   新 revision 上传\nOK   current 无 radar -> 上传\nOK   同日期无 radar -> 跳过\nOK   模型数据更新优先 -> 上传\nOK   空指针 -> 上传\nOK   seed items = 60\nOK   seed contentHash = Node line-based 重算\nOK   seed 每条 item contentHash 正确\nOK   seed 有内容复核记录\nOK   approved contentHash = seed\nOK   approved 内容字段 = seed（repo/category/noteZh/introZh/reviewedAt）\nOK   分包快照 contentHash = seed\nOK   workflow 调用 --ci\nOK   workflow 使用 --approved 内容真值\nOK   workflow 使用 --fallback\nOK   workflow 使用 merge-radar helper\nOK   workflow 注入 GITHUB_TOKEN\nOK   workflow 读取 run marker\nOK   syncRankings 使用 shouldUpload\nOK   syncRankings 写 radarRevision\nOK   syncRankings 支持 radarDisabled\nOK   getRankings 返回 radarUpdated\nOK   getRankings 返回 radarDisabled\nOK   uploadRankings 接收 radarRevision\nOK   uploadRankings 接收 radarEnabled\nOK   fetch 支持 --approved\nOK   fetch 支持 --approve\nOK   fetch 支持故障注入\nOK   fetch 校验 seed vs approved\n\nRADAR_SYNC_OK\n",
+      "stderrTail": ""
+    },
+    {
+      "id": "deploy-consistency",
+      "layer": "L1",
+      "tier": "quick",
+      "required": true,
+      "autoDiscovered": false,
+      "goalIds": [
+        "G-002",
+        "G-003"
+      ],
+      "capabilityIds": [
+        "C-002",
+        "C-006"
+      ],
+      "triggers": [
+        "pipeline/frontier.approved.json",
+        "miniprogram/data/frontier.js",
+        "miniprogram/data/rankings.js"
+      ],
+      "baseline": "approved ↔ seed hash/revision 一致；rankings lastUpdated 存在",
+      "threshold": "0 mismatch",
+      "report": "stdout + regression report",
+      "command": [
+        "python3",
+        "scripts/check_deploy_consistency.py"
+      ],
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 49,
+      "stdoutTail": "commit=cca9035 dirty=True frontier=2.0.1e:2026-12-22.10:a5044a42266a events=5 products=19\nDEPLOY_CONSISTENCY_OK\n",
+      "stderrTail": ""
+    },
+    {
+      "id": "push-copy",
+      "layer": "L1",
+      "tier": "quick",
+      "required": true,
+      "autoDiscovered": false,
+      "goalIds": [
+        "G-002",
+        "G-004"
+      ],
+      "capabilityIds": [
+        "C-001",
+        "C-004",
+        "C-006"
+      ],
+      "triggers": [
+        "miniprogram/cloudfunctions/syncRankings/push-copy.js",
+        "miniprogram/cloudfunctions/syncRankings/index.js",
+        "miniprogram/cloudfunctions/subscription/index.js"
+      ],
+      "baseline": "标题/摘要 <=20 字、含点击钩子、无违规词",
+      "threshold": "all assertions pass",
+      "report": "stdout + regression report",
+      "command": [
+        "node",
+        "scripts/check_push_copy.js"
+      ],
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 21,
+      "stdoutTail": "copy: {\"title\":\"AI能边看视频边对话了\",\"summary\":\"4条新前沿，点开看能力/价格\",\"date\":\"2026-12-23\",\"page\":\"pages/frontier/frontier\"}\nok   title non-empty\nok   title <=20 chars\nok   title is hook or 前沿\nok   title no 自动监测/GPT/ChatGPT\nok   summary non-empty\nok   summary <=20 chars\nok   summary has click hook\nok   summary no 自动监测/GPT/ChatGPT\nok   page frontier\nok   date passed\nsample: {\"title\":\"AI网络安全模型来了\",\"summary\":\"2条新前沿，点开看能力/价格\",\"date\":\"2026-12-23\",\"page\":\"pages/frontier/frontier\"}\nok   sample title hooks cyber\nok   live video hook\nok   summary count + cta\nok   sample summary len\nranking copy: {\"title\":\"AI榜单今日更新，谁变了？\",\"summary\":\"排名/价格/选型，点开看\",\"date\":\"2026-12-24\",\"page\":\"pages/index/index\"}\nok   ranking title <=20\nok   ranking summary <=20\nok   ranking page\nok   ranking copy no forbidden\nranking items: [{\"title\":\"OpenAI-6.3 Astra (Max) · 文本榜 #1\",\"subtitle\":\"OpenAI · Elo 1550 · ↑2\"},{\"title\":\"Gemini 4 Carbon (High) · 文本榜 #2\",\"subtitle\":\"Google · Elo 1527\"},{\"title\":\"Claude Fable 5.2 · WebDev 榜 #1\",\"subtitle\":\"Anthropic · Elo 1500\"},{\"title\":\"DeepSeek V4.1 · Agent 榜 #1\",\"subtitle\":\"DeepSeek · Elo 1490\"}]\nok   ranking items 1-5\nok   ranking items sanitized\nok   ranking items have rank/elo\nok   ranking signature stable when top same\nok   ranking signature changes when top changes\n\nPUSH_COPY_CHECK_OK\n",
+      "stderrTail": ""
+    },
+    {
+      "id": "email-template",
+      "layer": "L1",
+      "tier": "quick",
+      "required": true,
+      "autoDiscovered": false,
+      "goalIds": [
+        "G-002",
+        "G-004",
+        "G-005"
+      ],
+      "capabilityIds": [
+        "C-004",
+        "C-005",
+        "C-006"
+      ],
+      "triggers": [
+        "miniprogram/cloudfunctions/subscription/email-template.js",
+        "miniprogram/cloudfunctions/subscription/index.js"
+      ],
+      "baseline": "浅色正文可见 + kind 模板正确 + 转义/无旧文案",
+      "threshold": "all assertions pass",
+      "report": "stdout + regression report",
+      "command": [
+        "node",
+        "scripts/check_email_template.js"
+      ],
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 19,
+      "stdoutTail": "ok   frontier subject\nok   frontier text has title/summary/item/cta/footer\nok   frontier html has visible dark text on light card\nok   frontier html no rgba/dark critical text\nok   frontier html includes item\nok   ranking subject\nok   ranking uses ranking kicker/footer/cta\nok   ranking no old frontier template wording\nok   ranking body intro visible\nok   ranking email includes ranking top items\nok   ranking email includes frontier picks\nok   html escape\nok   html escape summary\nok   no 自动监测\n\nEMAIL_TEMPLATE_CHECK_OK\n",
+      "stderrTail": ""
+    },
+    {
+      "id": "frontier-ui",
+      "layer": "L1",
+      "tier": "quick",
+      "required": true,
+      "autoDiscovered": false,
+      "goalIds": [
+        "G-001",
+        "G-002"
+      ],
+      "capabilityIds": [
+        "C-001",
+        "C-006"
+      ],
+      "triggers": [
+        "miniprogram/pages/frontier/frontier.wxml",
+        "miniprogram/pages/frontier/frontier.wxss",
+        "miniprogram/pages/frontier/frontier.js"
+      ],
+      "baseline": "UI hooks/classes/tokens/tag balance",
+      "threshold": "all assertions pass",
+      "report": "stdout + regression report",
+      "command": [
+        "node",
+        "scripts/check_frontier_ui.js"
+      ],
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 20,
+      "stdoutTail": "ok   wxml has lead-card\nok   wxml has leadEvent\nok   wxml has restEvents\nok   wxml has onGrantWechat\nok   wxml has openSearch\nok   wxml has openWeekly\nok   wxml has openEvent\nok   wxml has openProduct\nok   wxml has openLibrary\nok   wxml has 完整产品库\nok   wxml has 投资人仅展示市场信号\nok   wxml no 自动监测\nok   wxml no old masthead gradient legacy\nok   all static wxml classes styled\nok   wxss has design tokens\nok   wxss has hero and card hierarchy\nok   wxss no serif legacy\nok   wxss braces balanced\nok   wxss declarations well-formed\nok   js has lead/rest state\nok   js has slice for rest events\nok   wxml tag balance\n\nFRONTIER_UI_CHECK_OK\n",
+      "stderrTail": ""
+    },
+    {
+      "id": "smoke:test_goal_smoke",
+      "layer": "goal_smoke",
+      "tier": "quick",
+      "required": true,
+      "autoDiscovered": true,
+      "goalIds": [
+        "G-001",
+        "G-002",
+        "G-003",
+        "G-004",
+        "G-005"
+      ],
+      "capabilityIds": [
+        "C-001",
+        "C-002",
+        "C-003",
+        "C-004",
+        "C-005",
+        "C-006"
+      ],
+      "triggers": [
+        "pipeline/frontier.approved.json",
+        "miniprogram/data/frontier.js",
+        "miniprogram/data/rankings.js",
+        "pipeline/growth/search-daily.json",
+        "pipeline/growth/report.json",
+        "pipeline/growth/actions.json"
+      ],
+      "baseline": "testing/baselines/frontier_auto_baseline.json",
+      "threshold": "hard constraints all pass (events 5/2+2+1, products 15-20, chinese visible, forbidden=0, provenance=100%)",
+      "report": "reports/regression/goal-smoke.json (runner captures stdout)",
+      "command": [
+        "python3",
+        "tests/smoke/test_goal_smoke.py"
+      ],
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 22,
+      "stdoutTail": "ok   seed mirrors approved hash/revision\nok   events exactly 5\nok   lens mix 2/2/1\nok   4 auto non-investor events\nok   auto investor present\nok   15-20 products\nok   productDetail true remains 5\nok   relatedProductIds resolve\nok   auto products present and snapshot\nok   evt_auto_claudeopus56sonnet56 visible forbidden=0\nok   evt_auto_claudeopus56sonnet56 snapshot/publishedAt\nok   evt_auto_openailive12 visible forbidden=0\nok   evt_auto_openailive12 snapshot/publishedAt\nok   evt_auto_openai62cyber visible forbidden=0\nok   evt_auto_openai62cyber snapshot/publishedAt\nok   evt_auto_embeddinggemma visible forbidden=0\nok   evt_auto_embeddinggemma snapshot/publishedAt\nok   evt_auto_inv_claudeopus56sonnet56 visible forbidden=0\nok   evt_auto_inv_claudeopus56sonnet56 snapshot/publishedAt\nok   provenance coverage 100%\nok   chinese visible coverage 100%\nok   updated empty for auto frontier\nok   investor marketSignal 6 fields\nok   prod_auto_claudeopus56sonnet56 product visible forbidden=0\nok   prod_auto_openailive12 product visible forbidden=0\nok   prod_auto_openai62cyber product visible forbidden=0\nok   prod_auto_embeddinggemma product visible forbidden=0\nok   search-daily has entries\nok   search-daily dated/status/note\nok   search-daily no negative UV\nok   growth report/actions present\nok   rankings.js present and non-trivial\nok   rankings lastUpdated present\nGOAL_SMOKE_OK {\"events\": 5, \"products\": 19, \"autoProducts\": 4, \"chineseCoverage\": 1.0, \"provenanceCoverage\": 1.0}\n",
+      "stderrTail": ""
+    }
+  ],
+  "skipped": [
+    {
+      "id": "frontier-golden",
+      "tier": "full",
+      "required": true,
+      "reason": "tier_not_requested"
+    },
+    {
+      "id": "growth-plan",
+      "tier": "full",
+      "required": true,
+      "reason": "tier_not_requested"
+    },
+    {
+      "id": "policy-loop",
+      "tier": "full",
+      "required": true,
+      "reason": "tier_not_requested"
+    },
+    {
+      "id": "trend-signals",
+      "tier": "full",
+      "required": true,
+      "reason": "tier_not_requested"
+    },
+    {
+      "id": "trend-logic",
+      "tier": "full",
+      "required": true,
+      "reason": "tier_not_requested"
+    },
+    {
+      "id": "llm-strategy",
+      "tier": "full",
+      "required": true,
+      "reason": "tier_not_requested"
+    },
+    {
+      "id": "goal-review",
+      "tier": "e2e",
+      "required": true,
+      "reason": "tier_not_requested"
+    },
+    {
+      "id": "health-check-cloud",
+      "tier": "e2e",
+      "required": true,
+      "reason": "tier_not_requested"
+    }
+  ],
+  "summary": {
+    "total": 10,
+    "passed": 10,
+    "failed": 0,
+    "skipped": 8,
+    "gateOk": true
+  },
+  "gate": {
+    "ok": true,
+    "reasons": []
+  }
+}

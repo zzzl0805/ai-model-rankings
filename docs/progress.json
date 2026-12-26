@@ -1,10 +1,10 @@
 {
   "project": "AI模型排行",
-  "currentVersion": "v2.7",
-  "stage": "v2.7.1 前沿中文内容 + 自动投资人视角 + 产品库自动更新已上线（云端 2.0.1e:2026-12-22.10:a5044a42266a）",
+  "currentVersion": "v2.8.0",
+  "stage": "v2.8.0 前沿页 UI 刷新已上传体验版（不提审）；云端前沿 2.0.1e:2026-12-22.10:a5044a42266a",
   "formalRelease": "v2.6.0 已通过审核",
-  "updatedAt": "2026-12-21",
-  "summary": "订阅校验已上线：未验证邮箱不计订阅、空邮箱渠道拒绝、清理 3 条无效订阅（剩 1 条已验证）；v2.6.1 已上传。",
+  "updatedAt": "2026-12-26",
+  "summary": "前沿页 UI 重构已上传 v2.8.0 体验版：深色头条大卡 + 白卡列表 + 产品库中文简介；release.sh 全门禁 + 73/73 页 0 error；正式版仍 v2.6.0。",
   "tasks": [
     {
       "id": "frontier",
@@ -187,14 +187,22 @@
       "area": "工程方法",
       "version": "v2.7.1",
       "detail": "registry.json（5 目标/6 能力/9 需求）+ 目标对齐模板 + 四层测试清单/pulse matrix + regression_runner（quick/full/e2e/pulse）+ goal_smoke + L2 golden 人工基线 + deploy consistency + goal_review；quick 7/7、full 13/13、e2e 15/15、pulse quick 8/8，基线报告已落盘 reports/regression/"
+    },
+    {
+      "id": "frontier-ui-v28",
+      "title": "前沿页 UI/UX 刷新（首屏转化竖切）",
+      "status": "done",
+      "area": "体验",
+      "version": "v2.8.0",
+      "detail": "深色头条大卡 + 白卡列表层级 + 产品库中文简介；单层 design tokens；保留筛选/视角/搜索/订阅/详情全部交互；check_frontier_ui 静态门禁；73/73 页 0 error；已上传体验版（不提审）"
     }
   ],
   "blockers": [],
   "next": [
     {
-      "id": "client-release-v27",
-      "title": "下次小程序发版带入前端文案/revision 比较",
-      "detail": "frontier.wxml “内容更新” + frontier-source numeric revision + app onShow 自动刷新已在源码；旧客户端已即时兼容中文内容/投资人/产品库"
+      "id": "ui-review-v28",
+      "title": "体验 v2.8.0 前沿页 UI",
+      "detail": "在体验版查看首屏头条/列表/产品库；记录停留、头条点击、订阅授权与回访；2 周无明显提升则回滚或继续 A/B"
     },
     {
       "id": "watch-frontier-auto",
@@ -214,6 +222,16 @@
     "detail": "词聚类/意图分类/标题候选/周报摘要；白盒可回退，先评审再实现"
   },
   "versions": [
+    {
+      "version": "v2.8.0",
+      "title": "前沿页 UI 刷新",
+      "status": "体验版已上传",
+      "notes": [
+        "深色头条大卡 + 白卡列表 + 产品库简介",
+        "73/73 页 0 error",
+        "release.sh 全门禁通过"
+      ]
+    },
     {
       "version": "v2.6.1",
       "title": "订阅校验与清理",

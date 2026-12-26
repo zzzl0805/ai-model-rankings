@@ -738,10 +738,11 @@
         "regression-runner-contract"
       ],
       "releaseEvidence": [
-        "docs/features/v2.8-frontier-ui-refresh.md"
+        "docs/features/v2.8-frontier-ui-refresh.md",
+        "docs/ops/release.md#版本记录"
       ],
       "baseline": "旧版多层 wxss 覆盖 + 同权卡片；新版单层 token + 头条大卡 + stats + 产品简介",
-      "verification": "静态 UI 门禁 + full regression 通过；真实视觉/转化指标待发版后验证",
+      "verification": "静态 UI 门禁 + full regression 通过；v2.8.0 于 2026-12-26 上传体验版（73/73 页 0 error，release.sh 全门禁）；真实视觉/转化指标待体验/发版后验证",
       "reviewAfter": "发版后 2 周看前沿页点击/订阅/回访；无提升则回滚或继续 A/B"
     }
   ],
