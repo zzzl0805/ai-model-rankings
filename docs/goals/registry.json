@@ -260,7 +260,8 @@
       "requirements": [
         "R-001",
         "R-002",
-        "R-010"
+        "R-010",
+        "R-011"
       ],
       "gaps": [
         "官方源覆盖仅 4 家，xAI/Mistral/Meta 未接入",
@@ -290,7 +291,8 @@
       ],
       "requirements": [
         "R-004",
-        "R-008"
+        "R-008",
+        "R-011"
       ],
       "gaps": [
         "GitHub Actions schedule 延迟/偶发漏跑",
@@ -347,7 +349,8 @@
         "G-001"
       ],
       "requirements": [
-        "R-005"
+        "R-005",
+        "R-012"
       ],
       "gaps": [
         "缺少 dispatch 通道级仿真的自动化回归套件",
@@ -374,7 +377,9 @@
         "G-002"
       ],
       "requirements": [
-        "R-006"
+        "R-006",
+        "R-011",
+        "R-012"
       ],
       "gaps": [
         "审核驳回原因尚未结构化回写到 registry",
@@ -405,7 +410,8 @@
       ],
       "requirements": [
         "R-009",
-        "R-010"
+        "R-010",
+        "R-011"
       ],
       "gaps": [
         "L4 真实指标回写仍需人工/后台快照",
@@ -744,6 +750,99 @@
       "baseline": "旧版多层 wxss 覆盖 + 同权卡片；新版单层 token + 头条大卡 + stats + 产品简介",
       "verification": "静态 UI 门禁 + full regression 通过；v2.8.0 于 2026-12-26 上传体验版（73/73 页 0 error，release.sh 全门禁）；真实视觉/转化指标待体验/发版后验证",
       "reviewAfter": "发版后 2 周看前沿页点击/订阅/回访；无提升则回滚或继续 A/B"
+    },
+    {
+      "id": "R-011",
+      "title": "Quiet Premium 全站 UI 刷新（核心路径，v2.9）",
+      "goalIds": [
+        "G-001",
+        "G-002",
+        "G-003",
+        "G-005"
+      ],
+      "capabilityIds": [
+        "C-001",
+        "C-002",
+        "C-005",
+        "C-006"
+      ],
+      "status": "implemented",
+      "implementation": [
+        "miniprogram/app.json",
+        "miniprogram/app.wxss",
+        "miniprogram/assets/icons/*（8 tab + 5 action 图标替换；删除未引用旧图标/tabbar）",
+        "miniprogram/pages/index/index.wxml",
+        "miniprogram/pages/index/index.wxss",
+        "miniprogram/pages/frontier/frontier.wxml",
+        "miniprogram/pages/frontier/frontier.wxss",
+        "miniprogram/pages/detail/detail.wxml",
+        "miniprogram/pages/detail/detail.wxss",
+        "miniprogram/pages/recommend/recommend.wxml",
+        "miniprogram/pages/recommend/recommend.wxss",
+        "miniprogram/pages/mine/mine.wxss",
+        "miniprogram/package-frontier/pages/event/event.wxml",
+        "miniprogram/package-frontier/styles/frontier.wxss",
+        "miniprogram/package-frontier/pages/search/search.wxml",
+        "miniprogram/package-frontier/pages/search/search.wxss",
+        "miniprogram/package-frontier/pages/weekly/weekly.wxss",
+        "miniprogram/styles/model-landing.wxss",
+        "miniprogram/styles/board-page.wxss",
+        "miniprogram/components/region-toggle/region-toggle.wxss",
+        "miniprogram/components/board/board.wxss",
+        "miniprogram/package-about/pages/about/about.wxml",
+        "scripts/check_quiet_ui.js",
+        "scripts/check_package_size.js",
+        "scripts/check_frontier_ui.js",
+        "scripts/release.sh",
+        "testing/regression.config.json"
+      ],
+      "tests": [
+        "quiet-ui",
+        "frontier-ui",
+        "goal-smoke",
+        "regression-runner-contract"
+      ],
+      "releaseEvidence": [
+        "docs/features/v2.9-quiet-premium-ui.md",
+        "docs/reviews/v2.9-quiet-premium-ui.md",
+        "reports/regression/20261226T084648Z-full.json"
+      ],
+      "baseline": "v2.8 分层旧 CSS（深色 masthead、金/蓝/纸色 token 分裂、9–10px 合规脚注 2.37:1）；目标 Quiet Premium 单一 token + 系统无衬线 + AA + 浅色导航",
+      "verification": "本地验证：quiet-ui 通过（含 --self-test）、frontier-ui 通过、check_pages 73/73 0 error、full regression 17/17 通过（2 e2e-only skipped）、主包 2,016,479 B（余量 80,673 B）；未上传（隐私政策不一致未关闭前禁止上传/提审）",
+      "reviewAfter": "发版后 2 周看首屏点击/订阅/回访与可读性反馈；无提升则回滚或继续 A/B"
+    },
+    {
+      "id": "R-012",
+      "title": "订阅隐私披露、邮箱验证与清理收口（v2.9.0）",
+      "goalIds": [
+        "G-004",
+        "G-005"
+      ],
+      "capabilityIds": [
+        "C-004",
+        "C-005"
+      ],
+      "status": "implemented",
+      "implementation": [
+        "miniprogram/package-about/pages/privacy/privacy.wxml",
+        "miniprogram/package-about/pages/about/about.wxml",
+        "miniprogram/cloudfunctions/subscription/index.js",
+        "scripts/check_quiet_ui.js"
+      ],
+      "tests": [
+        "quiet-ui",
+        "push-copy",
+        "email-template",
+        "goal-smoke"
+      ],
+      "releaseEvidence": [
+        "docs/features/v2.9-quiet-premium-ui.md",
+        "docs/reviews/v2.9-quiet-premium-ui.md",
+        "docs/ops/release.md#版本记录"
+      ],
+      "baseline": "旧隐私写“不收集邮箱”但订阅按 openid 存 email/偏好；emailChanged 未清旧验证码；cleanupInvalid 无服务端守卫且删除条件过宽",
+      "verification": "合规/SEO 与红队均 approve（无 must_change）；check_quiet_ui/self-test 通过、full 17/17；privacy/about/云函数已改；待部署 subscription 云函数并上传体验版；平台《用户隐私保护指引》须提审前由用户在 MP 后台更新",
+      "reviewAfter": "提审前确认平台隐私指引已声明邮箱/订阅消息/第三方接收方与跨境；上线后检查订阅授权、删除请求 7 个工作日闭环"
     }
   ],
   "decisions": [
@@ -782,6 +881,18 @@
       "date": "2026-12-22",
       "decision": "前沿官方源自动发布 v2.7.1 作为首个竖切示范：registry 目标对齐 + L1 + L2 golden 人工基线 + goal_smoke + 回归配置",
       "reason": "先跑通一条可复制的目标化测试链路"
+    },
+    {
+      "id": "D-007",
+      "date": "2026-12-26",
+      "decision": "UI 视觉系统采用 Quiet Premium（浅灰白/白卡/单一系统无衬线/蓝交互+≤5%琥珀），替代衬线+等宽混排与深色 masthead 方向",
+      "reason": "用户选定并确认高保真假稿；可读性、AA、品牌一致性与微信实现成本综合最优"
+    },
+    {
+      "id": "D-008",
+      "date": "2026-12-26",
+      "decision": "订阅隐私政策按实现事实披露（openid/邮箱/验证码临时字段/发送去重），并修 cleanupInvalid 守卫与 emailChanged 重置验证码；平台隐私指引更新前不上传/提审（本轮用户明确要求先改隐私政策再上传体验版，提审前需确认平台指引）",
+      "reason": "合规评审与红队指出旧政策与订阅实现矛盾、验证码可串用与任意客户端可清理"
     }
   ]
 }

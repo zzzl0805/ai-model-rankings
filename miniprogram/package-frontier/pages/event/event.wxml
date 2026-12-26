@@ -1,33 +1,45 @@
-<view class="detail-page">
+<view class="detail-page event-page">
   <view wx:if="{{tombstone}}" class="empty">{{tombstone}}</view>
   <view wx:elif="{{notFound}}" class="empty">事件不存在</view>
   <block wx:else>
-    <view class="hero">
-      <view class="topline"><view><text class="type">{{event.kindLabel}}</text><text class="claim">{{event.claimLabel}}</text></view><text class="date">{{event.dateText}}</text></view>
-      <text class="title">{{event.headline}}</text>
-      <text wx:if="{{event.subtitle}}" class="subtitle">{{event.subtitle}}</text>
-      <view class="tags"><text wx:for="{{event.tags}}" wx:key="*this" class="tag">{{item}}</text></view>
+    <view class="article">
+      <view class="krow">
+        <view class="kicker-l"><text class="featurepill"><text class="dot amber"></text>{{event.kindLabel}}</text><text class="claim">{{event.claimLabel}}</text></view>
+        <text class="kdate">{{event.dateText}}</text>
+      </view>
+      <text class="art-title">{{event.headline}}</text>
+      <text wx:if="{{event.subtitle}}" class="art-sub">{{event.subtitle}}</text>
+      <view wx:if="{{event.tags && event.tags.length}}" class="art-tags">
+        <text wx:for="{{event.tags}}" wx:key="*this" class="mini-tag">{{item}}</text>
+      </view>
+      <view class="trustrow">
+        <text class="trust-l"><text class="dot green"></text>{{event.sourceName}} · {{event.verifyDate}}</text>
+        <text class="snap">{{event.verifyLabel}}</text>
+      </view>
     </view>
 
     <view class="section key-section">
-      <text class="section-label">30 秒看懂</text>
-      <text wx:if="{{event.what}}" class="section-body">是什么：{{event.what}}</text>
-      <text wx:if="{{event.whatsNew}}" class="section-body">新在哪：{{event.whatsNew}}</text>
-      <text wx:if="{{event.unique}}" class="section-body">独特在哪：{{event.unique}}</text>
-      <text wx:if="{{event.whyFrontier}}" class="section-body">为什么是前沿：{{event.whyFrontier}}</text>
+      <view class="sechead"><text class="sd"></text><text>30 秒看懂</text></view>
+      <text wx:if="{{event.what}}" class="section-body"><text class="kb">是什么</text>　{{event.what}}</text>
+      <text wx:if="{{event.whatsNew}}" class="section-body"><text class="kb">新在哪</text>　{{event.whatsNew}}</text>
+      <text wx:if="{{event.unique}}" class="section-body"><text class="kb">独特在哪</text>　{{event.unique}}</text>
+      <view wx:if="{{event.whyFrontier}}" class="whyblock">
+        <text class="why-k">为什么是前沿</text>
+        <text class="why-t">{{event.whyFrontier}}</text>
+      </view>
     </view>
 
     <view class="section">
-      <text class="section-label">怎么试 / 注意</text>
-      <text wx:if="{{event.howToTry}}" class="section-body">怎么试：{{event.howToTry}}</text>
-      <text wx:if="{{event.actionText}}" class="section-body">下一步：{{event.actionText}}</text>
-      <text wx:if="{{event.limits}}" class="section-body">限制：{{event.limits}}</text>
-      <text wx:if="{{event.env}}" class="section-body">环境：{{event.env}}</text>
-      <text wx:if="{{event.skipIf}}" class="section-body">可跳过：{{event.skipIf}}</text>
+      <view class="sechead"><text class="sd"></text><text>怎么试 / 注意</text></view>
+      <text wx:if="{{event.howToTry}}" class="section-body"><text class="kb">怎么试</text>　{{event.howToTry}}</text>
+      <text wx:if="{{event.actionText}}" class="section-body"><text class="kb">下一步</text>　{{event.actionText}}</text>
+      <text wx:if="{{event.limits}}" class="section-body"><text class="kb">限制</text>　{{event.limits}}</text>
+      <text wx:if="{{event.env}}" class="section-body"><text class="kb">环境</text>　{{event.env}}</text>
+      <text wx:if="{{event.skipIf}}" class="section-body"><text class="kb">可跳过</text>　{{event.skipIf}}</text>
     </view>
 
     <view class="section">
-      <text class="section-label">可用性</text>
+      <view class="sechead"><text class="sd"></text><text>可用性</text></view>
       <view class="meta-grid">
         <view class="kv"><text class="k">访问方式</text><text class="v">{{event.cnText}}</text></view>
         <view class="kv"><text class="k">价格 / 许可</text><text class="v">{{event.priceText}}</text></view>
@@ -39,18 +51,18 @@
     </view>
 
     <view wx:if="{{event.isInvestor && event.marketSignal}}" class="section investor">
-      <text class="section-label">市场信号（不构成投资建议）</text>
-      <text class="section-body">主体：{{event.marketSignal.entity}}</text>
-      <text class="section-body">指标：{{event.marketSignal.metric}}</text>
-      <text class="section-body">数值：{{event.marketSignal.value}}</text>
-      <text class="section-body">期间：{{event.marketSignal.period}}</text>
-      <text class="section-body">依据：{{event.marketSignal.basis}}</text>
-      <text class="section-body">投资者逻辑：{{event.investorLogic}}</text>
+      <view class="sechead"><text class="sd"></text><text>市场信号（不构成投资建议）</text></view>
+      <text class="section-body"><text class="kb">主体</text>　{{event.marketSignal.entity}}</text>
+      <text class="section-body"><text class="kb">指标</text>　{{event.marketSignal.metric}}</text>
+      <text class="section-body"><text class="kb">数值</text>　{{event.marketSignal.value}}</text>
+      <text class="section-body"><text class="kb">期间</text>　{{event.marketSignal.period}}</text>
+      <text class="section-body"><text class="kb">依据</text>　{{event.marketSignal.basis}}</text>
+      <text class="section-body"><text class="kb">投资者逻辑</text>　{{event.investorLogic}}</text>
       <text class="disclaimer">市场信号，不构成投资建议；无收入/采用数据时只作线索。</text>
     </view>
 
     <view wx:if="{{event.isEngineer && event.cardKind !== 'capability'}}" class="section engineer">
-      <text class="section-label">工程师字段</text>
+      <view class="sechead"><text class="sd"></text><text>工程师字段</text></view>
       <block wx:if="{{event.cardKind === 'security'}}">
         <text class="section-body">受影响：{{event.affectedText}}</text>
         <text class="section-body">修复：{{event.fixedText}}</text>
@@ -80,7 +92,7 @@
     </view>
 
     <view class="section">
-      <text class="section-label">证据与来源</text>
+      <view class="sechead"><text class="sd"></text><text>证据与来源</text></view>
       <text class="section-body">{{event.sourceName}} · {{event.sourceLevelLabel}} · {{event.verifyDate}}</text>
       <text class="source">{{event.sourceUrl}}</text>
       <view wx:if="{{event.secondaryEvidence.length}}" style="margin-top:8rpx;">
@@ -94,13 +106,13 @@
       <text class="disclaimer">来源等级以页面标注为准；价格以官方为准；开源不等于免费或可商用。</text>
     </view>
 
-    <view class="btn-row">
-      <view class="btn" bindtap="onCopyCitation">复制引用</view>
-      <view class="btn ghost" bindtap="onCopySource">复制来源</view>
-    </view>
-
     <view class="foot-note">
       <text>内容依据公开来源与合成研究假设，不是真人访谈；本页不展示投资卡；市场信号不构成投资建议。</text>
+    </view>
+
+    <view class="event-actions">
+      <view class="btn ghost" bindtap="onCopySource">复制来源</view>
+      <view class="btn" bindtap="onCopyCitation">复制引用</view>
     </view>
   </block>
 </view>

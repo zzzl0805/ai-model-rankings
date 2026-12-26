@@ -1,85 +1,70 @@
-<!-- pages/index/index.wxml — v1.7 编辑型数据终端 -->
 <view class="page">
-  <!-- 纸白 masthead -->
-  <view class="masthead" style="padding-top:{{statusBarHeight}}px;">
-    <view class="masthead-row" style="padding-right:{{menuRight}}px;">
-      <text class="wordmark">AI 模型排行</text>
-      <text class="masthead-date">更新于 {{lastUpdated}}</text>
+  <view class="q-header" style="padding-top:{{statusBarHeight}}px;">
+    <view class="q-navrow" style="padding-right:{{menuRight}}px;">
+      <text class="q-wordmark">AI 模型排行</text>
     </view>
-    <text class="masthead-sub" style="padding-right:{{menuRight}}px;">LMArena 人类盲测</text>
+    <view class="q-subrow">
+      <text class="q-sub-left">LMArena 人类盲测 · 今日更新</text>
+      <text class="q-datepill">{{lastUpdated}}</text>
+    </view>
   </view>
 
-  <!-- 一行筛选：榜单 / 搜索 / 视角 -->
-  <view class="filter-bar">
-    <view class="filter-btn" bindtap="openFilter">
+  <view class="filterrow">
+    <view class="filtercap" bindtap="openFilter">
       <view class="icon-sliders"><view class="isl-line"></view><view class="isl-line"></view><view class="isl-line"></view></view>
-      <text>{{activeCategoryName}} · {{activeDimensionName}}</text>
+      <text class="filtercap-text">{{activeCategoryName}} · {{activeDimensionName}}</text>
       <view class="caret"></view>
     </view>
-    <view class="search-box">
-      <icon class="search-icon" type="search" size="14" color="#6E6A60" />
-      <input class="search-input" placeholder="搜索模型、厂商或任务" value="{{searchText}}" bindinput="onSearchInput" />
+    <view class="searchinline">
+      <view class="q-ic-search"></view>
+      <input class="search-input" placeholder="搜索模型、厂商" value="{{searchText}}" bindinput="onSearchInput" />
       <text wx:if="{{searchText}}" class="search-clear" bindtap="onSearchClear">✕</text>
     </view>
-    <view class="more-trigger" bindtap="openMore"><view class="icon-more"><text></text><text></text><text></text></view><text>更多</text></view>
+    <view class="morebtn" bindtap="openMore">
+      <view class="icon-more"><text></text><text></text><text></text></view>
+    </view>
   </view>
 
   <view class="region-row">
     <region-toggle value="{{region}}" total="{{regionCountTotal}}" domestic="{{regionCountCN}}" bind:change="onRegionToggle" />
   </view>
 
-  <!-- 今日概览 -->
-  <view wx:if="{{overview && !searchText}}" class="overview">
-    <view class="ov-head">
-      <text class="ov-label">今日榜首</text>
-      <view class="ov-head-right">
-        <text class="ov-sub">{{activeCategoryName}} · {{activeDimensionName}}</text>
-        <view class="ov-share" bindtap="onGeneratePoster">
-          <view class="icon-image"></view>
-          <text>{{generatingPoster ? '生成中…' : '海报'}}</text>
-        </view>
+  <view wx:if="{{overview && !searchText}}" class="today">
+    <view class="today-head">
+      <text class="featurepill"><text class="q-dot amber"></text>今日简报</text>
+      <view class="today-action" bindtap="onGeneratePoster">
+        <text class="q-ic-image"></text>
+        <text>{{generatingPoster ? '生成中…' : '生成图片'}}</text>
       </view>
     </view>
-    <view class="ov-grid">
-      <view class="ov-main">
-        <text class="ov-label">榜首</text>
-        <view class="ov-name-line">
-          <text class="ov-name">{{overview.top.name}}</text>
-        </view>
-        <text class="ov-value">{{overview.top.value}}<text wx:if="{{overview.top.delta}}" class="ov-delta">{{overview.top.delta}}</text></text>
+    <view class="today-main">
+      <view class="today-left">
+        <text class="today-label">今日榜首 · {{activeCategoryName}} · {{activeDimensionName}}</text>
+        <text class="today-name">{{overview.top.name}}</text>
       </view>
-      <view class="ov-item">
-        <text class="ov-label">{{overview.up.label}}</text>
-        <text class="ov-name">{{overview.up.name}}</text>
-        <text class="ov-value">{{overview.up.value}}</text>
-      </view>
-      <view class="ov-item">
-        <text class="ov-label">{{overview.third.label}}</text>
-        <text class="ov-name">{{overview.third.name}}</text>
-        <text class="ov-value">{{overview.third.value}}</text>
+      <view class="today-elo">
+        <text class="today-elo-k">{{isAgent ? '净提升率' : 'Elo'}}</text>
+        <text class="today-elo-v">{{overview.top.value}}<text wx:if="{{overview.top.delta}}" class="today-delta">{{overview.top.delta}}</text></text>
       </view>
     </view>
-    <text class="ov-note">{{conclusion}}</text>
+    <view class="minis">
+      <view class="mtile">
+        <text class="mtile-k">{{overview.up.label}}</text>
+        <view class="mtile-v"><text class="mtile-nm">{{overview.up.name}}</text><text class="mtile-num up">{{overview.up.value}}</text></view>
+      </view>
+      <view class="mtile">
+        <text class="mtile-k">{{overview.third.label}}</text>
+        <view class="mtile-v"><text class="mtile-nm">{{overview.third.name}}</text><text class="mtile-num">{{overview.third.value}}</text></view>
+      </view>
+    </view>
+    <text wx:if="{{conclusion}}" class="today-note">{{conclusion}}</text>
   </view>
 
-  <!-- 场景榜：首屏直达，不再放进底部 -->
-  <view wx:if="{{!searchText}}" class="scene-strip">
-    <text class="scene-strip-label">场景榜</text>
-    <scroll-view scroll-x class="scene-strip-scroll" enhanced show-scrollbar="{{false}}">
-      <navigator class="scene-strip-link" url="/pages/board-coding/board-coding">AI编程模型排行</navigator>
-      <navigator class="scene-strip-link" url="/pages/scene-writing/scene-writing">AI写作模型排行</navigator>
-      <navigator class="scene-strip-link" url="/pages/scene-vision/scene-vision">AI视觉理解模型排行</navigator>
-    </scroll-view>
-  </view>
-
-  <!-- 列头 -->
-  <view class="col-head">
-    <text class="ch-rank">#</text>
-    <text class="ch-model">模型</text>
-    <view class="ch-right">
-      <text>{{searchMode ? '分数' : (isAgent ? '净提升率' : 'Elo')}}</text>
-      <text>{{priceHeader}}</text>
-    </view>
+  <view wx:if="{{!searchText}}" class="scenerail">
+    <text class="scenerail-label">场景榜</text>
+    <navigator class="scenerail-link" url="/pages/board-coding/board-coding">AI编程模型排行</navigator>
+    <navigator class="scenerail-link" url="/pages/scene-writing/scene-writing">AI写作模型排行</navigator>
+    <navigator class="scenerail-link" url="/pages/scene-vision/scene-vision">AI视觉理解模型排行</navigator>
   </view>
 
   <view wx:if="{{searchMode && searchScenes.length}}" class="search-scenes">
@@ -90,19 +75,35 @@
     </view>
   </view>
 
-  <view wx:if="{{loading}}" class="center-box"><text>加载中</text></view>
-  <view wx:elif="{{displayModels.length===0 && !(searchMode && searchScenes.length)}}" class="center-box">
-    <text>{{region === 'cn' ? (searchText ? '国产暂无匹配，查看全部' : '该维度暂无国产模型') : (searchText ? '没有匹配的模型' : '该维度暂无数据')}}</text>
-    <view wx:if="{{region === 'cn'}}" class="search-chips">
-      <view class="search-chip" bindtap="onViewAll">查看全部 {{regionCountTotal}} 个</view>
-    </view>
-    <view wx:if="{{searchMode && region !== 'cn'}}" class="search-chips">
-      <view wx:for="{{searchChips}}" wx:key="id" class="search-chip" data-path="{{item.path}}" bindtap="onSearchSceneTap">{{item.name}}</view>
+  <view class="colhead">
+    <text class="ch-rank">#</text>
+    <text class="ch-model">模型</text>
+    <view class="ch-right">
+      <text>{{searchMode ? '分数' : (isAgent ? '净提升率' : 'Elo')}}</text>
+      <text>{{priceHeader}}</text>
     </view>
   </view>
 
-  <view wx:else class="list">
-    <view wx:for="{{displayModels}}" wx:key="name" class="row {{!searchMode && item.rank <= 3 ? 'row-top' : ''}}" data-name="{{item.name}}" bindtap="onModelTap">
+  <view wx:if="{{loading}}" class="center-box">
+    <view class="q-empty">
+      <text class="q-empty-title">加载中…</text>
+      <text class="q-empty-copy">正在读取榜单</text>
+    </view>
+  </view>
+  <view wx:elif="{{displayModels.length===0 && !(searchMode && searchScenes.length)}}" class="center-box">
+    <view class="q-empty">
+      <text class="q-empty-title">{{region === 'cn' ? (searchText ? '国产暂无匹配，查看全部' : '该维度暂无国产模型') : (searchText ? '没有匹配的模型' : '该维度暂无数据')}}</text>
+      <view wx:if="{{region === 'cn'}}" class="search-chips">
+        <view class="search-chip" bindtap="onViewAll">查看全部 {{regionCountTotal}} 个</view>
+      </view>
+      <view wx:if="{{searchMode && region !== 'cn'}}" class="search-chips">
+        <view wx:for="{{searchChips}}" wx:key="id" class="search-chip" data-path="{{item.path}}" bindtap="onSearchSceneTap">{{item.name}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:else class="listcard">
+    <view wx:for="{{displayModels}}" wx:key="name" class="row {{!searchMode && item.rank <= 3 ? 'row-top' : ''}} {{!searchMode && index === 0 ? 'row-first' : ''}}" data-name="{{item.name}}" bindtap="onModelTap">
       <text class="rank">{{item.rankDisplay}}</text>
       <view class="row-main">
         <view class="name-line">
@@ -128,7 +129,6 @@
 
   <poster id="poster" />
 
-  <!-- 更多：次级入口统一收口 -->
   <view wx:if="{{showMore}}" class="sheet-mask" bindtap="closeMore">
     <view class="more-sheet" catchtap="noop">
       <view class="sheet-head">
@@ -150,7 +150,7 @@
         <text class="sheet-label">工具</text>
         <view class="more-row">
           <navigator class="more-chip" url="/pages/budget/budget">预算选型</navigator>
-          <view class="more-chip" bindtap="onPosterFromMore">{{generatingPoster ? '生成中…' : '生成榜单图片'}}</view>
+          <view class="more-chip" bindtap="onPosterFromMore">{{generatingPoster ? '生成中…' : '生成图片'}}</view>
           <navigator class="more-chip" url="/pages/methodology/methodology">评分方法论</navigator>
         </view>
         <text class="sheet-label">热门模型</text>
@@ -170,7 +170,6 @@
     </view>
   </view>
 
-  <!-- 榜单选择 sheet -->
   <view wx:if="{{showFilter}}" class="sheet-mask" bindtap="closeFilter">
     <view class="sheet" catchtap="noop">
       <view class="sheet-head">

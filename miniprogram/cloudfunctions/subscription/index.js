@@ -227,11 +227,17 @@ exports.main = async (event) => {
     const emailChanged = nextEmail !== (doc.email || '');
     const emailVerified = emailChanged ? false : !!doc.emailVerified;
     // 空偏好不建记录；已有记录则删除
-    if (!topics.length && !channels.length && !nextEmail && !(doc.wechatQuota || 0)) {
+    if (!topics.length && !channels.length && !nextEmail) {
       try { await db.collection('subscriptions').doc(openid).remove(); } catch (e) {}
       return { code: 0, data: publicPrefs(null) };
     }
-    const data = Object.assign({}, doc, {
+    const verifyReset = emailChanged ? {
+      emailVerifyCode: '',
+      emailVerifyExpires: 0,
+      emailVerifySentAt: 0,
+      emailVerifyAttempts: 0,
+    } : {};
+    const data = Object.assign({}, doc, verifyReset, {
       topics,
       channels,
       preferredChannel: event.preferredChannel === 'wechat' ? 'wechat' : 'email',
@@ -316,7 +322,10 @@ exports.main = async (event) => {
   }
 
   if (action === 'cleanupInvalid') {
-    // 清理无效订阅：无主题无渠道，或选了邮箱渠道但邮箱为空；只删结构性无效记录
+    // 只允许服务端调用；清理结构性无效记录（与 save 删除条件一致）
+    if (openid && ctx.source !== 'wx_server' && ctx.SOURCE !== 'wx_server') {
+      return { code: -3, msg: 'forbidden' };
+    }
     let all = [], skip = 0;
     while (true) {
       const r = await db.collection('subscriptions').skip(skip).limit(100).get();
@@ -330,7 +339,7 @@ exports.main = async (event) => {
     for (const row of all) {
       const channels = Array.isArray(row.channels) ? row.channels : [];
       const topics = Array.isArray(row.topics) ? row.topics : [];
-      const badEmpty = !channels.length && !topics.length;
+      const badEmpty = !channels.length && !topics.length && !cleanEmail(row.email);
       const badEmail = channels.indexOf('email') >= 0 && !cleanEmail(row.email);
       if (badEmpty || badEmail) {
         try { await db.collection('subscriptions').doc(row._id).remove(); removed++; } catch (e) {}

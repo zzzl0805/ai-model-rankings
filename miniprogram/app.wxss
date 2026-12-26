@@ -1,28 +1,53 @@
-/* app.wxss - Global styles */
+/* app.wxss — Quiet Premium global tokens + legacy compatibility */
 page {
-  --color-primary: #0F172A;
-  --color-secondary: #0F172A;
-  --color-accent: #0F5EF0;
-  --color-accent-purple: #0F5EF0;
-  --color-gold: #0F172A;
-  --color-silver: #66707C;
-  --color-bronze: #0F172A;
+  /* Quiet Premium tokens (single source of truth; page CSS must not redefine) */
+  --q-bg: #F7F7F5;
+  --q-surface: #FFFFFF;
+  --q-soft: #F1F1EF;
+  --q-soft-2: #F5F5F3;
+  --q-ink: #17181A;
+  --q-ink-2: #4B4E54;
+  --q-muted: #66696F;
+  --q-line: #ECECEA;
+  --q-line-2: #E4E4E0;
+  --q-control: #767B83; /* borders/icons only; never as text color */
+  --q-blue: #1D4ED8;
+  --q-blue-soft: #EEF4FF;
+  --q-blue-tint: #F4F7FF;
+  --q-amber: #B45309;
+  --q-amber-soft: #FDF3E7;
+  --q-amber-ink: #9A3412;
+  --q-green: #047857;
+  --q-red: #B42318;
+  --q-card-shadow: 0 6px 22px rgba(23, 24, 26, .05);
+  --q-card-shadow-lift: 0 8px 28px rgba(23, 24, 26, .06);
+  --q-cta-shadow: 0 6px 16px rgba(29, 78, 216, .22);
+
+  /* legacy aliases (untouched pages keep working) */
+  --color-primary: #17181A;
+  --color-secondary: #17181A;
+  --color-accent: #1D4ED8;
+  --color-accent-purple: #1D4ED8;
+  --color-gold: #17181A;
+  --color-silver: #66696F;
+  --color-bronze: #17181A;
   --color-success: #047857;
   --color-warning: #B45309;
   --color-danger: #B42318;
-  --color-bg: #F6F7F9;
+  --color-bg: #F7F7F5;
   --color-card: #FFFFFF;
-  --color-text-primary: #0F172A;
-  --color-text-secondary: #5B6675;
-  --color-text-tertiary: #66707C;
-  --color-divider: #E4E8EE;
+  --color-text-primary: #17181A;
+  --color-text-secondary: #4B4E54;
+  --color-text-tertiary: #66696F;
+  --color-divider: #ECECEA;
 
-  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'HarmonyOS Sans', 'Segoe UI', sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif;
   font-size: 14px;
-  line-height: 1.6;
-  color: var(--color-text-primary);
-  background-color: var(--color-bg);
+  line-height: 1.55;
+  color: var(--q-ink);
+  background-color: var(--q-bg);
   box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
 }
 
 .container {
@@ -100,20 +125,13 @@ page {
 }
 
 .chip.active {
-  background: #EEF3FF;
-  color: var(--color-accent);
+  background: var(--q-blue-soft);
+  color: var(--q-blue);
   border-color: #C7D7FE;
 }
 
-/* Loading skeleton */
+/* Loading skeleton (static, no motion) */
 .skeleton {
-  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
-  background-size: 200% 100%;
-  animation: skeleton-loading 1.5s infinite;
+  background: var(--q-line);
   border-radius: 8rpx;
-}
-
-@keyframes skeleton-loading {
-  0% { background-position: 200% 0; }
-  100% { background-position: -200% 0; }
 }

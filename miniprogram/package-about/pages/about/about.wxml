@@ -5,7 +5,7 @@
     <view class="hero">
       <view class="hero-mark">AI</view>
       <text class="hero-name">AI模型排行</text>
-      <text class="hero-version">v2.0.1c</text>
+      <text class="hero-version">v2.9.0</text>
     </view>
 
     <!-- Description -->
@@ -65,7 +65,7 @@
           <text class="feature-index">07</text>
           <view class="feature-text">
             <text class="feature-name">前沿雷达</text>
-            <text class="feature-desc">9 条已回源事件、2 个任务预设（写内容/选型上线）、15 个产品数据记录；关注者/工程师/投资人三视角；投资人仅空态，不展示投资卡，不构成投资建议</text>
+            <text class="feature-desc">5 条已回源前沿事件、19 个产品数据记录；关注者/工程师/投资人三视角；投资人仅展示市场信号，不构成投资建议</text>
           </view>
         </view>
       </view>
@@ -93,7 +93,10 @@
         · 前沿内容依据公开来源与合成研究假设，不是真人访谈；lensCopy 为 AI 辅助整理、人工核对来源；数据快照不等于官方核实。
       </text>
       <text class="section-body">
-        · 本产品提供选型参考，不构成采购或投资建议；不开设投资卡，不提供投资建议。
+        · 本产品提供选型参考，不构成采购或投资建议；投资人视角仅展示市场信号，不构成投资建议。
+      </text>
+      <text class="section-body">
+        · 订阅隐私说明（更新于 2026-12-26）：仅当你主动开启「前沿订阅」时保存邮箱、openid 与订阅偏好，用于发送更新/验证码/一次性提醒与去重限频；记录存于微信云开发，邮件由境外服务 Resend 代发（涉及邮箱与邮件内容传输）；可在「我的」修改或关闭（仅关闭渠道不删除记录；未填邮箱且全部关闭并保存会删除），含邮箱记录可联系我们删除；详见隐私政策。
       </text>
     </view>
 

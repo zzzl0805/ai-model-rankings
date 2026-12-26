@@ -1,10 +1,10 @@
 {
   "project": "AI模型排行",
-  "currentVersion": "v2.8.0",
-  "stage": "v2.8.0 前沿页 UI 刷新已上传体验版（不提审）；云端前沿 2.0.1e:2026-12-22.10:a5044a42266a",
+  "currentVersion": "v2.9.0",
+  "stage": "v2.9.0 Quiet Premium UI + 隐私政策修订，待上传体验版（不提审）",
   "formalRelease": "v2.6.0 已通过审核",
   "updatedAt": "2026-12-26",
-  "summary": "前沿页 UI 重构已上传 v2.8.0 体验版：深色头条大卡 + 白卡列表 + 产品库中文简介；release.sh 全门禁 + 73/73 页 0 error；正式版仍 v2.6.0。",
+  "summary": "Quiet Premium 全站 UI 刷新（4 tab + 详情 + 前沿分包 + 57 SEO 页共享样式）已实现：quiet-ui/frontier-ui 通过、check_pages 73/73 0 error、full regression 17/17、主包余量 81,931 B；未上传。",
   "tasks": [
     {
       "id": "frontier",
@@ -195,14 +195,33 @@
       "area": "体验",
       "version": "v2.8.0",
       "detail": "深色头条大卡 + 白卡列表层级 + 产品库中文简介；单层 design tokens；保留筛选/视角/搜索/订阅/详情全部交互；check_frontier_ui 静态门禁；73/73 页 0 error；已上传体验版（不提审）"
+    },
+    {
+      "id": "quiet-premium-v29",
+      "title": "Quiet Premium 全站 UI 刷新（v2.9）",
+      "status": "done",
+      "area": "体验",
+      "version": "v2.9.0",
+      "detail": "单一系统无衬线 + #F7F7F5/#1D4ED8/≤5%琥珀；4 tab + 模型详情 + 前沿分包 + 57 SEO 共享样式；8 tab + 5 action 线性图标；quiet-ui/check_package_size 门禁；隐私政策不一致列为上传硬停止"
     }
   ],
-  "blockers": [],
+  "blockers": [
+    {
+      "id": "mp-privacy-guide",
+      "title": "提审前更新平台《用户隐私保护指引》",
+      "detail": "in-app 隐私政策已更新并修订阅云函数；微信公众平台《用户隐私保护指引》需声明邮箱/订阅消息/Resend 第三方接收方与跨境；本轮仅上传体验版，不提审"
+    }
+  ],
   "next": [
     {
-      "id": "ui-review-v28",
-      "title": "体验 v2.8.0 前沿页 UI",
-      "detail": "在体验版查看首屏头条/列表/产品库；记录停留、头条点击、订阅授权与回访；2 周无明显提升则回滚或继续 A/B"
+      "id": "fix-privacy-before-upload",
+      "title": "更新隐私政策与平台隐私指引",
+      "detail": "订阅按 openid 存邮箱，privacy.wxml 仍写不收集邮箱；更新前禁止上传/提审"
+    },
+    {
+      "id": "ui-review-v29",
+      "title": "体验 Quiet Premium 核心页",
+      "detail": "在体验版查看前沿/排行/选型/我的/详情/事件；记录首屏点击、订阅、回访；2 周无提升则回滚或 A/B"
     },
     {
       "id": "watch-frontier-auto",
@@ -211,9 +230,8 @@
     }
   ],
   "currentVersionFeatures": [
-    "国内外信号采集与评分",
-    "growth-actions 白盒日报",
-    "自动改标题/补页/内链",
+    "Quiet Premium 统一视觉与 AA",
+    "4 tab + 详情 + 前沿资讯",
     "73 页 0 error"
   ],
   "nextVersion": {
@@ -222,6 +240,18 @@
     "detail": "词聚类/意图分类/标题候选/周报摘要；白盒可回退，先评审再实现"
   },
   "versions": [
+    {
+      "version": "v2.9.0",
+      "title": "Quiet Premium 全站 UI 刷新",
+      "status": "已实现，本地验证通过，未上传",
+      "notes": [
+        "单一系统无衬线；浅灰白底/白卡/蓝交互/≤5%琥珀",
+        "4 tab + 详情 + 前沿分包 + 57 SEO 页",
+        "quiet-ui + frontier-ui 通过；73/73 页 0 error；full 17/17",
+        "主包 2,015,221 B（余量 81,931 B）",
+        "隐私政策不一致未关闭前禁止上传"
+      ]
+    },
     {
       "version": "v2.8.0",
       "title": "前沿页 UI 刷新",

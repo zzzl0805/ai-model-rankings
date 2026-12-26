@@ -1,5 +1,5 @@
 <view class="detail-page">
-  <view class="search-box"><icon type="search" size="14" color="#6B7280" /><input class="search-input" placeholder="搜模型、产品、能力（视频/Agent/开源）" bindinput="onInput" /></view>
+  <view class="search-box"><icon type="search" size="14" color="#66696F" /><input class="search-input" placeholder="搜模型、产品、能力（视频/Agent/开源）" bindinput="onInput" /></view>
   <view wx:if="{{!hasQuery}}" class="empty">输入关键词，搜索事件、产品、模型</view>
   <block wx:else>
     <view wx:if="{{!events.length && !products.length}}" class="empty">没有匹配结果</view>

@@ -142,7 +142,7 @@
   <view class="section">
     <view class="section-head">
       <text class="section-title">最近计算</text>
-      <text class="section-hint" wx:if="{{calcHistory.length}}" bindtap="onClearCalc">清空</text>
+      <text class="section-hint section-action" wx:if="{{calcHistory.length}}" bindtap="onClearCalc">清空</text>
     </view>
 
     <view wx:if="{{!calcHistory.length}}" class="empty">

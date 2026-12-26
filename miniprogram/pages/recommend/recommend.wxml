@@ -1,8 +1,7 @@
 <!-- pages/recommend/recommend.wxml -->
 <view class="page">
-  <view class="header">
-    <text class="header-title">选型</text>
-    <text class="header-sub">场景、预算、对比与成本</text>
+  <view class="q-intro">
+    <text class="q-intro-text">场景、预算、对比与成本</text>
   </view>
 
   <view class="region-row">
@@ -97,7 +96,6 @@
 
     <!-- 空状态 -->
     <view wx:else class="center-box">
-      <text class="empty-icon">🤷</text>
       <text class="center-text">{{region === 'cn' ? '暂无国产模型' : '暂无该场景的推荐数据'}}</text>
       <view wx:if="{{region === 'cn'}}" class="search-chips">
         <view class="search-chip" bindtap="onViewAll">查看全部 {{regionCountTotal}} 个</view>

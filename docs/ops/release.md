@@ -20,8 +20,10 @@ release.sh 是排他入口，按顺序执行：
 5. `check_fixture` → `check_audit` → `check_cost_value`
 6. `check_radar`（数据 schema/禁词/本地快照/分包归属）
 6.1 `check_radar_sync`（merge/stale/幂等/内容真值/CI 契约）
-7. `check_frontier`（前沿数据/三视角/50 页契约）
-8. `check_pages`（app.json + subpackages 动态生成，硬断言 50 页，0 console error）
+7. `check_frontier`（前沿数据/三视角/契约）
+7.1 `check_quiet_ui`（Quiet Premium tokens/AA/绑定/共享类/固定文案/图标/路由/包体）
+7.2 `check_frontier_ui`（前沿页 UI hooks/类/声明格式）
+8. `check_pages`（app.json + subpackages 动态生成，硬断言 73 页，0 console error）
 7. `health_check --cloud`
 8. 主包体积（逐文件 `st_size` 求和，排除 subpackage/cloudfunctions/packOptions.ignore，<2MB）
 9. 生成 release manifest（commit/dataVersion/page count/gate 结果/gate hash）
@@ -49,6 +51,7 @@ RELEASE_FAIL_STEP=check_identity WECHAT_CLI=/tmp/fake-wechat-cli scripts/release
 - [ ] 新增的埋点事件已在后台创建（如本次有）
 - [ ] 新增云函数已部署（v1.3 起含 `wxacode`，未部署时海报自动降级为文字落款）
 - [ ] 《用户隐私保护指引》已声明「相册（仅写入）」（否则保存海报报 errno 112）。路径：mp.weixin.qq.com →「设置」→「服务内容声明」→「用户隐私保护指引」→ 去完善/更新；用途写「仅用于保存用户生成的图片到相册，不读取相册内容」
+- [ ] 《用户隐私保护指引》已补充声明：邮箱（仅主动开启订阅时收集，用于更新邮件/验证码）、订阅消息/openid（逐次授权后发送一次性提醒）、第三方接收方（微信云开发/腾讯云、Resend 境外邮件代发、微信订阅消息）；提审前必须完成并保存
 - [ ] 云开发控制台把 `wxacode`、`searchSubmit` 超时改为 20 秒（`config.json` 不生效，当前 3 秒）
 - [ ] 微信搜一搜「内容接入」已开通：测试数据 → 审核 → 正式数据（见 docs/ops/search.md）
 - [ ] 真机回归：保存海报到相册、分享图片；Android 后台状态点对比分享卡片（热启动）

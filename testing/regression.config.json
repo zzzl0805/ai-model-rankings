@@ -265,6 +265,48 @@
       "report": "stdout + regression report"
     },
     {
+      "id": "quiet-ui",
+      "layer": "L1",
+      "tier": "quick",
+      "required": true,
+      "command": [
+        "node",
+        "scripts/check_quiet_ui.js"
+      ],
+      "goalIds": [
+        "G-001",
+        "G-002",
+        "G-003",
+        "G-005"
+      ],
+      "capabilityIds": [
+        "C-001",
+        "C-002",
+        "C-005",
+        "C-006"
+      ],
+      "triggers": [
+        "miniprogram/app.json",
+        "miniprogram/app.wxss",
+        "miniprogram/pages/frontier/**",
+        "miniprogram/pages/index/**",
+        "miniprogram/pages/detail/**",
+        "miniprogram/pages/recommend/**",
+        "miniprogram/pages/mine/**",
+        "miniprogram/package-frontier/**",
+        "miniprogram/styles/**",
+        "miniprogram/templates/**",
+        "miniprogram/components/**",
+        "miniprogram/assets/icons/**",
+        "miniprogram/package-about/pages/about/about.wxml",
+        "scripts/check_quiet_ui.js",
+        "scripts/check_package_size.js"
+      ],
+      "baseline": "Quiet Premium tokens/AA/绑定/共享类/固定文案/图标/路由/包体",
+      "threshold": "0 fail; main package <2MB and headroom >=20KB",
+      "report": "stdout + regression JSON"
+    },
+    {
       "id": "frontier-golden",
       "layer": "L2",
       "tier": "full",
@@ -489,7 +531,10 @@
         ".github/workflows/frontier-*.yml",
         "tests/evals/eval_frontier_auto.py",
         "tests/golden/frontier_auto_golden.json",
-        "tests/smoke/test_goal_smoke.py"
+        "tests/smoke/test_goal_smoke.py",
+        "miniprogram/pages/frontier/**",
+        "miniprogram/package-frontier/**",
+        "miniprogram/app.wxss"
       ],
       "suites": [
         "frontier-auto-unit",
@@ -500,7 +545,8 @@
         "smoke",
         "push-copy",
         "email-template",
-        "frontier-ui"
+        "frontier-ui",
+        "quiet-ui"
       ]
     },
     {
@@ -589,6 +635,29 @@
         "smoke",
         "deploy-consistency",
         "frontier-ui"
+      ]
+    },
+    {
+      "id": "ui",
+      "layer": "L3",
+      "match": [
+        "miniprogram/app.json",
+        "miniprogram/app.wxss",
+        "miniprogram/pages/**",
+        "miniprogram/package-frontier/**",
+        "miniprogram/styles/**",
+        "miniprogram/templates/**",
+        "miniprogram/components/**",
+        "miniprogram/assets/icons/**",
+        "scripts/check_quiet_ui.js",
+        "scripts/check_package_size.js",
+        "scripts/check_frontier_ui.js",
+        "miniprogram/package-about/**"
+      ],
+      "suites": [
+        "quiet-ui",
+        "frontier-ui",
+        "smoke"
       ]
     }
   ],
