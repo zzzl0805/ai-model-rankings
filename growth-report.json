@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T15:02:48Z",
+  "generatedAt": "2026-12-26T19:31:45Z",
   "goal": {
     "northStar": "微信搜一搜自然搜索 UV",
     "stages": [
@@ -20,7 +20,7 @@
     "indexedPages": null
   },
   "inputs": {
-    "signalsObservedAt": "2026-12-26T23:02:22+08:00",
+    "signalsObservedAt": "2026-12-27T03:31:33+08:00",
     "sources": [
       "hf",
       "hn",
@@ -33,7 +33,7 @@
     ],
     "sourceErrors": [],
     "candidates": 1,
-    "observing": 6,
+    "observing": 9,
     "searchQueries": 0
   },
   "warnings": [
@@ -43,9 +43,9 @@
   ],
   "scoring": "搜一搜需求分（曝光档位 0/20/40/60/80/100，CTR≥8% +10 / <2% -10；无数据 0）+ 外部热度分（候选分 0-100），两路都有等权平均；动作加分 create_page +20 / rewrite_title +10；priority 0-100。",
   "actions": {
-    "total": 3,
+    "total": 4,
     "byAction": {
-      "create_page": 2,
+      "create_page": 3,
       "monitor": 1
     },
     "top": [
@@ -62,6 +62,36 @@
         "page": null,
         "evidence": [
           "external: score=10 sources=['hf']"
+        ],
+        "why": [
+          "搜一搜需求分 0（曝光=None, CTR=None）",
+          "混合权重 search=0.5 external=0.5，动作加分=20",
+          "外部热度分 10（候选分=10）",
+          "动作=create_page，原因=no_page_for_query，自动可执行=true"
+        ],
+        "score": {
+          "searchDemand": 0,
+          "externalDemand": 10,
+          "combined": 10,
+          "actionBoost": 20
+        },
+        "externalScore": 10,
+        "impressions": null,
+        "ctr": null
+      },
+      {
+        "query": "qwen/qwen3-30b-a3b-instruct-2507:tee",
+        "canonicalKey": "qwenqwen330ba3binstruct2507tee",
+        "action": "create_page",
+        "reason": "no_page_for_query",
+        "autoApplicable": true,
+        "priority": 30,
+        "sources": [
+          "external"
+        ],
+        "page": null,
+        "evidence": [
+          "external: score=10 sources=['openrouter']"
         ],
         "why": [
           "搜一搜需求分 0（曝光=None, CTR=None）",
@@ -115,7 +145,7 @@
         "action": "monitor",
         "reason": "covered",
         "autoApplicable": false,
-        "priority": 21,
+        "priority": 15,
         "sources": [
           "external"
         ],
@@ -126,21 +156,21 @@
           "title": "OpenAI-6.3 Astra 排名与价格"
         },
         "evidence": [
-          "external: score=21.0 sources=['cn_media', 'hn', 'news']"
+          "external: score=15.0 sources=['cn_media', 'hn']"
         ],
         "why": [
           "搜一搜需求分 0（曝光=None, CTR=None）",
           "混合权重 search=0.5 external=0.5，动作加分=0",
-          "外部热度分 21（候选分=21.0）",
+          "外部热度分 15（候选分=15.0）",
           "动作=monitor，原因=covered，自动可执行=false"
         ],
         "score": {
           "searchDemand": 0,
-          "externalDemand": 21,
-          "combined": 21,
+          "externalDemand": 15,
+          "combined": 15,
           "actionBoost": 0
         },
-        "externalScore": 21.0,
+        "externalScore": 15.0,
         "impressions": null,
         "ctr": null
       }

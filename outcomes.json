@@ -30,6 +30,51 @@
       "after": null,
       "effect": null,
       "status": "pending"
+    },
+    {
+      "id": "a63069bd7a46cc3b",
+      "createdDate": "2026-12-27",
+      "query": "meta-models/Muse-Glimmer-1.5-30B",
+      "canonicalKey": "metamodelsmuseglimmer1530b",
+      "action": "create_page",
+      "reason": "no_page_for_query",
+      "sources": [
+        "external"
+      ],
+      "before": null,
+      "after": null,
+      "effect": null,
+      "status": "pending"
+    },
+    {
+      "id": "d0f7f6481f44c6f2",
+      "createdDate": "2026-12-27",
+      "query": "qwen/qwen3-30b-a3b-instruct-2507:tee",
+      "canonicalKey": "qwenqwen330ba3binstruct2507tee",
+      "action": "create_page",
+      "reason": "no_page_for_query",
+      "sources": [
+        "external"
+      ],
+      "before": null,
+      "after": null,
+      "effect": null,
+      "status": "pending"
+    },
+    {
+      "id": "a92031695561f5f1",
+      "createdDate": "2026-12-27",
+      "query": "Qwen/Qwen4-35B-A3B",
+      "canonicalKey": "qwenqwen435ba3b",
+      "action": "create_page",
+      "reason": "no_page_for_query",
+      "sources": [
+        "external"
+      ],
+      "before": null,
+      "after": null,
+      "effect": null,
+      "status": "pending"
     }
   ]
 }
