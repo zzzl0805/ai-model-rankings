@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-27T09:44:01Z",
+  "generatedAt": "2026-12-27T16:46:14Z",
   "searchDate": "2026-12-20",
   "searchStatus": "no_data",
   "uv": null,
@@ -24,36 +24,6 @@
       "page": null,
       "evidence": [
         "external: score=10 sources=['hf']"
-      ],
-      "why": [
-        "搜一搜需求分 0（曝光=None, CTR=None）",
-        "混合权重 search=0.5 external=0.5，动作加分=20",
-        "外部热度分 10（候选分=10）",
-        "动作=create_page，原因=no_page_for_query，自动可执行=true"
-      ],
-      "score": {
-        "searchDemand": 0,
-        "externalDemand": 10,
-        "combined": 10,
-        "actionBoost": 20
-      },
-      "externalScore": 10,
-      "impressions": null,
-      "ctr": null
-    },
-    {
-      "query": "meta/muse-glimmer-1.5:tee",
-      "canonicalKey": "museglimmer15tee",
-      "action": "create_page",
-      "reason": "no_page_for_query",
-      "autoApplicable": true,
-      "priority": 30,
-      "sources": [
-        "external"
-      ],
-      "page": null,
-      "evidence": [
-        "external: score=10 sources=['openrouter']"
       ],
       "why": [
         "搜一搜需求分 0（曝光=None, CTR=None）",
