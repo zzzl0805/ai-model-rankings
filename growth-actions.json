@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-27T02:42:30Z",
+  "generatedAt": "2026-12-27T09:44:01Z",
   "searchDate": "2026-12-20",
   "searchStatus": "no_data",
   "uv": null,
@@ -12,8 +12,8 @@
   ],
   "actions": [
     {
-      "query": "deepseek/deepseek-v3.2:tee",
-      "canonicalKey": "deepseekdeepseekv32tee",
+      "query": "meta-models/Muse-Glimmer-1.5-30B",
+      "canonicalKey": "metamodelsmuseglimmer1530b",
       "action": "create_page",
       "reason": "no_page_for_query",
       "autoApplicable": true,
@@ -23,7 +23,7 @@
       ],
       "page": null,
       "evidence": [
-        "external: score=10 sources=['openrouter']"
+        "external: score=10 sources=['hf']"
       ],
       "why": [
         "搜一搜需求分 0（曝光=None, CTR=None）",
@@ -42,8 +42,8 @@
       "ctr": null
     },
     {
-      "query": "meta-models/Muse-Glimmer-1.5-30B",
-      "canonicalKey": "metamodelsmuseglimmer1530b",
+      "query": "meta/muse-glimmer-1.5:tee",
+      "canonicalKey": "museglimmer15tee",
       "action": "create_page",
       "reason": "no_page_for_query",
       "autoApplicable": true,
@@ -53,7 +53,7 @@
       ],
       "page": null,
       "evidence": [
-        "external: score=10 sources=['hf']"
+        "external: score=10 sources=['openrouter']"
       ],
       "why": [
         "搜一搜需求分 0（曝光=None, CTR=None）",
