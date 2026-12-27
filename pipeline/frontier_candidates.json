@@ -1,0 +1,594 @@
+{
+  "schemaVersion": "1.1",
+  "generatedAt": "2026-12-27T14:07:24+08:00",
+  "today": "2026-12-27",
+  "sources": [
+    {
+      "id": "openai",
+      "required": true,
+      "ok": true,
+      "count": 3,
+      "skipped": false,
+      "error": ""
+    },
+    {
+      "id": "google",
+      "required": true,
+      "ok": true,
+      "count": 2,
+      "skipped": false,
+      "error": ""
+    },
+    {
+      "id": "anthropic",
+      "required": true,
+      "ok": true,
+      "count": 1,
+      "skipped": false,
+      "error": ""
+    },
+    {
+      "id": "deepseek",
+      "required": true,
+      "ok": true,
+      "count": 1,
+      "skipped": false,
+      "error": ""
+    },
+    {
+      "id": "deepmind",
+      "required": false,
+      "ok": true,
+      "count": 4,
+      "skipped": false,
+      "error": ""
+    },
+    {
+      "id": "mistral",
+      "required": false,
+      "ok": true,
+      "count": 0,
+      "skipped": false,
+      "error": ""
+    },
+    {
+      "id": "seed",
+      "required": false,
+      "ok": true,
+      "count": 0,
+      "skipped": false,
+      "error": ""
+    },
+    {
+      "id": "hf",
+      "required": false,
+      "ok": true,
+      "count": 6,
+      "skipped": false,
+      "error": ""
+    },
+    {
+      "id": "lead",
+      "required": false,
+      "ok": true,
+      "count": 10,
+      "skipped": false,
+      "error": "",
+      "observedAt": "2026-12-27T10:42:19+08:00"
+    }
+  ],
+  "candidates": [
+    {
+      "tier": "official",
+      "sourceId": "anthropic",
+      "sourceName": "Anthropic News",
+      "model": "Claude Opus 5.6 & Sonnet 5.6",
+      "vendor": "Anthropic",
+      "title": "Introducing Claude Opus 5.6 and Claude Sonnet 5.6",
+      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "publishedAt": "2026-12-21",
+      "autoPublishEligible": true,
+      "leadScore": 0.0,
+      "leadMatched": false,
+      "leadSignals": []
+    },
+    {
+      "tier": "official",
+      "sourceId": "openai",
+      "sourceName": "OpenAI News",
+      "model": "OpenAI-6.2 Cyber",
+      "vendor": "OpenAI",
+      "title": "Introducing OpenAI-6.2 Cyber and cyber-critical models in Daybreak",
+      "url": "https://openai.com/index/introducing-gpt-6-2-cyber",
+      "publishedAt": "2026-12-21",
+      "autoPublishEligible": true,
+      "leadScore": 0.0,
+      "leadMatched": false,
+      "leadSignals": []
+    },
+    {
+      "tier": "official",
+      "sourceId": "google",
+      "sourceName": "Google AI Blog",
+      "model": "EmbeddingGemma",
+      "vendor": "Google",
+      "title": "Introducing EmbeddingGemma for Biomedicine",
+      "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed",
+      "publishedAt": "2026-12-18",
+      "autoPublishEligible": true,
+      "leadScore": 0.0,
+      "leadMatched": false,
+      "leadSignals": []
+    },
+    {
+      "tier": "official",
+      "sourceId": "openai",
+      "sourceName": "OpenAI News",
+      "model": "OpenAI-Live-1.2",
+      "vendor": "OpenAI",
+      "title": "Introducing OpenAI-Live-1.2 with full-duplex video",
+      "url": "https://openai.com/index/introducing-gpt-live-1-2",
+      "publishedAt": "2026-12-18",
+      "autoPublishEligible": true,
+      "leadScore": 0.0,
+      "leadMatched": false,
+      "leadSignals": []
+    },
+    {
+      "tier": "official",
+      "sourceId": "deepmind",
+      "sourceName": "Google DeepMind",
+      "model": "Gemini Live 1 & Gemini Live Duplex 1",
+      "vendor": "Google",
+      "title": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1",
+      "publishedAt": "2026-12-17",
+      "autoPublishEligible": true,
+      "leadScore": 0.0,
+      "leadMatched": false,
+      "leadSignals": []
+    },
+    {
+      "tier": "official",
+      "sourceId": "google",
+      "sourceName": "Google AI Blog",
+      "model": "Gemini Titanium",
+      "vendor": "Google",
+      "title": "Advancing frontier cyber defense with Gemini Titanium",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense",
+      "publishedAt": "2026-12-17",
+      "autoPublishEligible": true,
+      "leadScore": 0.0,
+      "leadMatched": false,
+      "leadSignals": []
+    },
+    {
+      "tier": "official",
+      "sourceId": "deepmind",
+      "sourceName": "Google DeepMind",
+      "model": "Lyria 4",
+      "vendor": "Google",
+      "title": "Lyria 4: Evolving music generation into co-production",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4",
+      "publishedAt": "2026-12-16",
+      "autoPublishEligible": true,
+      "leadScore": 0.0,
+      "leadMatched": false,
+      "leadSignals": []
+    },
+    {
+      "tier": "official",
+      "sourceId": "deepmind",
+      "sourceName": "Google DeepMind",
+      "model": "Gemini Decision 2",
+      "vendor": "Google",
+      "title": "Gemini Decision 2: A frontier decision model",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2",
+      "publishedAt": "2026-12-15",
+      "autoPublishEligible": true,
+      "leadScore": 0.0,
+      "leadMatched": false,
+      "leadSignals": []
+    },
+    {
+      "tier": "official",
+      "sourceId": "openai",
+      "sourceName": "OpenAI News",
+      "model": "Skydive",
+      "vendor": "OpenAI",
+      "title": "Meet Skydive",
+      "url": "https://openai.com/index/meet-skydive",
+      "publishedAt": "2026-12-15",
+      "autoPublishEligible": true,
+      "leadScore": 0.0,
+      "leadMatched": false,
+      "leadSignals": []
+    },
+    {
+      "tier": "official",
+      "sourceId": "deepseek",
+      "sourceName": "DeepSeek API Docs",
+      "model": "DeepSeek-V4.1-Flash-1214",
+      "vendor": "DeepSeek",
+      "title": "DeepSeek-V4.1-Flash-1214: More Autonomy, Less Effort",
+      "url": "https://api-docs.deepseek.com/news/news261214",
+      "publishedAt": "2026-12-14",
+      "autoPublishEligible": true,
+      "leadScore": 100.0,
+      "leadMatched": true,
+      "leadSignals": [
+        {
+          "source": "hf",
+          "metric": "trending_new",
+          "value": 636.0,
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
+        }
+      ]
+    }
+  ],
+  "platformCandidates": [
+    {
+      "tier": "platform-candidate",
+      "org": "tencent",
+      "model": "Hy4.1-flash",
+      "vendor": "Tencent",
+      "url": "https://huggingface.co/tencent/Hy4.1-flash",
+      "createdAtBj": "2026-12-22",
+      "tags": [
+        "transformers",
+        "safetensors",
+        "hy_v4_flash",
+        "text-generation",
+        "hunyuan",
+        "hy4.1-flash",
+        "moe",
+        "multimodal"
+      ],
+      "reason": "ok",
+      "autoPublishEligible": false
+    },
+    {
+      "tier": "platform-candidate",
+      "org": "tencent",
+      "model": "Qwen4-35B-A3B-DSpine2-b8",
+      "vendor": "Tencent",
+      "url": "https://huggingface.co/tencent/Qwen4-35B-A3B-DSpine2-b8",
+      "createdAtBj": "2026-12-17",
+      "tags": [
+        "safetensors",
+        "qwen3",
+        "dspine",
+        "dspine2",
+        "speculative-decoding",
+        "draft-model",
+        "sglang",
+        "qwen4"
+      ],
+      "reason": "ok",
+      "autoPublishEligible": false
+    },
+    {
+      "tier": "platform-candidate",
+      "org": "google",
+      "model": "gnm-expression-mapper-v4",
+      "vendor": "Google",
+      "url": "https://huggingface.co/google/gnm-expression-mapper-v4",
+      "createdAtBj": "2026-12-16",
+      "tags": [
+        "tflite",
+        "3d",
+        "human-head",
+        "digital-humans",
+        "license:apache-2.0",
+        "region:us"
+      ],
+      "reason": "ok",
+      "autoPublishEligible": false
+    },
+    {
+      "tier": "platform-candidate",
+      "org": "google",
+      "model": "gmr-v4",
+      "vendor": "Google",
+      "url": "https://huggingface.co/google/gmr-v4",
+      "createdAtBj": "2026-12-16",
+      "tags": [
+        "tflite",
+        "3d",
+        "computer-vision",
+        "human-head",
+        "mesh",
+        "3dmm",
+        "head-tracking",
+        "digital-humans"
+      ],
+      "reason": "ok",
+      "autoPublishEligible": false
+    },
+    {
+      "tier": "platform-candidate",
+      "org": "google",
+      "model": "glr-v4",
+      "vendor": "Google",
+      "url": "https://huggingface.co/google/glr-v4",
+      "createdAtBj": "2026-12-16",
+      "tags": [
+        "tflite",
+        "computer-vision",
+        "human-head",
+        "head-tracking",
+        "digital-humans",
+        "license:apache-2.0",
+        "region:us"
+      ],
+      "reason": "ok",
+      "autoPublishEligible": false
+    },
+    {
+      "tier": "platform-candidate",
+      "org": "google",
+      "model": "gnm-v4",
+      "vendor": "Google",
+      "url": "https://huggingface.co/google/gnm-v4",
+      "createdAtBj": "2026-12-15",
+      "tags": [
+        "3d",
+        "computer-vision",
+        "human-head",
+        "human-body",
+        "mesh",
+        "3dmm",
+        "parametric-model",
+        "head-tracking"
+      ],
+      "reason": "ok",
+      "autoPublishEligible": false
+    }
+  ],
+  "leadOnly": [
+    {
+      "tier": "lead",
+      "key": "qwen435ba3b",
+      "query": "Qwen/Qwen4-35B-A3B",
+      "score": 100.0,
+      "rawValue": 649.0,
+      "status": "observing",
+      "observedAt": "2026-12-27T10:42:19+08:00",
+      "sources": [
+        {
+          "source": "hf",
+          "metric": "trending_new",
+          "value": 649.0,
+          "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+        }
+      ],
+      "urls": [
+        "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+      ],
+      "matched": false,
+      "platformMatched": false
+    },
+    {
+      "tier": "lead",
+      "key": "deepseekv41flash1214",
+      "query": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "score": 100.0,
+      "rawValue": 636.0,
+      "status": "observing",
+      "observedAt": "2026-12-27T10:42:19+08:00",
+      "sources": [
+        {
+          "source": "hf",
+          "metric": "trending_new",
+          "value": 636.0,
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
+        }
+      ],
+      "urls": [
+        "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
+      ],
+      "matched": true,
+      "platformMatched": false
+    },
+    {
+      "tier": "lead",
+      "key": "museglimmer1530b",
+      "query": "meta-models/Muse-Glimmer-1.5-30B",
+      "score": 100.0,
+      "rawValue": 918.0,
+      "status": "observing",
+      "observedAt": "2026-12-27T10:42:19+08:00",
+      "sources": [
+        {
+          "source": "hf",
+          "metric": "trending_new",
+          "value": 918.0,
+          "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B"
+        }
+      ],
+      "urls": [
+        "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B"
+      ],
+      "matched": false,
+      "platformMatched": false
+    },
+    {
+      "tier": "lead",
+      "key": "nemochonknano95ba7bpreview",
+      "query": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "score": 100.0,
+      "rawValue": 790.0,
+      "status": "observing",
+      "observedAt": "2026-12-27T10:42:19+08:00",
+      "sources": [
+        {
+          "source": "hf",
+          "metric": "trending_new",
+          "value": 790.0,
+          "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview"
+        }
+      ],
+      "urls": [
+        "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview"
+      ],
+      "matched": false,
+      "platformMatched": false
+    },
+    {
+      "tier": "lead",
+      "key": "glm54",
+      "query": "zai-org/GLM-5.4",
+      "score": 100.0,
+      "rawValue": 812.0,
+      "status": "observing",
+      "observedAt": "2026-12-27T10:42:19+08:00",
+      "sources": [
+        {
+          "source": "hf",
+          "metric": "trending_new",
+          "value": 812.0,
+          "url": "https://huggingface.co/zai-org/GLM-5.4"
+        }
+      ],
+      "urls": [
+        "https://huggingface.co/zai-org/GLM-5.4"
+      ],
+      "matched": false,
+      "platformMatched": false
+    },
+    {
+      "tier": "lead",
+      "key": "用ai辅助生成的图片有著作权吗",
+      "query": "用AI辅助生成的图片有著作权吗",
+      "score": 49.0,
+      "rawValue": 49,
+      "status": "observing",
+      "observedAt": "2026-12-27T10:42:19+08:00",
+      "sources": [
+        {
+          "source": "baidu_hot",
+          "metric": "baidu_hot_rank",
+          "value": 49,
+          "url": "https://www.baidu.com/s?wd=%E7%94%A8AI%E8%BE%85%E5%8A%A9%E7%94%9F%E6%88%90%E7%9A%84%E5%9B%BE%E7%89%87%E6%9C%89%E8%91%97%E4%BD%9C%E6%9D%83%E5%90%97"
+        }
+      ],
+      "urls": [
+        "https://www.baidu.com/s?wd=%E7%94%A8AI%E8%BE%85%E5%8A%A9%E7%94%9F%E6%88%90%E7%9A%84%E5%9B%BE%E7%89%87%E6%9C%89%E8%91%97%E4%BD%9C%E6%9D%83%E5%90%97"
+      ],
+      "matched": false,
+      "platformMatched": false
+    },
+    {
+      "tier": "lead",
+      "key": "deepseek开放图片搜索api千次仅5元",
+      "query": "DeepSeek开放图片搜索API 千次仅5元",
+      "score": 39.0,
+      "rawValue": 39,
+      "status": "observing",
+      "observedAt": "2026-12-27T10:42:19+08:00",
+      "sources": [
+        {
+          "source": "baidu_hot",
+          "metric": "baidu_hot_rank",
+          "value": 39,
+          "url": "https://www.baidu.com/s?wd=DeepSeek%E5%BC%80%E6%94%BE%E5%9B%BE%E7%89%87%E6%90%9C%E7%B4%A2API+%E5%8D%83%E6%AC%A1%E4%BB%855%E5%85%83"
+        }
+      ],
+      "urls": [
+        "https://www.baidu.com/s?wd=DeepSeek%E5%BC%80%E6%94%BE%E5%9B%BE%E7%89%87%E6%90%9C%E7%B4%A2API+%E5%8D%83%E6%AC%A1%E4%BB%855%E5%85%83"
+      ],
+      "matched": false,
+      "platformMatched": false
+    },
+    {
+      "tier": "lead",
+      "key": "ai用代码拍片了影视行业该慌吗",
+      "query": "AI用代码拍片了 影视行业该慌吗",
+      "score": 28.0,
+      "rawValue": 28,
+      "status": "observing",
+      "observedAt": "2026-12-27T10:42:19+08:00",
+      "sources": [
+        {
+          "source": "baidu_hot",
+          "metric": "baidu_hot_rank",
+          "value": 28,
+          "url": "https://www.baidu.com/s?wd=AI%E7%94%A8%E4%BB%A3%E7%A0%81%E6%8B%8D%E7%89%87%E4%BA%86+%E5%BD%B1%E8%A7%86%E8%A1%8C%E4%B8%9A%E8%AF%A5%E6%85%8C%E5%90%97"
+        }
+      ],
+      "urls": [
+        "https://www.baidu.com/s?wd=AI%E7%94%A8%E4%BB%A3%E7%A0%81%E6%8B%8D%E7%89%87%E4%BA%86+%E5%BD%B1%E8%A7%86%E8%A1%8C%E4%B8%9A%E8%AF%A5%E6%85%8C%E5%90%97"
+      ],
+      "matched": false,
+      "platformMatched": false
+    },
+    {
+      "tier": "lead",
+      "key": "黑客用ai攻击多家银企直联支付账户",
+      "query": "黑客用AI攻击多家银企直联支付账户",
+      "score": 6.0,
+      "rawValue": 6,
+      "status": "observing",
+      "observedAt": "2026-12-27T10:42:19+08:00",
+      "sources": [
+        {
+          "source": "baidu_hot",
+          "metric": "baidu_hot_rank",
+          "value": 6,
+          "url": "https://www.baidu.com/s?wd=%E9%BB%91%E5%AE%A2%E7%94%A8AI%E6%94%BB%E5%87%BB%E5%A4%9A%E5%AE%B6%E9%93%B6%E4%BC%81%E7%9B%B4%E8%81%94%E6%94%AF%E4%BB%98%E8%B4%A6%E6%88%B7"
+        }
+      ],
+      "urls": [
+        "https://www.baidu.com/s?wd=%E9%BB%91%E5%AE%A2%E7%94%A8AI%E6%94%BB%E5%87%BB%E5%A4%9A%E5%AE%B6%E9%93%B6%E4%BC%81%E7%9B%B4%E8%81%94%E6%94%AF%E4%BB%98%E8%B4%A6%E6%88%B7"
+      ],
+      "matched": false,
+      "platformMatched": false
+    },
+    {
+      "tier": "lead",
+      "key": "deepseekv32tee",
+      "query": "deepseek/deepseek-v3.2:tee",
+      "score": 1.0,
+      "rawValue": 1,
+      "status": "observing",
+      "observedAt": "2026-12-27T10:42:19+08:00",
+      "sources": [
+        {
+          "source": "openrouter",
+          "metric": "new_model",
+          "value": 1,
+          "url": "https://openrouter.ai/"
+        }
+      ],
+      "urls": [
+        "https://openrouter.ai/"
+      ],
+      "matched": false,
+      "platformMatched": false
+    }
+  ],
+  "summary": {
+    "official": 10,
+    "platformCandidate": 6,
+    "leadOnly": 10,
+    "leadMatched": 1,
+    "platformMatched": 0,
+    "topLead": [
+      {
+        "query": "Qwen/Qwen4-35B-A3B",
+        "score": 100.0,
+        "source": "hf"
+      },
+      {
+        "query": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+        "score": 100.0,
+        "source": "hf"
+      },
+      {
+        "query": "meta-models/Muse-Glimmer-1.5-30B",
+        "score": 100.0,
+        "source": "hf"
+      }
+    ]
+  }
+}

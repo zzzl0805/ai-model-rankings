@@ -1,13 +1,13 @@
 {
   "schemaVersion": "2.0.1e",
-  "contentVersion": "2026-12-22.10",
-  "contentHash": "a5044a42266a316e2535c38c9ba8b013481cbd3cb0157e9d7086f1c1a40438d0",
+  "contentVersion": "2026-12-27.1",
+  "contentHash": "90d89e233f9808b2f50ee76b5ef6a9b44808ee0a27a3d743746bee2cc88cc2db",
   "hashAlgorithm": "sha256-canonical-json-v1",
   "enabled": true,
   "updated": "",
   "revision": "2026-12-17T18:00:00+00:00",
-  "frontierRevision": "2.0.1e:2026-12-22.10:a5044a42266a",
-  "contentReviewedAt": "2026-12-22",
+  "frontierRevision": "2.0.1e:2026-12-27.1:90d89e233f98",
+  "contentReviewedAt": "2026-12-27",
   "contentReviewedBy": "auto-official",
   "research": {
     "basis": "synthetic_evidence_anchored",
@@ -472,15 +472,15 @@
       "verificationLevel": "snapshot",
       "claimType": "fact",
       "title": "EmbeddingGemma：生物医学嵌入模型",
-      "summaryZh": "Google 发布面向生物医学的 EmbeddingGemma 嵌入模型，用于在文本、图像和单细胞数据上构建私有的多模态检索与分类。",
+      "summaryZh": "Google 发布面向生物医学的 EmbeddingGemma 嵌入模型，支持在文本、图像和单细胞数据上构建私有的多模态搜索与分类。",
       "whyZh": "Google 于 2026-12-18 在官方发布页公布。",
-      "subtitle": "Google 发布面向生物医学的 EmbeddingGemma 嵌入模型，用于在文本、图像和单细胞数据上构建私有的多模态检索与分类。",
+      "subtitle": "Google 发布面向生物医学的 EmbeddingGemma 嵌入模型，支持在文本、图像和单细胞数据上构建私有的多模态搜索与分类。",
       "shortNew": "生物医学嵌入模型",
       "shortUnique": "Google 官方发布",
-      "what": "Google 推出 EmbeddingGemma 的生物医学版本，支持跨文本、图像和单细胞数据的多模态嵌入，可用于私有化的检索与分类场景。",
-      "whatsNew": "新增面向生物医学领域的 EmbeddingGemma，覆盖文本、图像与单细胞数据三类模态。",
-      "unique": "同一嵌入模型同时覆盖文本、图像和单细胞数据，并强调私有化部署。",
-      "whyFrontier": "生物医学数据模态差异大，统一嵌入有助于把文本、图像和单细胞数据放进同一检索与分类流程。",
+      "what": "EmbeddingGemma 是 Google 推出的生物医学嵌入模型，可用于跨文本、图像和单细胞数据的多模态搜索与分类，并强调私有化部署场景。",
+      "whatsNew": "此次发布将 EmbeddingGemma 的能力扩展到生物医学领域，覆盖文本、图像与单细胞数据三类模态。",
+      "unique": "面向生物医学场景，同时覆盖文本、图像和单细胞数据的多模态嵌入能力，并支持私有化使用。",
+      "whyFrontier": "生物医学数据模态差异大，统一嵌入有助于在同一空间内完成检索与分类，减少多套模型拼接的复杂度。",
       "valueLine": "EmbeddingGemma：生物医学嵌入模型",
       "howToTry": "查看官方发布页与说明；本页不提供试用、API 接入或调用指引。",
       "limits": "据官方发布页整理，未独立实测；功能、价格与可用范围以官方为准。",
@@ -524,15 +524,15 @@
       },
       "evidenceSource": {
         "name": "Google AI Blog",
-        "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+        "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed",
         "publishedAt": "2026-12-18",
         "verifiedAt": "2026-12-22"
       },
       "whySignature": "官方来源整理 / 2026-12-22",
       "verificationLog": {
-        "sourceUrl": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+        "sourceUrl": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed",
         "quote": "Build private, multimodal search and classification across text, images, and single-cell data with EmbeddingGemma for biomedicine.",
-        "payloadHash": "f3b20ebde3644595196531d9807281512de07d5b9ba0b705124d563d15389436",
+        "payloadHash": "a48f4d884a93aba4a1646d62bd2b5bf3bacaff4b4b6049f7e6c79b661ce42809",
         "fetchedAt": "2026-12-22",
         "verifiedAt": "2026-12-22",
         "fieldSources": {
@@ -544,9 +544,9 @@
       },
       "lensCopy": {
         "engineer": {
-          "headline": "Google 推出生物医学版 EmbeddingGemma，支持文本、图像与单细胞多模态嵌入",
-          "why": "生物医学检索与分类长期受限于多模态数据割裂，统一嵌入模型可简化私有化场景下的数据组织方式。",
-          "action": "关注该模型在生物医学检索与分类中的适用性，评估其与现有数据流程的衔接。",
+          "headline": "Google 推出生物医学版 EmbeddingGemma",
+          "why": "生物医学检索与分类长期受限于多模态数据割裂，统一嵌入模型有望简化这类工作流。",
+          "action": "可关注该模型在生物医学多模态搜索与分类场景中的适用性，并结合自身数据模态评估是否契合需求。",
           "skipIf": "不涉及该模型或该能力"
         }
       },
@@ -1932,7 +1932,7 @@
         "freeQuota": null,
         "note": "海外服务，国内使用需确认网络与支付"
       },
-      "introZh": "Google 发布面向生物医学的 EmbeddingGemma 嵌入模型，用于在文本、图像和单细胞数据上构建私有的多模态检索与分类。",
+      "introZh": "Google 发布面向生物医学的 EmbeddingGemma 嵌入模型，支持在文本、图像和单细胞数据上构建私有的多模态搜索与分类。",
       "capabilities": [
         "生物医学嵌入模型",
         "官方发布"
@@ -1942,7 +1942,7 @@
       ],
       "evidenceSource": {
         "name": "Google AI Blog",
-        "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+        "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed",
         "publishedAt": "2026-12-18",
         "verifiedAt": "2026-12-22"
       },
@@ -1957,5 +1957,5 @@
     "window": "2026-11-05..2026-12-11",
     "note": "首批盘点（非周更）；之后按 7 天/新进展；已记录首批例外"
   },
-  "autoUpdatedAt": "2026-12-22"
+  "autoUpdatedAt": "2026-12-27"
 }

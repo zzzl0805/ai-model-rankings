@@ -1,31 +1,80 @@
 {
   "schemaVersion": "2.0",
-  "updatedAt": "2026-12-26",
-  "lastRun": "2026-12-26",
+  "updatedAt": "2026-12-27",
+  "lastRun": "2026-12-27",
   "sources": [
     {
       "id": "openai",
+      "required": true,
       "ok": true,
-      "count": 4,
+      "count": 3,
+      "skipped": false,
       "error": ""
     },
     {
       "id": "google",
+      "required": true,
       "ok": true,
       "count": 2,
+      "skipped": false,
       "error": ""
     },
     {
       "id": "anthropic",
+      "required": true,
       "ok": true,
       "count": 1,
+      "skipped": false,
       "error": ""
     },
     {
       "id": "deepseek",
+      "required": true,
       "ok": true,
       "count": 1,
+      "skipped": false,
       "error": ""
+    },
+    {
+      "id": "deepmind",
+      "required": false,
+      "ok": true,
+      "count": 4,
+      "skipped": false,
+      "error": ""
+    },
+    {
+      "id": "mistral",
+      "required": false,
+      "ok": true,
+      "count": 0,
+      "skipped": false,
+      "error": ""
+    },
+    {
+      "id": "seed",
+      "required": false,
+      "ok": true,
+      "count": 0,
+      "skipped": false,
+      "error": ""
+    },
+    {
+      "id": "hf",
+      "required": false,
+      "ok": true,
+      "count": 6,
+      "skipped": false,
+      "error": ""
+    },
+    {
+      "id": "lead",
+      "required": false,
+      "ok": true,
+      "count": 10,
+      "skipped": false,
+      "error": "",
+      "observedAt": "2026-12-27T10:42:19+08:00"
     }
   ],
   "selected": [
@@ -73,7 +122,7 @@
     "evt_auto_inv_claudeopus56sonnet56"
   ],
   "products": 19,
-  "changed": false,
+  "changed": true,
   "published": {
     "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6": {
       "eventId": "evt_auto_claudeopus56sonnet56",
@@ -89,6 +138,10 @@
     },
     "https://openai.com/index/introducing-gpt-live-1-2": {
       "eventId": "evt_auto_openailive12",
+      "firstDetectedAt": "2026-12-22"
+    },
+    "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed": {
+      "eventId": "evt_auto_embeddinggemma",
       "firstDetectedAt": "2026-12-22"
     }
   },
@@ -580,6 +633,39 @@
       "headline_zh": "OpenAI 推出 OpenAI-Live-1.2，OpenAI 与 API 支持全双工视频",
       "why_lens_zh": "实时多模态交互的关键在于输入与输出不再串行，全双工视频把视觉感知纳入同步对话循环。",
       "action_zh": "关注 OpenAI-Live-1.2 在 OpenAI 与 OpenAI API 中的全双工视频能力，评估其与现有实时交互场景的契合度。"
+    },
+    "a48f4d884a93aba4a1646d62bd2b5bf3bacaff4b4b6049f7e6c79b661ce42809:v4": {
+      "summary_zh": "Google 发布面向生物医学的 EmbeddingGemma 嵌入模型，支持在文本、图像和单细胞数据上构建私有的多模态搜索与分类。",
+      "what_zh": "EmbeddingGemma 是 Google 推出的生物医学嵌入模型，可用于跨文本、图像和单细胞数据的多模态搜索与分类，并强调私有化部署场景。",
+      "whats_new_zh": "此次发布将 EmbeddingGemma 的能力扩展到生物医学领域，覆盖文本、图像与单细胞数据三类模态。",
+      "why_frontier_zh": "生物医学数据模态差异大，统一嵌入有助于在同一空间内完成检索与分类，减少多套模型拼接的复杂度。",
+      "unique_zh": "面向生物医学场景，同时覆盖文本、图像和单细胞数据的多模态嵌入能力，并支持私有化使用。",
+      "headline_zh": "Google 推出生物医学版 EmbeddingGemma",
+      "why_lens_zh": "生物医学检索与分类长期受限于多模态数据割裂，统一嵌入模型有望简化这类工作流。",
+      "action_zh": "可关注该模型在生物医学多模态搜索与分类场景中的适用性，并结合自身数据模态评估是否契合需求。"
     }
+  },
+  "candidateSummary": {
+    "official": 10,
+    "platformCandidate": 6,
+    "leadOnly": 10,
+    "leadMatched": 1,
+    "topLead": [
+      {
+        "query": "Qwen/Qwen4-35B-A3B",
+        "score": 100.0,
+        "source": "hf"
+      },
+      {
+        "query": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+        "score": 100.0,
+        "source": "hf"
+      },
+      {
+        "query": "meta-models/Muse-Glimmer-1.5-30B",
+        "score": 100.0,
+        "source": "hf"
+      }
+    ]
   }
 }
