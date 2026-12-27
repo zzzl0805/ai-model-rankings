@@ -122,7 +122,7 @@
     "evt_auto_inv_claudeopus56sonnet56"
   ],
   "products": 19,
-  "changed": true,
+  "changed": false,
   "published": {
     "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6": {
       "eventId": "evt_auto_claudeopus56sonnet56",
