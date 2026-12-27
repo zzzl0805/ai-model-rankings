@@ -56,7 +56,7 @@ for e in auto:
     check(e["id"] + " visible forbidden=0", not forbidden_re.search(vis_txt))
     check(e["id"] + " snapshot/publishedAt", e.get("contentStatus") == "snapshot" and e.get("verificationLevel") == "snapshot" and e.get("snapshotAt") and e.get("publishedAt"))
     vl = e.get("verificationLog") or {}
-    if str(vl.get("sourceUrl", "")).startswith(("https://openai.com/", "https://blog.google/", "https://www.anthropic.com/", "https://api-docs.deepseek.com/", "https://deepmind.google/blog/")) and vl.get("quote") and re.match(r"^[0-9a-f]{64}$", str(vl.get("payloadHash", ""))):
+    if str(vl.get("sourceUrl", "")).startswith(("https://openai.com/", "https://blog.google/", "https://www.anthropic.com/", "https://api-docs.deepseek.com/", "https://deepmind.google/blog/", "https://mistral.ai/news/", "https://seed.bytedance.com/blog/", "https://seed.bytedance.com/en/blog/")) and vl.get("quote") and re.match(r"^[0-9a-f]{64}$", str(vl.get("payloadHash", ""))):
         prov_ok += 1
     lens_id = (e.get("audience") or ["generalist"])[0]
     lc = (e.get("lensCopy") or {}).get(lens_id) or {}

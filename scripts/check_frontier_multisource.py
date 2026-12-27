@@ -170,6 +170,26 @@ same_dm = {'sourceId': 'deepmind', 'rawTitle': 'Advancing frontier cyber defense
 prio = fa.normalize_candidates({'google': [same_google], 'deepmind': [same_dm]}, [], TODAY)
 ok('source priority keeps google over deepmind same model', len(prio) == 1 and prio[0]['sourceId'] == 'google', str([(x['sourceId'], x['model']) for x in prio]))
 
+# ---------- v2.12 Mistral / Seed optional sources ----------
+FIX212 = os.path.join(ROOT, 'pipeline', 'fixtures', 'v2.12')
+TODAY212 = '2026-12-22'
+for sid in ('mistral', 'seed'):
+    c212, st212 = fa.fetch_source(sid, TODAY212, FIX212)
+    ok('v212 ' + sid + ' fixture ok', st212.get('ok') is True and st212.get('count', 0) > 0, str(st212))
+    ok('v212 ' + sid + ' optional', st212.get('required') is False)
+m212, mst = fa.fetch_source('mistral', TODAY212, FIX212)
+ok('v212 mistral model override', len(m212) == 1 and m212[0]['modelOverride'] == 'Mistral Medium 3.5' and m212[0]['publishedAt'] == '2026-12-08', str(m212))
+s212, sst = fa.fetch_source('seed', TODAY212, FIX212)
+ok('v212 seed models/reject negatives', len(s212) == 4 and any(x['modelOverride'] == 'Seed 3D 3.0' or x['modelOverride'] == 'Seed3D 3.0' for x in s212) and all('Recruit' not in x['rawTitle'] and 'EdgeBench' not in x['rawTitle'] for x in s212), str([(x['modelOverride'], x['rawTitle']) for x in s212]))
+ok('v212 seed allowlist en blog', all(fa.allowed_raw_url(x['url']) for x in s212) and any('/en/blog/' in x['url'] for x in s212))
+# missing fixture optional stays ok+skipped for v2.7 compat
+for sid in ('mistral', 'seed'):
+    _, stx = fa.fetch_source(sid, TODAY, FIX27)
+    ok('v212 ' + sid + ' missing fixture skipped', stx.get('ok') is True and stx.get('skipped') is True and stx.get('required') is False)
+# vendor mapping/domestic for seed
+ok('v212 seed vendor ByteDance + domestic', fa.SOURCE_META['seed']['vendor'] == 'ByteDance' and any(x in fa.DOMESTIC for x in ('bytedance',)))
+ok('v212 per-org model regex no broad Mistral/Seed false positive', fa.mistral_model_name('From seed to scale with Large businesses') == '' and fa.seed_model_name('From seed to scale, our best platform') == '')
+
 # ---------- full selection with core + deepmind + pool ----------
 core_cands, core_status = {}, []
 for sid in fa.REQUIRED_SOURCES:
@@ -194,9 +214,9 @@ ok('v211 visible no GPT/ChatGPT/absolute', not re.search(r'gpt|chatgpt|自动监
 ok('v211 products 15-20', 15 <= len(plan.get('products') or []) <= 20, str(len(plan.get('products') or [])))
 
 pool = fa.build_candidate_pool(all_cands, all_status, hf_rows, hf_st, lead_rows, lead_st, TODAY)
-ok('pool schema', pool.get('schemaVersion') == '1.0' and isinstance(pool.get('summary'), dict) and isinstance(pool.get('leadOnly'), list) and isinstance(pool.get('platformCandidates'), list), str(list(pool.keys())))
+ok('pool schema', pool.get('schemaVersion') == '1.1' and isinstance(pool.get('summary'), dict) and isinstance(pool.get('leadOnly'), list) and isinstance(pool.get('platformCandidates'), list), str(list(pool.keys())))
 ok('pool official publishable only', all(c.get('autoPublishEligible') is True and c.get('tier') == 'official' for c in pool['candidates']) and all(p.get('autoPublishEligible') is False for p in pool['platformCandidates']))
-ok('pool lead matched qwen platform', any(l['key'] == 'qwen435ba3b' and l.get('matched') is True for l in pool['leadOnly']), str([(l['key'], l.get('matched')) for l in pool['leadOnly']]))
+ok('pool lead matched official-only (platform separate)', any(l['key'] == 'qwen435ba3b' and l.get('matched') is False and l.get('platformMatched') is True for l in pool['leadOnly']) and not any(l.get('matched') for l in pool['leadOnly']), str([(l['key'], l.get('matched'), l.get('platformMatched')) for l in pool['leadOnly']]))
 ok('pool sources includes hf/lead skipped flag', all(any(s.get('id') == k for s in pool['sources']) and all('skipped' in s and 'required' in s for s in pool['sources']) for k in ('hf', 'lead', 'deepmind')))
 def _strip_urls(o):
     if isinstance(o, dict): return {k: _strip_urls(v) for k, v in o.items() if k not in ('url', 'urls')}

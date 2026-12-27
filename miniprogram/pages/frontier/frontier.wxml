@@ -13,13 +13,14 @@
   </view>
 
   <view class="q-content">
-    <view class="q-search" bindtap="openSearch">
+    <view wx:if="{{segment !== 'radar'}}" class="q-search" bindtap="openSearch">
       <view class="q-ic-search"></view>
       <text class="q-search-ph">搜模型、产品、能力</text>
     </view>
-    <view class="q-statsline">本期 {{eventCount}} 条前沿 · {{productCount}} 个产品 · 来源 {{sourceLabel}}</view>
+    <view wx:if="{{segment !== 'radar'}}" class="q-statsline">本期 {{eventCount}} 条前沿 · {{productCount}} 个产品 · 来源 {{sourceLabel}}</view>
+    <view wx:else class="q-statsline">线索 {{leadCount}} 条 · 公开信号雷达 · 未官方核实</view>
 
-    <view wx:if="{{wechatReminderEnabled && wechatTemplateId}}" class="reminder-bar {{wechatQuota > 0 ? 'on' : ''}}">
+    <view wx:if="{{segment !== 'radar' && wechatReminderEnabled && wechatTemplateId}}" class="reminder-bar {{wechatQuota > 0 ? 'on' : ''}}">
       <view class="reminder-copy">
         <text class="reminder-title">{{wechatQuota > 0 ? '更新提醒已开启' : (wechatState === 'sent' ? '本次提醒已送达' : (wechatState === 'sent_stale' ? '上次提醒已送达' : (wechatState === 'invalid' ? '提醒已失效' : '提醒未开启')))}}</text>
         <text class="reminder-sub">{{wechatQuota > 0 ? '剩余 1 次 · 发送后需重新授权' : (wechatState === 'sent' ? '发送 1 次后需重新授权，点一下继续' : (wechatState === 'invalid' ? '重新授权后可接收下一次更新' : '每次授权提醒 1 次，发送后需重新授权'))}}</text>
@@ -32,15 +33,16 @@
       <view class="seg">
         <text class="seg-item {{segment === 'feed' ? 'on' : ''}}" data-segment="feed" bindtap="setSegment">动态</text>
         <text class="seg-item {{segment === 'lib' ? 'on' : ''}}" data-segment="lib" bindtap="setSegment">产品库</text>
+        <text class="seg-item {{segment === 'radar' ? 'on' : ''}}" data-segment="radar" bindtap="setSegment">线索</text>
       </view>
-      <view class="lenses">
+      <view wx:if="{{segment !== 'radar'}}" class="lenses">
         <text class="lens {{view === 'generalist' ? 'on' : ''}}" data-view="generalist" bindtap="setView">关注者</text>
         <text class="lens {{view === 'engineer' ? 'on' : ''}}" data-view="engineer" bindtap="setView">工程师</text>
         <text class="lens {{view === 'investor' ? 'on' : ''}}" data-view="investor" bindtap="setView">投资人</text>
       </view>
     </view>
 
-    <view class="pillrow">
+    <view wx:if="{{segment !== 'radar'}}" class="pillrow">
       <scroll-view wx:if="{{view !== 'investor'}}" scroll-x class="pills" enhanced show-scrollbar="{{false}}">
         <text class="q-pill {{preset === 'all' ? 'on' : ''}}" data-id="all" bindtap="setPreset">全部</text>
         <text wx:for="{{presets}}" wx:key="id" class="q-pill {{preset === item.id ? 'on' : ''}}" data-id="{{item.id}}" bindtap="setPreset">{{item.name}}</text>
@@ -48,7 +50,7 @@
       <view wx:else class="pills"></view>
       <text class="q-onlysub {{onlySubscribed ? 'on' : ''}}" bindtap="onToggleOnlySubscribed">只看订阅</text>
     </view>
-    <view wx:if="{{onlySubscribed && !subscribedLenses.length}}" class="q-subtip">还没有订阅视角，去「我的」设置</view>
+    <view wx:if="{{segment !== 'radar' && onlySubscribed && !subscribedLenses.length}}" class="q-subtip">还没有订阅视角，去「我的」设置</view>
 
     <block wx:if="{{segment === 'feed'}}">
       <view wx:if="{{investorEmpty}}" class="q-empty">
@@ -110,7 +112,7 @@
       </block>
     </block>
 
-    <block wx:else>
+    <block wx:elif="{{segment === 'lib'}}">
       <view wx:if="{{!filteredProducts.length}}" class="q-empty">
         <text class="q-empty-title">暂无匹配产品</text>
         <text class="q-empty-copy">换一个视角或关键词看看</text>
@@ -130,6 +132,38 @@
         </view>
       </view>
       <view class="lib-more" bindtap="openLibrary">查看完整产品库（60+）</view>
+    </block>
+
+    <block wx:else>
+      <view class="radar-head">
+        <text class="radar-title">线索雷达</text>
+        <text wx:if="{{leadUpdated}}" class="radar-updated">{{leadUpdated}}</text>
+      </view>
+      <view class="radar-note card">
+        <text class="radar-note-t">线索来自公开信号雷达，未经官方回源确认，仅作观察，不代表官方发布，不构成投资建议。</text>
+        <text class="radar-note-s">仅展示模型关键词、来源与信号分；不展示媒体正文/标题，不采集用户搜索词，不触发订阅提醒。</text>
+      </view>
+      <view wx:if="{{leadEmpty}}" class="q-empty">
+        <text class="q-empty-title">暂无线索</text>
+        <text class="q-empty-copy">待下一次公开信号更新；线索不计入本期官方前沿</text>
+      </view>
+      <view wx:else class="lead-list">
+        <view wx:for="{{filteredLeads}}" wx:key="key" class="lead-item card">
+          <view class="lead-item-top">
+            <text class="lead-q">{{item.query}}</text>
+            <text class="lead-score">信号分 {{item.score}}</text>
+          </view>
+          <view class="lead-item-meta">
+            <text class="lead-status {{item.status}}">{{item.statusLabel}}</text>
+            <text class="lead-src">{{item.sources}}</text>
+            <text wx:if="{{item.observedText}}" class="lead-date">{{item.observedText}}</text>
+          </view>
+          <view class="lead-item-foot">
+            <text class="lead-match {{item.matched ? 'ok' : ''}}">{{item.matchLabel}}</text>
+            <text class="lead-hint">未核实 · 仅线索</text>
+          </view>
+        </view>
+      </view>
     </block>
 
     <view class="q-foot">

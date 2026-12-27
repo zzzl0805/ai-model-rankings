@@ -1,0 +1,38 @@
+{
+  "https://seed.bytedance.com/blog/introducing-seed3d-3-0-finer-detail-more-control": {
+    "final": "https://seed.bytedance.com/blog/introducing-seed3d-3-0-finer-detail-more-control",
+    "title": "Introducing Seed3D 3.0: Finer Detail, More Control",
+    "description": "Choose your geometry detail, guide generation, and edit 3D assets with Seed3D 3.0, officially released for creators and developers.",
+    "date": "2026-12-14"
+  },
+  "https://seed.bytedance.com/blog/seed-2-0-official-launch": {
+    "final": "https://seed.bytedance.com/blog/seed-2-0-official-launch",
+    "title": "Seed 2.0 Official Launch",
+    "description": "Seed 2.0 正式发布，面向复杂推理与多模态任务的新一代基础模型。",
+    "date": "2026-12-14"
+  },
+  "https://seed.bytedance.com/blog/seedream-5-5": {
+    "final": "https://seed.bytedance.com/blog/seedream-5-5",
+    "title": "Seedream 5.5: More realistic images and stable editing",
+    "description": "Seedream 5.5 is now available with more realistic images and stable editing across 100 rounds.",
+    "date": "2026-12-16"
+  },
+  "https://seed.bytedance.com/en/blog/introducing-seed3d-3-0-finer-detail-more-control": {
+    "final": "https://seed.bytedance.com/en/blog/introducing-seed3d-3-0-finer-detail-more-control",
+    "title": "Introducing Seed3D 3.0: Finer Detail, More Control",
+    "description": "Choose your geometry detail, guide generation, and edit 3D assets with Seed3D 3.0, officially released for creators and developers.",
+    "date": "2026-12-14"
+  },
+  "https://seed.bytedance.com/blog/bytedance-seed-2027-foundation-model-campus-recruitment-is-now-open-internships-included": {
+    "final": "https://seed.bytedance.com/blog/bytedance-seed-2027-foundation-model-campus-recruitment-is-now-open-internships-included",
+    "title": "ByteDance Seed 2027 Foundation Model Campus Recruitment",
+    "description": "Campus recruitment is now open for 2027 internships and full-time roles.",
+    "date": "2026-12-16"
+  },
+  "https://seed.bytedance.com/blog/edgebench-measuring-real-world-environment-learning-and-discovering-a-new-scaling-law": {
+    "final": "https://seed.bytedance.com/blog/edgebench-measuring-real-world-environment-learning-and-discovering-a-new-scaling-law",
+    "title": "EdgeBench: Measuring real-world environment learning",
+    "description": "A new benchmark paper measuring environment learning and scaling law.",
+    "date": "2026-12-16"
+  }
+}

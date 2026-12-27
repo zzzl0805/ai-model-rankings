@@ -1,0 +1,98 @@
+{
+  "schemaVersion": "1.0",
+  "date": "2026-12-27",
+  "content": {
+    "frontierRevision": "2.0.1e:2026-12-22.10:a5044a42266a",
+    "contentDate": "2026-12-22.10",
+    "events": 5,
+    "products": 19,
+    "sourceCounts": {
+      "www.anthropic.com": 2,
+      "openai.com": 2,
+      "blog.google": 1
+    }
+  },
+  "state": {
+    "lastRun": "2026-12-26",
+    "changed": false,
+    "reason": "",
+    "sources": [
+      {
+        "id": "openai",
+        "required": false,
+        "ok": true,
+        "count": 4,
+        "skipped": false,
+        "error": ""
+      },
+      {
+        "id": "google",
+        "required": false,
+        "ok": true,
+        "count": 2,
+        "skipped": false,
+        "error": ""
+      },
+      {
+        "id": "anthropic",
+        "required": false,
+        "ok": true,
+        "count": 1,
+        "skipped": false,
+        "error": ""
+      },
+      {
+        "id": "deepseek",
+        "required": false,
+        "ok": true,
+        "count": 1,
+        "skipped": false,
+        "error": ""
+      }
+    ],
+    "selected": [
+      {
+        "eventId": "evt_auto_claudeopus56sonnet56",
+        "source": "anthropic",
+        "lens": "generalist"
+      },
+      {
+        "eventId": "evt_auto_openai62cyber",
+        "source": "openai",
+        "lens": "engineer"
+      },
+      {
+        "eventId": "evt_auto_embeddinggemma",
+        "source": "google",
+        "lens": "engineer"
+      },
+      {
+        "eventId": "evt_auto_openailive12",
+        "source": "openai",
+        "lens": "generalist"
+      },
+      {
+        "eventId": "evt_auto_inv_claudeopus56sonnet56",
+        "source": "anthropic",
+        "lens": "investor"
+      }
+    ],
+    "publishedCount": 4,
+    "fallbackEvents": 4,
+    "translations": 4
+  },
+  "candidates": {
+    "present": false
+  },
+  "workflow": {
+    "available": false,
+    "status": "not_queried",
+    "runs": []
+  },
+  "gaps": [
+    "订阅 dispatch 送达/失败/退订等指标在云端数据库与云函数日志中，本本地报告不可读，未编造；需云控制台/用户侧观测。",
+    "L4 复盘需连续 14 天：候选池 official/platform/lead 数量、DeepMind/Mistral/Seed 新发布命中、required/optional 源成功率、lead 是否 0 次进入 approved/seed、订阅仅在真实 frontierRevision 变化时触发。",
+    "GitHub Actions 运行历史未读取（--api 未启用或 API 不可用）；真实 workflow 是否覆盖当前 HEAD 需另查。"
+  ],
+  "nextReview": "14 天后复核：候选池覆盖、官方新发布数、源成功率、订阅触发；若 7 天无新官方发布评估继续扩源或线索 UI。"
+}

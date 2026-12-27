@@ -44,6 +44,8 @@ function urlAllowed(u) {
   if (/^https:\/\/claude\.com\/changelog\/claude-duet-out-of-research-preview\/?$/.test(u)) return true;
   if (/^https:\/\/deepmind\.google\/models\/model-cards\//.test(u)) return true;
   if (/^https:\/\/deepmind\.google\/blog\/[a-z0-9-]+\/?$/.test(u)) return true;
+  if (/^https:\/\/mistral\.ai\/news\/[a-z0-9-]+\/?$/.test(u)) return true;
+  if (/^https:\/\/seed\.bytedance\.com\/(?:en\/)?blog\/[A-Za-z0-9_%-]+\/?$/.test(u)) return true;
   if (/^https:\/\/platform\.minimax\.io\/docs\/release-notes\/models$/.test(u)) return true;
   if (/^https:\/\/(simonwillison\.net|siliconangle\.com)\//.test(u)) return true;
   return false;

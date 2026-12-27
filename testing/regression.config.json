@@ -79,6 +79,94 @@
       "report": "stdout + regression report"
     },
     {
+      "id": "frontier-verify",
+      "layer": "L1",
+      "tier": "quick",
+      "required": true,
+      "command": [
+        "python3",
+        "scripts/verify_frontier_workflow.py"
+      ],
+      "goalIds": [
+        "G-002",
+        "G-005"
+      ],
+      "capabilityIds": [
+        "C-001",
+        "C-006"
+      ],
+      "triggers": [
+        "scripts/verify_frontier_workflow.py",
+        ".github/workflows/frontier-auto.yml",
+        ".github/workflows/frontier-publish.yml",
+        ".github/workflows/update-data.yml",
+        "scripts/lib/frontier-candidates.js"
+      ],
+      "baseline": "tests/baselines/frontier_verify_baseline.json",
+      "threshold": "static contract + local equivalent run + merge revision stable",
+      "report": "stdout + regression report"
+    },
+    {
+      "id": "frontier-l4",
+      "layer": "L1",
+      "tier": "quick",
+      "required": true,
+      "command": [
+        "python3",
+        "scripts/check_frontier_l4.py"
+      ],
+      "goalIds": [
+        "G-002",
+        "G-004",
+        "G-005"
+      ],
+      "capabilityIds": [
+        "C-001",
+        "C-006"
+      ],
+      "triggers": [
+        "scripts/frontier_l4_report.py",
+        "scripts/check_frontier_l4.py",
+        "scripts/verify_frontier_workflow.py",
+        "docs/ops/frontier-l4-review.md"
+      ],
+      "baseline": "tests/baselines/frontier_l4_baseline.json",
+      "threshold": "all assertions pass: deterministic/no secrets/no url/no fake dispatch/unavailable gap",
+      "report": "stdout + regression report"
+    },
+    {
+      "id": "frontier-radar",
+      "layer": "L1",
+      "tier": "quick",
+      "required": true,
+      "command": [
+        "node",
+        "scripts/check_frontier_radar.js"
+      ],
+      "goalIds": [
+        "G-002",
+        "G-004",
+        "G-005"
+      ],
+      "capabilityIds": [
+        "C-001",
+        "C-002",
+        "C-003",
+        "C-006"
+      ],
+      "triggers": [
+        "scripts/lib/frontier-candidates.js",
+        "miniprogram/utils/frontier-source.js",
+        "miniprogram/pages/frontier/**",
+        "miniprogram/cloudfunctions/syncRankings/**",
+        "miniprogram/cloudfunctions/getRankings/**",
+        "scripts/check_frontier_radar.js"
+      ],
+      "baseline": "tests/baselines/frontier_radar_baseline.json",
+      "threshold": "all assertions pass: payload strict/revision stable/lead failure null/merge candidate-only no frontierRevision/sync shouldUpload/page radar",
+      "report": "stdout + regression report"
+    },
+    {
       "id": "frontier-multisource",
       "layer": "L2",
       "tier": "quick",
@@ -665,11 +753,23 @@
         "pipeline/frontier_candidates.json",
         "scripts/check_frontier_multisource.py",
         "pipeline/fetch_trend_signals.py",
-        "tests/baselines/frontier_multisource_baseline.json"
+        "tests/baselines/frontier_multisource_baseline.json",
+        "pipeline/fixtures/v2.12/**",
+        "scripts/lib/frontier-candidates.js",
+        "scripts/check_frontier_radar.js",
+        "scripts/verify_frontier_workflow.py",
+        "scripts/frontier_l4_report.py",
+        "scripts/check_frontier_l4.py",
+        "miniprogram/cloudfunctions/getRankings/**",
+        "miniprogram/package-about/pages/about/**",
+        "miniprogram/package-about/pages/privacy/**"
       ],
       "suites": [
         "frontier-auto-unit",
         "frontier-multisource",
+        "frontier-l4",
+        "frontier-radar",
+        "frontier-verify",
         "frontier-gate-negative",
         "frontier-revision",
         "frontier-golden",

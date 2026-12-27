@@ -1,0 +1,26 @@
+{
+  "https://mistral.ai/news/vibe-remote-agents-mistral-medium-3-5/": {
+    "final": "https://mistral.ai/news/vibe-remote-agents-mistral-medium-3-5/",
+    "title": "Remote agents in Vibe. Powered by Mistral Medium 3.5. | Mistral AI",
+    "description": "Introducing Mistral Medium 3.5, remote coding agents in Vibe, plus new Work mode in Le Chat for complex tasks.",
+    "date": "2026-12-08T15:01:55.833Z"
+  },
+  "https://mistral.ai/news/voxtral-3/": {
+    "final": "https://mistral.ai/news/voxtral-3/",
+    "title": "Voxtral 3: speech understanding for production | Mistral AI",
+    "description": "Introducing Voxtral 3, our new speech model for transcription and audio understanding.",
+    "date": "2026-11-12T10:00:00.000Z"
+  },
+  "https://mistral.ai/news/timestral/": {
+    "final": "https://mistral.ai/news/timestral/",
+    "title": "Timestral: time series forecasting | Mistral AI",
+    "description": "Introducing Timestral, a new time-series model for forecasting.",
+    "date": "2026-11-20T10:00:00.000Z"
+  },
+  "https://mistral.ai/news/vibe-remote-agents-mistral-medium-3-5-old/": {
+    "final": "https://mistral.ai/news/vibe-remote-agents-mistral-medium-3-5-old/",
+    "title": "Old Mistral Medium 3.5 release | Mistral AI",
+    "description": "Old release outside window.",
+    "date": "2026-05-22T15:01:55.833Z"
+  }
+}

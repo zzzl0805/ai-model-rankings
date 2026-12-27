@@ -178,3 +178,8 @@
 - `merge-radar` / `radar.run.json` / `radar.approved.json` / `radar.disabled` / 客户端 contentHash 校验。
 - 只上传体验版，不提审；平台预审结论前不公开。
 - 首页视觉精修拆到 v1.18.1（见 `docs/features/v1.18.1-home-visual.md`）。
+
+
+## v2.12（2026-12-27）：线索雷达可见化 + 官方源再扩容 + 链路验证 + L4
+- 状态：实现/验证完成，待部署 syncRankings/getRankings、Post-review 复核、上传 v2.12.0 体验版。
+- 前沿页新增「线索」分段（仅 leadOnly 未核实线索）；候选载荷独立 revision 经 publish→sync→客户端；官方源扩 Mistral AI/ByteDance Seed optional；verify/L4 脚本与报告；详见 `docs/features/v2.12-frontier-radar-visible-more-sources.md`。

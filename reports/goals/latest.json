@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "layer": "L4",
-  "generatedAt": "2026-12-26T16:19:27+00:00",
+  "generatedAt": "2026-12-27T01:27:26+00:00",
   "goalCount": 5,
   "hardFailures": [],
   "goalSnapshots": [
@@ -95,7 +95,7 @@
       "evidence": {
         "visibleViolations": 0,
         "formalRelease": "v2.6.1 已发布（2026-12-26 13:26:49）",
-        "stage": "v2.10.0 晨雾蓝灰 UI 细化已上传体验版（不提审）：降低刺眼/白块/蓝点密度 + 细节（渐变/tinted 边/柔影/分节条/CTA 层级）；新增 visual-tokens 契约 + visual_style_golden 运行时基线；流程优化（UI 验收不靠逐页截图）",
+        "stage": "v2.11.0 前沿多源候选 + 线索雷达进入已上传体验版（不提审）：required 4 + DeepMind optional 官方源；HF 官方组织候选池 + trend-signals 线索雷达仅候选/佐证；候选池 frontier_candidates.json；required fail closed 保 state 归档 / optional 不阻塞；2+2 厂商与最终 5 条 ≤2；about/privacy 公开数据来源与版本",
         "releaseGate": "scripts/release.sh"
       },
       "evidenceGaps": [

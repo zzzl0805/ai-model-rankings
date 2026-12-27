@@ -29,17 +29,19 @@ SOURCE_META = {
     "anthropic": {"name": "Anthropic News", "vendor": "Anthropic", "url": "https://www.anthropic.com/sitemap.xml"},
     "deepseek": {"name": "DeepSeek API Docs", "vendor": "DeepSeek", "url": "https://api-docs.deepseek.com/sitemap.xml"},
     "deepmind": {"name": "Google DeepMind", "vendor": "Google", "url": "https://deepmind.google/blog/rss.xml"},
+    "mistral": {"name": "Mistral AI", "vendor": "Mistral AI", "url": "https://mistral.ai/sitemap-index.xml"},
+    "seed": {"name": "ByteDance Seed", "vendor": "ByteDance", "url": "https://seed.bytedance.com/sitemap.xml"},
 }
 REQUIRED_SOURCES = ("openai", "google", "anthropic", "deepseek")
-OFFICIAL_ORDER = ("openai", "google", "anthropic", "deepseek", "deepmind")
-OPTIONAL_SOURCES = ("deepmind",)
+OFFICIAL_ORDER = ("openai", "google", "anthropic", "deepseek", "deepmind", "mistral", "seed")
+OPTIONAL_SOURCES = ("deepmind", "mistral", "seed")
 DOMESTIC = ("deepseek", "qwen", "alibaba", "moonshot", "zhipu", "z.ai", "baidu", "bytedance", "tencent", "minimax", "01ai", "stepfun", "阿里", "通义", "月之暗面", "智谱", "百度", "腾讯", "字节")
 VENDOR_MAP = {
     "openai": "OpenAI", "google": "Google", "deepmind": "Google", "anthropic": "Anthropic", "deepseek": "DeepSeek", "deepseek-ai": "DeepSeek",
     "qwen": "Alibaba", "alibaba": "Alibaba", "meta-llama": "Meta", "meta": "Meta", "mistralai": "Mistral AI", "mistral": "Mistral AI",
     "moonshotai": "Moonshot AI", "moonshot": "Moonshot AI", "zai-org": "Zhipu", "zhipu": "Zhipu", "z.ai": "Zhipu",
     "minimaxai": "MiniMax", "minimax": "MiniMax", "bytedance-seed": "ByteDance", "bytedance": "ByteDance",
-    "tencent": "Tencent", "baidu": "Baidu", "hugging face": "Hugging Face",
+    "tencent": "Tencent", "baidu": "Baidu", "bytedance": "ByteDance", "bytedance seed": "ByteDance", "hugging face": "Hugging Face",
 }
 HF_ORGS = ["openai", "google", "deepseek-ai", "meta-llama", "Qwen", "mistralai", "moonshotai", "zai-org", "MiniMaxAI", "ByteDance-Seed", "tencent", "baidu"]
 HF_ORG_VENDORS = {o.lower(): VENDOR_MAP.get(o.lower(), o) for o in HF_ORGS}
@@ -160,6 +162,8 @@ def allowed_raw_url(u):
         or re.match(r"^https://www\.anthropic\.com/(news/[a-z0-9-]+|claude-[a-z0-9-]+)/?$", u)
         or re.match(r"^https://api-docs\.deepseek\.com/news/news\d{6}/?$", u)
         or re.match(r"^https://deepmind\.google/blog/[a-z0-9-]+/?$", u)
+        or re.match(r"^https://mistral\.ai/news/[a-z0-9-]+/?$", u)
+        or re.match(r"^https://seed\.bytedance\.com/(?:en/)?blog/[A-Za-z0-9_%-]+/?$", u)
     )
 
 
@@ -172,6 +176,9 @@ def allowed_source_url(u, expected):
         "https://www.anthropic.com/sitemap.xml",
         "https://api-docs.deepseek.com/sitemap.xml",
         "https://deepmind.google/blog/rss.xml",
+        "https://mistral.ai/sitemap-index.xml",
+        "https://mistral.ai/sitemap-0.xml",
+        "https://seed.bytedance.com/sitemap.xml",
     } and base == exp
 
 
@@ -597,6 +604,202 @@ def collect_deepmind(today, fixture_text=None, fixture_pages=None):
     return out
 
 
+MISTRAL_MODEL_RE = re.compile(
+    r"\b(?:Mistral\s+(?:Large|Medium|Small)\s*\d+(?:\.\d+)?|(?:Magistral|Voxtral|Devstral|Codestral|Pixtral|Ministral|Mixtral)(?:\s+(?:Small|Medium|Large|Mini|Nano|Pro|TTS|Transcribe))?(?:\s+\d+(?:\.\d+)?)?)\b", re.I)
+MISTRAL_DENY_RE = re.compile(
+    r"\b(customers?|case stud(?:y|ies)|research|pricing|policy|policies|partnership|partners?|careers?|about|brand|contact|legal|privacy|terms|events?|webinar|cookbook|hackathon|guide|tutorial|funding|valuation|academy|programs?)\b", re.I)
+SEED_MODEL_RE = re.compile(
+    r"\b(?:Seed3D(?:\s*\d+(?:\.\d+)?)?|Seedream(?:\s*\d+(?:\.\d+)?)?|Seedance(?:\s*\d+(?:\.\d+)?)?|Seed-?Audio(?:\s*\d+(?:\.\d+)?)?|Seedrealtime|Seed(?:\s*|-)?[12](?:\.\d+)?(?:\s*(?:Pro|Lite|Flash|Mini|Max))?|Seed-Prover(?:\s*\d+(?:\.\d+)?)?|Doubao[A-Za-z0-9.-]*)\b", re.I)
+SEED_DENY_RE = re.compile(
+    r"\b(recruit\w*|campus|internships?|hiring|benchmarks?|leaderboards?|eval\w*|contests?|challenges?|researches|research|papers?|reports?|tools?|developers?|api|platform|academy|programs?)\b|招聘|校园|实习|挑战赛|计划|评测|榜单|研究|招募|校招|社招", re.I)
+
+
+def mistral_model_name(text):
+    m = MISTRAL_MODEL_RE.search(text or "")
+    return m.group(0).strip() if m else ""
+
+
+def seed_model_name(text):
+    m = SEED_MODEL_RE.search(text or "")
+    return m.group(0).strip() if m else ""
+
+
+def seed_release_cue(text):
+    return bool(re.search(r"发布|推出|上线|正式|开源|released?|release|introduc(?:e|es|ing|ed)|launch(?:es|ing|ed)?|unveil\w*|now available|official", text or "", re.I))
+
+
+def collect_mistral(today, fixture_text=None, fixture_pages=None):
+    start = time.time()
+    if fixture_text is None:
+        idx_text = fetch_feed(SOURCE_META["mistral"]["url"], timeout=12)
+        try:
+            root = ET.fromstring(idx_text)
+            ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9", "sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+            locs = [x.text.strip() for x in root.findall(".//s:sitemap/s:loc", ns) if x.text]
+            # 兼容 urlset 直接给新闻 url 的 fixture
+            if not locs:
+                locs = [x.text.strip() for x in root.findall(".//s:url/s:loc", ns) if x.text]
+            sub = [u for u in locs if re.match(r"^https://mistral\.ai/sitemap-0\.xml$", strip_query(u))]
+            if not sub:
+                raise ValueError("mistral_sitemap_index_empty")
+            fixture_text = fetch_feed(sub[0], timeout=12)
+        except Exception:
+            raise
+    rows = sitemap_rows(fixture_text) if (fixture_text.lstrip().startswith("<?xml") or "<urlset" in fixture_text[:500]) else []
+    cands = []
+    for loc, lm in rows:
+        u = strip_query(loc)
+        if not re.match(r"^https://mistral\.ai/news/[a-z0-9-]+/?$", u):
+            continue
+        if lm and lm[:10] < (datetime.strptime(today, "%Y-%m-%d") - timedelta(days=30)).strftime("%Y-%m-%d"):
+            continue
+        cands.append((lm or "", u if u.endswith("/") else u + "/"))
+    cands.sort(reverse=True)
+    cands = cands[:6]
+
+    def one(item):
+        if time.time() - start > 40:
+            return None
+        _lm, u = item
+        title = desc = date = ""
+        if fixture_pages is not None:
+            v = fixture_pages.get(u) or fixture_pages.get(u.rstrip("/")) or fixture_pages.get(u + "/")
+            if v is None:
+                return None
+            if isinstance(v, dict):
+                title = clean_text(v.get("title") or "")
+                desc = clean_text(v.get("description") or "")
+                raw_date = str(v.get("date") or "")
+                try:
+                    dt = datetime.fromisoformat(raw_date.replace("Z", "+00:00"))
+                    date = (dt.astimezone(BJ) if dt.tzinfo else dt).strftime("%Y-%m-%d")
+                except Exception:
+                    date = parse_date(raw_date)
+            else:
+                page = str(v)
+                title, desc = meta_from_html(page)
+                date = date_from_html_bj(page) or date_from_html(page)
+        else:
+            try:
+                page = _page_get(u, None)
+            except Exception:
+                return None
+            title, desc = meta_from_html(page)
+            date = date_from_html_bj(page) or date_from_html(page)
+        if not title:
+            return None
+        if not date or not in_window(date, today):
+            return None
+        if MISTRAL_DENY_RE.search(title) or len(desc) < 20:
+            return None
+        model = mistral_model_name(title + " " + desc)
+        if not model:
+            return None
+        if not release_cue(title + " " + desc):
+            return None
+        return {"sourceId": "mistral", "rawTitle": title, "rawDesc": desc[:500], "url": u, "publishedAt": date, "categories": [], "modelOverride": model}
+
+    out = []
+    with concurrent.futures.ThreadPoolExecutor(max_workers=3) as ex:
+        for r in ex.map(one, cands):
+            if r:
+                out.append(r)
+    return out
+
+
+def _seed_page(loc, fixture_pages):
+    if fixture_pages is not None:
+        v = fixture_pages.get(loc) or fixture_pages.get(loc.rstrip("/")) or fixture_pages.get(loc + "/")
+        if v is None:
+            return None
+        if isinstance(v, dict):
+            return {"final": strip_query(v.get("final") or loc), "title": clean_text(v.get("title") or ""), "description": clean_text(v.get("description") or "")[:500], "date": v.get("date") or ""}
+        page = str(v)
+        return {"final": strip_query(loc), "title": "", "description": "", "date": "", "raw": page}
+    page, final = http_get(loc, PAGE_TIMEOUT)
+    canonical = strip_query(final)
+    if not allowed_raw_url(canonical):
+        raise ValueError("final_url_not_allowed")
+    title = ""
+    m = re.search(r"<h1[^>]*>([\s\S]*?)</h1>", page, re.I)
+    if m:
+        title = clean_text(re.sub(r"<[^>]+>", " ", m.group(1)))
+    if not title:
+        m = re.search(r'"Title"\s*:\s*"((?:\\.|[^"\\])*)"', page)
+        if m:
+            try:
+                title = clean_text(json.loads('"' + m.group(1) + '"'))
+            except Exception:
+                title = clean_text(m.group(1))
+    _, meta_desc = meta_from_html(page)
+    desc = meta_desc
+    m = re.search(r'"Abstract"\s*:\s*"((?:\\.|[^"\\])*)"', page)
+    if m and not desc:
+        try:
+            desc = clean_text(json.loads('"' + m.group(1) + '"'))
+        except Exception:
+            desc = clean_text(m.group(1))
+    m = re.search(r'"PublishDate"\s*:\s*(\d{13})', page)
+    date = ""
+    if m:
+        try:
+            date = datetime.fromtimestamp(int(m.group(1)) / 1000.0, tz=timezone.utc).astimezone(BJ).strftime("%Y-%m-%d")
+        except Exception:
+            date = ""
+    return {"final": canonical, "title": title, "description": desc[:500], "date": date}
+
+
+def collect_seed(today, fixture_text=None, fixture_pages=None):
+    start = time.time()
+    if fixture_text is None:
+        fixture_text = fetch_feed(SOURCE_META["seed"]["url"], timeout=12)
+    rows = sitemap_rows(fixture_text)
+    cands = []
+    for loc, lm in rows:
+        u = strip_query(loc)
+        if not re.match(r"^https://seed\.bytedance\.com/(?:en/)?blog/[A-Za-z0-9_%-]+/?$", u):
+            continue
+        if lm and lm[:10] < (datetime.strptime(today, "%Y-%m-%d") - timedelta(days=20)).strftime("%Y-%m-%d"):
+            continue
+        cands.append((lm or "", u if u.endswith("/") else u + "/"))
+    cands.sort(reverse=True)
+    cands = cands[:6]
+
+    def one(item):
+        if time.time() - start > 40:
+            return None
+        _lm, u = item
+        try:
+            pg = _seed_page(u, fixture_pages)
+        except Exception:
+            return None
+        if not pg:
+            return None
+        canonical = pg.get("final") or u
+        if not allowed_raw_url(canonical):
+            return None
+        title = pg.get("title") or ""
+        desc = (pg.get("description") or "")[:500]
+        date = pg.get("date") or ""
+        if not title or not date or not in_window(date, today) or len(desc) < 10:
+            return None
+        if SEED_DENY_RE.search(title):
+            return None
+        model = seed_model_name(title + " " + desc)
+        if not model:
+            return None
+        if not seed_release_cue(title + " " + desc):
+            return None
+        return {"sourceId": "seed", "rawTitle": title, "rawDesc": desc, "url": canonical, "publishedAt": date, "categories": [], "modelOverride": model}
+
+    out = []
+    with concurrent.futures.ThreadPoolExecutor(max_workers=3) as ex:
+        for r in ex.map(one, cands):
+            if r:
+                out.append(r)
+    return out
+
+
 def fetch_source(src_id, today, fixtures_dir=None):
     fixture_text = None
     fixture_pages = None
@@ -632,6 +835,10 @@ def fetch_source(src_id, today, fixtures_dir=None):
                 cands = collect_deepseek(today, fixture_text, fixture_pages if fixture_pages is not None else {})
             elif src_id == "deepmind":
                 cands = collect_deepmind(today, fixture_text, fixture_pages if fixture_pages is not None else {})
+            elif src_id == "mistral":
+                cands = collect_mistral(today, fixture_text, fixture_pages if fixture_pages is not None else {})
+            elif src_id == "seed":
+                cands = collect_seed(today, fixture_text, fixture_pages if fixture_pages is not None else {})
             else:
                 cands = []
             return cands, {"id": src_id, "ok": True, "count": len(cands), "error": "", "required": required, "skipped": False}
@@ -653,6 +860,10 @@ def fetch_source(src_id, today, fixtures_dir=None):
             cands = collect_deepseek(today)
         elif src_id == "deepmind":
             cands = collect_deepmind(today)
+        elif src_id == "mistral":
+            cands = collect_mistral(today)
+        elif src_id == "seed":
+            cands = collect_seed(today)
         else:
             cands = []
         return cands, {"id": src_id, "ok": True, "count": len(cands), "error": "", "required": required, "skipped": False}
@@ -1230,6 +1441,7 @@ def load_lead_signals(path, today, now=None):
         obs = parse_iso_bj(data.get("observedAt") or "")
         if not obs:
             raise ValueError("signals_bad_observed_at")
+        obs_iso = obs.isoformat(timespec="seconds")
         try:
             td = datetime.strptime(today, "%Y-%m-%d").replace(tzinfo=BJ) + timedelta(hours=23, minutes=59)
         except Exception:
@@ -1273,6 +1485,8 @@ def load_lead_signals(path, today, now=None):
             qraw = item.get("query")
             q = pool_clean(qraw, 200)
             if not q:
+                return
+            if re.search(r"最强|第一|唯一|最佳|最便宜|推荐|No\.1|number one|most capable|state-of-the-art|state of the art|\bSOTA\b|\bbest\b|下载|安装|免费下载|加微信|联系方式|投资|稳赚|https?://|www\.", q, re.I):
                 return
             key = lead_match_key(qraw)
             if not key or key in {"gemini", "gpt", "openai", "claude", "model", "ai", "deepseek", "qwen", "llama", "mistral", "grok"}:
@@ -1320,7 +1534,7 @@ def load_lead_signals(path, today, now=None):
             for s in sigs:
                 if s["url"] and s["url"] not in urls:
                     urls.append(s["url"])
-            rows.append({"tier": "lead", "key": key, "query": q, "score": score, "rawValue": raw_value if isinstance(raw_value, (int, float)) else pool_clean(raw_value, 40), "status": pool_clean(item.get("status") or ("observing" if kind == "observing" else "new"), 20), "sources": sigs[:3], "urls": urls[:3]})
+            rows.append({"tier": "lead", "key": key, "query": q, "score": score, "rawValue": raw_value if isinstance(raw_value, (int, float)) else pool_clean(raw_value, 40), "status": pool_clean(item.get("status") or ("observing" if kind == "observing" else "new"), 20), "observedAt": obs_iso, "sources": sigs[:3], "urls": urls[:3]})
         for it in cands:
             add_row("candidate", it)
         for it in observing:
@@ -1331,6 +1545,7 @@ def load_lead_signals(path, today, now=None):
                 dedup[r["key"]] = r
         rows = sorted(dedup.values(), key=lambda r: (-r["score"], r["query"]))[:30]
         st["count"] = len(rows)
+        st["observedAt"] = obs_iso
         return rows, st
     except Exception as e:
         st["ok"] = False
@@ -1345,7 +1560,8 @@ def build_candidate_pool(cands_by_source, statuses, hf_cands, hf_status, lead_ro
     lead_by_key = {}
     for r in lead_rows or []:
         lead_by_key[r["key"]] = r
-    matched_lead_keys = set()
+    official_matched_keys = set()
+    platform_matched_keys = set()
     for c in norm:
         keys = lead_keys_for_model(c["model"])
         matches = [lead_by_key[k] for k in keys if k in lead_by_key]
@@ -1355,7 +1571,7 @@ def build_candidate_pool(cands_by_source, statuses, hf_cands, hf_status, lead_ro
         for m in matches[:1]:
             sigs = m["sources"][:3]
         if matched:
-            matched_lead_keys.update(k for k in keys if k in lead_by_key)
+            official_matched_keys.update(k for k in keys if k in lead_by_key)
         official.append({
             "tier": "official", "sourceId": c["sourceId"], "sourceName": pool_clean(c["sourceName"], 80),
             "model": pool_clean(c["model"], 120), "vendor": pool_clean(c["vendor"], 60),
@@ -1367,24 +1583,27 @@ def build_candidate_pool(cands_by_source, statuses, hf_cands, hf_status, lead_ro
     for p in hf_cands or []:
         keys = lead_keys_for_model(p["model"])
         if any(k in lead_by_key for k in keys):
-            matched_lead_keys.update(k for k in keys if k in lead_by_key)
+            platform_matched_keys.update(k for k in keys if k in lead_by_key)
         plat.append({"tier": "platform-candidate", "org": p["org"], "model": p["model"], "vendor": p["vendor"],
                      "url": str(p["url"])[:300], "createdAtBj": p["createdAtBj"], "tags": p["tags"], "reason": p.get("reason", "ok"), "autoPublishEligible": False})
     lead_only = []
     for r in lead_rows or []:
-        lead_only.append({"tier": "lead", "key": r["key"], "query": r["query"], "score": r["score"], "rawValue": r.get("rawValue", 0), "status": r["status"], "sources": r["sources"], "urls": r["urls"], "matched": r["key"] in matched_lead_keys})
+        lead_only.append({"tier": "lead", "key": r["key"], "query": r["query"], "score": r["score"], "rawValue": r.get("rawValue", 0), "status": r["status"], "observedAt": r.get("observedAt") or "", "sources": r["sources"], "urls": r["urls"], "matched": r["key"] in official_matched_keys, "platformMatched": r["key"] in platform_matched_keys})
     official.sort(key=lambda x: x["publishedAt"], reverse=True)
     src_rows = []
     for st in statuses or []:
         src_rows.append({"id": st.get("id"), "required": bool(st.get("id") in REQUIRED_SOURCES), "ok": bool(st.get("ok")), "count": int(st.get("count") or 0), "skipped": bool(st.get("skipped")), "error": sanitize_error(st.get("error") or "")})
     for st in (hf_status, lead_status):
         if st:
-            src_rows.append({"id": st.get("id"), "required": False, "ok": bool(st.get("ok")), "count": int(st.get("count") or 0), "skipped": bool(st.get("skipped")), "error": sanitize_error(st.get("error") or "")})
+            row = {"id": st.get("id"), "required": False, "ok": bool(st.get("ok")), "count": int(st.get("count") or 0), "skipped": bool(st.get("skipped")), "error": sanitize_error(st.get("error") or "")}
+            if st.get("id") == "lead" and st.get("observedAt"):
+                row["observedAt"] = str(st.get("observedAt"))[:40]
+            src_rows.append(row)
     top_lead = [{"query": r["query"], "score": r["score"], "source": (r["sources"][0]["source"] if r.get("sources") else "lead")} for r in (lead_only[:3])]
     doc = {
-        "schemaVersion": "1.0", "generatedAt": datetime.now(BJ).isoformat(timespec="seconds"), "today": today,
+        "schemaVersion": "1.1", "generatedAt": datetime.now(BJ).isoformat(timespec="seconds"), "today": today,
         "sources": src_rows, "candidates": official[:30], "platformCandidates": plat[:40], "leadOnly": lead_only[:30],
-        "summary": {"official": len(official[:30]), "platformCandidate": len(plat[:40]), "leadOnly": len(lead_only[:30]), "leadMatched": len(matched_lead_keys), "topLead": top_lead},
+        "summary": {"official": len(official[:30]), "platformCandidate": len(plat[:40]), "leadOnly": len(lead_only[:30]), "leadMatched": len(official_matched_keys), "platformMatched": len(platform_matched_keys), "topLead": top_lead},
     }
     return trim_candidate_pool(doc)
 
@@ -1850,31 +2069,45 @@ def main():
     if args.fixtures_dir:
         os.environ["FRONTIER_OFFLINE"] = "1"
     deadline = time.time() + TOTAL_BUDGET
+    results = {}
+    def _timeout_result(sid):
+        if sid == "hf":
+            return ([], {"id": "hf", "required": False, "ok": False, "count": 0, "skipped": False, "error": "timeout"})
+        if sid == "lead":
+            return ([], {"id": "lead", "required": False, "ok": False, "count": 0, "skipped": False, "error": "timeout"})
+        return ([], {"id": sid, "required": sid in REQUIRED_SOURCES, "ok": False, "count": 0, "skipped": False, "error": "timeout"})
+    # Phase 1: required sources first with dedicated workers (optional cannot steal budget)
+    req_deadline = min(deadline, time.time() + 90)
+    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
+        futs = {sid: ex.submit(fetch_source, sid, today, args.fixtures_dir or None) for sid in REQUIRED_SOURCES}
+        for sid, f in futs.items():
+            remain = max(0.1, req_deadline - time.time())
+            try:
+                results["src:" + sid] = f.result(timeout=remain)
+            except Exception:
+                results["src:" + sid] = _timeout_result(sid)
+    # Phase 2: optional official sources + HF + lead within remaining budget
+    signals_path = args.signals
+    if not signals_path and args.fixtures_dir:
+        cand = os.path.join(args.fixtures_dir, "lead-signals.json")
+        if os.path.exists(cand):
+            signals_path = cand
+    now_ref = datetime.now(BJ) if today == datetime.now(BJ).strftime("%Y-%m-%d") else None
     with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex:
         futs = {}
         for sid in SOURCE_META:
+            if sid in REQUIRED_SOURCES:
+                continue
             futs["src:" + sid] = ex.submit(fetch_source, sid, today, args.fixtures_dir or None)
         futs["hf"] = ex.submit(collect_hf_candidates, today, None, args.fixtures_dir or None)
-        signals_path = args.signals
-        if not signals_path and args.fixtures_dir:
-            cand = os.path.join(args.fixtures_dir, "lead-signals.json")
-            if os.path.exists(cand):
-                signals_path = cand
-        now_ref = datetime.now(BJ) if today == datetime.now(BJ).strftime("%Y-%m-%d") else None
         futs["lead"] = ex.submit(load_lead_signals, signals_path, today, now_ref)
-        results = {}
         for key, f in futs.items():
             remain = max(0.1, deadline - time.time())
             try:
                 results[key] = f.result(timeout=remain)
             except Exception:
                 sid = key.split(":", 1)[1] if key.startswith("src:") else key
-                if sid == "hf":
-                    results[key] = ([], {"id": "hf", "required": False, "ok": False, "count": 0, "skipped": False, "error": "timeout"})
-                elif sid == "lead":
-                    results[key] = ([], {"id": "lead", "required": False, "ok": False, "count": 0, "skipped": False, "error": "timeout"})
-                else:
-                    results[key] = ([], {"id": sid, "required": sid in REQUIRED_SOURCES, "ok": False, "count": 0, "skipped": False, "error": "timeout"})
+                results[key] = _timeout_result(sid)
     cands_by_source, statuses = {}, []
     for sid in SOURCE_META:
         cands, st = results["src:" + sid]

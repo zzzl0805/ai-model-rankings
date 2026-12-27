@@ -50,6 +50,7 @@ exports.main = async (event, context) => {
       radarDisabled: doc.radarDisabled === true,
       frontierRevision: doc.frontierRevision || '',
       frontierContentHash: doc.frontierContentHash || '',
+      frontierCandidatesRevision: doc.frontierCandidatesRevision || '',
     };
   } catch (err) {
     return { code: -1, msg: err.message };

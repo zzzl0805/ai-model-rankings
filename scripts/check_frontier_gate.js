@@ -108,7 +108,13 @@ mutate('prod_auto product', function (d) { d.products.push({ id: 'prod_auto_x', 
     ['auto signals fetch non-fatal', fa.indexOf('set +e') >= 0 && fa.indexOf('SIGNALS_PATH') >= 0 && fa.indexOf('signals 分支不可用') >= 0 && fa.indexOf('exit 0') >= 0],
     ['auto signals token not in clone URL', fa.indexOf('x-access-token:') >= 0 && fa.indexOf('extraheader') >= 0 && !/https:\/\/x-access-token/.test(fa)],
     ['auto state-only retries push', fa.indexOf('state push failed after retries') >= 0],
-    ['auto optional lead arg', fa.indexOf('--signals') >= 0 && fa.indexOf('--candidates-out') >= 0]
+    ['auto optional lead arg', fa.indexOf('--signals') >= 0 && fa.indexOf('--candidates-out') >= 0],
+    ['v2.12 update-data preserves frontierCandidates', ud.indexOf('prev.frontierCandidates') >= 0],
+    ['v2.12 publish merges candidates', fp.indexOf('mergeIntoRankings') >= 0 && fp.indexOf('candidates_changed') >= 0 && fp.indexOf('any_changed') >= 0],
+    ['v2.12 sync/get candidate revision + fail-closed', fs.readFileSync(path.join(ROOT, 'miniprogram/cloudfunctions/syncRankings/index.js'), 'utf8').indexOf('validFrontierCandidates') >= 0 && fs.readFileSync(path.join(ROOT, 'miniprogram/cloudfunctions/syncRankings/index.js'), 'utf8').indexOf('frontierCandidatesRevision') >= 0 && fs.readFileSync(path.join(ROOT, 'miniprogram/cloudfunctions/getRankings/index.js'), 'utf8').indexOf('frontierCandidatesRevision') >= 0],
+    ['v2.12 data-branch-publish concurrency shared', fp.indexOf('group: data-branch-publish') >= 0 && ud.indexOf('group: data-branch-publish') >= 0],
+    ['v2.12 shared candidates module', fs.existsSync(path.join(ROOT, 'scripts/lib/frontier-candidates.js'))],
+    ['v2.12 frontier page radar segment', fs.readFileSync(path.join(ROOT, 'miniprogram/pages/frontier/frontier.wxml'), 'utf8').indexOf('data-segment="radar"') >= 0]
   ];
   for (const [name, cond] of checks) { if (cond) console.log('ok ' + name); else { console.error('FAIL ' + name); process.exitCode = 1; } }
 }

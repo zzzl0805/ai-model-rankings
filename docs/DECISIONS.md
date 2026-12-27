@@ -153,3 +153,19 @@
 - **理由**：扩大候选覆盖并让线索雷达可观测，同时保持前沿事件 100% 官方可回源与合规（GPT/绝对化/下载/投资免责/不存媒体正文/不碰用户搜索词）；避免任何单源失败导致整次停更或旧 state 被覆盖。
 - **代价/残余风险**：HF/媒体线索不自动发布，用户可见前沿仍需等待官方发布；DeepMind live 页面可能受上游限流；Qwen 等国产厂商仅靠 HF/lead 候选；候选池公开在 main（已清洗 GPT/无正文/无搜索词）。
 - **后续**：观察 14 天候选数量/成功率/订阅触发；如需页面展示线索，另案 UI 方案评审；如未来让 HF 自动发布须先补来源披露/衍生硬过滤/quote 契约评审。
+
+
+---
+
+## ADR-012 v2.12 线索雷达可见化与独立候选同步
+
+- **日期**：2026-12-27
+- **背景**：用户要求 v2.11 链路验证、线索雷达可见、官方源再扩容、L4 复盘四项都做；线索只在候选池不可见；候选池若塞进 frontier 会改变 contentHash 并触发订阅；syncRankings 旧 shouldUpload 不认候选变更。
+- **决策**：
+  - 线索以独立 `frontierCandidates` 载荷存在 `rankings.json`（data 分支），`revision` 只哈希稳定字段（不含 generatedAt）；`update-data` 保留、`frontier-publish` 合并、`syncRankings/getRankings` 增 `frontierCandidatesRevision`（shouldUpload 最前判断；非法/缺失 fail-closed 恢复旧；candidate-only 不生成 pending/dispatch/不改 frontierRevision）；客户端仅展示 `leadOnly` 关键词/来源/信号分/状态/匹配官方候选（未核实）/日期，不展示 URL/正文。
+  - 线索源失败/跳过/stale/旧候选池不得生成合法空覆盖旧；仅 ok+fresh 才允许空 items；可见 query 过滤绝对化/下载/广告/投资/URL；`matched` 仅 official，platform 单列。
+  - 官方自动源扩 optional Mistral AI（sitemap + 页面 datePublished）与 ByteDance Seed（sitemap + PublishDate epoch→BJ，en/zh）；required 先跑、optional 后跑隔离预算；不可达 xAI/Meta AI/Zhipu/ERNIE/Hunyuan 不接。
+  - 验证诚实：无 gh/token 不伪造 workflow_dispatch；提供本地等价验证与 `--check-actions` 状态；L4 报告不编造订阅指标、无 URL/凭证。
+- **理由**：用户可见线索但完全隔离官方/订阅；扩源可观测；失败不覆盖旧数据；发布/同步可回归。
+- **代价/残余风险**：旧 syncRankings 未部署时 candidate-only 不上传；线索无外链/正文，价值以观察为主；Mistral/Seed 是否产生窗口正例需上线观察；线索 UI 搜索/详情另案。
+- **后续**：部署 syncRankings/getRankings 并校验指针；14 天 L4 复盘；若线索噪声大调整筛选/top 或加人工核验；继续扩官方源。

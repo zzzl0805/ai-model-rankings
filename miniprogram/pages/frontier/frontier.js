@@ -31,6 +31,12 @@ Page({
     wechatTemplateId: '',
     wechatReminderBusy: false,
     investorEmpty: false,
+    leadItems: [],
+    filteredLeads: [],
+    leadCount: 0,
+    leadObservedAt: '',
+    leadUpdated: '',
+    leadEmpty: true,
     statusBarHeight: 20,
     menuRight: 110
   },
@@ -120,6 +126,23 @@ Page({
     });
     var products = f.products || [];
     var contentDate = source.getContentDate(f);
+    var leads = source.getLeadCandidates ? source.getLeadCandidates() : { items: [] };
+    var leadItems = (leads.items || []).map(function (it) {
+      var statusLabel = it.status === 'new' ? '新线索' : (it.status === 'rising' ? '升温' : '观察');
+      return {
+        key: it.key,
+        query: it.query,
+        score: Math.round(Number(it.score) || 0),
+        status: it.status,
+        statusLabel: statusLabel,
+        sources: (it.sourceLabels || []).join(' · '),
+        observedText: it.observedAt ? String(it.observedAt).slice(5, 10) : '',
+        matched: it.matched === true,
+        platformMatched: it.platformMatched === true,
+        matchLabel: it.matched === true ? '匹配官方候选（未核实）' : '待核实'
+      };
+    });
+    var leadDate = leads.observedAt ? String(leads.observedAt).slice(5, 10) : '';
     this.setData({
       updated: contentDate ? '内容 ' + contentDate.slice(5) : '',
       contentUpdated: contentDate,
@@ -129,7 +152,11 @@ Page({
       products: products,
       eventCount: events.length,
       productCount: products.length,
-      sourceLabel: source.getSourceLabel()
+      sourceLabel: source.getSourceLabel(),
+      leadItems: leadItems,
+      leadCount: leadItems.length,
+      leadObservedAt: leadDate,
+      leadUpdated: leadDate ? '更新 ' + leadDate : ''
     });
     this.apply();
   },
@@ -162,11 +189,18 @@ Page({
     }).map(function (p) { return rules.decorateProduct(p, view, lenses); });
     var leadEvent = events.length ? events[0] : null;
     var restEvents = leadEvent ? events.slice(1) : [];
+    var filteredLeads = (this.data.leadItems || []).filter(function (it) {
+      if (!q) return true;
+      var blob = [it.query, it.sources, it.statusLabel, it.matchLabel].join(' ').toLowerCase();
+      return blob.indexOf(q) >= 0;
+    });
     this.setData({
       filteredEvents: events,
       leadEvent: leadEvent,
       restEvents: restEvents,
       filteredProducts: products,
+      filteredLeads: filteredLeads,
+      leadEmpty: filteredLeads.length === 0,
       investorEmpty: view === 'investor' && events.length === 0
     });
   },

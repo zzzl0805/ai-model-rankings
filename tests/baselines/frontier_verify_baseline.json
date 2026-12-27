@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "1.0",
+  "goalId": "G-002",
+  "capabilityIds": [
+    "C-001",
+    "C-006"
+  ],
+  "date": "2026-12-27",
+  "baselineBy": "v2.12 local workflow verification",
+  "metrics": {
+    "staticContract": {
+      "value": 1.0,
+      "threshold": 1.0,
+      "direction": "gte"
+    },
+    "localSim": {
+      "value": 1.0,
+      "threshold": 1.0,
+      "direction": "gte"
+    },
+    "revisionStable": {
+      "value": 1.0,
+      "threshold": 1.0,
+      "direction": "gte"
+    }
+  }
+}

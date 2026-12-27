@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0",
+  "goalId": "G-002",
+  "capabilityIds": [
+    "C-001",
+    "C-002",
+    "C-003",
+    "C-006"
+  ],
+  "date": "2026-12-27",
+  "baselineBy": "v2.12 fixture/sync/page JSON tests",
+  "metrics": {
+    "payloadStrict": {
+      "value": 1.0,
+      "threshold": 1.0,
+      "direction": "gte"
+    },
+    "candidateOnlyNoFrontierRevision": {
+      "value": 1.0,
+      "threshold": 1.0,
+      "direction": "gte"
+    },
+    "leadFailureNoOverwrite": {
+      "value": 1.0,
+      "threshold": 1.0,
+      "direction": "gte"
+    }
+  }
+}

@@ -5,7 +5,7 @@
     <view class="hero">
       <view class="hero-mark">AI</view>
       <text class="hero-name">AI模型排行</text>
-      <text class="hero-version">v2.11.0</text>
+      <text class="hero-version">v2.12.0</text>
     </view>
 
     <!-- Description -->
@@ -65,7 +65,7 @@
           <text class="feature-index">07</text>
           <view class="feature-text">
             <text class="feature-name">前沿雷达</text>
-            <text class="feature-desc">5 条已回源前沿事件、15–20 个产品数据记录；关注者/工程师/投资人三视角；投资人仅展示市场信号，不构成投资建议</text>
+            <text class="feature-desc">5 条已回源官方前沿事件、15–20 个产品数据记录；另设「线索」仅展示公开信号雷达关键词（未核实、非官方发布）；关注者/工程师/投资人三视角；投资人仅展示市场信号，不构成投资建议</text>
           </view>
         </view>
       </view>
@@ -90,7 +90,7 @@
         · GitHub 是 GitHub, Inc. 的商标；本小程序非 GitHub 官方，与 GitHub 无隶属或背书关系。
       </text>
       <text class="section-body">
-        · 公开数据来源包括官方博客（含 Google DeepMind 可选官方自动源，仅 RSS/文章页元数据）与 Hugging Face Hub（仅候选/线索，不作为官方发布）；非 Hugging Face 或各厂商官方，无隶属或背书关系。
+        · 公开数据来源包括官方博客/站点（含 Google DeepMind、Mistral AI、ByteDance Seed 可选官方自动源，仅 RSS/sitemap 与文章页元数据）与 Hugging Face Hub、Hacker News、GitHub、Google News、量子位、百度热搜、OpenRouter、榜单变化等公开信号（仅候选/线索，不作为官方发布）；仅展示关键词与元数据，不展示媒体正文/标题，不采集用户搜索词；非 Hugging Face、各厂商或上述来源官方，无隶属或背书关系。
       </text>
       <text class="section-body">
         · 前沿内容依据公开来源与合成研究假设，不是真人访谈；自动发布内容据官方来源整理/数据快照，未独立实测；数据快照不等于官方核实。

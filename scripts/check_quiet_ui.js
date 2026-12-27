@@ -9,8 +9,8 @@ const { execFileSync } = require('child_process');
 const ROOT = path.resolve(__dirname, '..');
 const ARGS = process.argv.slice(2);
 
-const ROUTE_HASH = '35b560f4ce83b8f075c3351153d430906772304fc98f419d06f16a0dbef682de';
-const TITLE_HASH = 'd42f75687b7904d909a63cb7305533e2d465ca49493eea788adfa7e7c432b767';
+const ROUTE_HASH = 'efe5e1a0778c1461e147036f29d42b802d3e2dafc054411a957dc8c48a337fd0';
+const TITLE_HASH = 'f33519099ffedf9ce4c3b7dc58daec4bed52fbe63f18c7702591c65e091ba440';
 const TAB_HASH = '9132622030c77f068e519c01eaec7166a46cd7e3e7bf0499bd43d3d7e4b1c151';
 
 const QP_CSS = [
@@ -88,17 +88,17 @@ const FIXED_COPY = {
     '<text class="hero-title">{{heroTitle}}</text>'
   ],
   'miniprogram/package-about/pages/about/about.wxml': [
-    'v2.11.0',
-    '5 条已回源前沿事件、15–20 个产品数据记录；关注者/工程师/投资人三视角；投资人仅展示市场信号，不构成投资建议',
+    'v2.12.0',
+    '5 条已回源官方前沿事件、15–20 个产品数据记录；另设「线索」仅展示公开信号雷达关键词（未核实、非官方发布）',
     '自动发布内容据官方来源整理/数据快照，未独立实测',
-    'Google DeepMind 可选官方自动源',
-    'Hugging Face Hub（仅候选/线索，不作为官方发布）',
+    'Google DeepMind、Mistral AI、ByteDance Seed 可选官方自动源',
+    'Hugging Face Hub、Hacker News、GitHub、Google News、量子位、百度热搜、OpenRouter、榜单变化等公开信号',
     '投资人视角仅展示市场信号，不构成投资建议',
     '订阅隐私说明（更新于 2026-12-26）',
     '邮件由境外服务 Resend 代发（涉及邮箱与邮件内容传输）'
   ],
   'miniprogram/package-about/pages/privacy/privacy.wxml': [
-    '更新日期：2026年12月26日',
+    '更新日期：2026年12月27日',
     '本小程序不要求注册或登录，不收集姓名、手机号、地理位置、通讯录等个人身份信息',
     '微信为本小程序分配的 openid',
     '订阅记录另存于微信云开发的 subscriptions 集合',
@@ -453,7 +453,7 @@ ok('fixed copy/compliance strings intact', copyFailures.length === 0, copyFailur
 const bannedHits = frontierForbiddenFailures(read);
 ok('frontier banned words = 0', bannedHits.length === 0, bannedHits.join(', '));
 ok('frontier empty-state copy exact', read('miniprogram/pages/frontier/frontier.wxml').indexOf('暂无合格市场信号；本版不展示投资卡，不构成投资建议') >= 0);
-ok('about current facts', read('miniprogram/package-about/pages/about/about.wxml').indexOf('5 条已回源前沿事件、15–20 个产品数据记录') >= 0);
+ok('about current facts', read('miniprogram/package-about/pages/about/about.wxml').indexOf('5 条已回源官方前沿事件、15–20 个产品数据记录') >= 0);
 const privacyText = read('miniprogram/package-about/pages/privacy/privacy.wxml');
 ok('privacy old contradiction removed', privacyText.indexOf('不收集姓名、手机号、邮箱') < 0 &&
   privacyText.indexOf('不包含任何用户个人信息') < 0 && privacyText.indexOf('订阅记录不会随清理缓存或删除小程序自动清除') >= 0);

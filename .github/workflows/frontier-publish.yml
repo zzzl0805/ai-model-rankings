@@ -42,28 +42,30 @@ jobs:
           const fs = require('fs');
           const base = JSON.parse(fs.readFileSync('dist/rankings.json', 'utf8'));
           const approved = JSON.parse(fs.readFileSync('pipeline/frontier.approved.json', 'utf8'));
+          let candidatesDoc = null;
+          try { candidatesDoc = JSON.parse(fs.readFileSync('pipeline/frontier_candidates.json', 'utf8')); } catch (e) { candidatesDoc = null; }
+          const fc = require('./scripts/lib/frontier-candidates.js');
           const cats = Object.keys(base.data || {});
           const total = Object.values(base.data || {}).reduce((s, c) => s + Object.values(c).reduce((a, v) => a + v.length, 0), 0);
           if (cats.length < 12 || total < 500) { console.error('base rankings incomplete'); process.exit(1); }
           if (!approved.frontierRevision || !approved.contentHash) { console.error('approved frontier invalid'); process.exit(1); }
-          const { compareFrontierRevision } = require('./miniprogram/cloudfunctions/syncRankings/decision.js');
-          const oldRev = (base.frontier && base.frontier.frontierRevision) || '';
-          if (oldRev && compareFrontierRevision(approved.frontierRevision, oldRev) <= 0) {
-            console.log('frontier not newer; skip publish');
-            fs.writeFileSync('/tmp/frontier_changed', '0');
+          const res = fc.mergeIntoRankings(base, approved, candidatesDoc);
+          if (res.changed) {
+            fs.writeFileSync('dist/rankings.json', JSON.stringify(res.base));
+            console.log('merge ready: frontier=' + res.changedFrontier + ' candidates=' + res.changedCandidates + (res.payload ? ' candidatesRevision=' + res.payload.revision.slice(0, 12) : ''));
           } else {
-            base.frontier = approved;
-            fs.writeFileSync('dist/rankings.json', JSON.stringify(base));
-            fs.writeFileSync('/tmp/frontier_changed', '1');
-            console.log('frontier merge ready:', approved.frontierRevision);
+            console.log('frontier/candidates not newer; skip publish');
           }
+          fs.writeFileSync('/tmp/frontier_changed', res.changedFrontier ? '1' : '0');
+          fs.writeFileSync('/tmp/candidates_changed', res.changedCandidates ? '1' : '0');
+          fs.writeFileSync('/tmp/any_changed', res.changed ? '1' : '0');
           NODE
       - name: 发布 data 分支与日期 tag
         env:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          if [ "$(cat /tmp/frontier_changed)" != "1" ]; then echo "no frontier change"; exit 0; fi
+          if [ "$(cat /tmp/any_changed)" != "1" ]; then echo "no frontier/candidates change"; exit 0; fi
           cd "$RUNNER_TEMP"
           git clone --quiet --depth 1 "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" datarepo
           cd datarepo
@@ -71,16 +73,16 @@ jobs:
           git rm -rf . >/dev/null 2>&1 || true
           cp "$GITHUB_WORKSPACE/dist/rankings.json" rankings.json
           git add rankings.json
-          git -c user.name="github-actions[bot]" -c user.email="github-actions[bot]@users.noreply.github.com" commit -q -m "data: frontier $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          git -c user.name="github-actions[bot]" -c user.email="github-actions[bot]@users.noreply.github.com" commit -q -m "data: frontier=$(cat /tmp/frontier_changed) candidates=$(cat /tmp/candidates_changed) $(date -u +%Y-%m-%dT%H:%M:%SZ)"
           git push -f origin data
           DATE=$(date +%Y-%m-%d)
           git tag -f "v$DATE"
           git push -f origin "refs/tags/v$DATE"
-          echo "published frontier to data + v$DATE"
+          echo "published data (frontier=$(cat /tmp/frontier_changed) candidates=$(cat /tmp/candidates_changed)) + v$DATE"
       - name: 刷新 jsDelivr
         run: |
           set -euo pipefail
-          if [ "$(cat /tmp/frontier_changed)" != "1" ]; then exit 0; fi
+          if [ "$(cat /tmp/any_changed)" != "1" ]; then exit 0; fi
           sleep 25
           DATE=$(date +%Y-%m-%d)
           for i in 1 2; do
