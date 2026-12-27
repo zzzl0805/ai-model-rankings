@@ -1,7 +1,7 @@
 {
   "source": "/home/runner/work/_temp/data_repo/rankings.json",
   "lastUpdated": "2026-12-27",
-  "modelCount": 35,
+  "modelCount": 36,
   "models": [
     {
       "name": "GPT-6.3 Astra (Max)",
@@ -92,6 +92,11 @@
       "name": "gpt-oss-120b",
       "slug": "gpt-oss-120b",
       "title": "gpt-oss-120b 排名与价格"
+    },
+    {
+      "name": "DeepSeek-V3.2",
+      "slug": "deepseek-v3-2",
+      "title": "DeepSeek-V3.2 排名与价格"
     },
     {
       "name": "Gemini 4 Argon (High)",
