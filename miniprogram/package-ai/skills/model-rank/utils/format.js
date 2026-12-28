@@ -51,7 +51,7 @@ function priceSortScore(p, rate) {
 function out(content, structured, isError) {
   var c = clean(content, 3000);
   if (c.indexOf('不构成投资建议') < 0) c += '\n' + safeDisclaimers();
-  return { isError: isError === true, content: c, structuredContent: structured || {} };
+  return { isError: isError === true, content: [{ type: 'text', text: c }], structuredContent: structured || {} };
 }
 function dataLine(meta) {
   return '数据快照截至 ' + (meta.lastUpdated || '未知') + '（价格更新 ' + (meta.priceUpdated || '未知') + '）；非实时，价格以官方为准。';

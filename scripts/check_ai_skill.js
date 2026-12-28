@@ -85,11 +85,12 @@ ok('snapshot 12 cats / 8 dims / availability real', data.categories.length === 1
 ok('snapshot no GPT/ChatGPT/URL/banned', !/gpt|chatgpt|https?:\/\//i.test(skillDataRaw) && !BANNED.test(skillDataRaw));
 function scanOut(label, out) {
   const txt = JSON.stringify(out);
-  ok(label + ' shape', out && typeof out.isError === 'boolean' && typeof out.content === 'string' && out.content.length > 0 && out.structuredContent && typeof out.structuredContent === 'object');
+  const raw = out && out._raw ? out._raw : out;
+  ok(label + ' shape', out && typeof out.isError === 'boolean' && Array.isArray(raw.content) && raw.content.length > 0 && raw.content.every(function (b) { return b && b.type === 'text' && typeof b.text === 'string' && b.text.length > 0; }) && typeof out.content === 'string' && out.content.length > 0 && out.structuredContent && typeof out.structuredContent === 'object');
   ok(label + ' no GPT/URL/banned', !/gpt|chatgpt|https?:\/\//i.test(txt) && !BANNED.test(txt.replace(/不构成投资建议/g, '').replace(/市场信号/g, '')), txt.slice(0, 300));
   ok(label + ' content Chinese + disclaimer', /[一-鿿]{2,}/.test(out.content) && /不构成投资建议/.test(out.content));
 }
-function callApi(name, args) { return registered[name](args, {}); }
+function callApi(name, args) { const o = registered[name](args, {}); return { isError: o.isError, content: (o.content || []).map(function (b) { return b && b.text ? b.text : ''; }).join('\n'), structuredContent: o.structuredContent, _raw: o }; }
 
 // getModelRanking
 let r = callApi('getModelRanking', {});
