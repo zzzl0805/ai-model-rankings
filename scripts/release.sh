@@ -482,7 +482,7 @@ trap finalize EXIT
 
 CURRENT_STEP="islogin"
 if [ "${RELEASE_FORMAL:-0}" = "1" ]; then
-  node -e "const fs=require('fs');const a=JSON.parse(fs.readFileSync(process.argv[1],'utf8'));const subs=a.subpackages||a.subPackages||[];const p=JSON.parse(fs.readFileSync(process.argv[2],'utf8'));const inc=(p.packOptions&&p.packOptions.include)||[];if((a.agent&&a.agent.skills&&a.agent.skills.length)||subs.some(s=>s.root==='package-ai')||inc.some(x=>String(x.value||'').indexOf('package-ai')>=0)) { console.error('formal release must not contain WeChat AI Beta agent/package-ai'); process.exit(1); }" "$ROOT/miniprogram/app.json" "$ROOT/project.config.json"
+  node -e "const fs=require('fs');const a=JSON.parse(fs.readFileSync(process.argv[1],'utf8'));const subs=a.subpackages||a.subPackages||[];const p=JSON.parse(fs.readFileSync(process.argv[2],'utf8'));const inc=(p.packOptions&&p.packOptions.include)||[];const pm=fs.existsSync(process.argv[3]);const rd=(x)=>fs.existsSync(x)?fs.readFileSync(x,'utf8'):'';const js=rd(process.argv[4])+rd(process.argv[5])+rd(process.argv[6]);if((a.agent&&a.agent.skills&&a.agent.skills.length)||(a.agent&&a.agent.pageMetadata)||pm||subs.some(s=>s.root==='package-ai')||inc.some(x=>String(x.value||'').indexOf('package-ai')>=0)||/onAgentHandoff/.test(js)||/takeAgentHandoff|agent-handoff/.test(js)) { console.error('formal release must not contain WeChat AI Beta agent/handoff/pageMetadata'); process.exit(1); }" "$ROOT/miniprogram/app.json" "$ROOT/project.config.json" "$ROOT/miniprogram/page-meta.json" "$ROOT/miniprogram/app.js" "$ROOT/miniprogram/pages/index/index.js" "$ROOT/miniprogram/pages/frontier/frontier.js"
 fi
 run_step islogin islogin_gate
 
@@ -513,6 +513,7 @@ run_step check_quiet_ui node "$ROOT/scripts/check_quiet_ui.js"
 run_step check_frontier_ui node "$ROOT/scripts/check_frontier_ui.js"
 if [ -d "$ROOT/miniprogram/package-ai" ]; then
   run_step check_ai_skill node "$ROOT/scripts/check_ai_skill.js" --self-test
+  run_step check_ai_handoff node "$ROOT/scripts/check_ai_handoff.js"
 fi
 run_step check_subscription_quota node "$ROOT/scripts/check_subscription_quota.js" --self-test
 run_step check_frontier_revision node "$ROOT/scripts/check_frontier_revision.js"

@@ -64,10 +64,29 @@ function handle(args) {
     });
     rows = kept;
   }
+  var dimName = (data.dimensions.filter(function (d) { return d.id === dim; })[0] || {}).name || dim;
   if (!rows.length) {
-    return fmt.out('在当前已收录快照中，没有同时满足该用途/地区/预算（' + (budget != null ? (currency === 'CNY' ? '¥' : '$') + budget + ' 以内，按每百万 tokens 输入单价' : '无预算限制') + '）且有公开价格的模型。可以放宽预算、去掉地区限制或换一个用途后重试。', {
-      matched: false, task: taskOut, category: cat, dimension: dim, region: region, budget: budget, currency: currency, candidates: []
-    }, false);
+    var emptyMeta = {
+      matched: false, task: taskOut, category: cat, categoryName: CATS[cat].name, dimension: dim, dimensionName: dimName,
+      region: region, budget: budget, currency: currency, updatedAt: data.meta.lastUpdated, priceUpdated: data.meta.priceUpdated,
+      candidates: []
+    };
+    var emptyHandoff = function (payloadData) {
+      var sc = (payloadData && payloadData.result && payloadData.result.structuredContent) || {};
+      var list = Array.isArray(sc.candidates) ? sc.candidates : [];
+      return {
+        query: fmt.queryString({ from: 'agent', kind: 'task', empty: '1' }),
+        payload: {
+          kind: 'task', matched: false, empty: true,
+          category: sc.category || cat, categoryName: sc.categoryName || CATS[cat].name,
+          dimension: sc.dimension || dim, dimensionName: sc.dimensionName || dimName,
+          region: sc.region || region, budget: sc.budget !== undefined ? sc.budget : budget,
+          currency: sc.currency || currency, updatedAt: sc.updatedAt || data.meta.lastUpdated,
+          priceUpdated: sc.priceUpdated || data.meta.priceUpdated, rows: []
+        }
+      };
+    };
+    return fmt.out('在当前已收录快照中，没有同时满足该用途/地区/预算（' + (budget != null ? (currency === 'CNY' ? '¥' : '$') + budget + ' 以内，按每百万 tokens 输入单价' : '无预算限制') + '）且有公开价格的模型。可以放宽预算、去掉地区限制或换一个用途后重试。', emptyMeta, false, emptyHandoff);
   }
   if (pref === 'cheap' || /cheap|便宜|性价比|省钱/.test(task.toLowerCase())) {
     rows.sort(function (a, b) {
@@ -82,12 +101,13 @@ function handle(args) {
   var picked = rows.slice(0, 3).map(function (r) {
     var p = r.price || {};
     var pe = fmt.priceEffective(p, currency, data.meta.exchangeRate);
+    var pt = fmt.priceText(p, data.meta.exchangeRate);
     return {
-      rank: r.rank, name: r.name, provider: r.provider || '未知', elo: r.elo,
-      category: cat, categoryName: CATS[cat].name, dimension: dim,
-      price: p, priceText: fmt.priceText(p, data.meta.exchangeRate),
+      rank: r.rank, name: r.name, provider: r.provider || '未知', elo: r.elo, context: r.context || '',
+      category: cat, categoryName: CATS[cat].name, dimension: dim, dimensionName: dimName,
+      price: p, priceText: pt, priceShort: fmt.shortPriceText(pt),
       effectiveInputPrice: pe == null ? null : pe, currency: currency,
-      reason: '在「' + CATS[cat].name + '/' + (data.dimensions.filter(function (d) { return d.id === dim; })[0] || {}).name + '」中排名第 ' + r.rank + '，' + fmt.priceText(p, data.meta.exchangeRate)
+      reason: '在「' + CATS[cat].name + '/' + dimName + '」中排名第 ' + r.rank + '，' + pt
     };
   });
   var lines = ['按用途/偏好匹配到 ' + picked.length + ' 个候选（数据快照截至 ' + data.meta.lastUpdated + '，非实时）：'];
@@ -95,13 +115,55 @@ function handle(args) {
     lines.push((i + 1) + '. ' + m.name + '（' + m.provider + '）· 匹配依据：' + m.reason + '；Elo ' + m.elo);
   });
   lines.push('预算口径：按每百万 tokens 输入单价（' + (budget != null ? currency : '未设置预算') + '）；无公开价格的模型不参与预算匹配。');
-  lines.push('完整榜单与更多维度可在小程序首页查看。');
+  lines.push('点击下方卡片可查看匹配候选。');
   lines.push(fmt.dataLine(data.meta));
   lines.push(fmt.safeDisclaimers());
+  var meta = {
+    matched: true, task: taskOut, preference: pref || '', category: cat, categoryName: CATS[cat].name,
+    dimension: dim, dimensionName: dimName, region: region, budget: budget, currency: currency,
+    updatedAt: data.meta.lastUpdated, priceUpdated: data.meta.priceUpdated
+  };
+  function toRows(list) {
+    return (list || []).map(function (r, idx) {
+      var pt = r.priceText || '';
+      return {
+        rank: (r.rank === undefined || r.rank === null) ? (idx + 1) : r.rank,
+        name: r.name || '', provider: r.provider || '未知', elo: r.elo,
+        context: r.context || '', priceText: pt, priceShort: r.priceShort || fmt.shortPriceText(pt),
+        category: r.category || meta.category, categoryName: r.categoryName || meta.categoryName,
+        dimension: r.dimension || meta.dimension, dimensionName: r.dimensionName || meta.dimensionName,
+        reason: r.reason || ''
+      };
+    });
+  }
+  var handoff = function (payloadData) {
+    var sc = (payloadData && payloadData.result && payloadData.result.structuredContent) || {};
+    var list = Array.isArray(sc.candidates) ? sc.candidates : picked;
+    var empty = list.length === 0 || sc.matched === false;
+    var outMeta = {
+      category: sc.category || meta.category, categoryName: sc.categoryName || meta.categoryName,
+      dimension: sc.dimension || meta.dimension, dimensionName: sc.dimensionName || meta.dimensionName,
+      region: sc.region || meta.region
+    };
+    var q = empty
+      ? { from: 'agent', kind: 'task', empty: '1' }
+      : { from: 'agent', kind: 'task', category: outMeta.category, dim: outMeta.dimension, region: outMeta.region === 'cn' ? 'cn' : 'all' };
+    return {
+      query: fmt.queryString(q),
+      payload: {
+        kind: 'task', matched: !empty, empty: empty,
+        category: outMeta.category, categoryName: outMeta.categoryName,
+        dimension: outMeta.dimension, dimensionName: outMeta.dimensionName,
+        region: outMeta.region, budget: sc.budget !== undefined ? sc.budget : budget,
+        currency: sc.currency || currency, updatedAt: sc.updatedAt || meta.updatedAt,
+        priceUpdated: sc.priceUpdated || meta.priceUpdated, rows: toRows(list)
+      }
+    };
+  };
   return fmt.out(lines.join('\n'), {
     matched: true, task: taskOut, preference: pref || '', category: cat, categoryName: CATS[cat].name,
-    dimension: dim, region: region, budget: budget, currency: currency, updatedAt: data.meta.lastUpdated,
-    priceUpdated: data.meta.priceUpdated, candidates: picked
-  }, false);
+    dimension: dim, dimensionName: dimName, region: region, budget: budget, currency: currency,
+    updatedAt: data.meta.lastUpdated, priceUpdated: data.meta.priceUpdated, candidates: picked
+  }, false, handoff);
 }
 module.exports = handle;

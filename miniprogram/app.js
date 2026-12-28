@@ -1,4 +1,5 @@
 var localRankings = require('./data/rankings.js');
+var handoffUtil = require('./utils/agent-handoff.js');
 
 App({
   globalData: {
@@ -10,6 +11,7 @@ App({
     _cloudLoadedAt: 0,
     launchSeq: 0,       // 每次 onShow 自增：区分「热启动带新参数」
     launch: null,       // { path, query } 最近一次启动/唤醒的参数
+    agentHandoffs: {},  // 小微 handoff 缓存：pageId -> { path, query, payload, at }
   },
 
   // 热启动（小程序在后台时点分享卡片）只会触发 onShow，不会走页面 onLoad。
@@ -36,7 +38,37 @@ App({
     };
   },
 
+  registerAgentHandoff: function () {
+    var that = this;
+    if (typeof wx === 'undefined' || typeof wx.onAgentHandoff !== 'function') return;
+    try {
+      wx.onAgentHandoff(function (payload) {
+        if (!payload || payload.pageId === undefined || payload.pageId === null || payload.pageId === '') return;
+        var now = Date.now();
+        that.globalData.agentHandoffs = that.globalData.agentHandoffs || {};
+        handoffUtil.pruneHandoffs(that.globalData.agentHandoffs, now);
+        that.globalData.agentHandoffs[payload.pageId] = {
+          path: payload.path || '',
+          query: payload.query || '',
+          payload: payload.payload,
+          at: now,
+        };
+      });
+    } catch (e) {}
+  },
+
+  takeAgentHandoff: function (pageId) {
+    if (pageId === undefined || pageId === null || pageId === '') return null;
+    var map = this.globalData.agentHandoffs || {};
+    var h = map[pageId];
+    if (!h) return null;
+    delete map[pageId];
+    if (typeof h.at === 'number' && Date.now() - h.at > handoffUtil.TTL_MS) return null;
+    return h;
+  },
+
   onLaunch: function () {
+    this.registerAgentHandoff();
     try {
       this.globalData.favorites = wx.getStorageSync('favorites') || [];
       this.globalData.compareList = wx.getStorageSync('compareList') || [];

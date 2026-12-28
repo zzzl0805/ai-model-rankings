@@ -186,5 +186,6 @@
 
 
 ## v2.13（2026-12-28）：微信小微 AI 能力接入（Beta）
-- 状态：已上传体验版 v2.13.0（未提审）；独立分包 package-ai/skills/model-rank + 4 个只读 API + 离线快照；Post-review pass；平台 AI 开发模式待 MP 后台申请/Nightly 真机验证。
-- 详见 `docs/features/v2.13-wechat-ai-skill.md`。
+- 状态：已上传体验版 v2.13.2（未提审）；独立分包 package-ai/skills/model-rank + 4 个只读 API + 离线快照；v2.13.2 修复 v2.13.1 官方微信评测页面有效性 16/综合 7：函数式 handoff + payload 行直接渲染 + pageMetadata 账号卡片 + frontier agent 视图；Post-review pass；官方微信评测 **通过**（`aud_wxa4d26fd9da38777a_55n132yr`）：综合 96 / 服务交付 95 / 交互体验 100 / 性能质量 100 / 场景覆盖 100（页面有效性 100、登录授权 100；仅多轮首轮隐藏预算约束 10 项扣分）。
+- v2.13.1 教训：handoff 未配置导致 65 次页面有效性失败、48 条未配置账号卡片；未注册 public_data 需在 SKILL 能力内且不依赖模型参数偏好。
+- 详见 `docs/features/v2.13-wechat-ai-skill.md`、`docs/features/v2.13.2-ai-handoff-account-card.md`。

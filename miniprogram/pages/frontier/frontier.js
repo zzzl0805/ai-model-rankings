@@ -2,6 +2,7 @@
 var rules = require('../../utils/frontier-rules.js');
 var source = require('../../utils/frontier-source.js');
 var subscription = require('../../utils/subscription.js');
+var handoffUtil = require('../../utils/agent-handoff.js');
 
 Page({
   data: {
@@ -40,7 +41,56 @@ Page({
     statusBarHeight: 20,
     menuRight: 110
   },
-  onLoad: function () {
+  consumeAgentHandoff: function (options) {
+    var app = null;
+    try { app = getApp(); } catch (e) {}
+    var pageId = (typeof this.getPageId === 'function') ? this.getPageId() : '';
+    var entry = handoffUtil.resolveAgentEntry(options || null, app, pageId);
+    if (entry && entry.payload && entry.payload.kind === 'frontier') {
+      this._agentFrontier = entry.payload;
+      this.setData({ view: 'generalist', preset: 'all', segment: 'feed', query: '', onlySubscribed: false });
+      this.renderAgentFrontier();
+      return true;
+    }
+    return false;
+  },
+  renderAgentFrontier: function () {
+    var payload = this._agentFrontier;
+    if (!payload) return;
+    var localEvents = (source.getFrontier().events || []);
+    var events = handoffUtil.buildFrontierRows(payload, localEvents);
+    var leadEvent = events.length ? events[0] : null;
+    var restEvents = leadEvent ? events.slice(1) : [];
+    var fdate = payload.frontierDate || '';
+    this.setData({
+      updated: fdate ? '内容 ' + fdate.slice(5) : this.data.updated,
+      contentUpdated: fdate || this.data.contentUpdated,
+      filteredEvents: events,
+      leadEvent: leadEvent,
+      restEvents: restEvents,
+      eventCount: events.length,
+      investorEmpty: false
+    });
+  },
+  clearAgentFrontier: function () {
+    if (this._agentFrontier) this._agentFrontier = null;
+  },
+  _scheduleAgentRetry: function () {
+    var that = this;
+    if (this._agentRetryTimer || typeof setTimeout !== 'function') return;
+    this._agentRetryTimer = setTimeout(function () {
+      that._agentRetryTimer = null;
+      var app = null;
+      try { app = getApp(); } catch (e) {}
+      var pageId = (typeof that.getPageId === 'function') ? that.getPageId() : '';
+      var entry = handoffUtil.resolveAgentEntry(null, app, pageId);
+      if (!entry || !entry.payload || entry.payload.kind !== 'frontier') return;
+      that._agentFrontier = entry.payload;
+      that.setData({ view: 'generalist', preset: 'all', segment: 'feed', query: '', onlySubscribed: false });
+      that.renderAgentFrontier();
+    }, 300);
+  },
+  onLoad: function (options) {
     try {
       var info = wx.getWindowInfo ? wx.getWindowInfo() : wx.getSystemInfoSync();
       var menu = wx.getMenuButtonBoundingClientRect ? wx.getMenuButtonBoundingClientRect() : null;
@@ -49,9 +99,27 @@ Page({
         menuRight: menu && menu.left ? (info.windowWidth - menu.left + 8) : 110
       });
     } catch (e) {}
+    if (!this.consumeAgentHandoff(options) && options && options.from === 'agent') {
+      this._scheduleAgentRetry();
+    }
     this.load();
   },
-  onShow: function () { this.load(); this.loadSubscription(); },
+  onShow: function () {
+    if (this.consumeAgentHandoff(null)) return;
+    if (this._agentFrontier) {
+      this.renderAgentFrontier();
+      this.loadSubscription();
+      return;
+    }
+    var appS = null;
+    try { appS = getApp(); } catch (e) {}
+    var lq = appS && appS.globalData && appS.globalData.launch;
+    if (lq && lq.at && (Date.now() - lq.at < 60000) && lq.path && lq.path.indexOf('pages/frontier/frontier') >= 0 && lq.query && lq.query.from === 'agent') {
+      this._scheduleAgentRetry();
+    }
+    this.load();
+    this.loadSubscription();
+  },
   onCloudDataReady: function () { this.load(); this.loadSubscription(); },
   loadSubscription: function () {
     var that = this;
@@ -116,6 +184,7 @@ Page({
   },
 
   onToggleOnlySubscribed: function () {
+    this.clearAgentFrontier();
     this.setData({ onlySubscribed: !this.data.onlySubscribed });
     this.apply();
   },
@@ -161,6 +230,10 @@ Page({
     this.apply();
   },
   apply: function () {
+    if (this._agentFrontier) {
+      this.renderAgentFrontier();
+      return;
+    }
     var that = this;
     var view = this.data.view;
     var preset = this.data.preset;
@@ -205,6 +278,7 @@ Page({
     });
   },
   setView: function (e) {
+    this.clearAgentFrontier();
     var v = e.currentTarget.dataset.view;
     var preset = this.data.preset;
     if (v === 'investor') preset = 'all';
@@ -216,6 +290,7 @@ Page({
     this.apply();
   },
   setPreset: function (e) {
+    this.clearAgentFrontier();
     var id = e.currentTarget.dataset.id;
     var view = this.data.view;
     if (id !== 'all') {
@@ -225,10 +300,26 @@ Page({
     this.setData({ preset: id, view: view });
     this.apply();
   },
-  setSegment: function (e) { this.setData({ segment: e.currentTarget.dataset.segment }); },
-  onSearchInput: function (e) { this.setData({ query: e.detail.value || '' }); this.apply(); },
-  onSearchClear: function () { this.setData({ query: '' }); this.apply(); },
-  openEvent: function (e) { wx.navigateTo({ url: '/package-frontier/pages/event/event?id=' + encodeURIComponent(e.currentTarget.dataset.id) }); },
+  setSegment: function (e) {
+    this.clearAgentFrontier();
+    this.setData({ segment: e.currentTarget.dataset.segment });
+    this.apply();
+  },
+  onSearchInput: function (e) {
+    this.clearAgentFrontier();
+    this.setData({ query: e.detail.value || '' });
+    this.apply();
+  },
+  onSearchClear: function () {
+    this.clearAgentFrontier();
+    this.setData({ query: '' });
+    this.apply();
+  },
+  openEvent: function (e) {
+    var id = e.currentTarget.dataset.id;
+    if (!id || String(id).indexOf('agent_') === 0) return;
+    wx.navigateTo({ url: '/package-frontier/pages/event/event?id=' + encodeURIComponent(id) });
+  },
   openProduct: function (e) { wx.navigateTo({ url: '/package-frontier/pages/product/product?id=' + encodeURIComponent(e.currentTarget.dataset.id) }); },
   openSearch: function () { wx.navigateTo({ url: '/package-frontier/pages/search/search' }); },
   openWeekly: function () { wx.navigateTo({ url: '/package-frontier/pages/weekly/weekly' }); },

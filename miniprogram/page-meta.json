@@ -1,0 +1,35 @@
+{
+  "pages": [
+    {
+      "path": "pages/index/index",
+      "name": "AI模型排行",
+      "description": "查看 AI 模型排行榜、Elo 与公开价格快照，可按类目、维度与国产筛选",
+      "query": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "description": "类目 id，如 text、text-to-image、agent"
+          },
+          "dim": {
+            "type": "string",
+            "description": "维度 id，如 overall、coding、writing"
+          },
+          "region": {
+            "type": "string",
+            "enum": [
+              "all",
+              "cn"
+            ],
+            "description": "筛选范围：all 全部 / cn 国产"
+          }
+        }
+      }
+    },
+    {
+      "path": "pages/frontier/frontier",
+      "name": "官方前沿",
+      "description": "查看 AI 模型与产品官方前沿事件、来源与日期"
+    }
+  ]
+}

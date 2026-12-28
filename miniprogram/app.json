@@ -168,6 +168,7 @@
         "description": "查询 AI 模型排行、价格、选型候选与前沿动态（公开数据快照）",
         "path": "package-ai/skills/model-rank"
       }
-    ]
+    ],
+    "pageMetadata": "page-meta.json"
   }
 }

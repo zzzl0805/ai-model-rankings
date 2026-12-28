@@ -48,10 +48,27 @@ function priceSortScore(p, rate) {
   if (typeof p.inputCNY === 'number' && typeof p.outputCNY === 'number') return (p.inputCNY + p.outputCNY) / (rate || 7);
   return null;
 }
-function out(content, structured, isError) {
+function shortPriceText(text) {
+  var s = String(text == null ? '' : text).trim();
+  if (!s) return '暂无公开价格';
+  s = s.replace(/\s*每百万\s*tokens.*$/i, '');
+  s = s.replace(/\s*[（(][^）)]*[）)]\s*$/, '').trim();
+  if (s.indexOf('免费') === 0) return '免费';
+  return s || '暂无公开价格';
+}
+function queryString(parts) {
+  return Object.keys(parts || {}).sort().map(function (k) {
+    var v = parts[k];
+    if (v === undefined || v === null || v === '') return '';
+    return encodeURIComponent(k) + '=' + encodeURIComponent(String(v));
+  }).filter(Boolean).join('&');
+}
+function out(content, structured, isError, handoff) {
   var c = clean(content, 3000);
   if (c.indexOf('不构成投资建议') < 0) c += '\n' + safeDisclaimers();
-  return { isError: isError === true, content: [{ type: 'text', text: c }], structuredContent: structured || {} };
+  var res = { isError: isError === true, content: [{ type: 'text', text: c }], structuredContent: structured || {} };
+  if (typeof handoff === 'function' || (handoff && typeof handoff === 'object')) res.handoff = handoff;
+  return res;
 }
 function dataLine(meta) {
   return '数据快照截至 ' + (meta.lastUpdated || '未知') + '（价格更新 ' + (meta.priceUpdated || '未知') + '）；非实时，价格以官方为准。';
@@ -59,4 +76,4 @@ function dataLine(meta) {
 function safeDisclaimers() {
   return '信息整理自公开榜单与官方来源，不构成投资建议；Elo 不可跨类目比较。';
 }
-module.exports = { BANNED_OUT: BANNED_OUT, clean: clean, normQuery: normQuery, hasOwn: hasOwn, priceText: priceText, priceEffective: priceEffective, priceSortScore: priceSortScore, out: out, dataLine: dataLine, safeDisclaimers: safeDisclaimers };
+module.exports = { BANNED_OUT: BANNED_OUT, clean: clean, normQuery: normQuery, hasOwn: hasOwn, priceText: priceText, priceEffective: priceEffective, priceSortScore: priceSortScore, shortPriceText: shortPriceText, queryString: queryString, out: out, dataLine: dataLine, safeDisclaimers: safeDisclaimers };

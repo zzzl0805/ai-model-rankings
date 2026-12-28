@@ -31,20 +31,70 @@ function handle(args) {
   }
   var picked = rows.slice(0, limit).map(function (r, idx) {
     var p = r.price || {};
-    return { rank: idx + 1, name: r.name, provider: r.provider || '未知', elo: r.elo, context: r.context || '', price: p, priceText: fmt.priceText(p, data.meta.exchangeRate) };
+    var pt = fmt.priceText(p, data.meta.exchangeRate);
+    return {
+      rank: idx + 1, name: r.name, provider: r.provider || '未知', elo: r.elo, context: r.context || '',
+      price: p, priceText: pt, priceShort: fmt.shortPriceText(pt),
+      categoryName: CATS[cat].name, dimensionName: DIMS[dim].name
+    };
   });
   var scope = region === 'all' ? '总榜' : (region === 'cn' ? '国产模型' : '海外模型');
   var lines = ['「' + CATS[cat].name + ' · ' + DIMS[dim].name + '」' + scope + '前 ' + picked.length + ' 名（数据快照截至 ' + data.meta.lastUpdated + '）：'];
   picked.forEach(function (m) {
     lines.push((m.rank) + '. ' + m.name + '（' + m.provider + '） Elo ' + m.elo + '，' + m.priceText + (m.context ? '，上下文 ' + m.context : ''));
   });
-  lines.push('Elo 为相对分数，不可跨类目比较；完整榜单与更多维度可在小程序首页查看。');
+  lines.push('Elo 为相对分数，不可跨类目比较；点击下方卡片可查看对应榜单。');
   lines.push(fmt.dataLine(data.meta));
   lines.push(fmt.safeDisclaimers());
+  var meta = {
+    category: cat, categoryName: CATS[cat].name, dimension: dim, dimensionName: DIMS[dim].name,
+    region: region, scope: scope, updatedAt: data.meta.lastUpdated, priceUpdated: data.meta.priceUpdated
+  };
+  function toRows(list) {
+    return (list || []).map(function (r, idx) {
+      var pt = r.priceText || '';
+      return {
+        rank: (r.rank === undefined || r.rank === null) ? (idx + 1) : r.rank,
+        name: r.name || '', provider: r.provider || '未知', elo: r.elo,
+        context: r.context || '', priceText: pt, priceShort: r.priceShort || fmt.shortPriceText(pt),
+        category: meta.category, categoryName: r.categoryName || meta.categoryName,
+        dimension: meta.dimension, dimensionName: r.dimensionName || meta.dimensionName
+      };
+    });
+  }
+  var handoff = function (payloadData) {
+    var sc = (payloadData && payloadData.result && payloadData.result.structuredContent) || {};
+    var list = Array.isArray(sc.models) ? sc.models : picked;
+    var outMeta = {
+      category: sc.category || meta.category,
+      categoryName: sc.categoryName || meta.categoryName,
+      dimension: sc.dimension || meta.dimension,
+      dimensionName: sc.dimensionName || meta.dimensionName,
+      region: sc.region || meta.region,
+      scope: sc.scope || meta.scope,
+      updatedAt: sc.updatedAt || meta.updatedAt,
+      priceUpdated: sc.priceUpdated || meta.priceUpdated
+    };
+    var rows = toRows(list);
+    var empty = rows.length === 0;
+    var q = empty
+      ? { from: 'agent', kind: 'ranking', empty: '1' }
+      : { from: 'agent', kind: 'ranking', category: outMeta.category, dim: outMeta.dimension, region: outMeta.region === 'cn' ? 'cn' : 'all' };
+    return {
+      query: fmt.queryString(q),
+      payload: {
+        kind: 'ranking', matched: !empty, empty: empty,
+        category: outMeta.category, categoryName: outMeta.categoryName,
+        dimension: outMeta.dimension, dimensionName: outMeta.dimensionName,
+        region: outMeta.region, scope: outMeta.scope, updatedAt: outMeta.updatedAt,
+        priceUpdated: outMeta.priceUpdated, rows: rows
+      }
+    };
+  };
   return fmt.out(lines.join('\n'), {
     category: cat, categoryName: CATS[cat].name, dimension: dim, dimensionName: DIMS[dim].name,
     region: region, scope: scope, updatedAt: data.meta.lastUpdated, priceUpdated: data.meta.priceUpdated,
     models: picked
-  }, false);
+  }, false, handoff);
 }
 module.exports = handle;

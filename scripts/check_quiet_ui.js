@@ -88,7 +88,7 @@ const FIXED_COPY = {
     '<text class="hero-title">{{heroTitle}}</text>'
   ],
   'miniprogram/package-about/pages/about/about.wxml': [
-    'v2.13.1',
+    'v2.13.2',
     '5 条已回源官方前沿事件、15–20 个产品数据记录；另设「线索」仅展示公开信号雷达关键词（未核实、非官方发布）',
     '自动发布内容据官方来源整理/数据快照，未独立实测',
     '微信 AI（小微）查询：仅在你的设备上使用随包内置的公开数据快照进行只读匹配',

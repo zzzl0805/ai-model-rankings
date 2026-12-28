@@ -8,6 +8,7 @@ var priceDisplay = require('../../utils/price-display.js');
 var listPrice = require('../../utils/list-price.js');
 var regionUtil = require('../../utils/region.js');
 var identity = require('../../utils/identity.js');
+var handoffUtil = require('../../utils/agent-handoff.js');
 var rankings = localRankings;
 
 // 原始 provider 值 → 展示名（结论卡里用）
@@ -79,6 +80,9 @@ Page({
     filteredModels: [],
     hotLinks: [],
     familyLinks: [],
+    agentActive: false,
+    agentRows: [],
+    agentEmpty: false,
   },
 
   onLoad: function (options) {
@@ -129,13 +133,128 @@ Page({
       if (app2 && app2.globalData) that._seenLaunchSeq = app2.globalData.launchSeq || 0;
     } catch (e3) {}
 
-    // 支持深链直达某个榜单：?category=coding&dim=overall
-    that.applyDeepLink(options);
+    // 小微 handoff（缓存/卡片 query）优先；普通深链直达某个榜单：?category=coding&dim=overall
+    var entry = null;
+    try { entry = that.consumeAgentHandoff(options || {}); } catch (e4) {}
+    if (entry && entry.payload) {
+      var viewH = handoffUtil.buildIndexView(entry.payload);
+      if (viewH) {
+        var catH = viewH.category || 'text';
+        var dimH = viewH.dimension || 'overall';
+        var validH = false;
+        (that.data.categories || []).forEach(function (c) { if (c.id === catH) validH = true; });
+        that.loadRankings(validH ? catH : 'text', dimH);
+        that.applyAgentPayload(entry.payload);
+      } else {
+        that.applyDeepLink(options);
+      }
+    } else if (entry && entry.query && (entry.query.category || entry.query.dim || entry.query.region)) {
+      that.applyDeepLink(entry.query);
+    } else if (!(entry && entry.query && entry.query.from === 'agent')) {
+      that.applyDeepLink(options);
+    } else {
+      that.applyDeepLink({});
+    }
+  },
+
+  consumeAgentHandoff: function (options) {
+    var app = null;
+    try { app = getApp(); } catch (e) {}
+    var pageId = (typeof this.getPageId === 'function') ? this.getPageId() : '';
+    return handoffUtil.resolveAgentEntry(options || null, app, pageId);
+  },
+
+  applyAgentPayload: function (payload) {
+    var view = handoffUtil.buildIndexView(payload);
+    if (!view) return false;
+    this._agentView = { payload: payload, view: view };
+    var rows = view.rows || [];
+    var isSearch = view.kind === 'search';
+    var isTask = view.kind === 'task';
+    var scopeSuffix = '';
+    if (!isSearch) {
+      if (view.region === 'global') scopeSuffix = ' · 海外';
+      else if (view.region === 'cn') scopeSuffix = ' · 国产';
+    }
+    var catLabel = isSearch ? '模型匹配' : (view.categoryName || this.data.activeCategoryName || 'AI模型');
+    var dimLabel = isSearch ? '搜索' : ((view.dimensionName || '综合') + scopeSuffix);
+    var activeCat = view.category || this.data.activeCategory || 'text';
+    var activeDim = view.dimension || this.data.activeDimension || 'overall';
+    var validCat = false;
+    (this.data.categories || []).forEach(function (c) { if (c.id === activeCat) validCat = true; });
+    if (!validCat) activeCat = this.data.activeCategory || 'text';
+    var updated = view.updatedAt || this.data.lastUpdated || '';
+    var conclusion = isSearch ? '匹配结果' : (isTask ? '按用途/预算匹配候选' : (view.scope || view.categoryName || ''));
+    if (updated && conclusion) conclusion += ' · 数据快照 ' + updated;
+    this.setData({
+      agentActive: true,
+      agentRows: rows,
+      agentEmpty: !!view.empty,
+      displayModels: rows,
+      filteredModels: rows,
+      filteredCount: rows.length,
+      hasMore: false,
+      loading: false,
+      searchMode: false,
+      searchScenes: [],
+      searchText: view.empty ? '未找到匹配' : '',
+      overview: null,
+      region: (view.region === 'cn' && !view.empty) ? 'cn' : 'all',
+      regionCountTotal: rows.length,
+      regionCountCN: (view.region === 'cn' && !view.empty) ? rows.length : 0,
+      cnCount: 0,
+      activeCategory: activeCat,
+      activeCategoryName: catLabel,
+      activeDimension: activeDim,
+      activeDimensionName: dimLabel,
+      isAgent: false,
+      lastUpdated: updated,
+      priceHeader: '价格',
+      priceUnit: '',
+      ctxNote: '',
+      allProxy: false,
+      conclusion: conclusion,
+    });
+    return true;
+  },
+
+  renderAgentView: function () {
+    if (this._agentView) this.applyAgentPayload(this._agentView.payload);
+  },
+
+  clearAgentView: function () {
+    this._agentView = null;
+    if (this.data.agentActive || (this.data.agentRows && this.data.agentRows.length) || this.data.agentEmpty || this.data.searchText === '未找到匹配') {
+      this.setData({ agentActive: false, agentRows: [], agentEmpty: false, searchText: '', searchMode: false, searchScenes: [] });
+    }
+  },
+
+  _scheduleAgentRetry: function () {
+    var that = this;
+    if (this._agentRetryTimer || typeof setTimeout !== 'function') return;
+    this._agentRetryTimer = setTimeout(function () {
+      that._agentRetryTimer = null;
+      var app = null;
+      try { app = getApp(); } catch (e) {}
+      var pageId = (typeof that.getPageId === 'function') ? that.getPageId() : '';
+      var entry = handoffUtil.resolveAgentEntry(null, app, pageId);
+      if (!entry || !entry.payload) return;
+      var view = handoffUtil.buildIndexView(entry.payload);
+      if (!view) return;
+      var cat = view.category || that.data.activeCategory || 'text';
+      var dim = view.dimension || that.data.activeDimension || 'overall';
+      var valid = false;
+      (that.data.categories || []).forEach(function (c) { if (c.id === cat) valid = true; });
+      if (!valid) cat = that.data.activeCategory || 'text';
+      if (cat !== that.data.activeCategory || dim !== that.data.activeDimension) that.loadRankings(cat, dim);
+      that.applyAgentPayload(entry.payload);
+    }, 300);
   },
 
   // 解析分享/小程序码参数，切换到对应榜单
   applyDeepLink: function (options) {
     options = options || {};
+    this._agentView = null;
     var cat = options.category || '';
     var dim = options.dim || 'overall';
     var region = options.region || regionUtil.load();
@@ -168,7 +287,7 @@ Page({
     if (options.region) this._explicitRegion = true;
     var validCat = false;
     (this.data.categories || []).forEach(function (c) { if (c.id === cat) validCat = true; });
-    this.setData({ region: region, sortOrder: 'desc', searchText: '', visibleCount: 50 });
+    this.setData({ region: region, sortOrder: 'desc', searchText: '', visibleCount: 50, agentActive: false, agentRows: [], agentEmpty: false });
     this.loadRankings(validCat ? cat : 'text', dim);
   },
 
@@ -202,6 +321,7 @@ Page({
 
   // 转发给好友：标题带榜单信息，落地到当前榜单
   onShareAppMessage: function () {
+    if (this.data.agentActive) return { title: 'AI模型排行', path: '/pages/index/index' };
     var cat = this.data.activeCategory;
     var dim = this.data.activeDimension;
     var catInfo = null;
@@ -226,6 +346,7 @@ Page({
 
   // 分享到朋友圈
   onShareTimeline: function () {
+    if (this.data.agentActive) return { title: 'AI模型排行', query: '' };
     var cat = this.data.activeCategory;
     var dim = this.data.activeDimension;
     var top = (this.data.allDisplayModels || [])[0];
@@ -268,6 +389,7 @@ Page({
 
   // 生成榜单海报：TOP10 + 结论 + 落款
   onGeneratePoster: function () {
+    if (this.data.agentActive) return;
     if (this.data.generatingPoster) return;
 
     // 搜索/升序时列表是筛选子集或被重排，不能当完整榜单对外传播
@@ -361,28 +483,79 @@ Page({
   usePoster: presentImage,
 
   onShow: function () {
+    var app = null;
+    try { app = getApp(); } catch (e) {}
+    var entry = null;
+    try { entry = this.consumeAgentHandoff(null); } catch (e1) {}
+    if (entry && entry.payload) {
+      var view = handoffUtil.buildIndexView(entry.payload);
+      if (view) {
+        var cat = view.category || this.data.activeCategory || 'text';
+        var dim = view.dimension || this.data.activeDimension || 'overall';
+        var valid = false;
+        (this.data.categories || []).forEach(function (c) { if (c.id === cat) valid = true; });
+        if (!valid) cat = this.data.activeCategory || 'text';
+        if (cat !== this.data.activeCategory || dim !== this.data.activeDimension) this.loadRankings(cat, dim);
+        this.applyAgentPayload(entry.payload);
+        this._explicitRegion = true;
+      }
+    } else if (!entry && app && app.globalData && app.globalData.launch && app.globalData.launch.query && app.globalData.launch.query.from === 'agent') {
+      var lg0 = app.globalData.launch;
+      var freshG0 = lg0 && lg0.at && (Date.now() - lg0.at < 60000) && lg0.path && lg0.path.indexOf('pages/index/index') >= 0;
+      if (freshG0) this._scheduleAgentRetry();
+    }
+    if (this._agentView) {
+      this._explicitRegion = false;
+      if (app && app.globalData && app.globalData.pendingBoard) {
+        var pending = app.globalData.pendingBoard;
+        app.globalData.pendingBoard = null;
+        this.clearAgentView();
+        this.applyDeepLink(pending);
+      } else if (app && app.globalData) {
+        var seq = app.globalData.launchSeq || 0;
+        if (seq !== this._seenLaunchSeq) {
+          this._seenLaunchSeq = seq;
+          var launch = app.globalData.launch;
+          var fresh = launch && launch.at && (Date.now() - launch.at < 60000);
+          if (fresh && launch.path && launch.path.indexOf('pages/index/index') >= 0 && launch.query) {
+            if (launch.query.from === 'agent') {
+              this._scheduleAgentRetry();
+            } else if (launch.query.category || launch.query.dim || launch.query.region || launch.query.scene) {
+              this.clearAgentView();
+              this.applyDeepLink(launch.query);
+            }
+          }
+        }
+      }
+      this.applyCloudData();
+      return;
+    }
     if (this._explicitRegion) { this._explicitRegion = false; return; }
     var pref = regionUtil.load();
     if (pref !== this.data.region) { this.setData({ region: pref }); this.applyFilter(); }
-    var app = getApp();
     // 落地页「查看完整榜单」通过 globalData 传参（switchTab 不能带参数）
     if (app && app.globalData && app.globalData.pendingBoard) {
-      var pending = app.globalData.pendingBoard;
+      var pending2 = app.globalData.pendingBoard;
       app.globalData.pendingBoard = null;
-      this.applyDeepLink(pending);
+      this.applyDeepLink(pending2);
     }
 
     // 热启动：从分享卡片/小程序码切回已存在的首页时不会走 onLoad
     if (app && app.globalData) {
-      var seq = app.globalData.launchSeq || 0;
-      if (seq !== this._seenLaunchSeq) {
-        this._seenLaunchSeq = seq;
-        var launch = app.globalData.launch;
+      var seq2 = app.globalData.launchSeq || 0;
+      if (seq2 !== this._seenLaunchSeq) {
+        this._seenLaunchSeq = seq2;
+        var launch2 = app.globalData.launch;
         // 60 秒内的入口才算「本次分享」，避免之后回前台被陈旧入口拉回旧榜单
-        var fresh = launch && launch.at && (Date.now() - launch.at < 60000);
-        if (fresh && launch.path && launch.path.indexOf('pages/index/index') >= 0 && launch.query) {
-          var q = launch.query;
-          if (q.category || q.dim || q.region || q.scene) this.applyDeepLink(q);
+        var fresh2 = launch2 && launch2.at && (Date.now() - launch2.at < 60000);
+        if (fresh2 && launch2.path && launch2.path.indexOf('pages/index/index') >= 0 && launch2.query) {
+          var q2 = launch2.query;
+          if (q2.from === 'agent') {
+            if (q2.category || q2.dim || q2.region) this.applyDeepLink(q2);
+            this._scheduleAgentRetry();
+          } else if (q2.category || q2.dim || q2.region || q2.scene) {
+            this.applyDeepLink(q2);
+          }
         }
       }
     }
@@ -406,7 +579,9 @@ Page({
         exchangeRateDate: rankings.exchangeRateDate || '',
         exchangeRateFallback: !!rankings.exchangeRateFallback,
       });
-      this.loadRankings(this.data.activeCategory, this.data.activeDimension);
+      var agentPayload = this._agentView ? this._agentView.payload : null;
+      this.loadRankings(this.data.activeCategory || 'text', this.data.activeDimension || 'overall');
+      if (agentPayload) this.applyAgentPayload(agentPayload);
     }
   },
 
@@ -529,6 +704,9 @@ Page({
     searchScenes: [],
     searchChips: searchUtil.SEARCH_SCENES,
         visibleCount: 50,
+        agentActive: false,
+        agentRows: [],
+        agentEmpty: false,
       });
       that.applyFilter();
     } catch (e) {
@@ -550,6 +728,7 @@ Page({
     var vals = ['all', 'cn', 'intl'];
     var labels = ['全部', '国产', '海外'];
     var i = Number(e.detail.value) || 0;
+    this.clearAgentView();
     this.setData({ region: vals[i] || 'all', regionLabel: labels[i] || '全部', visibleCount: 50 });
     this.applyFilter();
   },
@@ -557,27 +736,32 @@ Page({
   onCategoryChange: function (e) {
     var id = e.currentTarget.dataset.id;
     if (!id) return;
+    this.clearAgentView();
     this.loadRankings(id, 'overall');
   },
 
   onDimensionChange: function (e) {
     var id = e.currentTarget.dataset.id;
     if (!id) return;
+    this.clearAgentView();
     this.loadRankings(this.data.activeCategory, id);
   },
 
   onSearchInput: function (e) {
     var text = (e.detail.value || '').toLowerCase().trim();
+    this.clearAgentView();
     this.setData({ searchText: text, visibleCount: 50 });
     this.applyFilter();
   },
 
   onSearchClear: function () {
+    this.clearAgentView();
     this.setData({ searchText: '', visibleCount: 50 });
     this.applyFilter();
   },
 
   toggleSort: function () {
+    this.clearAgentView();
     var newOrder = this.data.sortOrder === 'desc' ? 'asc' : 'desc';
     this.setData({ sortOrder: newOrder, visibleCount: 50 });
     this.applyFilter();
@@ -585,6 +769,7 @@ Page({
 
   onRegionChange: function (e) {
     var region = e.currentTarget.dataset.region || 'all';
+    this.clearAgentView();
     this.setData({ region: region });
     this.applyFilter();
   },
@@ -673,6 +858,10 @@ Page({
   },
 
   applyFilter: function () {
+    if (this.data.agentActive && this._agentView) {
+      this.renderAgentView();
+      return;
+    }
     var allModels = this.data.allDisplayModels || [];
     var searchText = (this.data.searchText || '').toLowerCase();
     var sortOrder = this.data.sortOrder;
@@ -803,12 +992,14 @@ Page({
   onRegionToggle: function (e) {
     var v = regionUtil.normalize(e.detail.value);
     regionUtil.save(v);
+    this.clearAgentView();
     this.setData({ region: v, visibleCount: 50 });
     this.applyFilter();
   },
 
   onViewAll: function () {
     regionUtil.save('all');
+    this.clearAgentView();
     this.setData({ region: 'all', visibleCount: 50 });
     this.applyFilter();
   },
@@ -816,6 +1007,7 @@ Page({
   onSearchSceneTap: function (e) {
     var path = e.currentTarget.dataset.path || '';
     if (!path) return;
+    this.clearAgentView();
     if (path.indexOf('/pages/index/index?') === 0) {
       var q = {};
       path.split('?')[1].split('&').forEach(function (kv) {
@@ -827,13 +1019,19 @@ Page({
       this.setData({ searchText: '', searchScenes: [] });
       return;
     }
+    this.applyFilter();
     wx.navigateTo({ url: path });
   },
 
   onModelTap: function (e) {
     var name = e.currentTarget.dataset.name;
-    if (name) {
-      wx.navigateTo({ url: '/pages/detail/detail?name=' + encodeURIComponent(name) });
+    if (!name) return;
+    var raw = name;
+    var list = (this.data.searchIndex || []).concat(this.data.allDisplayModels || []);
+    for (var i = 0; i < list.length; i++) {
+      var m = list[i];
+      if (m && (m.name === name || m.displayName === name || m.baseName === name)) { raw = m.name; break; }
     }
+    wx.navigateTo({ url: '/pages/detail/detail?name=' + encodeURIComponent(raw) });
   },
 });

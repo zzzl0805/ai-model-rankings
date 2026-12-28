@@ -28,7 +28,8 @@ function handle(args) {
         var key = nn + '|' + (r.provider || '');
         var prev = found[key];
         if (!prev || (did === 'overall' && prev.dimension !== 'overall') || (did === prev.dimension && r.rank < prev.rank)) {
-          found[key] = { name: r.name, provider: r.provider || '未知', category: cid, categoryName: cats[ci].name, dimension: did, dimensionName: (data.dimensions.filter(function (d) { return d.id === did; })[0] || {}).name || did, rank: r.rank, elo: r.elo, context: r.context || '', price: r.price || {}, priceText: fmt.priceText(r.price || {}, data.meta.exchangeRate) };
+          var pt = fmt.priceText(r.price || {}, data.meta.exchangeRate);
+          found[key] = { name: r.name, provider: r.provider || '未知', category: cid, categoryName: cats[ci].name, dimension: did, dimensionName: (data.dimensions.filter(function (d) { return d.id === did; })[0] || {}).name || did, rank: r.rank, elo: r.elo, context: r.context || '', price: r.price || {}, priceText: pt, priceShort: fmt.shortPriceText(pt) };
         }
       }
     }
@@ -39,15 +40,44 @@ function handle(args) {
     return a.rank - b.rank;
   }).slice(0, 5);
   if (!items.length) {
-    return fmt.out('在已收录的榜单快照中没有找到匹配的模型或厂商。可以换一个模型名/厂商名，或直接查看各类目排行。', { models: [], updatedAt: data.meta.lastUpdated }, false);
+    var emptyHandoff = function () {
+      return {
+        query: fmt.queryString({ from: 'agent', kind: 'search', empty: '1' }),
+        payload: { kind: 'search', matched: false, empty: true, updatedAt: data.meta.lastUpdated, priceUpdated: data.meta.priceUpdated, rows: [] }
+      };
+    };
+    return fmt.out('在已收录的榜单快照中没有找到匹配的模型或厂商。可以换一个模型名/厂商名，或直接查看各类目排行。', { models: [], updatedAt: data.meta.lastUpdated, priceUpdated: data.meta.priceUpdated }, false, emptyHandoff);
   }
   var lines = ['在已收录快照中找到 ' + items.length + ' 个匹配项（数据快照截至 ' + data.meta.lastUpdated + '）：'];
   items.forEach(function (m) {
     lines.push('- ' + m.name + '（' + m.provider + '）· ' + m.categoryName + '/' + m.dimensionName + ' 第 ' + m.rank + ' 名，Elo ' + m.elo + '，' + m.priceText);
   });
-  lines.push('完整信息可在小程序首页或模型详情页查看。');
+  lines.push('点击下方卡片可查看匹配模型的榜单信息。');
   lines.push(fmt.dataLine(data.meta));
   lines.push(fmt.safeDisclaimers());
-  return fmt.out(lines.join('\n'), { updatedAt: data.meta.lastUpdated, priceUpdated: data.meta.priceUpdated, models: items }, false);
+  var handoff = function (payloadData) {
+    var sc = (payloadData && payloadData.result && payloadData.result.structuredContent) || {};
+    var list = Array.isArray(sc.models) ? sc.models : items;
+    var rows = list.map(function (m, idx) {
+      var pt = m.priceText || '';
+      return {
+        rank: (m.rank === undefined || m.rank === null) ? (idx + 1) : m.rank,
+        name: m.name || '', provider: m.provider || '未知', elo: m.elo,
+        context: m.context || '', priceText: pt, priceShort: m.priceShort || fmt.shortPriceText(pt),
+        category: m.category || '', categoryName: m.categoryName || '',
+        dimension: m.dimension || '', dimensionName: m.dimensionName || ''
+      };
+    });
+    var empty = rows.length === 0;
+    return {
+      query: fmt.queryString(empty ? { from: 'agent', kind: 'search', empty: '1' } : { from: 'agent', kind: 'search' }),
+      payload: {
+        kind: 'search', matched: !empty, empty: empty,
+        updatedAt: sc.updatedAt || data.meta.lastUpdated, priceUpdated: sc.priceUpdated || data.meta.priceUpdated,
+        rows: rows
+      }
+    };
+  };
+  return fmt.out(lines.join('\n'), { updatedAt: data.meta.lastUpdated, priceUpdated: data.meta.priceUpdated, models: items }, false, handoff);
 }
 module.exports = handle;
