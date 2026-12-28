@@ -19,7 +19,12 @@
   "simulatorPluginLibVersion": {},
   "packOptions": {
     "ignore": [],
-    "include": []
+    "include": [
+      {
+        "type": "folder",
+        "value": "package-ai"
+      }
+    ]
   },
   "appid": "wxa4d26fd9da38777a",
   "editorSetting": {}

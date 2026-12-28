@@ -9,8 +9,8 @@ const { execFileSync } = require('child_process');
 const ROOT = path.resolve(__dirname, '..');
 const ARGS = process.argv.slice(2);
 
-const ROUTE_HASH = 'efe5e1a0778c1461e147036f29d42b802d3e2dafc054411a957dc8c48a337fd0';
-const TITLE_HASH = 'f33519099ffedf9ce4c3b7dc58daec4bed52fbe63f18c7702591c65e091ba440';
+const ROUTE_HASH = 'ad42a9ef8e5eb429288a93808a05a23c30e3eb7cc8b12d012d9cf6a320b2fa87';
+const TITLE_HASH = '12f844937408052263f6f4bfeed336c27bdf13092c34ed19c3d6f157a5fbedc2';
 const TAB_HASH = '9132622030c77f068e519c01eaec7166a46cd7e3e7bf0499bd43d3d7e4b1c151';
 
 const QP_CSS = [
@@ -88,9 +88,10 @@ const FIXED_COPY = {
     '<text class="hero-title">{{heroTitle}}</text>'
   ],
   'miniprogram/package-about/pages/about/about.wxml': [
-    'v2.12.0',
+    'v2.13.0',
     '5 条已回源官方前沿事件、15–20 个产品数据记录；另设「线索」仅展示公开信号雷达关键词（未核实、非官方发布）',
     '自动发布内容据官方来源整理/数据快照，未独立实测',
+    '微信 AI（小微）查询：仅在你的设备上使用随包内置的公开数据快照进行只读匹配',
     'Google DeepMind、Mistral AI、ByteDance Seed 可选官方自动源',
     'Hugging Face Hub、Hacker News、GitHub、Google News、量子位、百度热搜、OpenRouter、榜单变化等公开信号',
     '投资人视角仅展示市场信号，不构成投资建议',
@@ -98,7 +99,7 @@ const FIXED_COPY = {
     '邮件由境外服务 Resend 代发（涉及邮箱与邮件内容传输）'
   ],
   'miniprogram/package-about/pages/privacy/privacy.wxml': [
-    '更新日期：2026年12月27日',
+    '更新日期：2026年12月28日',
     '本小程序不要求注册或登录，不收集姓名、手机号、地理位置、通讯录等个人身份信息',
     '微信为本小程序分配的 openid',
     '订阅记录另存于微信云开发的 subscriptions 集合',

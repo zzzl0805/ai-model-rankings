@@ -3,7 +3,7 @@
 
     <view class="page-header">
       <text class="page-title">隐私政策</text>
-      <text class="page-date">更新日期：2026年12月27日</text>
+      <text class="page-date">更新日期：2026年12月28日</text>
     </view>
 
     <!-- 我们收集的信息 -->
@@ -89,6 +89,9 @@
       </text>
       <text class="section-body">
         · 公开数据来源：官方博客/站点（含 Google DeepMind、Mistral AI、ByteDance Seed 可选官方自动源，仅 RSS/sitemap 与文章页元数据）与 Hugging Face Hub、Hacker News、GitHub、Google News、量子位、百度热搜、OpenRouter、榜单变化等公开信号（仅候选/线索，不作为官方发布）；仅展示关键词与元数据，不展示媒体正文/标题；非 Hugging Face、各厂商或上述来源官方，无隶属或背书关系；不采集用户搜索词，搜索词仅本地过滤、不上传或写入公开候选池。
+      </text>
+      <text class="section-body">
+        · 微信 AI（小微）查询：仅在你的设备上使用随包内置的公开数据快照进行只读匹配，不保存、不上传你的提问，不要求登录或个人信息，不收集用户搜索词。
       </text>
       <text class="section-body">
         本小程序当前未接入第三方广告组件；如未来接入，会在本页面更新说明。

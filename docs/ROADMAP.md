@@ -183,3 +183,8 @@
 ## v2.12（2026-12-27）：线索雷达可见化 + 官方源再扩容 + 链路验证 + L4
 - 状态：实现/验证完成，待部署 syncRankings/getRankings、Post-review 复核、上传 v2.12.0 体验版。
 - 前沿页新增「线索」分段（仅 leadOnly 未核实线索）；候选载荷独立 revision 经 publish→sync→客户端；官方源扩 Mistral AI/ByteDance Seed optional；verify/L4 脚本与报告；详见 `docs/features/v2.12-frontier-radar-visible-more-sources.md`。
+
+
+## v2.13（2026-12-28）：微信小微 AI 能力接入（Beta）
+- 状态：已上传体验版 v2.13.0（未提审）；独立分包 package-ai/skills/model-rank + 4 个只读 API + 离线快照；Post-review pass；平台 AI 开发模式待 MP 后台申请/Nightly 真机验证。
+- 详见 `docs/features/v2.13-wechat-ai-skill.md`。

@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "project": "ai-model-rankings",
-  "updatedAt": "2026-12-27",
+  "updatedAt": "2026-12-28",
   "ownerPolicy": {
     "goalIds": "append-only；修改/废弃必须新增决策记录，不原地改名",
     "orphanReview": "每季度或每次大版本前检查 requirements 是否仍指向有效 goal/capability 与验收测试",
@@ -267,7 +267,8 @@
         "R-013",
         "R-014",
         "R-015",
-        "R-016"
+        "R-016",
+        "R-017"
       ],
       "gaps": [
         "xAI/Meta AI/Zhipu/ERNIE/Hunyuan 暂无可稳定公开抓取源；Qwen RSS 停更，仅 HF/lead 候选",
@@ -285,7 +286,8 @@
         "visual-tokens",
         "visual-golden",
         "frontier-radar",
-        "frontier-l4"
+        "frontier-l4",
+        "wechat-ai-skill"
       ],
       "stageGate": "L1 全过 + L2 golden 达阈值 + goal_smoke + deploy_consistency + check_frontier phase=c；上线后 L4 复盘保留/迭代/降级"
     },
@@ -1084,6 +1086,58 @@
       "baseline": "v2.11：线索只在候选池不可见；官方源 5 家；无 L4 报告；候选 revision 未贯通 sync/client",
       "verification": "Round 1 4 份独立 sync Explore 评审（0 blocker approve_with_changes）关闭：update-data 保留候选、revision 排除 generatedAt、lead 失败/跳过/stale/旧池 null 不覆盖旧、matched 仅 official、Mistral/Seed 严格模型/日期/URL、sync shouldUpload 候选提前/恢复 fail-closed、UI radar 隐藏官方统计/提醒/搜索、文案来源披露、verify/L4 诚实性；Post-review 三轮 fail→修复（中文 key 保留/空 key hash/碰撞去重；verify 固定时钟 2026-12-27/12:00/13:00/14:00 + officialCount/mergeChanged 断言）→ **pass**（0 must_fix）；quick 17/17（20261227T054541Z）、full 23/23（20261227T054637Z，3 e2e-only skipped）、visual golden pass、check_pages 79/79 0 error、verify_frontier_workflow OK、check_frontier_l4 OK、health_check --cloud 全链路正常（云端 2026-12-27）；syncRankings/getRankings 已 --remote-npm-install 部署（files 5/3, 11.2/1.7KB；修复漏依赖致 getRankings 回退本地 11-17）；v2.12.0 于 2026-12-27 上传体验版（主包 1,765,845 B / 总 1,865,742 B，manifest release-2.12.0；未提审）；真实 GitHub Actions 新代码待下轮 09:10 或手动 Run workflow（无 gh/token 不伪造）",
       "reviewAfter": "14 天看线索 visible 是否有更新、candidate-only 是否 0 次触发订阅、sync 上传/指针正常、Mistral/Seed 是否有真实窗口正例、L4 报告数据准确；若线索质量差或更新停滞调整 top/筛选"
+    },
+    {
+      "id": "R-017",
+      "title": "微信小微 AI 能力接入（小程序 AI 开发模式 SKILL：模型排行/选型/搜索/前沿）（v2.13）",
+      "goalIds": [
+        "G-001",
+        "G-002",
+        "G-005"
+      ],
+      "capabilityIds": [
+        "C-001",
+        "C-002",
+        "C-006"
+      ],
+      "status": "implemented",
+      "implementation": [
+        "miniprogram/package-ai/skills/model-rank/SKILL.md",
+        "miniprogram/package-ai/skills/model-rank/mcp.json",
+        "miniprogram/package-ai/skills/model-rank/index.js",
+        "miniprogram/package-ai/skills/model-rank/apis/getModelRanking.js",
+        "miniprogram/package-ai/skills/model-rank/apis/findModelForTask.js",
+        "miniprogram/package-ai/skills/model-rank/apis/searchModel.js",
+        "miniprogram/package-ai/skills/model-rank/apis/getFrontierBrief.js",
+        "miniprogram/package-ai/skills/model-rank/utils/format.js",
+        "miniprogram/package-ai/skills/model-rank/data/skill-data.js",
+        "scripts/build_ai_skill_data.py",
+        "scripts/check_ai_skill.js",
+        "miniprogram/app.json",
+        "project.config.json",
+        "scripts/release.sh"
+      ],
+      "tests": [
+        "wechat-ai-skill",
+        "quiet-ui",
+        "frontier-ui",
+        "frontier-auto-unit",
+        "frontier-multisource",
+        "frontier-radar",
+        "smoke"
+      ],
+      "releaseEvidence": [
+        "docs/features/v2.13-wechat-ai-skill.md",
+        "docs/reviews/v2.13-wechat-ai-skill.md",
+        "tests/baselines/wechat_ai_skill_baseline.json",
+        "reports/regression/latest-quick.json",
+        "reports/regression/latest-full.json",
+        "pipeline/output/release-2.13.0.json",
+        "docs/ops/release.md#版本记录"
+      ],
+      "baseline": "无小微 SKILL；微信 AI 生态入口 0",
+      "verification": "Round 1 3 份独立 sync Explore 评审（0 blocker approve_with_changes）关闭 must_change；Post-review 首轮 fail（findModelForTask 国产任务未筛区域、structuredContent.task 回显 GPT/URL）→ 修复（task 中文/国产/国内/chinese→region cn；task 输出 clean+去 URL+禁词截断；release formal 绝对路径/subPackages/include 守卫）→ 复核 **pass**（0 must_fix）；check_ai_skill 105/105、check_quiet_ui OK（82 路由 hash 同步）、quick 18/18（20261228T011905Z）、full 24/24（20261228T011907Z，3 e2e-only skipped）；数据快照 114KB（lastUpdated 2026-12-28 / frontier 12-27.1 / 12 类目真实维度+region 预计算）；v2.13.0 于 2026-12-28 上传体验版（主包 1,767,867 B / 总 1,985,954 B，manifest release-2.13.0；/package-ai 117,697 B；未提审）；平台 AI 开发模式 Beta 需 MP 后台申请 + Nightly 真机验证（未伪造）",
+      "reviewAfter": "观察 MP 后台 AI 能力是否可开通、真机 Nightly 小微调用情况、数据快照更新频率与错误查询；若 Beta 仍不可用保留代码不进入正式提审"
     }
   ],
   "decisions": [
@@ -1164,6 +1218,12 @@
       "date": "2026-12-27",
       "decision": "v2.12：线索雷达以独立 frontierCandidates 载荷（rev=稳定字段哈希，不含 generatedAt；lead 源 ok+fresh 才发布；失败保留旧）随 data 分支 rankings 同步，syncRankings/getRankings 增 frontierCandidatesRevision（不触碰 frontierRevision/dispatch）；客户端 frontier 页新增第三段「线索」（仅 leadOnly、脱敏关键词/来源/信号分/未核实，不展示 URL/正文/官方统计/提醒）；官方源扩 optional Mistral（sitemap+页面 datePublished）与 ByteDance Seed（sitemap+PublishDate，支持 en/zh）；新增 workflow 本地等价验证与 L4 报告脚本。",
       "reason": "用户要求 4 个都做；评审要求 candidate-only 与官方/订阅完全隔离、失败不覆盖、线索不冒充官方、L4 不编造、无 gh/token 不伪造 dispatch"
+    },
+    {
+      "id": "D-014",
+      "date": "2026-12-28",
+      "decision": "v2.13 微信小微接入：新增独立分包 package-ai/skills/model-rank（SKILL.md + mcp.json + index.js + 4 个只读原子接口 getModelRanking/findModelForTask/searchModel/getFrontierBrief + 随包快照），app.json agent.skills + lazyCodeLoading；数据由 build_ai_skill_data.py 从 data 分支构建版严格校验生成；仅体验版验证，正式提审环境用 RELEASE_FORMAL=1 拒绝 agent/package-ai。",
+      "reason": "用户要求先把微信小微做起来；官方 AI 开发模式 Beta 暂未开放代码提审，先完成代码/测试/后台申请准备"
     }
   ]
 }

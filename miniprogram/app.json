@@ -98,6 +98,11 @@
         "pages/search/search",
         "pages/weekly/weekly"
       ]
+    },
+    {
+      "root": "package-ai",
+      "independent": true,
+      "pages": []
     }
   ],
   "preloadRule": {
@@ -155,5 +160,14 @@
   "usingComponents": {},
   "style": "v2",
   "sitemapLocation": "sitemap.json",
-  "lazyCodeLoading": "requiredComponents"
+  "lazyCodeLoading": "requiredComponents",
+  "agent": {
+    "skills": [
+      {
+        "name": "model-rank",
+        "description": "查询 AI 模型排行、价格、选型候选与前沿动态（公开数据快照）",
+        "path": "package-ai/skills/model-rank"
+      }
+    ]
+  }
 }

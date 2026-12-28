@@ -1,0 +1,78 @@
+{
+  "apis": [
+    {
+      "name": "getModelRanking",
+      "description": "按类目与维度查询 AI 模型排行榜（Elo、厂商、公开价格快照）。仅返回已收录数据与快照日期，不提供实时价格或倾向性结论。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "category": { "type": "string", "enum": ["text", "webdev", "vision", "document", "search", "agent", "image-to-webdev", "text-to-image", "image-edit", "text-to-video", "image-to-video", "video-edit"], "description": "类目，默认 text" },
+          "dimension": { "type": "string", "enum": ["overall", "coding", "math", "writing", "hardprompts", "instruction", "expert", "multiturn"], "description": "维度，默认 overall；部分类目仅有 overall" },
+          "limit": { "type": "integer", "minimum": 1, "maximum": 10, "description": "返回条数 1-10，默认 5" },
+          "region": { "type": "string", "enum": ["all", "cn", "global"], "description": "筛选范围：all 全部 / cn 国产 / global 海外；筛选基于已收录总榜" }
+        },
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "category": { "type": "string" }, "dimension": { "type": "string" }, "region": { "type": "string" },
+          "scope": { "type": "string" }, "updatedAt": { "type": "string" }, "priceUpdated": { "type": "string" },
+          "models": { "type": "array", "items": { "type": "object", "properties": { "rank": { "type": "integer" }, "name": { "type": "string" }, "provider": { "type": "string" }, "elo": { "type": "number" }, "context": { "type": "string" }, "price": { "type": "object" }, "priceText": { "type": "string" } } } }
+        }
+      }
+    },
+    {
+      "name": "findModelForTask",
+      "description": "按任务/用途、预算（每百万 tokens 输入单价）、地区偏好匹配候选模型，并说明事实性匹配依据。无公开价格的模型不参与预算匹配。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "task": { "type": "string", "maxLength": 80, "description": "任务或用途，例如 coding、writing、image、video、agent、国产" },
+          "budget": { "type": "number", "minimum": 0, "maximum": 100000, "description": "每百万 tokens 输入单价上限；默认 USD，可用 currency 指定 CNY" },
+          "currency": { "type": "string", "enum": ["USD", "CNY"], "description": "预算币种，默认 USD" },
+          "preference": { "type": "string", "enum": ["cheap", "chinese", "global", "balanced"], "description": "偏好：cheap 低价优先 / chinese 国产 / global 海外 / balanced 综合" },
+          "category": { "type": "string", "enum": ["text", "webdev", "vision", "document", "search", "agent", "image-to-webdev", "text-to-image", "image-edit", "text-to-video", "image-to-video", "video-edit"], "description": "可选：限定类目" }
+        },
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "matched": { "type": "boolean" }, "task": { "type": "string" }, "preference": { "type": "string" },
+          "category": { "type": "string" }, "dimension": { "type": "string" }, "region": { "type": "string" },
+          "budget": { "type": ["number", "null"] }, "currency": { "type": "string" },
+          "updatedAt": { "type": "string" }, "priceUpdated": { "type": "string" },
+          "candidates": { "type": "array", "items": { "type": "object", "properties": { "rank": { "type": "integer" }, "name": { "type": "string" }, "provider": { "type": "string" }, "elo": { "type": "number" }, "category": { "type": "string" }, "dimension": { "type": "string" }, "priceText": { "type": "string" }, "reason": { "type": "string" } } } }
+        }
+      }
+    },
+    {
+      "name": "searchModel",
+      "description": "按模型名称或厂商名称在已收录快照中搜索，返回匹配的排名、类目与公开价格快照。",
+      "inputSchema": {
+        "type": "object",
+        "properties": { "query": { "type": "string", "minLength": 1, "maxLength": 80, "description": "模型名称或厂商名称" } },
+        "required": ["query"],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": { "updatedAt": { "type": "string" }, "priceUpdated": { "type": "string" }, "models": { "type": "array", "items": { "type": "object", "properties": { "name": { "type": "string" }, "provider": { "type": "string" }, "category": { "type": "string" }, "dimension": { "type": "string" }, "rank": { "type": "integer" }, "elo": { "type": "number" }, "priceText": { "type": "string" } } } } }
+      }
+    },
+    {
+      "name": "getFrontierBrief",
+      "description": "读取最新官方前沿事件快照（标题、中文摘要、来源、日期、视角标签）；含市场信号视角时返回不构成投资建议声明。",
+      "inputSchema": {
+        "type": "object",
+        "properties": { "limit": { "type": "integer", "minimum": 1, "maximum": 5, "description": "返回条数 1-5，默认 5" } },
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": { "frontierRevision": { "type": "string" }, "frontierDate": { "type": "string" }, "events": { "type": "array", "items": { "type": "object", "properties": { "title": { "type": "string" }, "summaryZh": { "type": "string" }, "publishedAt": { "type": "string" }, "sourceName": { "type": "string" }, "audience": { "type": "array", "items": { "type": "string" } }, "claimType": { "type": "string" }, "claimLabel": { "type": "string" }, "snapshotAt": { "type": "string" }, "disclaimer": { "type": "string" } } } } }
+      }
+    }
+  ]
+}

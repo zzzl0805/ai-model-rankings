@@ -5,7 +5,7 @@
     <view class="hero">
       <view class="hero-mark">AI</view>
       <text class="hero-name">AI模型排行</text>
-      <text class="hero-version">v2.12.0</text>
+      <text class="hero-version">v2.13.0</text>
     </view>
 
     <!-- Description -->
@@ -88,6 +88,9 @@
       </text>
       <text class="section-body">
         · GitHub 是 GitHub, Inc. 的商标；本小程序非 GitHub 官方，与 GitHub 无隶属或背书关系。
+      </text>
+      <text class="section-body">
+        · 微信 AI（小微）查询：仅在你的设备上使用随包内置的公开数据快照进行只读匹配，不保存、不上传你的提问，不要求登录或个人信息。
       </text>
       <text class="section-body">
         · 公开数据来源包括官方博客/站点（含 Google DeepMind、Mistral AI、ByteDance Seed 可选官方自动源，仅 RSS/sitemap 与文章页元数据）与 Hugging Face Hub、Hacker News、GitHub、Google News、量子位、百度热搜、OpenRouter、榜单变化等公开信号（仅候选/线索，不作为官方发布）；仅展示关键词与元数据，不展示媒体正文/标题，不采集用户搜索词；非 Hugging Face、各厂商或上述来源官方，无隶属或背书关系。

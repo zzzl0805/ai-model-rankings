@@ -1,10 +1,10 @@
 {
   "project": "AI模型排行",
-  "currentVersion": "v2.12.0",
-  "stage": "v2.12.0 线索雷达可见化 + 官方源再扩容 + 链路验证 + L4 已上传体验版（不提审）：前沿页第三段「线索」；独立 frontierCandidates 同步（不触发订阅）；Mistral/ByteDance Seed optional 官方源；verify/L4 报告；syncRankings/getRankings 已部署（含 remote npm install）",
+  "currentVersion": "v2.13.0",
+  "stage": "v2.13.0 微信小微 AI 能力接入已上传体验版（不提审）：新增独立分包 package-ai/skills/model-rank（SKILL.md/mcp.json/index.js/4 API/离线快照）+ app.json agent.skills；About v2.13.0/Privacy 2026-12-28 补微信 AI 只读快照说明；Post-review pass；平台 Beta 不提审",
   "formalRelease": "v2.6.1 已发布（2026-12-26 13:26:49）",
-  "updatedAt": "2026-12-27",
-  "summary": "v2.12.0 已上传体验版（不提审）：前沿页新增「线索」第三段（仅 leadOnly 关键词/来源/信号分/状态/匹配官方候选（未核实）/日期，未核实非官方不构成投资建议，隐藏官方统计/提醒/搜索/订阅引导，无外链/正文）；候选载荷独立 revision（排除 generatedAt、lead 失败/跳过/stale/旧池返回 null 不覆盖旧、matched 仅 official、中文 key 保留/碰撞 hash 去重）经 publish→data→syncRankings/getRankings→客户端（candidate-only 不改 frontierRevision/不触发 dispatch，恢复失败 fail-closed，update-data 保留候选）；官方源扩 optional Mistral AI（sitemap + 页面 datePublished）与 ByteDance Seed（sitemap + PublishDate，en/zh），required 先跑/optional 后跑预算隔离；About v2.12.0/Privacy 2026-12-27 补来源与非官方声明；verify 本地等价验证（无 gh/token 不伪造 dispatch，API 最近 run 12-26 success/新代码待下轮）+ L4 报告（不编造订阅数据）；Post-review 三轮→pass；quick 17/17、full 23/23（3 e2e-only skipped）、visual golden pass、check_pages 79/79 0 error、health_check --cloud 全链路正常；syncRankings/getRankings 已用 --remote-npm-install 部署（修复一次漏依赖导致 getRankings 失败回退本地 11-17 的问题）；主包估算 2,032,085 B（余量 65,067 B）；上传主包 1,765,845 B / 总 1,865,742 B（manifest release-2.12.0；package-about 20,971 B）；未提审。",
+  "updatedAt": "2026-12-28",
+  "summary": "v2.13.0 已上传体验版（不提审）：新增微信小微 SKILL 独立分包 package-ai（4 个只读接口 getModelRanking/findModelForTask/searchModel/getFrontierBrief）；数据快照由 data 分支 enriched schema 严格构建（114KB；12 类目真实维度+region 预计算；双币种价格，未知不参与预算排序；frontier 12-27.1 投资免责/claimLabel）；app.json agent.skills path 与 createSkill 逐字符一致；SKILL/mcp 字节与静态安全门禁（无 getApp/跨包/网络/存储/console）；release.sh 增加 check_ai_skill + RELEASE_FORMAL=1 拒绝 Beta agent/package-ai；About v2.13.0/Privacy 2026-12-28 增加微信 AI 本地只读、不保存/不上传提问；Round 1 3/3 approve_with_changes → Post-review 首轮 fail（国产任务区域/ task 回显泄漏）→ 修复 → 复核 pass；check_ai_skill 105/105、quick 18/18、full 24/24（3 e2e-only skipped）、check_pages（release.sh 门禁通过）; 上传主包 1,767,867 B / 总 1,985,954 B（manifest release-2.13.0；/package-ai 117,697 B）；未提审；平台 AI 开发模式需 MP 后台申请/Nightly 真机验证。另：创建 muse-ops 新项目、gongzhonghao 集成 wechat-article-skills。",
   "tasks": [
     {
       "id": "frontier",

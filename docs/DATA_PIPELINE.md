@@ -219,3 +219,10 @@ GitHub Actions 每小时（trend-signals.yml）
 - 自动内链：落地页模型页自动追加同类热门模型链接（最多 8 条，按榜单名次排序）。
 - 自动闭环（v2.4.2）：`trendScan` 处理候选后自动写入 `landing_overrides`（slug → 标题/描述，GPT→OpenAI 清洗）；`getRankings` 返回 `landingOverrides`；客户端 `app.js` 存入 globalData，落地页与详情页读取覆盖标题/描述，无需人工决策即可自动改页面。新模型详情页随云端 rankings 自动出现；新静态落地页仍需生成并随版本发布。
 - 回滚：`TREND_ALERT_KILL=1` 停邮件；停 workflow/timer；不影响主数据链路。
+
+
+## v2.13 微信小微 AI 技能（2026-12-28）
+
+- `scripts/build_ai_skill_data.py` 从 data 分支 enriched `rankings.json`（12 类目/真实维度/双币种价格/汇率）+ `pipeline/frontier.approved.json` 生成随包离线快照 `miniprogram/package-ai/skills/model-rank/data/skill-data.js`（114KB，lastUpdated 2026-12-28，frontier 12-27.1）；严格 schema：缺 categories/dimensions/price/provider 覆盖、过期 >3 天/前沿 >14 天默认 fail-closed，`--input`/`--today`/`--generated-at`/`--allow-stale` 可复现。
+- 独立分包 `package-ai`（independent:true,pages:[]）+ `app.json.agent.skills`（path `package-ai/skills/model-rank` = `createSkill` 参数）；4 个只读原子接口：`getModelRanking`、`findModelForTask`、`searchModel`、`getFrontierBrief`；价格双币种/未知不参与预算排序、region `all/cn/global` 预计算、GPT→OpenAI 只输出清洗名、前沿投资事件保留“市场信号，不构成投资建议”；无 getApp/跨包 require/网络/存储/console。
+- `scripts/check_ai_skill.js`（105 checks）接入 quick + release.sh；`RELEASE_FORMAL=1` 拒绝含 `agent/package-ai` 的正式上传（Beta 不提审）；About v2.13.0 / Privacy 2026-12-28 增加“微信 AI（小微）仅设备端只读快照、不保存/不上传提问”。

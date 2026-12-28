@@ -421,6 +421,38 @@
       "report": "stdout + regression report"
     },
     {
+      "id": "wechat-ai-skill",
+      "layer": "L1",
+      "tier": "quick",
+      "required": true,
+      "command": [
+        "node",
+        "scripts/check_ai_skill.js",
+        "--self-test"
+      ],
+      "goalIds": [
+        "G-001",
+        "G-002",
+        "G-005"
+      ],
+      "capabilityIds": [
+        "C-001",
+        "C-002",
+        "C-006"
+      ],
+      "triggers": [
+        "miniprogram/package-ai/**",
+        "miniprogram/app.json",
+        "project.config.json",
+        "scripts/check_ai_skill.js",
+        "scripts/build_ai_skill_data.py",
+        "tests/baselines/wechat_ai_skill_baseline.json"
+      ],
+      "baseline": "tests/baselines/wechat_ai_skill_baseline.json",
+      "threshold": "app.json agent/path/bytes/static safety/API contracts/forbidden=0",
+      "report": "stdout + regression report"
+    },
+    {
       "id": "frontier-ui",
       "layer": "L1",
       "tier": "quick",
@@ -762,7 +794,11 @@
         "scripts/check_frontier_l4.py",
         "miniprogram/cloudfunctions/getRankings/**",
         "miniprogram/package-about/pages/about/**",
-        "miniprogram/package-about/pages/privacy/**"
+        "miniprogram/package-about/pages/privacy/**",
+        "miniprogram/package-ai/**",
+        "scripts/check_ai_skill.js",
+        "scripts/build_ai_skill_data.py",
+        "project.config.json"
       ],
       "suites": [
         "frontier-auto-unit",
@@ -779,7 +815,8 @@
         "email-template",
         "frontier-ui",
         "quiet-ui",
-        "subscription-quota"
+        "subscription-quota",
+        "wechat-ai-skill"
       ]
     },
     {

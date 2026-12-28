@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "1.0",
+  "goalId": "G-001",
+  "capabilityIds": [
+    "C-001",
+    "C-002",
+    "C-006"
+  ],
+  "date": "2026-12-28",
+  "baselineBy": "v2.13 WeChat AI skill contract tests",
+  "metrics": {
+    "apiCount": {
+      "value": 4,
+      "threshold": 4,
+      "direction": "eq"
+    },
+    "skillMdMaxBytes": {
+      "value": 16000,
+      "threshold": 16000,
+      "direction": "lte"
+    },
+    "mcpMaxBytes": {
+      "value": 24000,
+      "threshold": 24000,
+      "direction": "lte"
+    },
+    "snapshotMaxBytes": {
+      "value": 122880,
+      "threshold": 153600,
+      "direction": "lte"
+    },
+    "forbiddenVisible": {
+      "value": 0,
+      "threshold": 0,
+      "direction": "eq"
+    }
+  }
+}
