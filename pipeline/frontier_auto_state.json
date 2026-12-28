@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.0",
-  "updatedAt": "2026-12-27",
-  "lastRun": "2026-12-27",
+  "updatedAt": "2026-12-28",
+  "lastRun": "2026-12-28",
   "sources": [
     {
       "id": "openai",
@@ -71,10 +71,10 @@
       "id": "lead",
       "required": false,
       "ok": true,
-      "count": 10,
+      "count": 9,
       "skipped": false,
       "error": "",
-      "observedAt": "2026-12-27T10:42:19+08:00"
+      "observedAt": "2026-12-28T09:27:32+08:00"
     }
   ],
   "selected": [
@@ -648,7 +648,7 @@
   "candidateSummary": {
     "official": 10,
     "platformCandidate": 6,
-    "leadOnly": 10,
+    "leadOnly": 9,
     "leadMatched": 1,
     "topLead": [
       {
