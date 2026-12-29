@@ -180,6 +180,36 @@
       "after": null,
       "effect": null,
       "status": "pending"
+    },
+    {
+      "id": "9b11e500dfb06d72",
+      "createdDate": "2026-12-30",
+      "query": "meta-models/Muse-Glimmer-1.5-30B",
+      "canonicalKey": "metamodelsmuseglimmer1530b",
+      "action": "create_page",
+      "reason": "no_page_for_query",
+      "sources": [
+        "external"
+      ],
+      "before": null,
+      "after": null,
+      "effect": null,
+      "status": "pending"
+    },
+    {
+      "id": "0bca72353d0e648c",
+      "createdDate": "2026-12-30",
+      "query": "Qwen/Qwen4-35B-A3B",
+      "canonicalKey": "qwenqwen435ba3b",
+      "action": "create_page",
+      "reason": "no_page_for_query",
+      "sources": [
+        "external"
+      ],
+      "before": null,
+      "after": null,
+      "effect": null,
+      "status": "pending"
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T10:20:46Z",
+  "generatedAt": "2026-12-29T18:12:30Z",
   "goal": {
     "northStar": "微信搜一搜自然搜索 UV",
     "stages": [
@@ -20,7 +20,7 @@
     "indexedPages": null
   },
   "inputs": {
-    "signalsObservedAt": "2026-12-29T18:20:36+08:00",
+    "signalsObservedAt": "2026-12-30T02:12:19+08:00",
     "sources": [
       "hf",
       "hn",
@@ -32,8 +32,8 @@
       "ranking_diff"
     ],
     "sourceErrors": [],
-    "candidates": 2,
-    "observing": 7,
+    "candidates": 1,
+    "observing": 6,
     "searchQueries": 0
   },
   "warnings": [
@@ -43,10 +43,10 @@
   ],
   "scoring": "搜一搜需求分（曝光档位 0/20/40/60/80/100，CTR≥8% +10 / <2% -10；无数据 0）+ 外部热度分（候选分 0-100），两路都有等权平均；动作加分 create_page +20 / rewrite_title +10；priority 0-100。",
   "actions": {
-    "total": 4,
+    "total": 3,
     "byAction": {
       "create_page": 2,
-      "monitor": 2
+      "monitor": 1
     },
     "top": [
       {
@@ -110,72 +110,37 @@
         "ctr": null
       },
       {
-        "query": "Claude Fable 5",
-        "canonicalKey": "claudefable5",
+        "query": "Gemini 4 Carbon",
+        "canonicalKey": "gemini4carbon",
         "action": "monitor",
         "reason": "covered",
         "autoApplicable": false,
-        "priority": 21,
+        "priority": 25,
         "sources": [
           "external"
         ],
         "page": {
           "kind": "model",
-          "name": "Claude Fable 5",
-          "slug": "claude-fable-5",
-          "title": "Claude Fable 5 排名与价格"
+          "name": "Gemini 4 Carbon",
+          "slug": "gemini-4-carbon",
+          "title": "Gemini 4 Carbon 排名与价格"
         },
         "evidence": [
-          "external: score=21.0 sources=['hn', 'news']"
+          "external: score=25.0 sources=['hn', 'news']"
         ],
         "why": [
           "搜一搜需求分 0（曝光=None, CTR=None）",
           "混合权重 search=0.5 external=0.5，动作加分=0",
-          "外部热度分 21（候选分=21.0）",
+          "外部热度分 25（候选分=25.0）",
           "动作=monitor，原因=covered，自动可执行=false"
         ],
         "score": {
           "searchDemand": 0,
-          "externalDemand": 21,
-          "combined": 21,
+          "externalDemand": 25,
+          "combined": 25,
           "actionBoost": 0
         },
-        "externalScore": 21.0,
-        "impressions": null,
-        "ctr": null
-      },
-      {
-        "query": "GPT-6.3 Astra",
-        "canonicalKey": "gpt63astra",
-        "action": "monitor",
-        "reason": "covered",
-        "autoApplicable": false,
-        "priority": 21,
-        "sources": [
-          "external"
-        ],
-        "page": {
-          "kind": "model",
-          "name": "GPT-6.3 Astra",
-          "slug": "gpt-6-3-astra",
-          "title": "OpenAI-6.3 Astra 排名与价格"
-        },
-        "evidence": [
-          "external: score=21.0 sources=['hn', 'news']"
-        ],
-        "why": [
-          "搜一搜需求分 0（曝光=None, CTR=None）",
-          "混合权重 search=0.5 external=0.5，动作加分=0",
-          "外部热度分 21（候选分=21.0）",
-          "动作=monitor，原因=covered，自动可执行=false"
-        ],
-        "score": {
-          "searchDemand": 0,
-          "externalDemand": 21,
-          "combined": 21,
-          "actionBoost": 0
-        },
-        "externalScore": 21.0,
+        "externalScore": 25.0,
         "impressions": null,
         "ctr": null
       }
