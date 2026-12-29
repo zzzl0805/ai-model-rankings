@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.0",
-  "updatedAt": "2026-12-28",
-  "lastRun": "2026-12-28",
+  "updatedAt": "2026-12-29",
+  "lastRun": "2026-12-29",
   "sources": [
     {
       "id": "openai",
@@ -31,7 +31,7 @@
       "id": "deepseek",
       "required": true,
       "ok": true,
-      "count": 1,
+      "count": 0,
       "skipped": false,
       "error": ""
     },
@@ -74,7 +74,7 @@
       "count": 9,
       "skipped": false,
       "error": "",
-      "observedAt": "2026-12-28T09:27:32+08:00"
+      "observedAt": "2026-12-29T10:43:42+08:00"
     }
   ],
   "selected": [
@@ -646,10 +646,10 @@
     }
   },
   "candidateSummary": {
-    "official": 10,
+    "official": 9,
     "platformCandidate": 6,
     "leadOnly": 9,
-    "leadMatched": 1,
+    "leadMatched": 0,
     "topLead": [
       {
         "query": "Qwen/Qwen4-35B-A3B",
@@ -657,7 +657,7 @@
         "source": "hf"
       },
       {
-        "query": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+        "query": "TelegramMessenger/TinyASR",
         "score": 100.0,
         "source": "hf"
       },
