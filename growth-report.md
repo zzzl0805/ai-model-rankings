@@ -1,6 +1,6 @@
 # 增长飞轮日报（白盒）
 
-生成时间：2026-12-29T18:12:30Z
+生成时间：2026-12-29T23:50:19Z
 
 ## 目标进度
 - 北极星：微信搜一搜自然搜索 UV（不靠主动推广）
@@ -10,15 +10,15 @@
 - ⚠️ 数据告警：search_daily_no_data, search_daily_stale_9d, search_queries_empty
 
 ## 输入状态
-- 外部/国内信号时间：2026-12-30T02:12:19+08:00
+- 外部/国内信号时间：2026-12-30T07:50:07+08:00
 - 来源：hf, hn, github, news, cn_media, baidu_hot, openrouter, ranking_diff
-- 候选 1 个；observing 6 个；搜一搜查询 0 条
-- 源错误：无
+- 候选 0 个；observing 5 个；搜一搜查询 0 条
+- 源错误：[{"source": "news", "code": "http_429", "message": "News request failed", "at": "2026-12-30T07:50:07+08:00"}]
 
 ## 评分规则（可解释）
 搜一搜需求分（曝光档位 0/20/40/60/80/100，CTR≥8% +10 / <2% -10；无数据 0）+ 外部热度分（候选分 0-100），两路都有等权平均；动作加分 create_page +20 / rewrite_title +10；priority 0-100。
 
-## 今日动作（共 3 条：create_page=2, monitor=1）
+## 今日动作（共 2 条：create_page=2）
 - **[30] meta-models/Muse-Glimmer-1.5-30B** → `create_page`（no_page_for_query，自动=True） 搜一搜 0 / 外部 10
   - 搜一搜需求分 0（曝光=None, CTR=None）
   - 混合权重 search=0.5 external=0.5，动作加分=20
@@ -29,11 +29,6 @@
   - 混合权重 search=0.5 external=0.5，动作加分=20
   - 外部热度分 10（候选分=10）
   - 动作=create_page，原因=no_page_for_query，自动可执行=true
-- **[25] Gemini 4 Carbon** → `monitor`（covered，自动=False） 搜一搜 0 / 外部 25
-  - 搜一搜需求分 0（曝光=None, CTR=None）
-  - 混合权重 search=0.5 external=0.5，动作加分=0
-  - 外部热度分 25（候选分=25.0）
-  - 动作=monitor，原因=covered，自动可执行=false
 
 
 ## LLM 策略建议（只读，不自动执行）
