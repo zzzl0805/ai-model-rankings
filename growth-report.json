@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T04:34:06Z",
+  "generatedAt": "2026-12-30T12:29:37Z",
   "goal": {
     "northStar": "微信搜一搜自然搜索 UV",
     "stages": [
@@ -20,7 +20,7 @@
     "indexedPages": null
   },
   "inputs": {
-    "signalsObservedAt": "2026-12-30T12:33:55+08:00",
+    "signalsObservedAt": "2026-12-30T20:29:25+08:00",
     "sources": [
       "hf",
       "hn",
