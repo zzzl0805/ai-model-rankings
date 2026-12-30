@@ -1,19 +1,19 @@
 # 增长飞轮日报（白盒）
 
-生成时间：2026-12-29T23:50:19Z
+生成时间：2026-12-30T04:34:06Z
 
 ## 目标进度
 - 北极星：微信搜一搜自然搜索 UV（不靠主动推广）
 - 目标：0 → 100 UV → 500 UV → 广告收入
 - 最新数据（2026-12-19）：访问人数 UV **3**，打开次数 10，累计用户 82，新增 2
 - 搜一搜搜索词数据：no_data；收录页数：None
-- ⚠️ 数据告警：search_daily_no_data, search_daily_stale_9d, search_queries_empty
+- ⚠️ 数据告警：search_daily_no_data, search_daily_stale_10d, search_queries_empty
 
 ## 输入状态
-- 外部/国内信号时间：2026-12-30T07:50:07+08:00
+- 外部/国内信号时间：2026-12-30T12:33:55+08:00
 - 来源：hf, hn, github, news, cn_media, baidu_hot, openrouter, ranking_diff
-- 候选 0 个；observing 5 个；搜一搜查询 0 条
-- 源错误：[{"source": "news", "code": "http_429", "message": "News request failed", "at": "2026-12-30T07:50:07+08:00"}]
+- 候选 0 个；observing 7 个；搜一搜查询 0 条
+- 源错误：无
 
 ## 评分规则（可解释）
 搜一搜需求分（曝光档位 0/20/40/60/80/100，CTR≥8% +10 / <2% -10；无数据 0）+ 外部热度分（候选分 0-100），两路都有等权平均；动作加分 create_page +20 / rewrite_title +10；priority 0-100。
