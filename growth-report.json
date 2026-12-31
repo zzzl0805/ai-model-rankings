@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T00:49:07Z",
+  "generatedAt": "2026-12-31T07:37:07Z",
   "goal": {
     "northStar": "微信搜一搜自然搜索 UV",
     "stages": [
@@ -20,7 +20,7 @@
     "indexedPages": null
   },
   "inputs": {
-    "signalsObservedAt": "2026-12-31T08:48:56+08:00",
+    "signalsObservedAt": "2026-12-31T15:36:56+08:00",
     "sources": [
       "hf",
       "hn",
@@ -32,8 +32,8 @@
       "ranking_diff"
     ],
     "sourceErrors": [],
-    "candidates": 1,
-    "observing": 8,
+    "candidates": 0,
+    "observing": 7,
     "searchQueries": 0
   },
   "warnings": [
@@ -45,13 +45,12 @@
   "actions": {
     "total": 2,
     "byAction": {
-      "create_page": 1,
-      "monitor": 1
+      "create_page": 2
     },
     "top": [
       {
-        "query": "Qwen/Qwen4-35B-A3B",
-        "canonicalKey": "qwenqwen435ba3b",
+        "query": "meta-models/Muse-Glimmer-1.5-30B",
+        "canonicalKey": "metamodelsmuseglimmer1530b",
         "action": "create_page",
         "reason": "no_page_for_query",
         "autoApplicable": true,
@@ -80,37 +79,32 @@
         "ctr": null
       },
       {
-        "query": "Gemini 4 Carbon",
-        "canonicalKey": "gemini4carbon",
-        "action": "monitor",
-        "reason": "covered",
-        "autoApplicable": false,
-        "priority": 19,
+        "query": "Qwen/Qwen4-35B-A3B",
+        "canonicalKey": "qwenqwen435ba3b",
+        "action": "create_page",
+        "reason": "no_page_for_query",
+        "autoApplicable": true,
+        "priority": 30,
         "sources": [
           "external"
         ],
-        "page": {
-          "kind": "model",
-          "name": "Gemini 4 Carbon",
-          "slug": "gemini-4-carbon",
-          "title": "Gemini 4 Carbon 排名与价格"
-        },
+        "page": null,
         "evidence": [
-          "external: score=19.0 sources=['github', 'news']"
+          "external: score=10 sources=['hf']"
         ],
         "why": [
           "搜一搜需求分 0（曝光=None, CTR=None）",
-          "混合权重 search=0.5 external=0.5，动作加分=0",
-          "外部热度分 19（候选分=19.0）",
-          "动作=monitor，原因=covered，自动可执行=false"
+          "混合权重 search=0.5 external=0.5，动作加分=20",
+          "外部热度分 10（候选分=10）",
+          "动作=create_page，原因=no_page_for_query，自动可执行=true"
         ],
         "score": {
           "searchDemand": 0,
-          "externalDemand": 19,
-          "combined": 19,
-          "actionBoost": 0
+          "externalDemand": 10,
+          "combined": 10,
+          "actionBoost": 20
         },
-        "externalScore": 19.0,
+        "externalScore": 10,
         "impressions": null,
         "ctr": null
       }
