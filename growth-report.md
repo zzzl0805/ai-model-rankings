@@ -1,6 +1,6 @@
 # 增长飞轮日报（白盒）
 
-生成时间：2026-12-31T07:37:07Z
+生成时间：2026-12-31T15:55:32Z
 
 ## 目标进度
 - 北极星：微信搜一搜自然搜索 UV（不靠主动推广）
@@ -10,9 +10,9 @@
 - ⚠️ 数据告警：search_daily_no_data, search_daily_stale_11d, search_queries_empty
 
 ## 输入状态
-- 外部/国内信号时间：2026-12-31T15:36:56+08:00
+- 外部/国内信号时间：2026-12-31T23:55:19+08:00
 - 来源：hf, hn, github, news, cn_media, baidu_hot, openrouter, ranking_diff
-- 候选 0 个；observing 7 个；搜一搜查询 0 条
+- 候选 0 个；observing 6 个；搜一搜查询 0 条
 - 源错误：无
 
 ## 评分规则（可解释）
