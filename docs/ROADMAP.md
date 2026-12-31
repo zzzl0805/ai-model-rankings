@@ -201,4 +201,4 @@
 ## v2.15（2026-12-30）：AI 前沿内容范围放宽（官方源 A）
 - 用户选择 A：只扩官方源 + 官方研究/产品/安全/政策内容；不自动发布媒体/社区。
 - 实现：`contentKind` 四类；`model_release` 严格具体模型+cue（标题/官方 meta desc；with 仅明确发布前缀；金融服务→product_update）；deny-first 低信号/政治语境/绝对化/AI 相关性；`research`/`product_update` 自动；`safety_policy` 非政治安全默认 `FRONTIER_SAFETY_AUTO=0` 仅候选池；`cardKind/type` 保持 capability 兼容老客户端；非模型 subject/akey、模板、caveat 披露、引文 ≤300、不建产品、旧 auto 产品保留至 20；Anthropic 35s 含 sitemap/news6+research4+roots2+page date；翻译 v4 kind 校验/纯中文 fallback；push-copy kind-aware；workflow 15min + safety env；v2.15 fixtures / 测试 / 文档 / registry R-019；quick 20/20、full 26/26。
-- 状态：实现/静态/回归/Post-review pass（0 must_fix）完成，**未合并未上传**（pipeline 合入 main 后由下一次 frontier-auto Actions 自动发布 data 分支；发布前需按 release.md 顺序先客户端+云函数部署；safety 默认关闭）。
+- 状态：已合并 main（8c41d15）、上传体验版 v2.14.0（2026-12-31，含 v2.15 前沿）、部署 syncRankings（push-copy）；手动前沿 run #16/发布 #14 成功，data 分支 2026-12-31.1；未提审（pipeline 合入 main 后由下一次 frontier-auto Actions 自动发布 data 分支；发布前需按 release.md 顺序先客户端+云函数部署；safety 默认关闭）。
