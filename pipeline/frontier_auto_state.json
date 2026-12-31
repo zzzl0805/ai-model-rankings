@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.0",
-  "updatedAt": "2026-12-30",
-  "lastRun": "2026-12-30",
+  "updatedAt": "2026-12-31",
+  "lastRun": "2026-12-31",
   "sources": [
     {
       "id": "openai",
@@ -39,7 +39,7 @@
       "id": "deepmind",
       "required": false,
       "ok": true,
-      "count": 3,
+      "count": 2,
       "skipped": false,
       "error": ""
     },
@@ -63,7 +63,7 @@
       "id": "hf",
       "required": false,
       "ok": true,
-      "count": 6,
+      "count": 3,
       "skipped": false,
       "error": ""
     },
@@ -74,7 +74,7 @@
       "count": 7,
       "skipped": false,
       "error": "",
-      "observedAt": "2026-12-30T12:33:55+08:00"
+      "observedAt": "2026-12-31T15:36:56+08:00"
     }
   ],
   "selected": [
@@ -122,7 +122,7 @@
     "evt_auto_inv_claudeopus56sonnet56"
   ],
   "products": 19,
-  "changed": true,
+  "changed": false,
   "published": {
     "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6": {
       "eventId": "evt_auto_claudeopus56sonnet56",
@@ -660,8 +660,8 @@
     }
   },
   "candidateSummary": {
-    "official": 8,
-    "platformCandidate": 6,
+    "official": 7,
+    "platformCandidate": 3,
     "leadOnly": 7,
     "leadMatched": 0,
     "topLead": [
