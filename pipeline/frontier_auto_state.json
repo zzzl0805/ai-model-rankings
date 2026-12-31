@@ -2,12 +2,13 @@
   "schemaVersion": "2.0",
   "updatedAt": "2026-12-31",
   "lastRun": "2026-12-31",
+  "safetyAuto": false,
   "sources": [
     {
       "id": "openai",
       "required": true,
       "ok": true,
-      "count": 2,
+      "count": 8,
       "skipped": false,
       "error": ""
     },
@@ -15,7 +16,7 @@
       "id": "google",
       "required": true,
       "ok": true,
-      "count": 3,
+      "count": 2,
       "skipped": false,
       "error": ""
     },
@@ -23,7 +24,7 @@
       "id": "anthropic",
       "required": true,
       "ok": true,
-      "count": 1,
+      "count": 6,
       "skipped": false,
       "error": ""
     },
@@ -39,7 +40,7 @@
       "id": "deepmind",
       "required": false,
       "ok": true,
-      "count": 2,
+      "count": 4,
       "skipped": false,
       "error": ""
     },
@@ -47,7 +48,7 @@
       "id": "mistral",
       "required": false,
       "ok": true,
-      "count": 0,
+      "count": 1,
       "skipped": false,
       "error": ""
     },
@@ -55,7 +56,7 @@
       "id": "seed",
       "required": false,
       "ok": true,
-      "count": 0,
+      "count": 1,
       "skipped": false,
       "error": ""
     },
@@ -79,50 +80,55 @@
   ],
   "selected": [
     {
-      "eventId": "evt_auto_60ofourbiggestannouncements",
-      "model": "60 of our biggest announcements",
-      "source": "google",
+      "eventId": "evt_auto_bytedanceproductupdateworldmodelseedworldlaunch20261229",
+      "model": "World Model SeedWorld Launch",
+      "source": "seed",
       "publishedAt": "2026-12-29",
-      "lens": "generalist"
+      "lens": "generalist",
+      "contentKind": "product_update"
     },
     {
-      "eventId": "evt_auto_claudeopus56sonnet56",
-      "model": "Claude Opus 5.6 & Sonnet 5.6",
+      "eventId": "evt_auto_anthropicresearchtoolsforbuildingagoldenlibraryforallofmathematics20261223",
+      "model": "Tools for building a golden library for all of mathematics",
       "source": "anthropic",
-      "publishedAt": "2026-12-21",
-      "lens": "generalist"
+      "publishedAt": "2026-12-23",
+      "lens": "engineer",
+      "contentKind": "research"
     },
     {
-      "eventId": "evt_auto_openai62cyber",
-      "model": "OpenAI-6.2 Cyber",
+      "eventId": "evt_auto_openairesearchanimatingworlds20261223",
+      "model": "Animating worlds",
       "source": "openai",
-      "publishedAt": "2026-12-21",
-      "lens": "engineer"
+      "publishedAt": "2026-12-23",
+      "lens": "engineer",
+      "contentKind": "research"
     },
     {
-      "eventId": "evt_auto_embeddinggemma",
-      "model": "EmbeddingGemma",
-      "source": "google",
-      "publishedAt": "2026-12-18",
-      "lens": "engineer"
+      "eventId": "evt_auto_openaiproductupdatethenewopenaiforfinancialservicesgetssmarterwith20261223",
+      "model": "The new OpenAI for Financial Services gets smarter with",
+      "source": "openai",
+      "publishedAt": "2026-12-23",
+      "lens": "generalist",
+      "contentKind": "product_update"
     },
     {
-      "eventId": "evt_auto_inv_claudeopus56sonnet56",
-      "model": "Claude Opus 5.6 & Sonnet 5.6",
-      "source": "anthropic",
-      "publishedAt": "2026-12-21",
-      "lens": "investor"
+      "eventId": "evt_auto_inv_bytedanceproductupdateworldmodelseedworldlaunch20261229",
+      "model": "World Model SeedWorld Launch",
+      "source": "seed",
+      "publishedAt": "2026-12-29",
+      "lens": "investor",
+      "contentKind": "product_update"
     }
   ],
   "events": [
-    "evt_auto_60ofourbiggestannouncements",
-    "evt_auto_claudeopus56sonnet56",
-    "evt_auto_openai62cyber",
-    "evt_auto_embeddinggemma",
-    "evt_auto_inv_claudeopus56sonnet56"
+    "evt_auto_bytedanceproductupdateworldmodelseedworldlaunch20261229",
+    "evt_auto_openaiproductupdatethenewopenaiforfinancialservicesgetssmarterwith20261223",
+    "evt_auto_anthropicresearchtoolsforbuildingagoldenlibraryforallofmathematics20261223",
+    "evt_auto_openairesearchanimatingworlds20261223",
+    "evt_auto_inv_bytedanceproductupdateworldmodelseedworldlaunch20261229"
   ],
   "products": 19,
-  "changed": false,
+  "changed": true,
   "published": {
     "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6": {
       "eventId": "evt_auto_claudeopus56sonnet56",
@@ -147,6 +153,22 @@
     "https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026": {
       "eventId": "evt_auto_60ofourbiggestannouncements",
       "firstDetectedAt": "2026-12-30"
+    },
+    "https://seed.bytedance.com/en/blog/world-model-seedworld-launch": {
+      "eventId": "evt_auto_bytedanceproductupdateworldmodelseedworldlaunch20261229",
+      "firstDetectedAt": "2026-12-31"
+    },
+    "https://www.anthropic.com/research/tools-for-a-golden-library": {
+      "eventId": "evt_auto_anthropicresearchtoolsforbuildingagoldenlibraryforallofmathematics20261223",
+      "firstDetectedAt": "2026-12-31"
+    },
+    "https://openai.com/index/animating-worlds": {
+      "eventId": "evt_auto_openairesearchanimatingworlds20261223",
+      "firstDetectedAt": "2026-12-31"
+    },
+    "https://openai.com/index/chatgpt-financial-services-updates": {
+      "eventId": "evt_auto_openaiproductupdatethenewopenaiforfinancialservicesgetssmarterwith20261223",
+      "firstDetectedAt": "2026-12-31"
     }
   },
   "fallbackEvents": [
@@ -657,10 +679,40 @@
       "headline_zh": "Google 回顾 2026 年 60 项重要发布",
       "why_lens_zh": "该时间线覆盖 Gemini 4、Gemini Omni、Pixel 11 等，反映 Google 全年 AI 发布脉络。",
       "action_zh": "可据此了解 Google 2026 年 AI 发布的时间顺序与主要产品。"
+    },
+    "916cf192edf84733fe200cd631a4ede1bf8f7d4097e64b0310bc86654b3611fd:v4": {
+      "summary_zh": "ByteDance 发布世界模型 SeedWorld，属于产品更新。",
+      "what_zh": "ByteDance 推出世界模型 SeedWorld。",
+      "whats_new_zh": "新增世界模型 SeedWorld。",
+      "why_frontier_zh": "世界模型方向的产品化进展。",
+      "unique_zh": "源文未提供可比较的独特细节。",
+      "headline_zh": "ByteDance 发布世界模型 SeedWorld",
+      "why_lens_zh": "世界模型是生成式 AI 的重要方向，值得关注其产品化进展。",
+      "action_zh": "关注 SeedWorld 的后续官方说明。"
+    },
+    "fb2f3244cbc0740a77d2d06da7f31d36c4cd24f90c3dd8dd5b061a2e823220a4:v4": {
+      "summary_zh": "Anthropic 工程师与数学家合作，在 Lean 中形式化量子拓扑的当前进展；量子拓扑学家 David Jordan 在客座文章中介绍该库的构建方式及其对数学家的潜在帮助。",
+      "what_zh": "Anthropic 工程师与数学家合作，在 Lean 中形式化量子拓扑的当前进展，并由量子拓扑学家 David Jordan 撰写客座文章介绍这项工作。",
+      "whats_new_zh": "文章介绍在 Lean 中构建量子拓扑形式化库的过程，以及作者希望该库如何帮助数学家。",
+      "why_frontier_zh": "该工作把量子拓扑的现有成果形式化到 Lean 中，属于数学形式化与 AI 辅助数学研究方向的进展。",
+      "unique_zh": "由量子拓扑学家 David Jordan 以客座文章形式，结合 Anthropic 工程师与数学家的合作，介绍量子拓扑 Lean 库的构建。",
+      "headline_zh": "Anthropic 与数学家合作在 Lean 中形式化量子拓扑",
+      "why_lens_zh": "关注数学形式化库如何积累并服务数学家，是理解 AI 与数学研究协作方式的一个切入点。",
+      "action_zh": "阅读 David Jordan 的客座文章，了解量子拓扑 Lean 库的构建思路及其对数学家的意义。"
+    },
+    "ba5fccf69b255e6c9fd9ad195f9ca4660b84dbde69b7fb07cf6fb89640ef5da2:v4": {
+      "summary_zh": "OpenAI 发布研究进展《Animating worlds》，介绍艺术家如何借助 AI 创作并细化可完全编辑的动画。",
+      "what_zh": "这是一份官方研究进展内容，主题是艺术家使用 AI 制作和修改可完全编辑的动画。",
+      "whats_new_zh": "内容聚焦于可完全编辑的动画创作与细化方式，属于研究进展介绍。",
+      "why_frontier_zh": "该内容关注 AI 在动画创作流程中支持可编辑性的方向，而非单纯生成画面。",
+      "unique_zh": "强调动画结果可完全编辑，并面向艺术家的创作与细化过程。",
+      "headline_zh": "OpenAI 研究进展：艺术家如何用 AI 创作可完全编辑的动画",
+      "why_lens_zh": "可编辑性是 AI 动画走向实际创作流程的关键，这份内容从艺术家视角说明其用法。",
+      "action_zh": "可关注该研究进展中关于可编辑动画创作与细化的思路。"
     }
   },
   "candidateSummary": {
-    "official": 7,
+    "official": 21,
     "platformCandidate": 3,
     "leadOnly": 7,
     "leadMatched": 0,
