@@ -104,3 +104,9 @@
   font-variant-numeric: tabular-nums;
   font-feature-settings: "tnum";
 }
+
+/* v2.14 Superdesign（组件白名单 literal 专用，无 --q-*） */
+.board { border-radius: 16px; box-shadow: 0 6px 22px rgba(23, 52, 72, .06); }
+.board-row { min-height: 60px; }
+.col-rank { font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
+.rank-top { background: #E4EEF1; color: #225E8E; }

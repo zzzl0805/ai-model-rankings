@@ -2,17 +2,17 @@
 .region-toggle {
   display: flex;
   align-items: center;
-  height: 44px;
-  padding: 3px;
+  height: 46px;
+  padding: 1px 3px;
   background: #E4EEF1;
-  border-radius: 12px;
+  border-radius: 13px;
   box-sizing: border-box;
 }
 .rt-item {
   flex: 1;
-  height: 38px;
-  padding: 0 12px;
-  border-radius: 9px;
+  height: 44px;
+  padding: 0 10px;
+  border-radius: 11px;
   display: flex;
   align-items: center;
   justify-content: center;

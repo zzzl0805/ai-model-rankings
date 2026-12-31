@@ -396,3 +396,13 @@ page {
     font-size: 20px;
   }
 }
+
+/* v2.14 Superdesign · Product System（recommend 覆写） */
+.sd-page-head { padding-top: 8px; padding-bottom: 2px; }
+.scene-card, .model-card, .result-header { border-radius: 16px; box-shadow: var(--q-card-shadow); }
+.scene-card { background: var(--q-surface); border: 1px solid var(--q-line); }
+.model-card { background: var(--q-surface); border: 1px solid var(--q-line); }
+.scene-name { font-size: 16px; line-height: 21px; }
+.scene-desc { font-size: 12px; line-height: 18px; }
+.compare-action { border-radius: 999px; }
+.budget-entry, .select-link { border-radius: 14px; }

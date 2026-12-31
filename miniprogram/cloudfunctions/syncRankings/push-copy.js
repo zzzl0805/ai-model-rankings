@@ -13,8 +13,8 @@ function shortModel(title) {
 }
 function hookFor(frontier) {
   var events = (frontier && frontier.events) || [];
-  var listed = events.filter(function (e) { return (e.audience || []).indexOf('investor') < 0; });
-  if (!listed.length) listed = events;
+  var listed = events.filter(function (e) { return (e.audience || []).indexOf('investor') < 0 && (!e.contentKind || e.contentKind === 'model_release' || e.contentKind === 'product_update'); });
+  if (!listed.length) return '';
   var text = listed.map(function (e) {
     return [e.title, e.summaryZh, e.what, e.whatsNew, e.whyFrontier].join(' ');
   }).join(' ').toLowerCase();
@@ -30,8 +30,12 @@ function buildPushCopy(frontier, dateText) {
   var listed = events.filter(function (e) { return (e.audience || []).indexOf('investor') < 0; });
   if (!listed.length) listed = events;
   var first = listed[0] || {};
-  var model = shortModel(first.title || '') || 'AI 模型';
   var n = listed.length || events.length || 1;
+  var hasNonModel = listed.some(function (e) { return e.contentKind && e.contentKind !== 'model_release'; });
+  if (hasNonModel) {
+    return { title: clampChars('前沿雷达更新了', 20), summary: clampChars('点开看本期 AI 前沿', 20), date: String(dateText || ''), page: 'pages/frontier/frontier' };
+  }
+  var model = shortModel(first.title || '') || 'AI 模型';
   var hook = hookFor(frontier);
   var title = hook ? clampChars(hook, 20) : clampChars(model + ' 等' + n + '条新前沿', 20);
   var summary = clampChars(n + '条新前沿，点开看能力/价格', 20);

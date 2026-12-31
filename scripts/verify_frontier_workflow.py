@@ -28,6 +28,9 @@ def static_checks():
     add('getRankings candidate revision', 'frontierCandidatesRevision' in read('miniprogram/cloudfunctions/getRankings/index.js'))
     add('client radar source candidate', 'getLeadCandidates' in read('miniprogram/utils/frontier-source.js'))
     add('frontier radar segment', 'data-segment="radar"' in read('miniprogram/pages/frontier/frontier.wxml'))
+    add('v2.15 auto timeout 15m', bool(re.search(r'timeout-minutes:\s*15', fa)))
+    add('v2.15 safety env passthrough', 'FRONTIER_SAFETY_AUTO' in fa and 'vars.FRONTIER_SAFETY_AUTO' in fa)
+    add('v2.15 fixtures present', os.path.exists(os.path.join(ROOT, 'pipeline', 'fixtures', 'v2.15', 'google.xml')) and os.path.exists(os.path.join(ROOT, 'pipeline', 'fixtures', 'v2.15', 'openai.xml')))
     return out
 
 def check_actions(limit=8):

@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "project": "ai-model-rankings",
-  "updatedAt": "2026-12-28",
+  "updatedAt": "2026-12-30",
   "ownerPolicy": {
     "goalIds": "append-only；修改/废弃必须新增决策记录，不原地改名",
     "orphanReview": "每季度或每次大版本前检查 requirements 是否仍指向有效 goal/capability 与验收测试",
@@ -268,7 +268,9 @@
         "R-014",
         "R-015",
         "R-016",
-        "R-017"
+        "R-017",
+        "R-018",
+        "R-019"
       ],
       "gaps": [
         "xAI/Meta AI/Zhipu/ERNIE/Hunyuan 暂无可稳定公开抓取源；Qwen RSS 停更，仅 HF/lead 候选",
@@ -287,7 +289,9 @@
         "visual-golden",
         "frontier-radar",
         "frontier-l4",
-        "wechat-ai-skill"
+        "wechat-ai-skill",
+        "superdesign-ui",
+        "push-copy"
       ],
       "stageGate": "L1 全过 + L2 golden 达阈值 + goal_smoke + deploy_consistency + check_frontier phase=c；上线后 L4 复盘保留/迭代/降级"
     },
@@ -307,7 +311,8 @@
         "R-004",
         "R-008",
         "R-011",
-        "R-014"
+        "R-014",
+        "R-018"
       ],
       "gaps": [
         "GitHub Actions schedule 延迟/偶发漏跑",
@@ -321,7 +326,8 @@
         "visual-tokens",
         "visual-golden",
         "goal-smoke",
-        "frontier-radar"
+        "frontier-radar",
+        "superdesign-ui"
       ],
       "stageGate": "数据完整性 ≥500 条/12 类 + 安全阀不覆盖 + health_check 通过 + no-downgrade 验证"
     },
@@ -402,7 +408,8 @@
         "R-011",
         "R-012",
         "R-013",
-        "R-014"
+        "R-014",
+        "R-018"
       ],
       "gaps": [
         "审核驳回原因尚未结构化回写到 registry",
@@ -415,7 +422,8 @@
         "visual-golden",
         "goal-smoke",
         "health-check-cloud",
-        "deploy-consistency"
+        "deploy-consistency",
+        "superdesign-ui"
       ],
       "stageGate": "可见违规=0；release.sh 全门禁通过才允许上传；上线后用户/审核反馈回写复盘"
     },
@@ -438,7 +446,9 @@
         "R-009",
         "R-010",
         "R-011",
-        "R-014"
+        "R-014",
+        "R-018",
+        "R-019"
       ],
       "gaps": [
         "L4 真实指标回写仍需人工/后台快照",
@@ -450,7 +460,10 @@
         "frontier-golden",
         "regression-runner-contract",
         "visual-tokens",
-        "visual-golden"
+        "visual-golden",
+        "superdesign-ui",
+        "frontier-auto-unit",
+        "push-copy"
       ],
       "stageGate": "新需求无目标对齐/验收测试不得评审通过；改什么必跑脉冲矩阵；e2e 不允许静默 SKIP"
     }
@@ -1138,6 +1151,129 @@
       "baseline": "无小微 SKILL；微信 AI 生态入口 0",
       "verification": "Round 1 3 份独立 sync Explore 评审（0 blocker approve_with_changes）关闭 must_change；Post-review 首轮 fail（findModelForTask 国产任务未筛区域、structuredContent.task 回显 GPT/URL）→ 修复（task 中文/国产/国内/chinese→region cn；task 输出 clean+去 URL+禁词截断；release formal 绝对路径/subPackages/include 守卫）→ 复核 **pass**（0 must_fix）；check_ai_skill 105/105、check_quiet_ui OK（82 路由 hash 同步）、quick 18/18（20261228T011905Z）、full 24/24（20261228T011907Z，3 e2e-only skipped）；数据快照 114KB（lastUpdated 2026-12-28 / frontier 12-27.1 / 12 类目真实维度+region 预计算）；v2.13.0 于 2026-12-28 上传体验版（主包 1,767,867 B / 总 1,985,954 B，manifest release-2.13.0；/package-ai 117,697 B；未提审）；平台 AI 开发模式 Beta 需 MP 后台申请 + Nightly 真机验证（未伪造）；2026-12-28 已在 MP 后台开启 微信AI 总开关 + 开发模式（自动模式关闭）；页面显示线上未生效（体验版 v2.13.0 未提审/线上旧版），待 Nightly 真机验证；Nightly 2.02.2612252 安装后 AI 编译模式实测 4 API 成功；发现 content 必须 ContentBlock[] 已修并升 v2.13.1 上传体验版（总 1,983,858 B / 主包 1,765,062 B / package-ai 118,387 B）；【v2.13.2】v2.13.1 官方微信评测 7 分（页面有效性 16/服务交付 16/登录授权 79）→ 函数式 handoff+payload 行直接渲染+frontier agent 视图+pageMeta 账号卡片+v2.13.2 未注册 intent 视觉理解 USD5；Round 1 4/4 reject → Round 2 3 approve_with_changes+1 reject → Round 3 approve_with_changes（0 blocker）；Post-review pass（0 must_fix，4 major 已关闭）；check_ai_skill 175、check_ai_handoff 37、quick 19/19、full 25/25；上传体验版 v2.13.2（主包 1,778,480 B / 总 2,009,390 B / package-ai 130,501 B）；precheck 全项通过；微信评测任务 aud_wxa4d26fd9da38777a_55n132yr 通过：综合 96 / 服务交付 95 / 交互 100 / 性能 100 / 场景 100；页面有效性 100、登录授权 100；53/59 用例通过（仅 10 项多轮首轮隐藏约束 r1_intent_progress 扣分）",
       "reviewAfter": "观察 MP 后台 AI 能力是否可开通、真机 Nightly 小微调用情况、数据快照更新频率与错误查询；若 Beta 仍不可用保留代码不进入正式提审"
+    },
+    {
+      "id": "R-018",
+      "title": "Superdesign · Product System 全站 UI 升级（v2.14）",
+      "goalIds": [
+        "G-001",
+        "G-002",
+        "G-003",
+        "G-005"
+      ],
+      "capabilityIds": [
+        "C-001",
+        "C-002",
+        "C-005",
+        "C-006"
+      ],
+      "status": "implemented",
+      "implementation": [
+        "docs/features/v2.14-superdesign-ui.md",
+        "miniprogram/app.wxss",
+        "miniprogram/pages/index/index.wxml",
+        "miniprogram/pages/index/index.wxss",
+        "miniprogram/pages/index/index.js",
+        "miniprogram/pages/frontier/frontier.wxss",
+        "miniprogram/pages/recommend/recommend.wxml",
+        "miniprogram/pages/recommend/recommend.wxss",
+        "miniprogram/pages/mine/mine.wxss",
+        "miniprogram/pages/detail/detail.wxss",
+        "miniprogram/styles/model-landing.wxss",
+        "miniprogram/styles/board-page.wxss",
+        "miniprogram/components/board/board.wxss",
+        "miniprogram/components/region-toggle/region-toggle.wxss",
+        "miniprogram/package-frontier/styles/frontier.wxss",
+        "miniprogram/package-radar/pages/radar/radar.wxss",
+        "miniprogram/pages/compare/compare.wxss",
+        "miniprogram/pages/calculator/calculator.wxss",
+        "miniprogram/pages/budget/budget.wxss",
+        "miniprogram/pages/methodology/methodology.wxss",
+        "miniprogram/package-about/pages/about/about.wxss",
+        "miniprogram/package-about/pages/privacy/privacy.wxss",
+        "project.config.json",
+        "scripts/check_superdesign_ui.js",
+        "scripts/lib/visual-tokens.js",
+        "scripts/check_quiet_ui.js",
+        "scripts/check_ai_handoff.js",
+        "scripts/visual_style_golden.js",
+        "scripts/release.sh"
+      ],
+      "tests": [
+        "superdesign-ui",
+        "quiet-ui",
+        "visual-tokens",
+        "visual-golden",
+        "frontier-ui",
+        "wechat-ai-handoff",
+        "smoke"
+      ],
+      "releaseEvidence": [
+        "docs/features/v2.14-superdesign-ui.md",
+        "docs/reviews/v2.14-superdesign-ui.md",
+        "reports/regression/latest-quick.json",
+        "reports/regression/latest-full.json",
+        "docs/ops/release.md#版本记录"
+      ],
+      "baseline": "v2.13.2 Quiet Premium 分散样式；主包 2,055,606 B（headroom 41,546 B）",
+      "verification": "Round 1 4/4 reject → Round 2 3 approve_with_changes + 1 reject（B3 ignore .md 会误排 SKILL.md）→ Round 3 approve（N/N 4/4，0 blocker）；实现后 Post-review 首轮 fail（2 must_fix：<b>/<small> 非法 WXML 标签、golden compare .masthead-title 不存在）→ 修复并复核 pass（0 must_fix）；check_superdesign_ui 163 checks、check_quiet_ui、check_ai_handoff 45、visual_style_golden --self-test、check_visual_tokens、check_frontier_ui、check_radar、check_list_price、check_region_toggle、check_ai_skill 176、quick 20/20（20261229T162951Z）、full 26/26（20261229T162958Z）；主包 2,049,698 B / headroom 47,454 B；运行时 check_pages 82 / visual_style_golden --write-baseline / release.sh 上传体验版 v2.14.0 暂停（用户要求不启动开发者工具占主屏，未上传、未提审）。",
+      "reviewAfter": "发布后 30 天复盘视觉一致性/溢出/对比度投诉；后续 UI 改动必跑 superdesign-ui + visual-golden + quiet-ui；保持 headroom ≥20KB"
+    },
+    {
+      "id": "R-019",
+      "title": "AI 前沿内容范围放宽（官方源模型/研究/产品/安全，非政治安全默认候选池）（v2.15）",
+      "goalIds": [
+        "G-002",
+        "G-003",
+        "G-005"
+      ],
+      "capabilityIds": [
+        "C-001",
+        "C-006"
+      ],
+      "status": "implemented",
+      "implementation": [
+        "pipeline/frontier_auto.py",
+        "pipeline/frontier.approved.json",
+        "miniprogram/data/frontier.js",
+        "miniprogram/utils/frontier-rules.js",
+        "miniprogram/package-frontier/pages/event/event.wxml",
+        "miniprogram/pages/frontier/frontier.wxml",
+        "miniprogram/package-about/pages/about/about.wxml",
+        "miniprogram/cloudfunctions/syncRankings/push-copy.js",
+        "scripts/check_frontier.js",
+        "scripts/check_frontier_auto.py",
+        "scripts/check_frontier_multisource.py",
+        "scripts/check_push_copy.js",
+        "scripts/check_frontier_gate.js",
+        "scripts/build_frontier_seed.js",
+        "pipeline/fixtures/v2.15/**",
+        ".github/workflows/frontier-auto.yml"
+      ],
+      "tests": [
+        "frontier-auto-unit",
+        "frontier-golden",
+        "frontier-multisource",
+        "frontier-gate-negative",
+        "frontier-verify",
+        "frontier-l4",
+        "frontier-ui",
+        "push-copy",
+        "quiet-ui",
+        "smoke"
+      ],
+      "releaseEvidence": [
+        "docs/features/v2.15-ai-frontier-broad.md",
+        "docs/reviews/v2.15-ai-frontier-broad.md",
+        "docs/DATA_PIPELINE.md",
+        "docs/DECISIONS.md",
+        "reports/regression/latest-quick.json",
+        "reports/regression/latest-full.json",
+        "docs/ops/release.md#版本记录"
+      ],
+      "baseline": "v2.13.2/2.14 前沿仅官方模型发布；12-22..30 官方研究/产品/安全内容被模型名+发布词过滤；12-30 dry-run 误收 Google 年度盘点",
+      "verification": "Round 1 3 reject + 1 approve_with_changes → Round 2 2 approve + 1 approve_with_changes + 1 reject → Round 3 4/4 0 blocker；实现后 Post-review 首轮 fail（3 must_fix：模型整句、空 desc 引文、eval/golden/verify/L4 未落地）→ 修复并复核 pass（0 must_fix）；check_frontier_auto/multisource/gate/eval/verify/L4/push-copy/quiet/superdesign/ui 等全绿；quick 20/20（20261230T063313Z）、full 26/26（20261230T063302Z）；主包 headroom >40KB；未合并 main、未上传；pipeline 合入后由 next Actions 发布 data，需先客户端+云函数 push-copy 部署；safety_policy 默认关闭仅候选池。",
+      "reviewAfter": "合并后观察下一次/次日 frontier-auto run 候选/选中/产品/fallback/源失败；30 天内看四类分布与投诉；safety 默认关闭，人工启用前抽检；若某 kind 噪声高按 kind 关闭"
     }
   ],
   "decisions": [

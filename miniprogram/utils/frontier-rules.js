@@ -7,7 +7,8 @@ var PRESET_TASKS = {
 var VISIBLE_STATUS = { verified: true, snapshot: true, repo: true };
 var KIND_LABEL = {
   snapshot: '定价快照', repo: '仓库快照', security: '安全', deprecation: '弃用',
-  regression: '回归', spec: '规范', capability: '新能力', marketSignal: '市场信号'
+  regression: '回归', spec: '规范', capability: '新能力', marketSignal: '市场信号',
+  model_release: '新能力', research: '研究进展', product_update: '产品更新', safety_policy: '安全与政策'
 };
 var LENS_LABEL = { generalist: '关注者', engineer: '工程师', investor: '投资人' };
 
@@ -179,7 +180,7 @@ function decorateEvent(item, lensId, lenses) {
     verifyDate: vd.value,
     cnText: cnText(item.cnAvailability),
     priceText: formatPrice(item.price),
-    kindLabel: cardKindLabel(item.cardKind),
+    kindLabel: cardKindLabel(item.contentKind || item.cardKind),
     lensLabel: lensLabel(lensId),
     dateText: (item.publishedAt || vd.value || item.observedAt || '').slice(0, 10),
     sourceName: item.evidenceSource && item.evidenceSource.name || '来源',

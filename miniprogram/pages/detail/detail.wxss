@@ -459,3 +459,14 @@
     padding: 0 3px;
   }
 }
+
+/* v2.14 Superdesign · Product System（detail 覆写） */
+.hero { margin: 10px 16px 0; padding: 16px 15px 14px; background: var(--q-blue-active); color: var(--q-on-blue); border: 1px solid var(--q-blue-border); border-radius: 18px; box-shadow: var(--q-card-shadow-lift), var(--q-inset-highlight); }
+.hero .hero-kicker { color: var(--q-blue-soft); font-size: 12px; }
+.hero .hero-title { color: var(--q-on-blue); font-size: 23px; line-height: 29px; }
+.hero .hero-meta { color: var(--q-blue-soft); }
+.hero .hero-pending { display: block; margin-top: 8px; padding: 6px 9px; border-radius: 8px; background: var(--q-green-soft); color: var(--q-blue-active); font-size: 12px; line-height: 17px; }
+.card { border-radius: 16px; box-shadow: var(--q-card-shadow); }
+.card-title { font-size: 15px; line-height: 20px; }
+.action-primary { border-radius: 999px; }
+.action-fav { border-radius: 999px; }

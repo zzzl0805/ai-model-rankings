@@ -12,7 +12,7 @@ with tempfile.TemporaryDirectory() as td:
     r=subprocess.run(cmd+['--out-json',j1,'--out-md',m1],cwd=ROOT,capture_output=True,text=True)
     ok('l4 exits 0',r.returncode==0,r.stderr[-200:])
     rep=json.load(open(j1,encoding='utf-8'))
-    ok('l4 fields',rep.get('date')=='2026-12-27' and 'content' in rep and 'state' in rep and rep.get('candidates',{}).get('present') is not None)
+    ok('l4 fields',rep.get('date')=='2026-12-27' and 'content' in rep and 'state' in rep and rep.get('candidates',{}).get('present') is not None and 'contentKinds' in rep.get('content',{}) and 'slotValidationFailed' in rep.get('state',{}))
     ok('l4 no secrets/urls', ('http://' not in open(j1).read() and 'https://' not in open(j1).read() and 'secret' not in open(m1).read().lower().replace('不编造','')))
     ok('l4 gap mentions dispatch unavailable', any('订阅' in g for g in rep.get('gaps',[])))
     ok('l4 workflow not faked', rep.get('workflow',{}).get('status')=='not_queried' and rep['workflow'].get('available') is False)

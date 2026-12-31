@@ -18,7 +18,32 @@
   "compileType": "miniprogram",
   "simulatorPluginLibVersion": {},
   "packOptions": {
-    "ignore": [],
+    "ignore": [
+      {
+        "type": "file",
+        "value": "OPTIMIZATION_PLAN.md"
+      },
+      {
+        "type": "file",
+        "value": "PRD.md"
+      },
+      {
+        "type": "file",
+        "value": "PRICING_STRATEGY.md"
+      },
+      {
+        "type": "file",
+        "value": "PROJECT_DOC.md"
+      },
+      {
+        "type": "file",
+        "value": "TECH_PLAN.md"
+      },
+      {
+        "type": "folder",
+        "value": "pages/admin"
+      }
+    ],
     "include": [
       {
         "type": "folder",

@@ -108,6 +108,7 @@ ok('index onLoad consumes handoff rows in order', idx.data.agentActive === true 
     return row.name === src.name && row.rankDisplay === String(src.rank) && row.eloText === String(src.elo) && row.priceText === src.priceShort;
   }));
 ok('index onLoad heading/isAgent', /编程/.test(idx.data.activeDimensionName) && idx.data.isAgent === false && idx.data.searchMode === false && idx.data.searchText === '' && idx.data.lastUpdated === rankPayload.updatedAt);
+ok('index agent handoff rankList mirrors rows and clears hero/podium', idx.data.rankList.length === rankPayload.rows.length && idx.data.rankList[0].name === rankPayload.rows[0].name && idx.data.topModel === null && Array.isArray(idx.data.podiumRest) && idx.data.podiumRest.length === 0 && idx.data.headerTitle === '文本模型排行' && !/官方公开价格/.test(idx.data.headerSub));
 ok('index onLoad did not leave cache', !app.globalData.agentHandoffs[7]);
 // detail reverse lookup uses displayName mapping
 nav.length = 0;
@@ -130,6 +131,7 @@ const emptySearch = resolveApi('searchModel.js', { query: 'zzzz-not-exist-model'
 app.globalData.agentHandoffs[7] = { at: Date.now(), query: emptySearch.handoff.query, payload: emptySearch.handoff.payload };
 idx.onShow();
 ok('index onShow empty search handoff overrides old view', idx.data.agentActive === true && idx.data.agentEmpty === true && idx.data.displayModels.length === 0 && idx.data.searchText === '未找到匹配' && idx.data.region === 'all');
+ok('index empty agent rankList empty and header 模型匹配', idx.data.rankList.length === 0 && idx.data.topModel === null && idx.data.podiumRest.length === 0 && idx.data.headerTitle === '模型匹配');
 // empty state clear via onViewAll restores normal list & clears fixed search text
 idx.onViewAll();
 ok('index clearAgentView from empty resets search labels/list', idx.data.agentActive === false && idx.data.agentEmpty === false && idx.data.searchText === '' && idx.data.searchMode === false && idx.data.displayModels.length > 0, JSON.stringify({ a: idx.data.agentActive, s: idx.data.searchText, n: idx.data.displayModels.length }));
@@ -140,12 +142,14 @@ const localR = require(path.join(MP, 'data/rankings.js'));
 app.globalData.cloudRankings = Object.assign({}, localR);
 idx.onCloudDataReady();
 ok('index applyCloudData replays agent payload', idx.data.agentActive === true && idx.data.displayModels.length === 3 && idx.data.displayModels[0].name === rankPayload.rows[0].name);
+ok('index applyCloudData replay rankList and resets hero', idx.data.rankList.length === 3 && idx.data.rankList[0].name === rankPayload.rows[0].name && idx.data.topModel === null && idx.data.podiumRest.length === 0);
 // empty rows replay stays empty
 app.globalData.agentHandoffs[7] = { at: Date.now(), query: emptySearch.handoff.query, payload: emptySearch.handoff.payload };
 idx.onShow();
 app.globalData.cloudRankings = Object.assign({}, localR, { exchangeRate: 7 });
 idx.onCloudDataReady();
 ok('index applyCloudData preserves empty agent state', idx.data.agentActive === true && idx.data.agentEmpty === true && idx.data.displayModels.length === 0);
+ok('index empty cloud replay clears rankList', idx.data.rankList.length === 0 && idx.data.topModel === null);
 // search payload without category/dim onShow keeps valid category/dim
 const searchOk = resolveApi('searchModel.js', { query: 'Qwen' });
 app.globalData.agentHandoffs[7] = { at: Date.now(), query: searchOk.handoff.query, payload: searchOk.handoff.payload };
@@ -154,6 +158,22 @@ ok('index search handoff no category keeps valid active cat/dim', !!idx.data.act
 // manual search clears agent view
 idx.onSearchInput({ detail: { value: 'gemini' } });
 ok('index manual search clears agent view', idx.data.agentActive === false && idx.data.searchText === 'gemini' && idx.data.searchMode === true);
+ok('index search mode rankList mirrors displayModels and clears hero', idx.data.rankList.length === idx.data.displayModels.length && idx.data.rankList.length > 0 && idx.data.topModel === null && idx.data.podiumRest.length === 0 && idx.data.headerTitle === '搜索结果');
+// normal rankList from 4th + onLoadMore slicing
+idx.clearAgentView();
+idx.setData({ searchText: '', searchMode: false, visibleCount: 50, region: 'all' });
+idx.applyFilter();
+ok('index normal rankList skips top3 and topModel/podium derived', idx.data.displayModels.length === 50 && idx.data.rankList.length === 47 && idx.data.rankList[0].rank === 4 && !!idx.data.topModel && idx.data.topModel.name === idx.data.displayModels[0].name && idx.data.podiumRest.length === 2 && idx.data.podiumRest[0].rank === 2 && idx.data.headerTitle.indexOf('模型排行') >= 0);
+const beforeMore = idx.data.displayModels.length;
+idx.onLoadMore();
+ok('index onLoadMore expands displayModels and rankList consistently', idx.data.displayModels.length > beforeMore && idx.data.rankList.length === idx.data.displayModels.length - 3 && idx.data.rankList[idx.data.rankList.length - 1].rank === idx.data.displayModels.length, JSON.stringify({ d: idx.data.displayModels.length, r: idx.data.rankList.length }));
+// small list (<=3) normal: no list rows, single podium wide handled via length 1
+idx.setData({ allDisplayModels: idx.data.allDisplayModels.slice(0, 2), filteredModels: [], visibleCount: 50, searchText: '', region: 'all', activeCategoryName: '文本' });
+idx.applyFilter();
+ok('index <=3 models empty rankList, top + one podium remain', idx.data.displayModels.length === 2 && idx.data.rankList.length === 0 && idx.data.podiumRest.length === 1 && idx.data.listSummary === '共 2 个');
+// restore normal
+idx.setData({ allDisplayModels: localR.data ? [] : [], visibleCount: 50 });
+idx.loadRankings('text', 'overall');
 
 // ---------- 3) no getPageId / no cache safety ----------
 (function testNoPageId() {

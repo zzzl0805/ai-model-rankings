@@ -110,3 +110,9 @@ page { background: var(--q-bg); }
 .td-best { background: transparent; }
 .val-best { color: var(--q-ink); font-weight: 700; }
 .td-label { color: var(--q-ink-2); }
+
+/* v2.14 Superdesign · Product System（compare 覆写） */
+.card, .group-card { border-radius: 16px; box-shadow: var(--q-card-shadow); }
+.masthead-title { font-size: 26px; line-height: 32px; letter-spacing: -0.5px; }
+.save-btn, .poster-btn { border-radius: 999px; }
+.picker-row { border-radius: 14px; }

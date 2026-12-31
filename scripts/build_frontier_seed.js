@@ -12,7 +12,7 @@ const SEED = path.resolve(ROOT, arg('--out', path.join(ROOT, 'miniprogram', 'dat
 function slimEvent(e) {
   const out = {};
   [
-    'id', 'entityType', 'entityId', 'type', 'cardKind', 'audience', 'tasks', 'surfaces',
+    'id', 'entityType', 'entityId', 'type', 'cardKind', 'contentKind', 'audience', 'tasks', 'surfaces',
     'contentStatus', 'verificationLevel', 'claimType', 'title', 'summaryZh', 'whyZh',
     'lensCopy', 'tags', 'cnAvailability', 'price', 'license', 'evidenceSource',
     'whySignature', 'what', 'howToTry', 'limits', 'env', 'licenseNote', 'marketSignal', 'secondaryEvidence',

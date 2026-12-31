@@ -55,8 +55,8 @@ def build(today, api=False):
         gaps.append('GitHub Actions 运行历史未读取（--api 未启用或 API 不可用）；真实 workflow 是否覆盖当前 HEAD 需另查。')
     rep = {
         'schemaVersion': '1.0', 'date': today,
-        'content': {'frontierRevision': approved.get('frontierRevision', ''), 'contentDate': (approved.get('frontierRevision', '').split(':')[1] if ':' in str(approved.get('frontierRevision', '')) else ''), 'events': len(events), 'products': len(products), 'sourceCounts': src_counts},
-        'state': {'lastRun': state.get('lastRun', ''), 'changed': state.get('changed'), 'reason': state.get('reason', ''), 'sources': sources, 'selected': [{'eventId': x.get('eventId'), 'source': x.get('source'), 'lens': x.get('lens')} for x in sel], 'publishedCount': len(state.get('published') or {}), 'fallbackEvents': len(state.get('fallbackEvents') or []), 'translations': len(state.get('translations') or {})},
+        'content': {'frontierRevision': approved.get('frontierRevision', ''), 'contentDate': (approved.get('frontierRevision', '').split(':')[1] if ':' in str(approved.get('frontierRevision', '')) else ''), 'events': len(events), 'products': len(products), 'sourceCounts': src_counts, 'contentKinds': {k: sum(1 for e in events if (e.get('contentKind') or 'model_release') == k) for k in ('model_release', 'research', 'product_update', 'safety_policy')}},
+        'state': {'lastRun': state.get('lastRun', ''), 'changed': state.get('changed'), 'reason': state.get('reason', ''), 'safetyAuto': bool(state.get('safetyAuto')), 'slotValidationFailed': state.get('reason') == 'slot_validation_failed', 'sources': sources, 'selected': [{'eventId': x.get('eventId'), 'source': x.get('source'), 'lens': x.get('lens'), 'contentKind': x.get('contentKind') or 'model_release'} for x in sel], 'publishedCount': len(state.get('published') or {}), 'fallbackEvents': len(state.get('fallbackEvents') or []), 'translations': len(state.get('translations') or {})},
         'candidates': cand_info,
         'workflow': wf,
         'gaps': gaps,
@@ -66,8 +66,8 @@ def build(today, api=False):
 
 def to_md(r):
     lines = ['# 前沿 L4 复盘（%s）' % r['date'], '', '> 自动生成：`python3 scripts/frontier_l4_report.py --today %s`；只读本地可观测数据，不编造订阅数据，不含 URL/凭证。' % r['date'], '']
-    c = r['content']; lines += ['## 内容', '', '- frontierRevision：`%s`' % c.get('frontierRevision', ''), '- 事件：%s 条；产品：%s 条；来源分布：%s' % (c.get('events'), c.get('products'), json.dumps(c.get('sourceCounts') or {}, ensure_ascii=False)), '']
-    s = r['state']; lines += ['## 数据管道状态', '', '- 最近运行：%s；changed=%s；reason=%s' % (s.get('lastRun'), s.get('changed'), s.get('reason') or '-'), '- 已发布记录：%s；fallback：%s；翻译缓存：%s' % (s.get('publishedCount'), s.get('fallbackEvents'), s.get('translations')), '']
+    c = r['content']; lines += ['## 内容', '', '- frontierRevision：`%s`' % c.get('frontierRevision', ''), '- 事件：%s 条；产品：%s 条；来源分布：%s；内容类型：%s' % (c.get('events'), c.get('products'), json.dumps(c.get('sourceCounts') or {}, ensure_ascii=False), json.dumps(c.get('contentKinds') or {}, ensure_ascii=False)), '']
+    s = r['state']; lines += ['## 数据管道状态', '', '- 最近运行：%s；changed=%s；reason=%s；safetyAuto=%s；slotValidationFailed=%s' % (s.get('lastRun'), s.get('changed'), s.get('reason') or '-', s.get('safetyAuto'), s.get('slotValidationFailed')), '- 已发布记录：%s；fallback：%s；翻译缓存：%s' % (s.get('publishedCount'), s.get('fallbackEvents'), s.get('translations')), '']
     if s.get('sources'):
         lines += ['| 源 | required | ok | count | skipped | error |', '|---|---|---|---|---|---|']
         for x in s['sources']:

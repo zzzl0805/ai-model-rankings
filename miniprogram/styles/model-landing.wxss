@@ -274,3 +274,13 @@ page {
     width: 60px;
   }
 }
+
+/* v2.14 Superdesign · Product System（59 个模型/系列落地页共享覆写；保留 hero-title ink 与固定文本） */
+.hero { padding-bottom: 16px; }
+.hero-kicker { display: inline-block; padding: 3px 9px; border-radius: 999px; background: var(--q-blue-soft); color: var(--q-blue); font-size: 12px; font-weight: 700; }
+.card { border-radius: 16px; box-shadow: var(--q-card-shadow); }
+.card-title { font-size: 15px; line-height: 20px; }
+.chip { border-radius: 999px; padding: 5px 10px; background: var(--q-blue-soft); color: var(--q-blue); border: 1px solid var(--q-blue-border); font-size: 12px; }
+.rank-row, .link-row, .spec-row { min-height: 44px; }
+.cta { border-radius: 999px; }
+.cta-sec { border-radius: 999px; }

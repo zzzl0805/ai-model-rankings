@@ -57,5 +57,19 @@ const sigB = buildRankingSignature({ data: { text: { overall: [{ rank: 1, name: 
 const sigC = buildRankingSignature({ data: { text: { overall: [{ rank: 1, name: 'C' }, { rank: 2, name: 'B' }] } } });
 ok('ranking signature stable when top same', sigA === sigB);
 ok('ranking signature changes when top changes', sigA !== sigC);
+const nonModel = buildPushCopy({ events: [
+  { title: 'Animating worlds：研究进展', audience: ['engineer'], contentKind: 'research' },
+  { title: 'Tools for building a golden library：研究进展', audience: ['generalist'], contentKind: 'research' },
+  { title: 'An update on safety cases：安全与政策', audience: ['investor'], contentKind: 'safety_policy' }
+] }, '2026-12-30');
+console.log('nonModel:', JSON.stringify(nonModel));
+ok('non-model title generic Chinese', nonModel.title === '前沿雷达更新了', nonModel.title);
+ok('non-model summary generic no model/price claim', nonModel.summary === '点开看本期 AI 前沿' && !/能力|价格|新模型/.test(nonModel.summary), nonModel.summary);
+ok('non-model no agent hook despite agent text', !/会自己干活/.test(nonModel.title));
+const mixed = buildPushCopy({ events: [
+  { title: 'Claude Opus 5.6：编码与 3D 设计', audience: ['generalist'], contentKind: 'model_release' },
+  { title: 'Animating worlds：研究进展', audience: ['engineer'], contentKind: 'research' }
+] }, '2026-12-30');
+ok('mixed frontier pushes generic copy', mixed.title === '前沿雷达更新了' && mixed.summary === '点开看本期 AI 前沿', JSON.stringify(mixed));
 if (fail) { console.error('\nPUSH_COPY_CHECK_FAILED ' + fail); process.exit(1); }
 console.log('\nPUSH_COPY_CHECK_OK');

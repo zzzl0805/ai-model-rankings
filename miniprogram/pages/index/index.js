@@ -32,6 +32,59 @@ function vendorName(raw) {
   return PROVIDER_CN[k] || raw || '其他';
 }
 
+function sdValidContext(v) {
+  var s = String(v == null ? '' : v).trim();
+  return /^[0-9]+(?:\.[0-9]+)?[KM]$/i.test(s) ? s : '';
+}
+function sdPriceChips(m) {
+  var txt = String(m && m.priceText || '');
+  var unit = String(m && m.priceUnit || '');
+  var chips = [];
+  if (m && m.priceStatus === 'numeric' && txt && txt.indexOf(' / ') >= 0) {
+    var parts = txt.split(' / ');
+    if (parts.length === 2 && parts[0] && parts[1]) {
+      chips.push('输入 ' + parts[0] + (unit ? ' ' + unit : ''));
+      chips.push('输出 ' + parts[1] + (unit ? ' ' + unit : ''));
+    }
+  }
+  if (!chips.length && txt) chips.push(txt + (unit && txt.indexOf(unit) < 0 ? ' ' + unit : ''));
+  return chips;
+}
+function sdTopModel(m) {
+  if (!m) return null;
+  return {
+    name: m.name || '',
+    displayName: m.displayName || m.name || '',
+    baseName: m.baseName || m.displayName || m.name || '',
+    variant: m.variant || '',
+    provider: m.provider || '',
+    context: sdValidContext(m.context),
+    scoreLabel: m.isAgent ? '净提升率' : 'Elo',
+    eloText: m.eloText || '',
+    priceChips: sdPriceChips(m),
+    priceSource: m.priceSource || '',
+    priceProxy: !!m.priceProxy,
+    isAgent: !!m.isAgent
+  };
+}
+function sdPodium(m, idx) {
+  var rank = idx + 2;
+  return {
+    rank: rank,
+    rankDisplay: (rank < 10 ? '0' : '') + rank,
+    name: m.name || '',
+    displayName: m.displayName || m.name || '',
+    baseName: m.baseName || m.displayName || m.name || '',
+    variant: m.variant || '',
+    provider: m.provider || '',
+    context: sdValidContext(m.context),
+    scoreLabel: m.isAgent ? '净提升率' : 'Elo',
+    eloText: m.eloText || '',
+    eloDisplay: (m.eloText || '') + (m.isAgent ? '%' : ''),
+    isAgent: !!m.isAgent
+  };
+}
+
 // 说明：场景快捷入口已移除（与分类/维度功能重叠，且增加视觉层级）。
 // 不同类目的 Elo 尺度不可比，任何"跨类目合并"的榜单都不做。
 
@@ -80,6 +133,12 @@ Page({
     filteredModels: [],
     hotLinks: [],
     familyLinks: [],
+    headerTitle: '文本模型排行',
+    headerSub: 'LMArena 人类投票 Elo · 公开渠道价格',
+    listSummary: '',
+    topModel: null,
+    podiumRest: [],
+    rankList: [],
     agentActive: false,
     agentRows: [],
     agentEmpty: false,
@@ -186,6 +245,14 @@ Page({
     var updated = view.updatedAt || this.data.lastUpdated || '';
     var conclusion = isSearch ? '匹配结果' : (isTask ? '按用途/预算匹配候选' : (view.scope || view.categoryName || ''));
     if (updated && conclusion) conclusion += ' · 数据快照 ' + updated;
+    var agentHeaderTitle = isSearch ? '模型匹配' : (isTask ? '按用途/预算匹配' : ((view.categoryName || 'AI') + '模型排行'));
+    var agentScope = '';
+    if (!isSearch) {
+      if (view.region === 'global') agentScope = ' · 海外';
+      else if (view.region === 'cn') agentScope = ' · 国产';
+    }
+    var agentDim = isSearch ? '搜索' : ((view.dimensionName || '综合') + agentScope);
+    var agentHeaderSub = '来自小微 · ' + agentDim + (updated ? ' · 数据快照 ' + updated : '');
     this.setData({
       agentActive: true,
       agentRows: rows,
@@ -193,6 +260,12 @@ Page({
       displayModels: rows,
       filteredModels: rows,
       filteredCount: rows.length,
+      headerTitle: agentHeaderTitle,
+      headerSub: agentHeaderSub,
+      listSummary: '',
+      topModel: null,
+      podiumRest: [],
+      rankList: rows,
       hasMore: false,
       loading: false,
       searchMode: false,
@@ -225,7 +298,12 @@ Page({
   clearAgentView: function () {
     this._agentView = null;
     if (this.data.agentActive || (this.data.agentRows && this.data.agentRows.length) || this.data.agentEmpty || this.data.searchText === '未找到匹配') {
-      this.setData({ agentActive: false, agentRows: [], agentEmpty: false, searchText: '', searchMode: false, searchScenes: [] });
+      var catName = this.getCatName(this.data.activeCategory);
+      var dimName = this.getDimName(this.data.activeDimension) || '综合';
+      this.setData({
+        agentActive: false, agentRows: [], agentEmpty: false, searchText: '', searchMode: false, searchScenes: [],
+        activeCategoryName: catName, activeDimensionName: dimName
+      });
     }
   },
 
@@ -707,11 +785,15 @@ Page({
         agentActive: false,
         agentRows: [],
         agentEmpty: false,
+        topModel: null,
+        podiumRest: [],
+        rankList: [],
+        listSummary: '',
       });
       that.applyFilter();
     } catch (e) {
       console.error('[Index] loadRankings error:', e);
-      that.setData({ loading: false, models: [], displayModels: [], overview: null });
+      that.setData({ loading: false, models: [], displayModels: [], overview: null, topModel: null, podiumRest: [], rankList: [], listSummary: '', headerTitle: (that.getCatName(that.data.activeCategory) + '模型排行'), headerSub: 'LMArena 人类投票 Elo · 公开渠道价格' });
     }
   },
 
@@ -914,6 +996,8 @@ Page({
       copy.priceProxy = (region === 'cn' || (lp.status === 'numeric' && !lp.visual)) &&
         /openrouter/i.test(lp.source || '');
       copy.priceSource = lp.source || '';
+      copy.priceStatus = lp.status || '';
+      copy.priceVisual = !!lp.visual;
       copy.tie = false;
       copy.lowSample = (m.votes > 0 && m.votes < 1000);
       copy.rank = copy.origRank;
@@ -935,16 +1019,33 @@ Page({
     var VISUAL_CATS = ['text-to-image', 'image-edit', 'text-to-video', 'image-to-video', 'video-edit'];
     var isVisual = VISUAL_CATS.indexOf(this.data.activeCategory) >= 0;
     var visible = this.data.visibleCount || 50;
+    var visibleModels = sorted.slice(0, visible);
+    var overviewVal = searchMode ? null : this.buildOverview(sorted);
+    var normal = !searchMode && !this.data.agentActive && !!overviewVal;
+    var topModel = (normal && sorted.length) ? sdTopModel(sorted[0]) : null;
+    var podiumRest = (normal && sorted.length) ? sorted.slice(1, 3).map(function (m, idx) { return sdPodium(m, idx); }) : [];
+    var rankList = normal ? visibleModels.slice(3) : visibleModels;
+    var headerTitle = searchMode ? '搜索结果' : (this.getCatName(this.data.activeCategory) + '模型排行');
+    var headerSub = searchMode ? ('跨类目 · ' + sorted.length + ' 条匹配') : 'LMArena 人类投票 Elo · 公开渠道价格';
+    var listSummary = normal
+      ? (rankList.length ? ('第 4–' + visibleModels.length + ' 名 · 共 ' + sorted.length + ' 个') : ('共 ' + sorted.length + ' 个'))
+      : (searchMode ? ('共 ' + sorted.length + ' 个结果') : '');
     this.setData({
       filteredModels: sorted,
       filteredCount: sorted.length,
-      displayModels: sorted.slice(0, visible),
+      displayModels: visibleModels,
+      rankList: rankList,
+      topModel: topModel,
+      podiumRest: podiumRest,
+      headerTitle: headerTitle,
+      headerSub: headerSub,
+      listSummary: listSummary,
       hasMore: sorted.length > visible,
       searchMode: searchMode,
       searchScenes: sceneHits,
       regionCountTotal: baseCounts.total,
       regionCountCN: baseCounts.domestic,
-      overview: searchMode ? null : this.buildOverview(sorted),
+      overview: overviewVal,
       priceUnit: region === 'cn' ? '¥' : '$',
       priceHeader: (searchMode || region === 'cn')
         ? '价格'
@@ -968,9 +1069,17 @@ Page({
   onLoadMore: function () {
     var all = this.data.filteredModels || [];
     var next = (this.data.visibleCount || 50) + 50;
+    var visibleModels = all.slice(0, next);
+    var normal = !this.data.searchMode && !this.data.agentActive && !!this.data.overview;
+    var rankList = normal ? visibleModels.slice(3) : visibleModels;
+    var listSummary = normal
+      ? (rankList.length ? ('第 4–' + visibleModels.length + ' 名 · 共 ' + all.length + ' 个') : ('共 ' + all.length + ' 个'))
+      : (this.data.searchMode ? ('共 ' + all.length + ' 个结果') : '');
     this.setData({
       visibleCount: next,
-      displayModels: all.slice(0, next),
+      displayModels: visibleModels,
+      rankList: rankList,
+      listSummary: listSummary,
       hasMore: all.length > next,
     });
   },

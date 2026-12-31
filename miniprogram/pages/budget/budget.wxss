@@ -50,3 +50,9 @@ page { background: var(--q-bg); }
 .share-btn { margin: 24rpx 24rpx 0; background: var(--q-blue); color: var(--q-on-blue); font-size: 14px; border-radius: 12rpx; box-shadow: var(--q-cta-shadow); }
 .share-btn::after { border: none; }
 .footer-link { margin: 24rpx 0 20rpx; text-align: center; font-size: 13px; color: var(--q-blue); }
+
+/* v2.14 Superdesign · Product System（budget 覆写） */
+.card, .anchor-card, .free-card, .result { border-radius: 16px; box-shadow: var(--q-card-shadow); }
+.hero-title { font-size: 26px; line-height: 32px; letter-spacing: -0.5px; }
+.chip, .seg-on { border-radius: 999px; }
+.seg { border-radius: 12px; }

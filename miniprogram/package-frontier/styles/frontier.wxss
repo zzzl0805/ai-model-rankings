@@ -435,3 +435,11 @@ page {
     font-size: 12px;
   }
 }
+
+/* v2.14 Superdesign · Product System（package-frontier 共享覆写） */
+.article, .section { border-radius: 16px; box-shadow: var(--q-card-shadow); }
+.article { background: var(--q-surface); border: 1px solid var(--q-line); }
+.title { letter-spacing: -0.4px; }
+.section-label { font-size: 12px; }
+.search-box { border-radius: 14px; min-height: 44px; }
+.btn { border-radius: 999px; min-height: 44px; }

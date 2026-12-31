@@ -238,3 +238,11 @@ page { background: var(--q-bg); }
 .reset { min-height: 44px; display: flex; align-items: center; }
 .chevron { font-size: 16px; color: var(--q-muted); }
 .sheet-disclaimer { color: var(--q-ink-2); }
+
+/* v2.14 Superdesign · Product System（radar 覆写；不改 WXML/禁词） */
+.radar-page .search-box { border-radius: 14px; min-height: 44px; }
+.hero { padding-bottom: 12px; }
+.hero-title { font-size: 26px; line-height: 32px; letter-spacing: -0.5px; }
+.chip, .sort-chip, .empty-reset { min-height: 44px; border-radius: 999px; }
+.list .row, .row { border-radius: 16px; }
+.foot { font-size: 12px; }

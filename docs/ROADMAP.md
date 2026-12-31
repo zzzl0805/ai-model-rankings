@@ -189,3 +189,16 @@
 - 状态：已上传体验版 v2.13.2（未提审）；独立分包 package-ai/skills/model-rank + 4 个只读 API + 离线快照；v2.13.2 修复 v2.13.1 官方微信评测页面有效性 16/综合 7：函数式 handoff + payload 行直接渲染 + pageMetadata 账号卡片 + frontier agent 视图；Post-review pass；官方微信评测 **通过**（`aud_wxa4d26fd9da38777a_55n132yr`）：综合 96 / 服务交付 95 / 交互体验 100 / 性能质量 100 / 场景覆盖 100（页面有效性 100、登录授权 100；仅多轮首轮隐藏预算约束 10 项扣分）。
 - v2.13.1 教训：handoff 未配置导致 65 次页面有效性失败、48 条未配置账号卡片；未注册 public_data 需在 SKILL 能力内且不依赖模型参数偏好。
 - 详见 `docs/features/v2.13-wechat-ai-skill.md`、`docs/features/v2.13.2-ai-handoff-account-card.md`。
+
+
+## v2.14（2026-12-29~30）：Superdesign · Product System 全站 UI 升级
+- 状态：代码/静态/VM/回归完成（quick 20/20、full 26/26），**未上传**；运行时 `check_pages`/`visual_style_golden` 与体验版上传暂停（用户要求不占用主屏，不启动开发者工具抢屏）。
+- 全站升级：App 共享 `sd-*` 契约（白表面卡/深蓝 hero/44px 胶囊与分段/方形排名徽章/线性图标）+ 排行页完整结构（displayModels 唯一源、Top1 深蓝卡、Top2/3、洞察卡、12 类目/可用维度横滑、320 规则）+ frontier/recommend/mine/detail/59 落地页/7 榜单场景/package-frontier/radar/compare/calculator/budget/methodology/about/privacy 样式覆写。
+- 包体：`packOptions.ignore` 显式排除 5 个根 md + pages/admin（不碰 SKILL.md）；主包 2,049,698 B，headroom 47,454 B。
+- 门禁：新增 `superdesign-ui`（163 checks）；`check_ai_handoff` 45 checks；`check_quiet_ui` 固定合规文案扩展；`visual_style_golden` 新断言/写基线守卫（待运行时执行）；registry R-018；docs/features/v2.14-superdesign-ui.md。
+
+
+## v2.15（2026-12-30）：AI 前沿内容范围放宽（官方源 A）
+- 用户选择 A：只扩官方源 + 官方研究/产品/安全/政策内容；不自动发布媒体/社区。
+- 实现：`contentKind` 四类；`model_release` 严格具体模型+cue（标题/官方 meta desc；with 仅明确发布前缀；金融服务→product_update）；deny-first 低信号/政治语境/绝对化/AI 相关性；`research`/`product_update` 自动；`safety_policy` 非政治安全默认 `FRONTIER_SAFETY_AUTO=0` 仅候选池；`cardKind/type` 保持 capability 兼容老客户端；非模型 subject/akey、模板、caveat 披露、引文 ≤300、不建产品、旧 auto 产品保留至 20；Anthropic 35s 含 sitemap/news6+research4+roots2+page date；翻译 v4 kind 校验/纯中文 fallback；push-copy kind-aware；workflow 15min + safety env；v2.15 fixtures / 测试 / 文档 / registry R-019；quick 20/20、full 26/26。
+- 状态：实现/静态/回归/Post-review pass（0 must_fix）完成，**未合并未上传**（pipeline 合入 main 后由下一次 frontier-auto Actions 自动发布 data 分支；发布前需按 release.md 顺序先客户端+云函数部署；safety 默认关闭）。

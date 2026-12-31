@@ -21,17 +21,18 @@ release.sh 是排他入口，按顺序执行：
 6. `check_radar`（数据 schema/禁词/本地快照/分包归属）→ `check_radar_sync`
 7. `check_frontier`（前沿数据/三视角/契约）
 8. `check_quiet_ui`（Quiet Premium tokens/AA/绑定/共享类/固定文案/图标/路由/包体；含 `--self-test` 可选）
-9. `check_frontier_ui`
-10. `check_subscription_quota --self-test`（v2.9.1 微信额度/四态/隐私/沙盒）
-11. `check_frontier_revision`（v2.9.1 内容日期 + 页面 load 级）
-12. `check_visual_tokens --self-test`（v2.10 tokens 单源/对比度/零旧色零裸色 WXSS+WXML+UI JS/控件 control/图标像素/包体；契约源 `scripts/lib/visual-tokens.js`）
-13. `check_pages`（app.json + subpackages 动态生成页数（当前 78 页），0 console error）
-14. `health_check --cloud`
-15. 主包体积（逐文件 `st_size` 求和，排除 subpackage/cloudfunctions/packOptions.ignore，<2MB）
-16. 生成 release manifest（commit/dataVersion/page count/gate 结果/gate hash）
-17. `cli upload --version <版本>`（最后一步）
+9. `check_superdesign_ui --self-test`（v2.14 Superdesign 共享 sd 契约/hero 对照/44px/320/页面覆写/class coverage/平台安全/ignore 不排 SKILL.md）
+10. `check_frontier_ui`
+11. `check_subscription_quota --self-test`（v2.9.1 微信额度/四态/隐私/沙盒）
+12. `check_frontier_revision`（v2.9.1 内容日期 + 页面 load 级）
+13. `check_visual_tokens --self-test`（v2.10 tokens 单源/对比度/零旧色零裸色 WXSS+WXML+UI JS/控件 control/图标像素/包体；契约源 `scripts/lib/visual-tokens.js`）
+14. `check_pages`（app.json + subpackages 动态生成页数（当前 82 页），0 console error）
+15. `health_check --cloud`
+16. 主包体积（逐文件 `st_size` 求和，排除 subpackage/cloudfunctions/packOptions.ignore，<2MB）
+17. 生成 release manifest（commit/dataVersion/page count/gate 结果/gate hash）
+18. `cli upload --version <版本>`（最后一步）
 
-> 不在 release.sh 顺序内的 L2 视觉门禁：`node scripts/visual_style_golden.js`（e2e required，不加入 quick/pulse；需 DevTools 登录；环境失败非零退出，不记 skip/pass；基线 `testing/baselines/visual_style_baseline.json`，截图只写 `/tmp/ai-ui-shots-v2.10/` 不入库）。发版前人工/脚本单独跑一次；日常 UI 迭代用 `visual-tokens` + `quiet-ui` + `frontier-ui` 毫秒级门禁，截图不是验收方式。
+> 不在 release.sh 顺序内的 L2 视觉门禁：`node scripts/visual_style_golden.js`（e2e required，不加入 quick/pulse；需 DevTools 登录；环境失败非零退出，不记 skip/pass；基线 `testing/baselines/visual_style_baseline.json`，截图只写 `/tmp/ai-ui-shots-v2.14/` 不入库）。发版前人工/脚本单独跑一次；日常 UI 迭代用 `visual-tokens` + `quiet-ui` + `superdesign-ui` + `frontier-ui` 毫秒级门禁，截图不是验收方式。
 
 任一步失败即 `exit 1`，不会调用 upload。manifest 写入 `pipeline/output/release-<版本>.json`（已在 `.gitignore`，避免门禁自锁），记录每个 gate 的结果、gateHash、主包体积估算、`--info-output` 上传信息和 upload 结果。主包 gate 按文件系统 `st_size` 估算；开发者工具显示的实际值可通过 `MAIN_PACKAGE_ACTUAL_BYTES` 环境变量写入 manifest。
 
@@ -43,6 +44,14 @@ release.sh 是排他入口，按顺序执行：
 # 用能返回 {"login":true} 的假 CLI；预期 exit 1、manifest status=gates_failed、upload.called=false
 RELEASE_FAIL_STEP=check_identity WECHAT_CLI=/tmp/fake-wechat-cli scripts/release.sh 1.15.0-test
 ```
+
+## v2.15 pipeline 发布顺序（2026-12-30 起）
+
+1. 先上传客户端版本（含 `frontier-rules.js` 新 kind 标签、`event.wxml` 动态「阅读/注意」/隐藏可用性、`frontier.wxml`/`about.wxml` 披露）。
+2. 部署 `syncRankings` 云函数（含 `push-copy.js` kind-aware 非模型通用中文文案）；在 `release.md`/工单记录云函数部署完成。
+3. 再合入 `pipeline/frontier_auto.py`/`frontier.approved.json`/`miniprogram/data/frontier.js` 到 main，等待下一次 `frontier-auto.yml`（timeout 15min；`FRONTIER_SAFETY_AUTO` 默认未设=关闭）自动发布 data 分支；观察 state/candidates。
+4. `frontierCandidates` safety 候选中 `autoPublishEligible:false` 不出现在客户端事件/推送；`skill-data.js` 114KB 快照不随本次重建（另案），记录已知旧快照窗口。
+5. 验证：`check_frontier --phase=c` / `check_frontier_gate` / `check_push_copy` / quick/full / live dry-run must-reject；发布记录注明 `safety_policy` 默认关闭。
 
 ## 发布前检查清单
 
@@ -195,6 +204,8 @@ cli cloud functions deploy --env cloud1-d7g5tmh916383e8b5 \
 | v2.0.0-walk1 | 2026-12-14 上传（体验版，不提审） | 4-tab Walking Skeleton：前沿/排行/选型/我的；5 事件+5 产品；三视角；事件/产品/搜索/周摘要；50 页；主包 1.5MB / 前沿分包 14.6KB / 雷达分包 52.2KB |
 | v2.0.0-walk2 | 2026-12-14 上传（体验版，不提审） | **排行第一 tab**；前沿第二；前沿标识「体验版种子/非正式发布」；50 页；主包 1.5MB |
 | v2.4.0 | 2026-12-20 云函数/Workflow 上线（无需重传小程序） | 热词监测（外部公开信号）：trend-signals.yml 每小时采集 HF/HN/GitHub/OpenRouter + 榜单 diff → signals 分支/整点 tag → trendScan（唯一写 search_candidates，30 分钟 timer，管理员邮件）；不采集任何用户数据；probe 三域名 ok；真实 smoke 产出 signals 且 trendScan 读到 tag、写入候选并发送 1 封测试邮件 |
+| v2.15.0 | 待合并/未上传（2026-12-30 实现/回归/Post-review pass） | **AI 前沿内容范围放宽（官方源 A）**：`contentKind` 四类（模型发布/研究/产品更新/安全默认为候选池）+ 严格 model_release/cue/deny-first/政治语境/AI 相关性 + 非模型字段模板/事件页披露 + 产品保留 + 翻译 v4 kind 校验 + Anthropic 35s 分桶 + push-copy + workflow 15m/safety env；v2.15 fixtures/check_frontier_auto/check_frontier/ multisource/gate/push-copy/quick/full 通过；**需按 `v2.15 pipeline 发布顺序` 先客户端+云函数部署再合 pipeline 等待下一次 Actions；未上传/未提审** |
+| v2.14.0 | 未上传（2026-12-30 实现完成；运行时门禁待跑） | **Superdesign · Product System 全站 UI 升级**：共享 `.sd-*` 契约（白表面卡/深蓝 hero/44px 胶囊分段/方形排名徽章/线性图标）+ 排行页 displayModels 唯一源状态机（Top1 深蓝卡/Top2-3/洞察/12 类目与 8 维横滑/320 规则）+ 全站页面样式覆写 + 共享落地/榜单/组件/前沿/雷达/工具/关于隐私；`packOptions.ignore` 显式 5 根 md + pages/admin（不碰 SKILL.md）；主包 2,049,698 B / headroom 47,454 B；新增 `superdesign-ui` 163 checks、`check_ai_handoff` 45 checks、`check_quiet_ui` 固定文案扩展、golden 断言与写基线守卫；quick 20/20、full 26/26（e2e-only 3 skipped）；**未跑** `check_pages`/`visual_style_golden`（用户要求不启动开发者工具占主屏）→ 待用户允许后补跑、Post-review 复核、再经 release.sh 上传体验版 v2.14.0（不提交审核） |
 | v2.13.2 | 2026-12-28 上传（体验版，不提审） | **小微 handoff 页面接力 + 账号卡片 + 官方评测修复**：4 API 改函数式 HandoffResolver（`result.structuredContent` 权威 payload 行，空结果 rows=[]+empty=1，无用户原文，CTA 仅数据分支）；mcp.json 增 `_meta.ui.pagePath`（index/frontier）并同步 outputSchema（priceShort/context/categoryName/dimensionName/price 等）；`app.json` `agent.pageMetadata` + `miniprogram/page-meta.json`（index/frontier，954B）；`app.js` onLaunch 注册 `wx.onAgentHandoff` 按 pageId 缓存+TTL+取后删；`pages/index/index.js` payload 行直接渲染（顺序/rank/elo/priceShort/context/scope、空态覆盖、isAgent=false、global 海外标签、onLoad/onShow+retry、cloud 重放、手动清除、share/poster guard、onModelTap 反查）；`pages/frontier/frontier.js` agent 视图绕过 lens 按 payload 顺序/limit/title/kindLabel/唯一 id 渲染（load/apply/subscription/onShow 不覆盖、切段恢复、openEvent guard、retry）；`utils/agent-handoff.js` 纯函数；`check_ai_skill.js` 175 checks（12 类目×维度×region 回放、resolver 子集、outputSchema/page-meta/release guard）；新增 `check_ai_handoff.js` 37 项 VM 行为测试并纳入 quick/full 与 release gate；`release.sh` RELEASE_FORMAL 扩展拒绝 pageMetadata/page-meta/onAgentHandoff/takeAgentHandoff；about v2.13.2 同步；quick 19/19、full 25/25（3 e2e-only skipped）；`release.sh` 门禁至 check_pages 因 AI 编译模式 automator Connection closed（82 页文件/manifest OK，环境限制）中断，按 v2.13.1 相同路径直接 `cli upload` 体验版成功：主包 1,778,480 B / 总 2,009,390 B（/package-ai 130,501 B）；官方 CLI precheck 全项通过（58 条、复杂度 57.1%、多样性 89.1%、4/4 接口、负例 9、未注册 1、public_data）；官方微信评测 `aud_wxa4d26fd9da38777a_55n132yr` **通过**：综合评分 **96**、服务交付 **95**、交互体验 **100**、性能质量 **100**、场景覆盖 **100**（53/59 用例通过；页面有效性/登录授权 100/100；仅余 10 项多轮首轮隐藏约束 `r1_intent_progress` 扣分，页面/账号卡片/handoff 全部达标；目标 ≥80/60 全过） |
 | v2.13.1 | 2026-12-28 上传（体验版，不提审） | v2.13 修复：SKILL 原子接口 `content` 改为官方要求的 `ContentBlock[]`（`[{type:"text",text}]`，原字符串被运行时丢弃为空）；Nightly 2.02.2612252 安装 + 项目切换「小程序 AI 编译」后 4 个 API（getModelRanking/findModelForTask/searchModel/getFrontierBrief）实测成功；主包 1,765,062 B / 总 1,983,858 B；/package-ai 118,387 B；后台微信AI总开关+开发模式已开；待真机小微灰度/评测 |
 | v2.13.0 | 2026-12-28 上传（体验版，不提审） | **微信小微 AI 能力接入（Beta）**：新增独立分包 `package-ai/skills/model-rank`（`SKILL.md` 4.1KB、`mcp.json` 5.8KB、`index.js`、4 只读 API、`utils/format.js`、离线快照 `skill-data.js` 114KB）；`app.json` 增 `subpackages` `{root:"package-ai",independent:true,pages:[]}` + `agent.skills`（path `package-ai/skills/model-rank` = `createSkill`）；`project.config.json` include package-ai；`scripts/build_ai_skill_data.py`（data 分支 enriched schema + 3/14 天新鲜度 fail-closed + --input/--today/--generated-at/--allow-stale）；`scripts/check_ai_skill.js` 105 checks（字节/路径/静态安全/4 API 行为/禁词/self-test）；`release.sh` 增 gate + `RELEASE_FORMAL=1` 拒绝 Beta agent/package-ai；About v2.13.0 / Privacy 2026-12-28 增微信 AI 本地只读快照说明；check_quiet 82 路由 hash 同步；Post-review 首轮 fail（国产任务未筛区域 / structuredContent.task 回显）→ 修复 → 复核 pass；quick 18/18、full 24/24（3 e2e-only skipped）、release.sh 全门禁通过；上传主包 1,767,867 B / 总 1,985,954 B（manifest release-2.13.0；/package-ai 117,697 B、/package-about 21,464 B）；未提审；平台 AI 开发模式 Beta 需 MP 后台申请 + Nightly 真机验证；另完成 muse-ops 新项目与 gongzhonghao 集成 wechat-article-skills |

@@ -182,3 +182,9 @@ page { background: var(--q-bg); font-size: 14px; }
 .contact-card { background: var(--q-surface); border: 1px solid var(--q-line); border-radius: 12rpx; padding: 20rpx; }
 .contact-line { font-size: 13px; color: var(--q-ink); line-height: 1.7; }
 .copyright-text { font-size: 12px; color: var(--q-ink-2); }
+
+/* v2.14 Superdesign · Product System（about 覆写） */
+.section, .contact-card { border-radius: 16px; box-shadow: var(--q-card-shadow); }
+.hero-name { font-size: 28px; line-height: 34px; letter-spacing: -0.5px; }
+.section-title { font-size: 15px; line-height: 20px; }
+.hero-version { border-radius: 999px; }

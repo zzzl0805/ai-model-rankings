@@ -1,18 +1,22 @@
 <view class="page">
   <view class="q-header" style="padding-top:{{statusBarHeight}}px;">
     <view class="q-navrow" style="padding-right:{{menuRight}}px;">
-      <text class="q-wordmark">AI 模型排行</text>
+      <view class="sd-brand"><text class="sd-logo">A</text><text class="sd-brand-name">AI 模型排行</text></view>
+    </view>
+    <view class="sd-title-row">
+      <text class="q-wordmark">{{headerTitle}}</text>
+      <text class="q-datepill"><text class="sd-live-dot"></text>{{lastUpdated}} 快照</text>
     </view>
     <view class="q-subrow">
-      <text class="q-sub-left">LMArena 人类盲测 · 今日更新</text>
-      <text class="q-datepill">{{lastUpdated}}</text>
+      <text class="q-sub-left">{{headerSub}}</text>
+      <text wx:if="{{!searchMode}}" class="sd-scope">{{activeCategoryName}} · {{activeDimensionName}}</text>
     </view>
   </view>
 
   <view class="filterrow">
     <view class="filtercap" bindtap="openFilter">
       <view class="icon-sliders"><view class="isl-line"></view><view class="isl-line"></view><view class="isl-line"></view></view>
-      <text class="filtercap-text">{{activeCategoryName}} · {{activeDimensionName}}</text>
+      <text class="filtercap-text">{{activeCategoryName}}</text>
       <view class="caret"></view>
     </view>
     <view class="searchinline">
@@ -25,13 +29,22 @@
     </view>
   </view>
 
-  <view class="region-row">
-    <region-toggle value="{{region}}" total="{{regionCountTotal}}" domestic="{{regionCountCN}}" bind:change="onRegionToggle" />
+  <scroll-view class="sd-cat-scroll" scroll-x scroll-into-view="cat-{{activeCategory}}" enhanced show-scrollbar="{{false}}">
+    <view wx:for="{{categories}}" wx:key="id" id="cat-{{item.id}}" class="sd-pill cat-chip {{!searchMode && !agentActive && activeCategory===item.id ? 'sd-pill-on' : ''}}" data-id="{{item.id}}" bindtap="onCategoryChange">{{item.name}}</view>
+  </scroll-view>
+
+  <view class="sd-controls">
+    <scroll-view class="sd-seg dim-scroll" scroll-x scroll-into-view="dim-{{activeDimension}}" enhanced show-scrollbar="{{false}}">
+      <view wx:for="{{dimensions}}" wx:key="id" id="dim-{{item.id}}" class="sd-seg-item dim-chip {{activeDimension===item.id ? 'sd-seg-on' : ''}}" data-id="{{item.id}}" bindtap="onDimensionChange">{{item.name}}</view>
+    </scroll-view>
+    <view class="region-row">
+      <region-toggle value="{{region}}" total="{{regionCountTotal}}" domestic="{{regionCountCN}}" bind:change="onRegionToggle" />
+    </view>
   </view>
 
-  <view wx:if="{{overview && !searchText}}" class="today">
+  <view wx:if="{{overview && !searchText}}" class="today sd-hero-card">
     <view class="today-head">
-      <text class="featurepill"><text class="q-dot amber"></text>今日简报</text>
+      <text class="featurepill"><text class="q-dot amber"></text>TOP 1 · {{activeCategoryName}} · {{activeDimensionName}}</text>
       <view class="today-action" bindtap="onGeneratePoster">
         <text class="q-ic-image"></text>
         <text>{{generatingPoster ? '生成中…' : '生成图片'}}</text>
@@ -40,24 +53,39 @@
     <view class="today-main">
       <view class="today-left">
         <text class="today-label">今日榜首 · {{activeCategoryName}} · {{activeDimensionName}}</text>
-        <text class="today-name">{{overview.top.name}}</text>
+        <text class="today-name">{{topModel.name || overview.top.name}}</text>
+        <text wx:if="{{topModel && topModel.provider}}" class="today-by">{{topModel.provider}}<text wx:if="{{topModel.context}}"> · 上下文 {{topModel.context}}</text></text>
       </view>
       <view class="today-elo">
         <text class="today-elo-k">{{isAgent ? '净提升率' : 'Elo'}}</text>
         <text class="today-elo-v">{{overview.top.value}}<text wx:if="{{overview.top.delta}}" class="today-delta">{{overview.top.delta}}</text></text>
       </view>
     </view>
-    <view class="minis">
-      <view class="mtile">
-        <text class="mtile-k">{{overview.up.label}}</text>
-        <view class="mtile-v"><text class="mtile-nm">{{overview.up.name}}</text><text class="mtile-num up">{{overview.up.value}}</text></view>
-      </view>
-      <view class="mtile">
-        <text class="mtile-k">{{overview.third.label}}</text>
-        <view class="mtile-v"><text class="mtile-nm">{{overview.third.name}}</text><text class="mtile-num">{{overview.third.value}}</text></view>
-      </view>
+    <view wx:if="{{topModel && (topModel.priceChips.length || topModel.priceSource)}}" class="today-chips">
+      <text wx:for="{{topModel.priceChips}}" wx:key="*this" class="today-chip">{{item}}</text>
+      <text wx:if="{{topModel.priceSource}}" class="today-source">{{topModel.priceSource}}{{topModel.priceProxy ? '（代理）' : ''}}</text>
     </view>
     <text wx:if="{{conclusion}}" class="today-note">{{conclusion}}</text>
+  </view>
+
+  <view wx:if="{{overview && !searchText && podiumRest.length}}" class="sd-podium">
+    <view wx:for="{{podiumRest}}" wx:key="name" class="mini sd-card {{podiumRest.length===1 ? 'mini-wide' : ''}}" data-name="{{item.name}}" bindtap="onModelTap">
+      <view class="rk"><text>TOP {{item.rank}}</text><text class="rk-num">{{item.rankDisplay}}</text></view>
+      <text class="name">{{item.baseName}}<text wx:if="{{item.variant}}"> ({{item.variant}})</text></text>
+      <text class="by">{{item.provider}}<text wx:if="{{item.context}}"> · {{item.context}}</text></text>
+      <view class="elo"><text>{{item.eloDisplay}}</text><text class="elo-k">{{item.isAgent ? '净提升率' : 'ELO'}}</text></view>
+    </view>
+  </view>
+
+  <view wx:if="{{overview && !searchText}}" class="minis sd-insights">
+    <view class="mtile sd-card">
+      <text class="mtile-k">{{overview.up.label}}</text>
+      <view class="mtile-v"><text class="mtile-nm">{{overview.up.name}}</text><text class="mtile-num up">{{overview.up.value}}</text></view>
+    </view>
+    <view class="mtile sd-card">
+      <text class="mtile-k">{{overview.third.label}}</text>
+      <view class="mtile-v"><text class="mtile-nm">{{overview.third.name}}</text><text class="mtile-num">{{overview.third.value}}</text></view>
+    </view>
   </view>
 
   <view wx:if="{{!searchText}}" class="scenerail">
@@ -75,7 +103,12 @@
     </view>
   </view>
 
-  <view class="colhead">
+  <view wx:if="{{rankList.length && listSummary}}" class="sd-list-head">
+    <text class="sd-section-title"><text class="sd-list-ic"></text>完整榜单</text>
+    <text class="sd-meta">{{listSummary}}</text>
+  </view>
+
+  <view wx:if="{{rankList.length}}" class="colhead">
     <text class="ch-rank">#</text>
     <text class="ch-model">模型</text>
     <view class="ch-right">
@@ -102,26 +135,31 @@
     </view>
   </view>
 
-  <view wx:else class="listcard">
-    <view wx:for="{{displayModels}}" wx:key="name" class="row {{!searchMode && item.rank <= 3 ? 'row-top' : ''}} {{!searchMode && index === 0 ? 'row-first' : ''}}" data-name="{{item.name}}" bindtap="onModelTap">
-      <text class="rank">{{item.rankDisplay}}</text>
-      <view class="row-main">
-        <view class="name-line">
-          <text class="model-name">{{item.baseName}}</text>
-          <text wx:if="{{item.variant}}" class="variant"> · {{item.variant}}</text>
-          <text wx:if="{{item.delta > 0}}" class="delta delta-up">+{{item.delta}}</text>
-          <text wx:elif="{{item.delta < 0}}" class="delta delta-down">{{item.delta}}</text>
-          <text wx:elif="{{item.isNew}}" class="delta delta-new">新</text>
+  <block wx:elif="{{rankList.length}}">
+    <view class="listcard">
+      <view wx:for="{{rankList}}" wx:key="name" class="row {{!searchMode && item.rank <= 3 ? 'row-top' : ''}} {{!overview && index === 0 ? 'row-first' : ''}}" data-name="{{item.name}}" bindtap="onModelTap">
+        <text class="rank sd-rank-badge {{item.rank <= 3 ? 'sd-rank-top' : ''}}">{{item.rankDisplay}}</text>
+        <view class="row-main">
+          <view class="name-line">
+            <text class="model-name">{{item.baseName}}</text>
+            <text wx:if="{{item.variant}}" class="variant"> · {{item.variant}}</text>
+            <text wx:if="{{item.delta > 0}}" class="delta delta-up">+{{item.delta}}</text>
+            <text wx:elif="{{item.delta < 0}}" class="delta delta-down">{{item.delta}}</text>
+            <text wx:elif="{{item.isNew}}" class="delta delta-new">新</text>
+          </view>
+          <text class="row-meta">{{item.provider}}<text wx:if="{{searchMode}}" class="search-cat"> · {{item.categoryName}}</text><text wx:if="{{item.priceSource}}" class="price-source"> · {{item.priceSource}}</text></text>
         </view>
-        <text class="row-meta">{{item.provider}}<text wx:if="{{searchMode}}" class="search-cat"> · {{item.categoryName}}</text><text wx:if="{{item.priceSource}}" class="price-source"> · {{item.priceSource}}</text></text>
-      </view>
-      <view class="row-right">
-        <text class="elo">{{item.eloText}}{{item.isAgent ? '%' : ''}}</text>
-        <text wx:if="{{item.priceText}}" class="price">{{item.priceText}}<text wx:if="{{(searchMode || region === 'cn') && item.priceUnit}}" class="price-unit">{{item.priceUnit}}</text></text>
-        <text wx:else class="price price-none">—</text>
+        <view class="row-right">
+          <text class="elo">{{item.eloText}}{{item.isAgent ? '%' : ''}}</text>
+          <text wx:if="{{item.priceText}}" class="price">{{item.priceText}}<text wx:if="{{(searchMode || region === 'cn') && item.priceUnit}}" class="price-unit">{{item.priceUnit}}</text></text>
+          <text wx:else class="price price-none">—</text>
+        </view>
+        <view class="sd-chevron"></view>
       </view>
     </view>
-  </view>
+  </block>
+
+  <view wx:if="{{overview && !searchText && !rankList.length && displayModels.length}}" class="sd-endnote">已展示全部 {{displayModels.length}} 个模型</view>
 
   <view wx:if="{{hasMore}}" class="load-more" bindtap="onLoadMore">
     <text>加载更多（还有 {{filteredCount - displayModels.length}} 个）</text>

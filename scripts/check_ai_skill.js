@@ -60,6 +60,26 @@ ok('mcp 4 APIs have valid _meta.ui.pagePath (no componentPath)', mcp.apis.every(
 }));
 ok('project.config packOptions.include package-ai', (JSON.parse(read(path.join(ROOT, 'project.config.json'))).packOptions.include || []).some(function (x) { return x.value === 'package-ai'; }));
 
+(function ignoreSafety() {
+  const cfg = JSON.parse(read(path.join(ROOT, 'project.config.json')));
+  const rules = (cfg.packOptions && cfg.packOptions.ignore) || [];
+  const target = 'miniprogram/package-ai/skills/model-rank/SKILL.md';
+  const bare = 'package-ai/skills/model-rank/SKILL.md';
+  function hit(r, t) {
+    if (!r) return false;
+    const type = typeof r === 'string' ? 'file' : r.type;
+    const v = String(typeof r === 'string' ? r : r.value || '').replace(/^\.?\//, '').replace(/\/$/, '');
+    if (!v) return false;
+    if (type === 'file') return t === v;
+    if (type === 'folder') return t === v || t.indexOf(v + '/') === 0;
+    if (type === 'suffix') return t.slice(-v.length) === v;
+    if (type === 'prefix') return t.indexOf(v) === 0;
+    if (type === 'regexp') { try { return new RegExp(v).test(t); } catch (e) { return false; } }
+    return false;
+  }
+  const bad = rules.filter(function (r) { return hit(r, target) || hit(r, bare); });
+  ok('packOptions.ignore does not exclude package-ai/skills/model-rank/SKILL.md', bad.length === 0, JSON.stringify(bad));
+})();
 // 2) files & byte limits
 ['SKILL.md', 'mcp.json', 'index.js', 'apis/getModelRanking.js', 'apis/findModelForTask.js', 'apis/searchModel.js', 'apis/getFrontierBrief.js', 'utils/format.js', 'data/skill-data.js'].forEach(function (f) {
   ok('skill file exists ' + f, fs.existsSync(path.join(SKILL, f)));

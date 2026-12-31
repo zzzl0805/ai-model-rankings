@@ -934,3 +934,14 @@
   color: var(--q-muted);
   white-space: nowrap;
 }
+
+/* v2.14 Superdesign · Product System（frontier 覆写；保留 grad-hero/soft-blue 门禁选择器） */
+.lead-card, .news-list, .product-list, .q-weekly, .reminder-bar { border-radius: 16px; box-shadow: var(--q-card-shadow); }
+.lead-card { padding: 14px 15px; }
+.news-row, .product { border-radius: 14px; }
+.q-header { padding-bottom: 10px; }
+.q-wordmark { font-size: 27px; line-height: 33px; letter-spacing: -0.5px; }
+.lead-title { font-size: 20px; line-height: 25px; }
+.q-pill, .q-onlysub { min-height: 44px; }
+.lens { border-radius: 999px; background: var(--q-surface); }
+.radar-head { border-radius: 16px; box-shadow: var(--q-card-shadow); }

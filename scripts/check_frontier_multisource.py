@@ -40,12 +40,12 @@ for title, expected in [
     ok('dm model ' + title[:28], got == expected, got + ' != ' + expected)
 
 dm_cands, dm_st = fa.fetch_source('deepmind', TODAY, FIX211)
-ok('deepmind fixture ok', dm_st.get('ok') and dm_st.get('count') == 4, str(dm_st))
-ok('deepmind reject security/scientists', all(('security' not in x['rawTitle'].lower() and 'scientist' not in x['rawTitle'].lower()) for x in dm_cands))
-ok('deepmind models exact', set(x['modelOverride'] for x in dm_cands) == {'Gemini Live 1 & Gemini Live Duplex 1', 'Gemini Titanium', 'Gemini Decision 2', 'Lyria 4'}, str([x['modelOverride'] for x in dm_cands]))
+ok('deepmind fixture ok', dm_st.get('ok') and dm_st.get('count') == 6, str(dm_st))
+ok('deepmind accepts safety/research candidates', all(any(x.get('contentKind') == k for x in dm_cands) for k in ('safety_policy', 'research')), str([(x.get('contentKind'), x['rawTitle']) for x in dm_cands]))
+ok('deepmind model releases exact', set(x['modelOverride'] for x in dm_cands if x.get('contentKind') == 'model_release') == {'Gemini Live 1 & Gemini Live Duplex 1', 'Gemini Titanium', 'Gemini Decision 2', 'Lyria 4'}, str([(x.get('contentKind'), x.get('modelOverride')) for x in dm_cands]))
 ok('qwen official source removed', 'qwen' not in fa.SOURCE_META)
-dm_live = next(x for x in dm_cands if x['modelOverride'].startswith('Gemini Live'))
-dm_ti = next(x for x in dm_cands if x['modelOverride'] == 'Gemini Titanium')
+dm_live = next(x for x in dm_cands if (x.get('modelOverride') or '').startswith('Gemini Live'))
+dm_ti = next(x for x in dm_cands if x.get('modelOverride') == 'Gemini Titanium')
 ok('deepmind dates BJ 12-17', dm_live['publishedAt'] == '2026-12-17' and dm_ti['publishedAt'] == '2026-12-17', dm_live['publishedAt'] + '/' + dm_ti['publishedAt'])
 ok('deepmind quote non-empty', all(len(x['rawDesc']) >= 10 for x in dm_cands))
 ok('deepmind canonical URL allowed', all(fa.allowed_raw_url(x['url']) for x in dm_cands), str([x['url'] for x in dm_cands]))
@@ -55,16 +55,25 @@ def rss_one(title, desc=''):
     return ('<?xml version="1.0"?><rss version="2.0"><channel><item><title>%s</title><link>https://deepmind.google/blog/test-item/</link>'
             '<description>%s</description><pubDate>Sat, 20 Dec 2026 10:00:00 +0000</pubDate></item></channel></rss>') % (title, desc)
 neg_pages = {'https://deepmind.google/blog/test-item/': {'final': 'https://blog.google/innovation-and-ai/models-and-research/gemini-models/test-item/', 'title': 'Introducing Gemini 4 Neon', 'description': 'Google introduces Gemini 4 Neon for developers.', 'date': '2026-12-20T10:00:00+00:00'}}
-for bad_title in ['Advancing scientific discovery with Gemini', 'Introducing Gemini security evaluation', 'Gemini 3 Pro is here — our most capable model yet', 'Gemini 3 Pro is now available for research', 'Introducing Gemini security update']:
+for title, want_kind in [
+    ('Advancing scientific discovery with Gemini', 'research'),
+    ('Introducing Gemini security evaluation', 'safety_policy'),
+    ('Gemini 3 Pro is here — our most capable model yet', 'model_release'),
+    ('Gemini 3 Pro is now available for research', 'research'),
+    ('Introducing Gemini security update', 'safety_policy'),
+]:
+    got = fa.collect_deepmind(TODAY, rss_one(title, 'Today we announce Gemini 4 Neon.'), neg_pages)
+    ok('deepmind classify ' + title[:26] + ' -> ' + want_kind, len(got) == 1 and got[0].get('contentKind') == want_kind, str([(x.get('contentKind'), x['rawTitle']) for x in got]))
+for bad_title in ['Gemini 4 Pro customer story', 'Gemini 4 Pro pricing update', 'Gemini 4 Pro year in review', 'Gemini 4 Pro tips and prompts', 'Gemini 4 Pro military defense partnership']:
     got = fa.collect_deepmind(TODAY, rss_one(bad_title, 'Today we announce Gemini 4 Neon.'), neg_pages)
-    ok('deepmind reject negative ' + bad_title[:26], got == [], str([x['rawTitle'] for x in got]))
+    ok('deepmind reject low-signal ' + bad_title[:26], got == [], str([x['rawTitle'] for x in got]))
 got = fa.collect_deepmind(TODAY, rss_one('Introducing Gemini 4 Neon', ''), neg_pages)
 ok('deepmind accept Introducing Gemini 4 Neon', len(got) == 1 and got[0]['modelOverride'] == 'Gemini 4 Neon', str(got))
 cue_only_page = {'https://deepmind.google/blog/test-item/': {'final': 'https://blog.google/innovation-and-ai/models-and-research/gemini-models/test-item/', 'title': 'Introducing Gemini 4 Neon', 'description': 'A new model for developers and creators.', 'date': '2026-12-20T10:00:00+00:00'}}
 got2 = fa.collect_deepmind(TODAY, rss_one('Introducing Gemini 4 Neon', ''), cue_only_page)
 ok('deepmind cue from title Introducing only', len(got2) == 1 and got2[0]['modelOverride'] == 'Gemini 4 Neon', str(got2))
 empty_page = {'https://deepmind.google/blog/test-item/': {'final': 'https://blog.google/innovation-and-ai/models-and-research/gemini-models/test-item/', 'title': 'Introducing Gemini 4 Neon', 'description': '', 'date': '2026-12-20T10:00:00+00:00'}}
-ok('deepmind reject empty quote', fa.collect_deepmind(TODAY, rss_one('Introducing Gemini 4 Neon', ''), empty_page) == [])
+ok('deepmind empty desc falls back to title quote', len(fa.collect_deepmind(TODAY, rss_one('Introducing Gemini 4 Neon', ''), empty_page)) == 1)
 bad_redir = {'https://deepmind.google/blog/test-item/': {'final': 'https://evil.example/x', 'title': 'Introducing Gemini 4 Neon', 'description': 'Google introduces Gemini 4 Neon for developers.', 'date': '2026-12-20T10:00:00+00:00'}}
 ok('deepmind reject non-allowlist redirect', fa.collect_deepmind(TODAY, rss_one('Introducing Gemini 4 Neon', ''), bad_redir) == [])
 utm_page = {'https://deepmind.google/blog/test-item/': {'final': 'https://blog.google/innovation-and-ai/models-and-research/gemini-models/test-item/?utm_source=deepmind.google&utm_medium=referral', 'title': 'Introducing Gemini 4 Neon', 'description': 'Google introduces Gemini 4 Neon for developers.', 'date': '2026-12-20T10:00:00+00:00'}}
@@ -180,7 +189,7 @@ for sid in ('mistral', 'seed'):
 m212, mst = fa.fetch_source('mistral', TODAY212, FIX212)
 ok('v212 mistral model override', len(m212) == 1 and m212[0]['modelOverride'] == 'Mistral Medium 3.5' and m212[0]['publishedAt'] == '2026-12-08', str(m212))
 s212, sst = fa.fetch_source('seed', TODAY212, FIX212)
-ok('v212 seed models/reject negatives', len(s212) == 4 and any(x['modelOverride'] == 'Seed 3D 3.0' or x['modelOverride'] == 'Seed3D 3.0' for x in s212) and all('Recruit' not in x['rawTitle'] and 'EdgeBench' not in x['rawTitle'] for x in s212), str([(x['modelOverride'], x['rawTitle']) for x in s212]))
+ok('v212 seed models + research candidate, reject Recruit', len(s212) == 5 and any(x.get('contentKind') == 'research' and 'EdgeBench' in x['rawTitle'] for x in s212) and all('Recruit' not in x['rawTitle'] for x in s212), str([(x.get('contentKind'), x.get('modelOverride'), x['rawTitle']) for x in s212]))
 ok('v212 seed allowlist en blog', all(fa.allowed_raw_url(x['url']) for x in s212) and any('/en/blog/' in x['url'] for x in s212))
 # missing fixture optional stays ok+skipped for v2.7 compat
 for sid in ('mistral', 'seed'):
@@ -215,7 +224,7 @@ ok('v211 products 15-20', 15 <= len(plan.get('products') or []) <= 20, str(len(p
 
 pool = fa.build_candidate_pool(all_cands, all_status, hf_rows, hf_st, lead_rows, lead_st, TODAY)
 ok('pool schema', pool.get('schemaVersion') == '1.1' and isinstance(pool.get('summary'), dict) and isinstance(pool.get('leadOnly'), list) and isinstance(pool.get('platformCandidates'), list), str(list(pool.keys())))
-ok('pool official publishable only', all(c.get('autoPublishEligible') is True and c.get('tier') == 'official' for c in pool['candidates']) and all(p.get('autoPublishEligible') is False for p in pool['platformCandidates']))
+ok('pool official publishable by kind', all(c.get('tier') == 'official' for c in pool['candidates']) and all((c.get('autoPublishEligible') is True) if c.get('contentKind') != 'safety_policy' else (c.get('autoPublishEligible') is False) for c in pool['candidates']) and all(p.get('autoPublishEligible') is False for p in pool['platformCandidates']))
 ok('pool lead matched official-only (platform separate)', any(l['key'] == 'qwen435ba3b' and l.get('matched') is False and l.get('platformMatched') is True for l in pool['leadOnly']) and not any(l.get('matched') for l in pool['leadOnly']), str([(l['key'], l.get('matched'), l.get('platformMatched')) for l in pool['leadOnly']]))
 ok('pool sources includes hf/lead skipped flag', all(any(s.get('id') == k for s in pool['sources']) and all('skipped' in s and 'required' in s for s in pool['sources']) for k in ('hf', 'lead', 'deepmind')))
 def _strip_urls(o):

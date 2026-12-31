@@ -555,3 +555,14 @@ page {
     padding: 8px 10px;
   }
 }
+
+/* v2.14 Superdesign · Product System（mine 覆写；不改 WXML 分支/固定文案） */
+.header { padding-bottom: 12px; }
+.header-title { font-size: 27px; line-height: 33px; letter-spacing: -0.5px; }
+.sub-section, .section { background: var(--q-surface); border: 1px solid var(--q-line); border-radius: 16px; box-shadow: var(--q-card-shadow); }
+.sub-section { padding: 14px 14px; }
+.section { padding: 14px 14px; }
+.section-title { font-size: 15px; line-height: 20px; }
+.sub-title { font-size: 15px; line-height: 20px; }
+.sub-tag { border-radius: 999px; }
+.sub-btn, .section-action { border-radius: 999px; }

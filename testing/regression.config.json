@@ -72,7 +72,10 @@
       "triggers": [
         "pipeline/frontier_auto.py",
         "pipeline/fixtures/v2.7/**",
-        "scripts/check_frontier_auto.py"
+        "scripts/check_frontier_auto.py",
+        "pipeline/fixtures/v2.15/**",
+        "scripts/check_frontier_gate.js",
+        "scripts/check_push_copy.js"
       ],
       "baseline": "tests/baselines/frontier_auto_baseline.json",
       "threshold": "all assertions pass",
@@ -579,7 +582,10 @@
         "pipeline/frontier_auto.py",
         "pipeline/fixtures/v2.7/**",
         "tests/golden/frontier_auto_golden.json",
-        "testing/baselines/frontier_auto_baseline.json"
+        "testing/baselines/frontier_auto_baseline.json",
+        "pipeline/fixtures/v2.15/**",
+        "scripts/check_frontier_gate.js",
+        "scripts/check_push_copy.js"
       ],
       "baseline": "testing/baselines/frontier_auto_baseline.json",
       "threshold": "classificationF1/modelExtraction/selection/slot/localization/provenance/investor/product = 1.0; forbidden=0; age<=7",
@@ -794,6 +800,45 @@
       "baseline": "testing/baselines/visual_style_baseline.json (env 390 iPhone 12/13 Pro devtools; 12 pages computed style)",
       "threshold": "computed style matches baseline; no overflow; CTA hierarchy; DevTools env failures exit 1",
       "report": "stdout + baseline diff"
+    },
+    {
+      "id": "superdesign-ui",
+      "layer": "L1",
+      "tier": "quick",
+      "required": true,
+      "command": [
+        "node",
+        "scripts/check_superdesign_ui.js",
+        "--self-test"
+      ],
+      "goalIds": [
+        "G-001",
+        "G-002",
+        "G-003",
+        "G-005"
+      ],
+      "capabilityIds": [
+        "C-001",
+        "C-002",
+        "C-005",
+        "C-006"
+      ],
+      "triggers": [
+        "miniprogram/app.wxss",
+        "miniprogram/pages/**",
+        "miniprogram/package-frontier/**",
+        "miniprogram/package-radar/**",
+        "miniprogram/package-about/**",
+        "miniprogram/styles/**",
+        "miniprogram/templates/**",
+        "miniprogram/components/**",
+        "project.config.json",
+        "scripts/check_superdesign_ui.js",
+        "scripts/lib/visual-tokens.js"
+      ],
+      "baseline": "v2.13.2 Quiet Premium 分散样式/41.5KB 余量",
+      "threshold": "0 fail; shared sd-* contract + hero contrast + 44px/320 + class coverage + platform safety",
+      "report": "stdout + regression JSON"
     }
   ],
   "pulse": [
@@ -841,7 +886,10 @@
         "scripts/check_ai_skill.js",
         "scripts/check_ai_handoff.js",
         "scripts/build_ai_skill_data.py",
-        "project.config.json"
+        "project.config.json",
+        "pipeline/fixtures/v2.15/**",
+        "scripts/check_push_copy.js",
+        "miniprogram/cloudfunctions/syncRankings/push-copy.js"
       ],
       "suites": [
         "frontier-auto-unit",
@@ -997,7 +1045,10 @@
         "scripts/check_subscription_quota.js",
         "scripts/check_frontier_revision.js",
         "scripts/check_visual_tokens.js",
-        "scripts/lib/visual-tokens.js"
+        "scripts/lib/visual-tokens.js",
+        "scripts/check_superdesign_ui.js",
+        "scripts/visual_style_golden.js",
+        "scripts/check_ai_handoff.js"
       ],
       "suites": [
         "quiet-ui",
@@ -1005,7 +1056,8 @@
         "subscription-quota",
         "frontier-revision",
         "visual-tokens",
-        "smoke"
+        "smoke",
+        "superdesign-ui"
       ]
     }
   ],

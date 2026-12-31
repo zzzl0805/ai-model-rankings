@@ -180,3 +180,15 @@
 - **决策**：新增 `package-ai/skills/model-rank` 独立分包与 4 个只读原子接口（排行/选型/搜索/前沿），随包离线快照由 data 分支 enriched schema 严格构建（fail-closed/新鲜度门禁）；输出统一清洗 GPT/绝对化/URL/下载/投资承诺，价格双币种、未知不参与预算排序；`RELEASE_FORMAL=1` 阻止 Beta agent/package-ai 进入正式上传；仅体验版验证，不提交正式审核。
 - **理由**：低成本接入微信 AI 分发入口，数据与能力复用现有榜单/前沿；不依赖网络/用户数据；Beta 隔离避免影响正式审核。
 - **代价/残余风险**：快照随包更新，不能实时；微信 AI 开发模式需后台开通/Nightly 真机验证；官方未来可能调整 SKILL 规范；未开通前无实际流量。
+
+
+---
+
+## ADR-014 v2.15 前沿官方源内容范围放宽（模型/研究/产品/安全）
+
+- **日期**：2026-12-30
+- **背景**：用户指出前沿不应只限官方模型发布，AI 相关官方内容都应可进；核查 12-22..30 官方源有研究/产品/安全内容被模型名+发布词过滤，同时现网 dry-run 误收 Google 年度盘点。
+- **决策**：保持 `cardKind/type=capability` 与 `lenses` 不变（老客户端/事件页兼容），新增 `contentKind` 四类与 UI 标签；`model_release` 严格具体模型+release cue（标题或官方 meta/desc；with 仅明确发布前缀；金融服务等产品语境→product_update）；deny-first 低信号/政治语境/绝对化/AI 相关性；`research`/`product_update` 默认自动发布，`safety_policy` 收窄非政治安全评估/框架/红队/风控且默认 `FRONTIER_SAFETY_AUTO=0` 仅候选池；不新增 `/policy/`、不发布媒体/社区；非模型 `subject`+含 vendor/kind/date 身份、`model=subject`、`relatedProductIds=[]`、不建假产品、旧自动产品保留至 20；按 kind 字段模板/事件页动态标题+隐藏可用性/披露；翻译 v4 兼容按 kind 校验+纯中文 fallback；Anthropic 35s 含 sitemap/news6+research4+roots2/页面日期二次过滤；push-copy kind-aware 通用中文；workflow 15min + safety env 透传；golden/fixtures/gates/registry R-019/文档同步。
+- **理由**：满足用户 A（官方研究/产品/安全内容），同时守住可信/合规/老客户端/存量测试与自动发布稳定性；不自动发政策/媒体避免个人主体审核风险。
+- **代价/残余风险**：`safety_policy` 默认不自动发布（仅候选池，人工开启）；通用 policy/治理/政治内容仍被硬拒，标签「安全与政策」实际默认只覆盖非政治安全；2 厂商日可能 fail-closed；Anthropic 安全/政策 slug 多被拒；skill-data 114KB 不重建旧快照暂留；push-copy 需先部署云函数；live Google 源偶发连接重置（required fail-closed）。
+- **后续**：按 G-002 目标观察合入后 next run 候选/选中/fallback/源失败；30 天复盘四类分布；safety 启用前人工抽检；后续可评估新增官方源（xAI/Meta/Qwen/Kimi 等）另案。

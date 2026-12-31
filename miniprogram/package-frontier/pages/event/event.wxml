@@ -30,15 +30,15 @@
     </view>
 
     <view class="section">
-      <view class="sechead"><text class="sd"></text><text>怎么试 / 注意</text></view>
-      <text wx:if="{{event.howToTry}}" class="section-body"><text class="kb">怎么试</text>　{{event.howToTry}}</text>
+      <view class="sechead"><text class="sd"></text><text>{{event.contentKind && event.contentKind !== 'model_release' ? '阅读 / 注意' : '怎么试 / 注意'}}</text></view>
+      <text wx:if="{{event.howToTry}}" class="section-body"><text class="kb">{{event.contentKind && event.contentKind !== 'model_release' ? '怎么读' : '怎么试'}}</text>　{{event.howToTry}}</text>
       <text wx:if="{{event.actionText}}" class="section-body"><text class="kb">下一步</text>　{{event.actionText}}</text>
       <text wx:if="{{event.limits}}" class="section-body"><text class="kb">限制</text>　{{event.limits}}</text>
       <text wx:if="{{event.env}}" class="section-body"><text class="kb">环境</text>　{{event.env}}</text>
       <text wx:if="{{event.skipIf}}" class="section-body"><text class="kb">可跳过</text>　{{event.skipIf}}</text>
     </view>
 
-    <view class="section">
+    <view wx:if="{{!event.contentKind || event.contentKind === 'model_release'}}" class="section">
       <view class="sechead"><text class="sd"></text><text>可用性</text></view>
       <view class="meta-grid">
         <view class="kv"><text class="k">访问方式</text><text class="v">{{event.cnText}}</text></view>
@@ -107,7 +107,7 @@
     </view>
 
     <view class="foot-note">
-      <text>内容依据公开来源与合成研究假设，不是真人访谈；本页不展示投资卡；市场信号不构成投资建议。</text>
+      <text>内容依据公开来源与合成研究假设，不是真人访谈；本页不展示投资卡；市场信号不构成投资建议；AI 辅助整理/翻译，官方观点不代表本站立场。</text>
     </view>
 
     <view class="event-actions">

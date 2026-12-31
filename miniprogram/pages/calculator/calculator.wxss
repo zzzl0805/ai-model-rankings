@@ -95,3 +95,12 @@ page { background: var(--q-bg); font-size: 14px; }
 /* v1.13.1 region toggle */
 .region-row { padding: 0 32rpx 16rpx; }
 .result-source { font-size: 24rpx; color: var(--q-muted); }
+
+/* v2.14 Superdesign · Product System（calculator 覆写） */
+.card, .custom-card, .result-wrap, .result-item { border-radius: 16px; box-shadow: var(--q-card-shadow); }
+.page-title { font-size: 26px; line-height: 32px; letter-spacing: -0.5px; }
+.scene-btn, .sort-btn, .calc-provider-chip { border-radius: 999px; }
+
+/* v2.14 Superdesign（计算器空态快捷筛选） */
+.search-chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 8px; }
+.search-chip { min-height: 44px; padding: 0 12px; display: inline-flex; align-items: center; border: 1px solid var(--q-control); border-radius: 999px; background: var(--q-surface); color: var(--q-ink); font-size: 12px; }

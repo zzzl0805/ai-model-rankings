@@ -67,6 +67,10 @@ mutate('missing payloadHash', function (d) { delete firstAuto(d).verificationLog
 mutate('missing lensCopy headline', function (d) { const e = firstAuto(d); e.lensCopy[e.audience[0]].headline = ''; });
 mutate('missing lensCopy why', function (d) { const e = firstAuto(d); e.lensCopy[e.audience[0]].why = ''; });
 mutate('too many products >20', function (d) { let n = 0; while (d.products.length <= 20) { const p = JSON.parse(JSON.stringify(d.products[0])); p.id = 'prod_extra_' + n; p.entityId = 'product:extra:' + n; d.products.push(p); n++; } });
+mutate('invalid contentKind', function (d) { firstAuto(d).contentKind = 'bogus_kind'; });
+mutate('non-model event with relatedProductIds', function (d) { const e = firstAuto(d); e.contentKind = 'research'; e.relatedProductIds = [d.products[0].id]; });
+mutate('non-model howToTry forbidden word', function (d) { const e = firstAuto(d); e.contentKind = 'research'; e.relatedProductIds = []; e.cnAvailability = { mode: 'web', note: 'x' }; e.howToTry = '本页不提供试用或接入指引。'; e.limits = '据官方发布页整理；AI 辅助整理/翻译；官方观点不代表本站立场；未独立复现或同行评审；具体以官方原文为准。'; });
+mutate('safety_policy event without FRONTIER_SAFETY_AUTO', function (d) { const e = firstAuto(d); e.contentKind = 'safety_policy'; e.relatedProductIds = []; e.cnAvailability = { mode: 'web', note: 'x' }; e.howToTry = '查看官方页面与说明；本页仅供阅读。'; e.limits = '据官方发布页整理；AI 辅助整理/翻译；官方观点不代表本站立场；未独立核实；不构成法律、合规或安全建议。'; });
 mutate('prod_auto product', function (d) { d.products.push({ id: 'prod_auto_x', entityType: 'product', entityId: 'product:auto:x', name: 'X', displayName: 'X', vendor: 'OpenAI', type: 'model', category: 'model', productDetail: false, verificationLevel: 'snapshot', introZh: '自动监测', capabilities: ['自动监测'], evidenceSource: { name: 'OpenAI', url: 'https://openai.com/news/' } }); });
 
 // synthetic 20-product seed-size stress (not a valid product-count state; only measures size)
@@ -114,7 +118,9 @@ mutate('prod_auto product', function (d) { d.products.push({ id: 'prod_auto_x', 
     ['v2.12 sync/get candidate revision + fail-closed', fs.readFileSync(path.join(ROOT, 'miniprogram/cloudfunctions/syncRankings/index.js'), 'utf8').indexOf('validFrontierCandidates') >= 0 && fs.readFileSync(path.join(ROOT, 'miniprogram/cloudfunctions/syncRankings/index.js'), 'utf8').indexOf('frontierCandidatesRevision') >= 0 && fs.readFileSync(path.join(ROOT, 'miniprogram/cloudfunctions/getRankings/index.js'), 'utf8').indexOf('frontierCandidatesRevision') >= 0],
     ['v2.12 data-branch-publish concurrency shared', fp.indexOf('group: data-branch-publish') >= 0 && ud.indexOf('group: data-branch-publish') >= 0],
     ['v2.12 shared candidates module', fs.existsSync(path.join(ROOT, 'scripts/lib/frontier-candidates.js'))],
-    ['v2.12 frontier page radar segment', fs.readFileSync(path.join(ROOT, 'miniprogram/pages/frontier/frontier.wxml'), 'utf8').indexOf('data-segment="radar"') >= 0]
+    ['v2.12 frontier page radar segment', fs.readFileSync(path.join(ROOT, 'miniprogram/pages/frontier/frontier.wxml'), 'utf8').indexOf('data-segment="radar"') >= 0],
+    ['v2.15 auto workflow timeout 15m', /timeout-minutes:\s*15/.test(fa)],
+    ['v2.15 auto workflow safety env passthrough', fa.indexOf('FRONTIER_SAFETY_AUTO') >= 0 && fa.indexOf('vars.FRONTIER_SAFETY_AUTO') >= 0]
   ];
   for (const [name, cond] of checks) { if (cond) console.log('ok ' + name); else { console.error('FAIL ' + name); process.exitCode = 1; } }
 }

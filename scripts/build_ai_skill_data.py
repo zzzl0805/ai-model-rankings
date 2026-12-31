@@ -12,7 +12,7 @@ OUT_DEFAULT = os.path.join(ROOT, 'miniprogram/package-ai/skills/model-rank/data/
 
 DOMESTIC = {'deepseek', 'qwen', 'alibaba', 'aliyun', 'alibaba cloud', 'moonshot', 'moonshot ai', 'kimi', 'zhipu', 'z.ai', 'zai', 'minimax', 'bytedance', 'byte dance', 'tencent', 'baidu', '01ai', 'stepfun', 'kuaishou', 'kling', 'meituan', 'xiaomi', 'ant-group', 'ant group', 'alibaba-cloud'}
 PROVIDER_DISPLAY = {'openai': 'OpenAI', 'openai ': 'OpenAI', 'google': 'Google', 'anthropic': 'Anthropic', 'deepseek': 'DeepSeek', 'qwen': 'Alibaba', 'alibaba': 'Alibaba', 'meta': 'Meta', 'xai': 'xAI', 'x.ai': 'xAI', 'mistral': 'Mistral AI', 'moonshot': 'Moonshot AI', 'moonshot ai': 'Moonshot AI', 'zhipu': 'Zhipu', 'z.ai': 'Zhipu', 'zai': 'Zhipu', 'minimax': 'MiniMax', 'bytedance': 'ByteDance', 'bytedance seed': 'ByteDance', 'tencent': 'Tencent', 'baidu': 'Baidu'}
-BANNED = re.compile(r'最强|第一|唯一|最佳|最便宜|推荐|No\.1|number one|most capable|state-of-the-art|state of the art|\bSOTA\b|\bbest\b|下载|安装|免费下载|加微信|联系方式|稳赚|https?://|www\.', re.I)
+BANNED = re.compile(r'最强|第一|唯一|最佳|最便宜|推荐|领先|顶级|最先进|首个|首款|颠覆|必看|世界级|top-tier|leading|No\.1|number one|most capable|state-of-the-art|state of the art|\bSOTA\b|\bbest\b|下载|安装|免费下载|加微信|联系方式|稳赚|https?://|www\.', re.I)
 
 def clean(s, n=120):
     s = re.sub(r'<[^>]+>', ' ', str(s or ''))

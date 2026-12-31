@@ -55,3 +55,9 @@ page { background: var(--q-bg); font-size: 14px; }
 .conf-desc { font-size: 12px; color: var(--q-ink-2); }
 .step-text { font-size: 13px; color: var(--q-ink); }
 .footnote { font-size: 12px; color: var(--q-ink-2); }
+
+/* v2.14 Superdesign · Product System（methodology 覆写） */
+.card, .section { border-radius: 16px; box-shadow: var(--q-card-shadow); }
+.masthead-title { font-size: 26px; line-height: 32px; letter-spacing: -0.5px; }
+.section-title { font-size: 15px; line-height: 20px; }
+.feedback-btn { border-radius: 999px; }

@@ -6,6 +6,10 @@ page {
   font-size: 13px;
   line-height: 1.55;
 }
+.page {
+  min-height: 100%;
+  box-sizing: border-box;
+}
 .hero {
   padding: 8px 16px 6px;
   background: transparent;
@@ -109,3 +113,8 @@ page {
   color: var(--q-blue);
   box-sizing: border-box;
 }
+
+/* v2.14 Superdesign · Product System（榜单/场景共享页覆写） */
+.scene-body { border-radius: 16px; box-shadow: var(--q-card-shadow); }
+.more-link, .scene-link { border-radius: 999px; min-height: 44px; }
+.scene-links-row { gap: 8px; }

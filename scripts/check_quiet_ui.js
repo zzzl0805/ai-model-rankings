@@ -30,7 +30,7 @@ const QP_CSS = [
 
 const FIXED_COPY = {
   'miniprogram/pages/frontier/frontier.wxml': [
-    '内容依据公开来源与合成研究假设，不是真人访谈；价格为页面快照，以官方为准；开源不等于免费或可商用；复制地址不跳转；投资人仅展示市场信号，不构成投资建议。',
+    '内容依据公开来源与合成研究假设，不是真人访谈；价格为页面快照，以官方为准；开源不等于免费或可商用；复制地址不跳转；投资人仅展示市场信号，不构成投资建议；AI 辅助整理/翻译，官方观点不代表本站立场。',
     '暂无合格市场信号；本版不展示投资卡，不构成投资建议',
     '查看完整产品库（60+）',
     '更新提醒已开启',
@@ -63,8 +63,10 @@ const FIXED_COPY = {
     '市场信号（不构成投资建议）',
     '市场信号，不构成投资建议；无收入/采用数据时只作线索。',
     '来源等级以页面标注为准；价格以官方为准；开源不等于免费或可商用。',
-    '内容依据公开来源与合成研究假设，不是真人访谈；本页不展示投资卡；市场信号不构成投资建议。',
+    '内容依据公开来源与合成研究假设，不是真人访谈；本页不展示投资卡；市场信号不构成投资建议；AI 辅助整理/翻译，官方观点不代表本站立场。',
     '怎么试 / 注意',
+    '阅读 / 注意',
+    '怎么读',
     '30 秒看懂',
     '可用性',
     '证据与来源',
@@ -87,16 +89,51 @@ const FIXED_COPY = {
     '{{sourceNote}}',
     '<text class="hero-title">{{heroTitle}}</text>'
   ],
+  'miniprogram/pages/board-cn/board-cn.wxml': [
+    '数据按构建日更新 · 价格统一 ¥/百万 tokens，≈ 为折算 · 以来源为准'
+  ],
+  'miniprogram/pages/board-coding/board-coding.wxml': [
+    '数据按构建日更新 · 价格统一 $/百万 tokens，≈ 为折算 · 代理为 OpenRouter 渠道价'
+  ],
+  'miniprogram/pages/board-image/board-image.wxml': [
+    '数据按构建日更新 · 图片/视频价格按来源计价，单位见来源 · 代理为 OpenRouter 渠道价'
+  ],
+  'miniprogram/pages/scene-video/scene-video.wxml': [
+    '数据来自 LMArena 人类盲测；名次为同榜点估计，不构成选型结论。'
+  ],
+  'miniprogram/pages/scene-writing/scene-writing.wxml': [
+    '数据来自 LMArena 人类盲测；名次为同榜点估计，不构成选型结论。'
+  ],
+  'miniprogram/pages/scene-vision/scene-vision.wxml': [
+    '数据来自 LMArena 人类盲测；名次为同榜点估计，不构成选型结论。'
+  ],
+  'miniprogram/pages/scene-agent/scene-agent.wxml': [
+    '数据来自 LMArena 人类盲测；名次为同榜点估计，不构成选型结论。'
+  ],
+  'miniprogram/pages/budget/budget.wxml': [
+    '只统计国产厂商的人民币官方价（厂商官网 / 云平台）。OpenRouter 代理、海外官方价、缺价不参与计算。'
+  ],
+  'miniprogram/pages/methodology/methodology.wxml': [
+    '部分模型用 OpenRouter 代理价格（会标注来源）',
+    '代理商价格可能与官方不同，以官网为准'
+  ],
+  'miniprogram/package-radar/pages/radar/radar.wxml': [
+    'Star 为 GitHub 公开计数，不代表质量或背书；数据由本站抓取，非实时。',
+    '人工收录 {{total}} 个公开仓库，非 GitHub 全站。数据来自 GitHub 公开 API，由本站抓取，非实时；页面标注抓取日期。'
+  ],
   'miniprogram/package-about/pages/about/about.wxml': [
-    'v2.13.2',
+    'v2.14.0',
     '5 条已回源官方前沿事件、15–20 个产品数据记录；另设「线索」仅展示公开信号雷达关键词（未核实、非官方发布）',
     '自动发布内容据官方来源整理/数据快照，未独立实测',
     '微信 AI（小微）查询：仅在你的设备上使用随包内置的公开数据快照进行只读匹配',
     'Google DeepMind、Mistral AI、ByteDance Seed 可选官方自动源',
     'Hugging Face Hub、Hacker News、GitHub、Google News、量子位、百度热搜、OpenRouter、榜单变化等公开信号',
     '投资人视角仅展示市场信号，不构成投资建议',
+    '前沿自动内容分模型发布/研究/产品/安全四类：模型发布未独立实测，研究未独立复现或同行评审，安全内容未独立核实；AI 辅助整理/翻译，官方观点不代表本站立场；不构成法律、合规或安全建议。',
     '订阅隐私说明（更新于 2026-12-26）',
-    '邮件由境外服务 Resend 代发（涉及邮箱与邮件内容传输）'
+    '邮件由境外服务 Resend 代发（涉及邮箱与邮件内容传输）',
+    '· 价格来自厂商官网或 OpenRouter 等公开渠道；代理价会标注「代理」，实际价格以厂商为准。',
+    '· 本产品提供选型参考，不构成采购或投资建议；投资人视角仅展示市场信号，不构成投资建议。'
   ],
   'miniprogram/package-about/pages/privacy/privacy.wxml': [
     '更新日期：2026年12月28日',

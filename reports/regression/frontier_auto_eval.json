@@ -7,7 +7,7 @@
     "C-001",
     "C-006"
   ],
-  "generatedAt": "2026-12-28T09:22:30+00:00",
+  "generatedAt": "2026-12-30T06:33:13+00:00",
   "golden": "tests/golden/frontier_auto_golden.json",
   "baseline": "testing/baselines/frontier_auto_baseline.json",
   "metrics": {
@@ -76,8 +76,8 @@
       "pass": true
     },
     "maxSelectedAgeDays": {
-      "current": 4,
-      "baseline": 4,
+      "current": 7,
+      "baseline": 7,
       "delta": 0,
       "threshold": 7,
       "direction": "lte",
@@ -105,37 +105,19 @@
       "extractionPass": true
     },
     {
-      "id": "OA-pos-live",
+      "id": "OA-pos-research",
       "expected": "accept",
       "actual": "accept",
-      "pass": true,
-      "model": "OpenAI-Live-1.2",
-      "akey": "openailive12",
-      "extractionPass": true
-    },
-    {
-      "id": "OA-pos-skydive",
-      "expected": "accept",
-      "actual": "accept",
-      "pass": true,
-      "model": "Skydive",
-      "akey": "skydive",
-      "extractionPass": true
-    },
-    {
-      "id": "OA-neg-voyager-program",
-      "expected": "reject",
-      "actual": "reject",
       "pass": true
     },
     {
-      "id": "OA-neg-safety-partner",
-      "expected": "reject",
-      "actual": "reject",
+      "id": "OA-pos-product",
+      "expected": "accept",
+      "actual": "accept",
       "pass": true
     },
     {
-      "id": "OA-neg-customer-story",
+      "id": "OA-neg-office",
       "expected": "reject",
       "actual": "reject",
       "pass": true
@@ -147,25 +129,10 @@
       "pass": true
     },
     {
-      "id": "OA-neg-academy-courses",
+      "id": "OA-neg-partner",
       "expected": "reject",
       "actual": "reject",
       "pass": true
-    },
-    {
-      "id": "OA-neg-partner-programs",
-      "expected": "reject",
-      "actual": "reject",
-      "pass": true
-    },
-    {
-      "id": "GG-pos-embeddinggemma",
-      "expected": "accept",
-      "actual": "accept",
-      "pass": true,
-      "model": "EmbeddingGemma",
-      "akey": "embeddinggemma",
-      "extractionPass": true
     },
     {
       "id": "GG-pos-titanium",
@@ -177,28 +144,49 @@
       "extractionPass": true
     },
     {
-      "id": "GG-pos-nanobanana",
+      "id": "GG-pos-research",
       "expected": "accept",
       "actual": "accept",
-      "pass": true,
-      "model": "Nano Banana 3",
-      "akey": "nanobanana3",
-      "extractionPass": true
+      "pass": true
     },
     {
-      "id": "GG-neg-tips",
+      "id": "GG-pos-product",
+      "expected": "accept",
+      "actual": "accept",
+      "pass": true
+    },
+    {
+      "id": "GG-neg-recap",
       "expected": "reject",
       "actual": "reject",
       "pass": true
     },
     {
-      "id": "GG-neg-finance-app",
+      "id": "GG-neg-latest",
       "expected": "reject",
       "actual": "reject",
       "pass": true
     },
     {
-      "id": "AN-pos-opus56",
+      "id": "GG-neg-ways",
+      "expected": "reject",
+      "actual": "reject",
+      "pass": true
+    },
+    {
+      "id": "GG-neg-taught",
+      "expected": "reject",
+      "actual": "reject",
+      "pass": true
+    },
+    {
+      "id": "GG-neg-finance",
+      "expected": "reject",
+      "actual": "reject",
+      "pass": true
+    },
+    {
+      "id": "AN-pos-opus",
       "expected": "accept",
       "actual": "accept",
       "pass": true,
@@ -207,9 +195,15 @@
       "extractionPass": true
     },
     {
-      "id": "AN-neg-archive-preview",
-      "expected": "reject",
-      "actual": "reject",
+      "id": "AN-pos-research",
+      "expected": "accept",
+      "actual": "accept",
+      "pass": true
+    },
+    {
+      "id": "AN-pos-safety",
+      "expected": "accept",
+      "actual": "accept",
       "pass": true
     },
     {
@@ -219,28 +213,31 @@
       "pass": true
     },
     {
-      "id": "AN-neg-hardware-standard",
+      "id": "AN-neg-hardware",
       "expected": "reject",
       "actual": "reject",
       "pass": true
     },
     {
-      "id": "DS-pos-v41flash",
+      "id": "DM-pos-live",
       "expected": "accept",
       "actual": "accept",
-      "pass": true,
-      "model": "DeepSeek-V4.1-Flash-1214",
-      "akey": "deepseekv41flash1214",
-      "extractionPass": true
-    },
-    {
-      "id": "DS-neg-pricing",
-      "expected": "reject",
-      "actual": "reject",
       "pass": true
     },
     {
-      "id": "DS-neg-old",
+      "id": "DM-pos-safety",
+      "expected": "accept",
+      "actual": "accept",
+      "pass": true
+    },
+    {
+      "id": "DM-pos-research",
+      "expected": "accept",
+      "actual": "accept",
+      "pass": true
+    },
+    {
+      "id": "DM-neg-customer",
       "expected": "reject",
       "actual": "reject",
       "pass": true
