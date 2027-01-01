@@ -256,3 +256,8 @@
 ## v2.25.0 — 前沿页提醒位置 + 切栏逻辑重设计（2027-01-01 代码完成，未上传）
 
 - 提醒移动态末尾；顶部只留 动态/产品库/线索 + 筛选按钮 + 筛选 sheet（视角/主题/只看订阅/重置）；主题按视角收窄、setView 可见复位、onlySubscribed 自动切；lead top 302→203；新技能门禁 Post-review pass；quick/full 通过；未上传/未提审。
+
+
+## v2.26.0 — 线索标题精简 + 线索详情页（2027-01-01 代码完成，未上传）
+
+- 线索卡片短标题/org/可点（44/aria/openLead）；新线索详情页（信号关键词/score/来源/核对/北京时间/披露，云未就绪与不存在区分）；key/query 保持原样；主包压缩修复 auto-publish 后包体 FAIL（headroom 21,361B）；Post-review pass；quick/full 通过；未上传/未提审。

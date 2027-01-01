@@ -96,7 +96,8 @@
         "pages/event/event",
         "pages/product/product",
         "pages/search/search",
-        "pages/weekly/weekly"
+        "pages/weekly/weekly",
+        "pages/lead/lead"
       ]
     },
     {

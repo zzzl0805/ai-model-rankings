@@ -1,0 +1,104 @@
+{
+  "version": "v2.26",
+  "skills": [
+    "role-ui-designer",
+    "ui-design-system",
+    "ux-ui-review",
+    "ai-product-eval"
+  ],
+  "viewports": {
+    "390": "devtools-screenshot-rect (2027-01-01): radar list + lead detail + missing key",
+    "320": "static (lead title/org/raw break-word/break-all, lead row wrap, no new media block, min-height card 44+; lead.wxss font sizes >=12)"
+  },
+  "screenshots": [
+    "/tmp/v226-390-radar.png",
+    "/tmp/v226-390-lead.png"
+  ],
+  "measurements": [
+    {
+      "screen": "radar",
+      "element": "first lead-item",
+      "top": 301,
+      "bottom": 417,
+      "height": 116,
+      "note": "7 leads; concise titles: Neutrino-2 / MiniCPM-o-5_5 / Qwen4-35B-A3B / MAGI-2 / TinyASR"
+    },
+    {
+      "screen": "radar",
+      "element": "lead-q",
+      "top": 313,
+      "bottom": 333,
+      "note": "title only, org moved to meta"
+    },
+    {
+      "screen": "radar",
+      "element": "lead-org",
+      "top": 335,
+      "bottom": 352
+    },
+    {
+      "screen": "radar",
+      "element": "lead-arrow",
+      "top": 387,
+      "bottom": 405
+    },
+    {
+      "screen": "lead detail",
+      "route": "package-frontier/pages/lead/lead",
+      "lead-title": {
+        "top": 63,
+        "bottom": 91
+      },
+      "lead-score": {
+        "top": 152,
+        "bottom": 184
+      },
+      "cards": [
+        {
+          "top": 211,
+          "bottom": 322
+        },
+        {
+          "top": 332,
+          "bottom": 404
+        },
+        {
+          "top": 414,
+          "bottom": 604
+        }
+      ],
+      "disclose": {
+        "top": 616,
+        "bottom": 718
+      }
+    },
+    {
+      "screen": "lead detail",
+      "note": "signal keywords + org + score 100/100 + reason + sourceList + official/platform match + observed time 2027-01-01 10:22 (北京时间) + key + disclosure"
+    },
+    {
+      "screen": "missing key",
+      "note": "navigateTo key=missingkey -> notFound true, no throw; malformed key handled"
+    },
+    {
+      "screen": "320 static",
+      "note": "lead-page padding 16, break-all for关键词/key, flex-wrap kv rows, title 20/28 wrap"
+    },
+    {
+      "screen": "verify",
+      "note": "Post-review pass (0 must_fix); quick 21/21 114954Z, full 27/27 114957Z; package 2,075,791B headroom 21,361; superdesign 196, handoff 96"
+    }
+  ],
+  "contrast": {
+    "ink/canvas": "16.97",
+    "inkMuted/surface1": "9.35",
+    "inkSubtle/surface1": "5.78",
+    "accentText/surface1": "6.38",
+    "warnText/surface3": "5.78"
+  },
+  "golden": {
+    "status": "waiver",
+    "reason": "visual_style_golden baseline 仍为 v2.10（未重写）；新 lead 页 headless 截图/rect 已实测，脚本未重录，发版前实跑/重录"
+  },
+  "postReview": "pass"
+}

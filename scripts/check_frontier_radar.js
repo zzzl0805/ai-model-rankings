@@ -133,10 +133,17 @@ ok('wxml radar hides official search/filter/reminder and shows lead stats', /wx:
 ok('wxml radar hides official statsline and shows lead stats', /wx:if="\{\{segment !== 'radar'\}\}" class="q-statsline"/.test(wxml) && /wx:else class="q-statsline">线索 \{\{leadCount\}\} 条 · 未官方核实/.test(wxml) && /class="q-statsline">来源 \{\{sourceLabel\}\} · 本期 \{\{eventCount\}\} 条 · \{\{productCount\}\} 个产品/.test(wxml));
 ok('wxml filter sheet only rendered when opened (not radar-only)', /wx:if="\{\{showFilter\}\}" class="sheet-mask"/.test(wxml) && wxml.indexOf('还没有订阅视角，去「我的」设置') >= 0);
 ok('wxml product block explicit elif', wxml.indexOf('wx:elif="{{segment === \'lib\'}}"') >= 0);
+const leadViewPath = path.join(ROOT, 'miniprogram/package-frontier/pages/lead/lead-view.js');
+const leadJsPath = path.join(ROOT, 'miniprogram/package-frontier/pages/lead/lead.js');
+const leadViewSrc = fs.readFileSync(leadViewPath, 'utf8');
+const leadJsSrc = fs.readFileSync(leadJsPath, 'utf8');
 const radarTail = wxml.slice(wxml.indexOf('class="lead-list"'), wxml.indexOf('class="q-foot"'));
-ok('wxml no external link/copy in radar', wxml.indexOf('class="lead-list"') >= 0 && radarTail.indexOf('bindtap') < 0 && js.indexOf('匹配官方候选（未核实）') >= 0);
-ok('js maps status/match/source', js.indexOf('source.getLeadCandidates') >= 0 && js.indexOf('匹配官方候选（未核实）') >= 0 && js.indexOf('新线索') >= 0 && js.indexOf('信号分') === -1);
+const radarTap = radarTail.replace(/bindtap="openLead"/g, '');
+ok('wxml lead detail tap only (no external link/copy)', wxml.indexOf('class="lead-list"') >= 0 && radarTail.indexOf('bindtap="openLead"') >= 0 && radarTap.indexOf('bindtap') < 0 && !/openURL|navigator|copy|https?:\/\//i.test(radarTail));
+ok('wxml lead card concise fields', /data-key="\{\{item\.key\}\}"/.test(radarTail) && /class="lead-q">\{\{item\.title\}\}/.test(radarTail) && /\{\{item\.org\}\}/.test(radarTail) && /class="lead-arrow"/.test(radarTail) && /aria-label="查看线索详情：\{\{item\.title\}\}"/.test(radarTail) && radarTail.indexOf('{{item.query}}') < 0);
+ok('js maps status/match/source', js.indexOf('source.getLeadCandidates') >= 0 && (js + leadViewSrc).indexOf('匹配官方候选（未核实）') >= 0 && js.indexOf('新线索') >= 0 && js.indexOf('信号分') === -1);
 ok('wxml score label 信号分 / hint 未核实', wxml.indexOf('信号分 {{item.score}}') >= 0 && wxml.indexOf('未核实 · 仅线索') >= 0);
+ok('wxml lead detail page copy', wxml.indexOf('bindtap="openLead"') >= 0 && fs.readFileSync(path.join(ROOT, 'miniprogram/package-frontier/pages/lead/lead.wxml'), 'utf8').indexOf('信号关键词') >= 0);
 // page controller load via Page stub
 let pageCfg = null;
 global.Page = function (o) { pageCfg = o; };
@@ -155,12 +162,61 @@ try {
   ok('page radar filter/empty state', inst.data.filteredLeads.length === 2 && inst.data.leadEmpty === false);
   inst.setData({ query: 'zzz' }); inst.apply();
   ok('page radar query empty state', inst.data.filteredLeads.length === 0 && inst.data.leadEmpty === true);
+  ok('page lead card concise mapping', inst.data.leadItems[0].title === 'Qwen4-35B-A3B' && inst.data.leadItems[0].org === 'Qwen' && inst.data.leadItems[0].matchLabel === '待核实');
+  let nav = '';
+  const oldWx = global.wx;
+  global.wx = Object.assign({}, oldWx, { navigateTo: function (o) { nav = o.url; } });
+  inst.openLead({ currentTarget: { dataset: { key: inst.data.leadItems[0].key } } });
+  ok('page openLead navigates encoded key', nav === '/package-frontier/pages/lead/lead?key=' + encodeURIComponent(inst.data.leadItems[0].key));
+  global.wx = oldWx;
 } catch (e) {
   ok('page controller runs', false, e && e.stack ? e.stack.split('\n')[0] : String(e));
 }
 const req = readAll(['miniprogram/pages/frontier/frontier.wxml', 'miniprogram/pages/frontier/frontier.js']);
 ok('no GPT/ChatGPT/urls in radar copy', !/gpt|chatgpt|https?:\/\//i.test(req));
 function readAll(files) { return files.map(f => fs.readFileSync(path.join(ROOT, f), 'utf8')).join('\n'); }
+
+
+// 8) v2.26 lead title/detail rules + controller
+(function testLeadV226() {
+  const rules = require(path.join(ROOT, 'miniprogram/utils/frontier-rules.js'));
+  const view = require(leadViewPath);
+  const meta = require(path.join(ROOT, 'miniprogram/utils/model-meta.js'));
+  ok('lead title repo strips org only hf/github', rules.leadTitle('Qwen/Qwen4-35B-A3B', ['hf']) === 'Qwen4-35B-A3B' && rules.leadOrg('Qwen/Qwen4-35B-A3B', ['hf']) === 'Qwen' && rules.leadTitle('OpenAI/Google', ['news', 'hf']) === 'OpenAI/Google' && rules.leadOrg('OpenAI/Google', ['news', 'hf']) === '');
+  ok('lead title slash phrase not split', rules.leadTitle('GPT-5.4 / Claude 4.7', ['news']) === 'GPT-5.4 / Claude 4.7' && rules.leadTitle('DeepSeek/OpenAI 价格对比', ['cn_media']) === 'DeepSeek/OpenAI 价格对比');
+  ok('lead title single 20 threshold boundaries', rules.leadTitle('12345678901234567890', ['news']) === '12345678901234567890' && rules.leadTitle('123456789012345678901', ['news']) === '1234567890123456789…' && rules.leadTitle('1234567890123456789012', ['news']) === '1234567890123456789…' && rules.leadTitle('12345678901234567890123', ['news']) === '1234567890123456789…');
+  ok('lead title keeps suffix and emoji codepoints', /…-Instruct$/.test(rules.leadTitle('VeryLongModelName-XYZ-Instruct', ['hf'])) && /…-\(High\)$/.test(rules.leadTitle('SomeVeryLongModelName-(High)', ['hf'])) && /…-Thinking-2507$/.test(rules.leadTitle('Qwen3-235B-A22B-Thinking-2507', ['hf'])) && rules.leadTitle('12345678901234567890😀', ['news']) === '1234567890123456789…');
+  ok('lead observed date/time +08', rules.leadObserved('2027-01-01').text === '2027-01-01' && rules.leadObserved('2027-01-01').label === '观测日期' && rules.leadObserved('2027-01-01T02:22:00Z').text === '2027-01-01 10:22' && rules.leadObserved('2027-01-01T02:22:00Z').label === '观测时间（北京时间）');
+  const dec = view.decorateLead({ key: 'gpt63astra', query: 'Qwen/Qwen4-35B-A3B', score: 89.6, status: 'new', observedAt: '2027-01-01T10:22:00+08:00', sourceIds: ['hf'], sourceLabels: ['Hugging Face'], matched: true, platformMatched: false });
+  ok('decorateLead fields concise/honest', dec.title === 'Qwen4-35B-A3B' && dec.org === 'Qwen' && dec.score === 90 && dec.statusLabel === '新线索' && dec.matchLabel === '匹配官方候选（未核实）' && dec.platformLabel === '暂无平台候选匹配' && dec.sourceList.length === 1 && dec.sourceList[0].note.indexOf('Hugging Face') >= 0 && dec.reason.indexOf('信号分 90/100') >= 0 && JSON.stringify(dec).indexOf('http') < 0 && JSON.stringify(dec).indexOf('rawValue') < 0 && JSON.stringify(dec).indexOf('metric') < 0);
+  ok('model-meta preserves lead key/query', meta.sanitizeVisible({ key: 'gpt63astra', query: 'GPT-6.3 Astra' }).key === 'gpt63astra' && meta.sanitizeVisible({ key: 'gpt63astra', query: 'GPT-6.3 Astra' }).query === 'GPT-6.3 Astra');
+})();
+
+
+// 9) v2.26 lead detail page controller + key stability
+(function testLeadDetailController() {
+  let cfg = null;
+  global.Page = function (o) { cfg = o; };
+  delete require.cache[require.resolve(leadJsPath)];
+  require(leadJsPath);
+  function makePage() { return Object.assign({ data: JSON.parse(JSON.stringify(cfg.data)), setData(p) { Object.assign(this.data, p); } }, cfg); }
+  const payload2 = { schemaVersion: '1.0', revision: 'b'.repeat(64), generatedAt: '2026-12-27T09:10:00+08:00', observedAt: '2026-12-27T08:30:00+08:00', items: [{ key: 'gpt63astra', query: 'OpenAI-6.3 Astra', score: 82, status: 'new', observedAt: '2026-12-27T08:30:00+08:00', sourceIds: ['hn'], sourceLabels: ['Hacker News'], matched: true, platformMatched: false }], summary: { count: 1, matched: 1, sources: ['hn'] } };
+  global.getApp = function () { return { globalData: { cloudRankings: { frontierCandidates: payload2 } } }; };
+  const p = makePage();
+  p.onLoad({ key: encodeURIComponent('gpt63astra') });
+  ok('lead page loads by key with sanitized key kept', p.data.lead && p.data.lead.key === 'gpt63astra' && p.data.lead.title === 'OpenAI-6.3 Astra' && p.data.lead.score === 82 && p.data.lead.matchLabel === '匹配官方候选（未核实）' && p.data.lead.matched === true && p.data.lead.platformLabel === '暂无平台候选匹配' && p.data.lead.sourceList[0].label === 'Hacker News');
+  const p2 = makePage(); p2.onLoad({ key: 'nope' });
+  ok('lead page missing key -> notFound', p2.data.notFound === true && !p2.data.lead && !p2.data.unavailable);
+  const p3 = makePage(); global.getApp = function () { return { globalData: { cloudRankings: {} } }; }; p3.onLoad({ key: 'gpt63astra' });
+  ok('lead page cloud not ready -> unavailable', p3.data.unavailable === true && p3.data.notFound === false);
+  const p4 = makePage(); p4.onLoad({ key: '%E0%A4%A' });
+  ok('lead page malformed key does not throw', p4.data.notFound === true || p4.data.unavailable === true);
+  const rawPayload = { schemaVersion: '1.0', revision: 'c'.repeat(64), generatedAt: '2026-12-27T09:10:00+08:00', observedAt: '2026-12-27T08:30:00+08:00', items: [{ key: 'gpt63astra', query: 'GPT-6.3 Astra', score: 82, status: 'new', observedAt: '2026-12-27T08:30:00+08:00', sourceIds: ['hn'], sourceLabels: ['Hacker News'], matched: false, platformMatched: false }], summary: { count: 1, matched: 0, sources: ['hn'] } };
+  global.getApp = function () { return { globalData: { cloudRankings: { frontierCandidates: rawPayload } } }; };
+  delete require.cache[require.resolve(srcPath)];
+  const got = require(srcPath).getLeadCandidates();
+  ok('frontier-source keeps key/query unmodified', got.source === '云端' && got.items.length === 1 && got.items[0].key === 'gpt63astra' && got.items[0].query === 'GPT-6.3 Astra');
+})();
 
 if (fail) { console.error('\nFRONTIER_RADAR_CHECK_FAILED ' + fail); process.exit(1); }
 console.log('\nFRONTIER_RADAR_CHECK_OK');

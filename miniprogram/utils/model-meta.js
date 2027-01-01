@@ -40,7 +40,7 @@ function normalizeGPTDisplay(name) {
 
 // 递归清洗页面可见对象的字符串字段（跳过 id/url/路径等非展示字段）
 var GPT_SKIP_KEYS = {
-  url: 1, sourceUrl: 1, sources: 1, docsUrl: 1, id: 1, entityId: 1, refId: 1,
+  url: 1, sourceUrl: 1, sources: 1, docsUrl: 1, id: 1, entityId: 1, refId: 1, key: 1, query: 1,
   relatedProductIds: 1, productIds: 1, modelIds: 1, familyId: 1, companyId: 1,
   providerId: 1, providerRaw: 1, profileId: 1, slug: 1, path: 1, href: 1,
   legacyAliases: 1, aliases: 1, rankingName: 1, apiModelIds: 1, fullName: 1,

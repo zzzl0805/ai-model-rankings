@@ -274,7 +274,8 @@
         "R-024",
         "R-025",
         "R-027",
-        "R-028"
+        "R-028",
+        "R-029"
       ],
       "gaps": [
         "xAI/Meta AI/Zhipu/ERNIE/Hunyuan 暂无可稳定公开抓取源；Qwen RSS 停更，仅 HF/lead 候选",
@@ -357,7 +358,8 @@
         "R-025",
         "R-026",
         "R-027",
-        "R-028"
+        "R-028",
+        "R-029"
       ],
       "gaps": [
         "搜一搜搜索词/曝光/点击无 API，只有少量 no_data 快照",
@@ -434,7 +436,8 @@
         "R-025",
         "R-026",
         "R-027",
-        "R-028"
+        "R-028",
+        "R-029"
       ],
       "gaps": [
         "审核驳回原因尚未结构化回写到 registry",
@@ -484,7 +487,8 @@
         "R-025",
         "R-026",
         "R-027",
-        "R-028"
+        "R-028",
+        "R-029"
       ],
       "gaps": [
         "L4 真实指标回写仍需人工/后台快照",
@@ -1753,6 +1757,62 @@
       "baseline": "v2.24 前沿：提醒顶部条 + lenses/pillrow 三排控件，lead-card top 302；包体 2,076,444B/headroom 20,708B",
       "verification": "product-lead 路由：product-change-loop, role-ui-designer, ui-design-system, ux-ui-review, ai-product-eval；Review 设计 approve_with_changes + 工程/红队 R1 reject→R2 approve_with_changes（主题按视角收窄、investorEmpty、sheet 保持、包体/门禁）；实现：提醒移 feed 末尾、顶部 seg+filterbtn+sheet、旧 CSS 删除、agentMode/clearAgentFrontier；Post-review pass（0 must_fix，修 sheet 误关/320 margin）；实测 lead-card top 302→203（-99）；门禁 superdesign 192、handoff 96、quiet/visual/radar/package 2,076,502B/headroom 20,650；quick 21/21（20270101T111544Z）、full 27/27（20270101T111548Z）；QA v2.25 postReview pass；check_skill_evidence 2.25.0 待验证；320 仅静态；未上传/未提审。",
       "reviewAfter": "用户 390/320 真机看 reminder 末尾、筛选 sheet、产品库/线索；确认后继续选型/我的；上传唯一入口 scripts/release.sh 需用户明确允许；不提交审核。"
+    },
+    {
+      "id": "R-029",
+      "title": "v2.26 线索标题精简 + 线索详情页",
+      "goalIds": [
+        "G-001",
+        "G-002",
+        "G-005"
+      ],
+      "capabilityIds": [
+        "C-001",
+        "C-003",
+        "C-005",
+        "C-006"
+      ],
+      "status": "implemented",
+      "implementation": [
+        "docs/features/v2.26-lead-detail.md",
+        "docs/reviews/v2.26-lead-detail.md",
+        "docs/product/2027-01-01-lead-detail-v2.26.md",
+        "miniprogram/pages/frontier/frontier.wxml",
+        "miniprogram/pages/frontier/frontier.js",
+        "miniprogram/pages/frontier/frontier.wxss",
+        "miniprogram/utils/frontier-rules.js",
+        "miniprogram/utils/frontier-source.js",
+        "miniprogram/utils/model-meta.js",
+        "miniprogram/package-frontier/pages/lead/lead.js",
+        "miniprogram/package-frontier/pages/lead/lead-view.js",
+        "miniprogram/package-frontier/pages/lead/lead.wxml",
+        "miniprogram/package-frontier/pages/lead/lead.wxss",
+        "miniprogram/package-frontier/pages/lead/lead.json",
+        "miniprogram/app.json",
+        "scripts/check_frontier_ui.js",
+        "scripts/check_frontier_radar.js",
+        "scripts/check_quiet_ui.js",
+        "scripts/check_superdesign_ui.js",
+        "reports/ui-qa/v2.26.json"
+      ],
+      "tests": [
+        "frontier-ui",
+        "superdesign-ui",
+        "quiet-ui",
+        "wechat-ai-handoff",
+        "visual-tokens",
+        "regression-runner-contract"
+      ],
+      "releaseEvidence": [
+        "docs/features/v2.26-lead-detail.md",
+        "docs/reviews/v2.26-lead-detail.md",
+        "reports/ui-qa/v2.26.json",
+        "reports/regression/latest-quick.json",
+        "reports/regression/latest-full.json"
+      ],
+      "baseline": "v2.25 线索：卡片标题为原始 query，无点击/详情页；远端 auto-publish 后主包 headroom 19,965B FAIL",
+      "verification": "product-lead 路由 product-change-loop, role-ui-designer, ui-design-system, ux-ui-review, ai-product-eval；Review 设计 approve + 工程/红队 R1 reject→R2 approve_with_changes（0 blocker）：标题规则/包体压缩/旧门禁/信号关键词/key 保留；实现短标题/org/详情页/decorateLead 子包/压缩主包；Post-review 首轮 fail（query 清洗、unavailable 文案）→修复→pass 0 must_fix；实测 390 线索 7 条+详情+缺 key；门禁 superdesign 196、handoff 96、quiet hashes/覆盖、package 2,075,791B/headroom 21,361；quick 21/21（114954Z）、full 27/27（114957Z）；QA v2.26 postReview pass；check_skill_evidence 2.26.0 通过；320 仅静态；未上传/未提审。",
+      "reviewAfter": "用户 390/320 真机看线索列表/详情/返回/缺 key；确认后继续选型/我的；上传唯一入口 scripts/release.sh 需用户明确允许；不提交审核。"
     }
   ],
   "decisions": [

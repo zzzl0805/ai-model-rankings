@@ -243,7 +243,7 @@ const MP_STYLES = [
   'miniprogram/app.wxss',
   'miniprogram/pages/frontier/frontier.wxss', 'miniprogram/pages/recommend/recommend.wxss', 'miniprogram/pages/mine/mine.wxss', 'miniprogram/pages/detail/detail.wxss',
   'miniprogram/styles/model-landing.wxss', 'miniprogram/styles/board-page.wxss', 'miniprogram/components/board/board.wxss', 'miniprogram/components/region-toggle/region-toggle.wxss',
-  'miniprogram/package-frontier/styles/frontier.wxss', 'miniprogram/package-radar/pages/radar/radar.wxss',
+  'miniprogram/package-frontier/styles/frontier.wxss', 'miniprogram/package-frontier/pages/lead/lead.wxss', 'miniprogram/package-radar/pages/radar/radar.wxss',
   'miniprogram/pages/compare/compare.wxss', 'miniprogram/pages/calculator/calculator.wxss', 'miniprogram/pages/budget/budget.wxss', 'miniprogram/pages/methodology/methodology.wxss',
   'miniprogram/package-about/pages/about/about.wxss', 'miniprogram/package-about/pages/privacy/privacy.wxss'
 ];
@@ -263,6 +263,7 @@ const COVER = [
   ['miniprogram/package-frontier/pages/product/product.wxml', ['miniprogram/package-frontier/styles/frontier.wxss', 'miniprogram/app.wxss']],
   ['miniprogram/package-frontier/pages/search/search.wxml', ['miniprogram/package-frontier/styles/frontier.wxss', 'miniprogram/app.wxss']],
   ['miniprogram/package-frontier/pages/weekly/weekly.wxml', ['miniprogram/package-frontier/styles/frontier.wxss', 'miniprogram/app.wxss']],
+  ['miniprogram/package-frontier/pages/lead/lead.wxml', ['miniprogram/package-frontier/pages/lead/lead.wxss', 'miniprogram/app.wxss']],
   ['miniprogram/package-radar/pages/radar/radar.wxml', ['miniprogram/package-radar/pages/radar/radar.wxss', 'miniprogram/app.wxss']],
   ['miniprogram/pages/board-coding/board-coding.wxml', ['miniprogram/styles/board-page.wxss', 'miniprogram/components/board/board.wxss', 'miniprogram/app.wxss']],
   ['miniprogram/pages/board-image/board-image.wxml', ['miniprogram/styles/board-page.wxss', 'miniprogram/components/board/board.wxss', 'miniprogram/app.wxss']],

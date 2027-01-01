@@ -51,6 +51,27 @@ ok('wxss declarations well-formed', badDecls.length === 0, badDecls.join(' | '))
 ok('js has lead/rest state', js.indexOf('leadEvent') >= 0 && js.indexOf('restEvents') >= 0);
 ok('js has slice for rest events', js.indexOf('events.slice(1)') >= 0);
 
+// v2.26 lead detail page + card wiring
+const leadWxml = fs.readFileSync(path.join(ROOT, 'miniprogram/package-frontier/pages/lead/lead.wxml'), 'utf8');
+const leadWxss = fs.readFileSync(path.join(ROOT, 'miniprogram/package-frontier/pages/lead/lead.wxss'), 'utf8');
+const leadJs = fs.readFileSync(path.join(ROOT, 'miniprogram/package-frontier/pages/lead/lead.js'), 'utf8');
+const leadView = fs.readFileSync(path.join(ROOT, 'miniprogram/package-frontier/pages/lead/lead-view.js'), 'utf8');
+const leadJson = JSON.parse(fs.readFileSync(path.join(ROOT, 'miniprogram/package-frontier/pages/lead/lead.json'), 'utf8'));
+const appCfg = JSON.parse(fs.readFileSync(path.join(ROOT, 'miniprogram/app.json'), 'utf8'));
+const pf = (appCfg.subpackages || []).filter(function (x) { return x.root === 'package-frontier'; })[0] || { pages: [] };
+ok('lead detail route registered', pf.pages.indexOf('pages/lead/lead') >= 0 && leadJson.navigationBarTitleText === '线索详情');
+ok('frontier lead card opens detail with concise fields', /data-key="\{\{item\.key\}\}"/.test(wxml) && /bindtap="openLead"/.test(wxml) && /class="lead-q">\{\{item\.title\}\}/.test(wxml) && /\{\{item\.org\}\}/.test(wxml) && /class="lead-arrow"/.test(wxml) && /aria-label="查看线索详情：\{\{item\.title\}\}"/.test(wxml) && /openLead:function/.test(js) && js.indexOf('/package-frontier/pages/lead/lead?key=') >= 0);
+ok('lead detail honest fields/copy (no fabricated data)', leadWxml.indexOf('信号关键词') >= 0 && leadWxml.indexOf('未官方核实') >= 0 && leadWxml.indexOf('官方匹配') >= 0 && leadWxml.indexOf('平台候选') >= 0 && leadWxml.indexOf('官方候选：等待回源确认的官方来源条目。') >= 0 && leadWxml.indexOf('平台候选：本页已收录的前沿条目。') >= 0 && leadWxml.indexOf('原始线索') < 0 && !/rawValue|metric|http/i.test(leadWxml + leadJs + leadView));
+ok('lead detail states + handlers', /wx:if="\{\{unavailable\}\}"/.test(leadWxml) && leadWxml.indexOf('线索数据暂未加载，请返回前沿重试') >= 0 && /wx:elif="\{\{notFound\}\}"/.test(leadWxml) && /wx:elif="\{\{lead\}\}"/.test(leadWxml) && /onLoad:\s*function/.test(leadJs) && /onShow:\s*function/.test(leadJs) && /onCloudDataReady:\s*function/.test(leadJs) && leadJs.indexOf('source.getLeadCandidates') >= 0 && leadJs.indexOf('decodeURIComponent') >= 0);
+ok('lead detail wxss self-contained Linear', leadWxss.indexOf('page{background:var(--q-lin-canvas);}') >= 0 && !/@import/.test(leadWxss) && leadWxss.indexOf('.lead-title{') >= 0 && /font-size:20px/.test(leadWxss) && !/display\s*:\s*none|opacity\s*:\s*0/.test(leadWxss) && !/#[0-9A-Fa-f]{3,8}/.test(leadWxss));
+(function leadDetailBalance() {
+  const tags = []; const re = /<\/?([a-zA-Z][\w-]*)(?:\s[^<>]*?)?\/?>/g; let m;
+  while ((m = re.exec(leadWxml))) { const raw = m[0], name = m[1]; if (raw.endsWith('/>')) continue; if (raw[1] === '/') { if (tags.pop() !== name) { ok('lead wxml tag balance', false, name); return; } } else tags.push(name); }
+  ok('lead wxml tag balance', tags.length === 0, tags.join(','));
+  const cls = new Set(); leadWxml.replace(/class="([^"]+)"/g, (_, v) => { v.split('{{')[0].split(/\s+/).forEach(function (c) { if (c) cls.add(c); }); });
+  const miss = Array.from(cls).filter(function (c) { return leadWxss.indexOf('.' + c) < 0 && fs.readFileSync(path.join(ROOT, 'miniprogram/app.wxss'), 'utf8').indexOf('.' + c) < 0; });
+  ok('lead wxml classes styled', miss.length === 0, miss.join(','));
+})();
 // Lightweight WXML tag balance check
 const tags = [];
 const re = /<\/?([a-zA-Z][\w-]*)(?:\s[^<>]*?)?\/?>/g;

@@ -9,8 +9,8 @@ const { execFileSync } = require('child_process');
 const ROOT = path.resolve(__dirname, '..');
 const ARGS = process.argv.slice(2);
 
-const ROUTE_HASH = 'ad42a9ef8e5eb429288a93808a05a23c30e3eb7cc8b12d012d9cf6a320b2fa87';
-const TITLE_HASH = '12f844937408052263f6f4bfeed336c27bdf13092c34ed19c3d6f157a5fbedc2';
+const ROUTE_HASH = '5016a030c212c0fdfc10e90290af0bceb827e3cd35b0f8a624dad2d87888842d';
+const TITLE_HASH = 'b6bb003f5e6de57b3bbd2328107f39ce2da2aeb16e6f4fbe53b83cc3da43cafc';
 const TAB_HASH = '9132622030c77f068e519c01eaec7166a46cd7e3e7bf0499bd43d3d7e4b1c151';
 
 const QP_CSS = [
@@ -22,6 +22,7 @@ const QP_CSS = [
   'miniprogram/package-frontier/styles/frontier.wxss',
   'miniprogram/package-frontier/pages/search/search.wxss',
   'miniprogram/package-frontier/pages/weekly/weekly.wxss',
+  'miniprogram/package-frontier/pages/lead/lead.wxss',
   'miniprogram/styles/model-landing.wxss',
   'miniprogram/styles/board-page.wxss',
   'miniprogram/components/region-toggle/region-toggle.wxss',
@@ -84,6 +85,11 @@ const FIXED_COPY = {
   'miniprogram/package-frontier/pages/weekly/weekly.wxml': [
     '公开来源与数据快照，非真人访谈；每条可点进来源；不展示投资卡，不构成投资建议。',
     '内容依据公开来源与合成研究假设，不是真人访谈；价格为页面快照，以官方为准；开源不等于免费或可商用。'
+  ],
+  'miniprogram/package-frontier/pages/lead/lead.wxml': [
+    '线索来自公开信号雷达，未经官方回源确认，仅作观察，不代表官方发布，不构成投资建议。',
+    '仅展示信号关键词、来源、信号分与核对状态；不展示媒体正文、不采集用户搜索词、不触发订阅提醒。',
+    '线索数据暂未加载，请返回前沿重试'
   ],
   'miniprogram/templates/model-landing.wxml': [
     '排名：LMArena · 构建于 {{updated}}',
@@ -161,7 +167,8 @@ const REQUIRED = {
   'miniprogram/package-frontier/pages/event/event.wxml': ['event.kindLabel', 'event.claimLabel', 'event.dateText', 'event.headline', 'event.subtitle', 'event.tags', 'event.sourceName', 'event.verifyLabel', 'event.verifyDate', 'event.what', 'event.whatsNew', 'event.unique', 'event.whyFrontier', 'event.howToTry', 'event.actionText', 'event.limits', 'event.env', 'event.skipIf', 'event.cnText', 'event.priceText', 'event.licenseName', 'event.licenseStatus', 'event.priceNote', 'event.cnAvailability', 'event.isInvestor', 'event.marketSignal', 'event.investorLogic', 'event.isEngineer', 'event.cardKind', 'event.affectedText', 'event.fixedText', 'event.cveText', 'event.deprecatedModulesText', 'event.deprecatedBackendsText', 'event.removalVersion', 'event.goodBuild', 'event.badBuild', 'event.culprit', 'event.perfDelta', 'event.repro', 'event.rollback', 'event.affectedSpec', 'event.fixedSpec', 'event.breakingText', 'event.stars', 'event.forks', 'event.language', 'event.pushedAt', 'event.repoUrl', 'event.secondaryEvidence', 'event.sourceUrl', 'event.sourceLevelLabel', 'bindtap="onCopySource"', 'bindtap="onCopyCitation"'],
   'miniprogram/package-frontier/pages/product/product.wxml': ['product.introZh', 'product.repoUrl', 'bindtap="onCopyRepo"'],
   'miniprogram/package-frontier/pages/search/search.wxml': ['hasQuery', 'events', 'products', 'bindinput="onInput"', 'bindtap="openEvent"', 'bindtap="openProduct"'],
-  'miniprogram/package-frontier/pages/weekly/weekly.wxml': ['events', 'bindtap="openEvent"']
+  'miniprogram/package-frontier/pages/weekly/weekly.wxml': ['events', 'bindtap="openEvent"'],
+  'miniprogram/package-frontier/pages/lead/lead.wxml': ['lead.title', 'lead.org', 'lead.sourceList', 'lead.reason', 'lead.matchLabel', 'lead.platformLabel', 'lead.observedText', 'lead.key', '信号关键词', '未官方核实']
 };
 
 const HANDLER_PAIRS = [
@@ -174,6 +181,7 @@ const HANDLER_PAIRS = [
   ['miniprogram/package-frontier/pages/product/product.wxml', 'miniprogram/package-frontier/pages/product/product.js'],
   ['miniprogram/package-frontier/pages/search/search.wxml', 'miniprogram/package-frontier/pages/search/search.js'],
   ['miniprogram/package-frontier/pages/weekly/weekly.wxml', 'miniprogram/package-frontier/pages/weekly/weekly.js'],
+  ['miniprogram/package-frontier/pages/lead/lead.wxml', 'miniprogram/package-frontier/pages/lead/lead.js'],
   ['miniprogram/components/board/board.wxml', 'miniprogram/components/board/board.js'],
   ['miniprogram/components/region-toggle/region-toggle.wxml', 'miniprogram/components/region-toggle/region-toggle.js'],
   ['miniprogram/templates/model-landing.wxml', 'miniprogram/utils/landing-page.js']
@@ -189,6 +197,7 @@ const CLASS_COVERAGE = [
   ['miniprogram/package-frontier/pages/product/product.wxml', ['miniprogram/package-frontier/styles/frontier.wxss', 'miniprogram/app.wxss']],
   ['miniprogram/package-frontier/pages/search/search.wxml', ['miniprogram/package-frontier/styles/frontier.wxss', 'miniprogram/app.wxss']],
   ['miniprogram/package-frontier/pages/weekly/weekly.wxml', ['miniprogram/package-frontier/styles/frontier.wxss', 'miniprogram/app.wxss']],
+  ['miniprogram/package-frontier/pages/lead/lead.wxml', ['miniprogram/package-frontier/pages/lead/lead.wxss', 'miniprogram/app.wxss']],
   ['miniprogram/templates/model-landing.wxml', ['miniprogram/styles/model-landing.wxss', 'miniprogram/app.wxss']],
   ['miniprogram/components/board/board.wxml', ['miniprogram/components/board/board.wxss']],
   ['miniprogram/components/region-toggle/region-toggle.wxml', ['miniprogram/components/region-toggle/region-toggle.wxss']]
