@@ -11,6 +11,7 @@
  *
  * Env:
  *   WECHAT_CLI              devtools cli path (tests/failure injection)
+ *   WECHAT_AUTOMATOR_WS     connect to existing automation port (skip launch; e.g. ws://127.0.0.1:9422)
  *   CHECK_PAGES_COUNT_FILE  optional path; writes {pages, errors, ok}
  *
  * Exit: 0 all pages clean / 1 any gate failure.
@@ -25,6 +26,7 @@ const ROOT = path.resolve(__dirname, '..');
 const MP_ROOT = path.join(ROOT, 'miniprogram');
 const APP_JSON = path.join(MP_ROOT, 'app.json');
 const CLI = process.env.WECHAT_CLI || '/Applications/wechatwebdevtools.app/Contents/MacOS/cli';
+const WS_ENDPOINT = process.env.WECHAT_AUTOMATOR_WS || '';
 const COUNT_FILE = process.env.CHECK_PAGES_COUNT_FILE || '';
 
 const PAGE_EXTS = ['.js', '.json', '.wxml', '.wxss'];
@@ -221,12 +223,14 @@ async function main() {
   }
 
   startTotalWatchdog();
-  const instance = await withTimeout(automator.launch({
-    cliPath: CLI,
-    projectPath: ROOT,
-    trustProject: true,
-    timeout: LAUNCH_TIMEOUT_MS
-  }), LAUNCH_TIMEOUT_MS, 'launch');
+  const instance = await withTimeout(WS_ENDPOINT
+    ? automator.connect({ wsEndpoint: WS_ENDPOINT })
+    : automator.launch({
+      cliPath: CLI,
+      projectPath: ROOT,
+      trustProject: true,
+      timeout: LAUNCH_TIMEOUT_MS
+    }), LAUNCH_TIMEOUT_MS, WS_ENDPOINT ? 'connect' : 'launch');
   mp = instance;
   attachErrorListeners(instance);
   console.log('automator launched');
