@@ -88,7 +88,7 @@
       <view class="q-navrow" style="padding-right:{{menuRight}}px;">
         <view wx:if="{{curatedPicks && curatedPicks.primary}}" class="back-btn" bindtap="onBackToCurated" hover-class="btn-hover" aria-role="button" aria-label="返回精选"><text class="back-arrow">←</text><text>精选</text></view>
         <text class="full-title">{{agentActive ? '模型结果' : (searchMode ? '搜索结果' : '完整榜单')}}</text>
-        <view class="morebtn" bindtap="openMore" hover-class="btn-hover" aria-role="button" aria-label="更多"><view class="icon-more"><text></text><text></text><text></text></view></view>
+        <view class="morebtn" bindtap="openMore" hover-class="btn-hover" aria-role="button" aria-label="更多排行"><text class="morebtn-label">更多</text><view class="morebtn-caret"></view></view>
       </view>
       <view class="full-sub">
         <text wx:if="{{lastUpdated}}" class="q-updated" aria-role="text" aria-label="{{lastUpdated}} 快照"><text class="sd-live-dot"></text>{{lastUpdatedShort}} 快照</text>

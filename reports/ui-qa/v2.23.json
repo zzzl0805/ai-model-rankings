@@ -12,7 +12,8 @@
   },
   "screenshots": [
     "/tmp/v223-390-home.png",
-    "/tmp/v223-390-full.png"
+    "/tmp/v223-390-full.png",
+    "/tmp/v223-390-full-more.png"
   ],
   "measurements": [
     {
@@ -70,6 +71,15 @@
       "screen": "full",
       "element": "search list head",
       "text": "匹配结果 (WXML static)"
+    },
+    {
+      "screen": "full",
+      "element": "morebtn",
+      "text": "更多 ▾",
+      "rect": "44x44",
+      "background": "transparent",
+      "border": "0",
+      "aria": "更多排行"
     }
   ],
   "contrast": {
