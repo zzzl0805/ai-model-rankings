@@ -13,7 +13,7 @@ const { spawnSync } = require('child_process');
 const ROOT = path.resolve(__dirname, '..');
 const BASELINE_PATH = path.join(ROOT, 'testing/baselines/visual_style_baseline.json');
 const SHOT_DIR = '/tmp/ai-ui-shots-v2.20';
-const LEGACY_REMOVED_KEYS = ['index.featurepill', 'index.today', 'index.eloColor', 'index.filterBorder', 'index.headerBgImage', 'index.pageBg'];
+const LEGACY_REMOVED_KEYS = ['index.featurepill', 'index.today', 'index.eloColor', 'index.filterBorder', 'index.headerBgImage', 'index.pageBg', 'frontier.pillOn', 'frontier.onlySubOn'];
 const WRITE = process.argv.includes('--write-baseline');
 const SELFTEST = process.argv.includes('--self-test');
 const CLI = process.env.WECHAT_CLI || '/Applications/wechatwebdevtools.app/Contents/MacOS/cli';
@@ -178,13 +178,13 @@ if (SELFTEST) {
     hd = await styleOf('.q-header', ['background-image']); ok('frontier header flat no gradient', hd && (hd['background-image'] || 'none') === 'none', JSON.stringify(hd)); record('frontier.headerBgImage', hd && hd['background-image']);
     let lead = await styleOf('.lead-card', ['background-color', 'border-top-color', 'border-radius', 'box-shadow']);
     ok('frontier lead card soft lavender + hairline + no shadow', lead && lead['background-color'] === RGB.linSurface2 && lead['border-top-color'] === RGB.linHairlineStrong && (lead['box-shadow'] || 'none') === 'none' && parseFloat(lead['border-radius']) >= 14, JSON.stringify(lead)); record('frontier.leadCard', lead);
-    let qp = await styleOf('.q-pill.on', ['background-color', 'color', 'border-top-color']);
-    ok('frontier active pill soft lavender', qp && qp['background-color'] === RGB.linAccentSoft && qp.color === RGB.linAccentText && qp['border-top-color'] === RGB.linAccentText, JSON.stringify(qp)); record('frontier.pillOn', qp);
-    try { await page.callMethod('onToggleOnlySubscribed'); await sleep(250); } catch (e) {}
-    let os = await styleOf('.q-onlysub.on', ['background-color', 'color', 'border-top-color']);
-    ok('frontier onlysub on soft lavender', os && os['background-color'] === RGB.linAccentSoft && os.color === RGB.linAccentText && os['border-top-color'] === RGB.linAccentText, JSON.stringify(os)); record('frontier.onlySubOn', os);
-    try { await page.callMethod('onToggleOnlySubscribed'); await sleep(200); } catch (e) {}
-    ok('frontier solid-blue CTA count <= 1', (await solidBlueCount(['.q-pill.on', '.q-onlysub.on', '.reminder-btn'])) <= 1);
+    let qp = await styleOf('.filterbtn', ['background-color', 'color', 'border-top-color', 'height']);
+    ok('frontier filter button 28 + control', qp && parseFloat(qp.height) >= 28 && qp['border-top-color'] === RGB.linControl, JSON.stringify(qp)); record('frontier.filterBtn', qp);
+    try { await page.callMethod('openFilter'); await sleep(300); } catch (e) {}
+    let os = await styleOf('.sheet-item.sheet-on', ['background-color', 'color', 'border-top-color', 'min-height']);
+    ok('frontier sheet selected soft lavender + 44', os && os['background-color'] === RGB.linAccentSoft && os.color === RGB.linAccentText && os['border-top-color'] === RGB.linAccentText && parseFloat(os['min-height']) >= 44, JSON.stringify(os)); record('frontier.sheetOn', os);
+    try { await page.callMethod('closeFilter'); await sleep(200); } catch (e) {}
+    ok('frontier solid-accent CTA count <= 1', (await solidBlueCount(['.filterbtn.on', '.reminder-btn'])) <= 1);
     await overflowCheck('frontier', sys);
 
     // 3. recommend

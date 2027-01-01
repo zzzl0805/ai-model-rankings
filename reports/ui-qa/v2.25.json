@@ -1,0 +1,92 @@
+{
+  "version": "v2.25",
+  "skills": [
+    "role-ui-designer",
+    "ui-design-system",
+    "ux-ui-review",
+    "ai-product-eval"
+  ],
+  "viewports": {
+    "390": "devtools-screenshot-rect (2027-01-01)",
+    "320": "static (segrow row/nowrap, filterbtn-label ellipsis, sheet grid wrap, reminder feed-end only; no new media block)"
+  },
+  "screenshots": [
+    "/tmp/v225-390-feed.png",
+    "/tmp/v225-390-sheet.png",
+    "/tmp/v225-390-lib.png",
+    "/tmp/v225-390-radar.png"
+  ],
+  "measurements": [
+    {
+      "screen": "feed",
+      "element": "q-search",
+      "top": 111,
+      "bottom": 155
+    },
+    {
+      "screen": "feed",
+      "element": "segrow",
+      "top": 159,
+      "bottom": 195,
+      "height": 36
+    },
+    {
+      "screen": "feed",
+      "element": "filterbtn",
+      "top": 163,
+      "bottom": 191,
+      "height": 28,
+      "hit": "::after -9px => 44",
+      "text": "筛选"
+    },
+    {
+      "screen": "feed",
+      "element": "lead-card",
+      "top": 203,
+      "bottom": 497,
+      "previous_top": 302,
+      "delta": -99
+    },
+    {
+      "screen": "feed",
+      "element": "reminder-bar feed-end",
+      "top": 719,
+      "bottom": 766,
+      "note": "only feed, after content; not on lib/radar"
+    },
+    {
+      "screen": "filter sheet",
+      "note": "视角 关注者/工程师/投资人 + hint; 内容主题 全部/新东西(关注者); 订阅 toggle; 重置筛选; items min-height 44; openFilter/closeFilter"
+    },
+    {
+      "screen": "lib",
+      "note": "no filterbtn/lens/pills; only search + product list; empty copy 换一个关键词看看"
+    },
+    {
+      "screen": "radar",
+      "note": "no search/filterbtn/reminder; stats 线索 N 条 · 未官方核实"
+    },
+    {
+      "screen": "320 static",
+      "note": "seg 146 + gap 4 + filterbtn max ~142 with ellipsis <=296; sheet grid wrap; reminder feed-end only"
+    },
+    {
+      "screen": "frontier",
+      "element": "320 feed-end",
+      "note": "reminder-bar.feed-end margin 12px 12px 0 (specificity 0,2,0) overrides base 16px; seg/filter/sheet grid wrap"
+    }
+  ],
+  "contrast": {
+    "ink/canvas": "16.97",
+    "muted/surface1": "5.78",
+    "accentText/surface2": "5.78",
+    "accentText/accentSoft": "5.32",
+    "white/accent": "4.70",
+    "control/surface1": "4.45"
+  },
+  "golden": {
+    "status": "waiver",
+    "reason": "visual_style_golden baseline 仍为 v2.10（未重写）；frontier 旧 pill/lens 断言已更新为 filterbtn/sheet，legacy keys 已加入；发版前重录/实跑"
+  },
+  "postReview": "pass"
+}

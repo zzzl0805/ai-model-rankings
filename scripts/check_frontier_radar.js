@@ -129,9 +129,9 @@ ok('frontier-source rejects tampered', require(srcPath).getLeadCandidates().item
 const wxml = fs.readFileSync(path.join(ROOT, 'miniprogram/pages/frontier/frontier.wxml'), 'utf8');
 const js = fs.readFileSync(path.join(ROOT, 'miniprogram/pages/frontier/frontier.js'), 'utf8');
 ok('wxml radar segment + copy', wxml.indexOf('data-segment="radar"') >= 0 && wxml.indexOf('线索雷达') >= 0 && wxml.indexOf('未经官方回源确认') >= 0 && wxml.indexOf('不代表官方发布') >= 0 && wxml.indexOf('不构成投资建议') >= 0);
-ok('wxml radar hides official stats/search/reminder/lenses', /wx:if="\{\{segment !== 'radar'\}\}" class="q-search"/.test(wxml) && wxml.indexOf("segment !== 'radar' && wechatReminderEnabled") >= 0 && /wx:if="\{\{segment !== 'radar'\}\}" class="lenses"/.test(wxml) && /wx:if="\{\{segment !== 'radar'\}\}" class="pillrow"/.test(wxml));
+ok('wxml radar hides official search/filter/reminder and shows lead stats', /wx:if="\{\{segment !== 'radar'\}\}" class="q-search"/.test(wxml) && /wx:if="\{\{segment === 'feed' && !agentMode\}\}" class="filterbtn/.test(wxml) && /wx:if="\{\{!agentMode && wechatReminderEnabled && wechatTemplateId\}\}" class="reminder-bar feed-end/.test(wxml) && wxml.indexOf('class="lenses"') < 0 && wxml.indexOf('class="pillrow"') < 0 && wxml.indexOf('class="q-subtip"') < 0);
 ok('wxml radar hides official statsline and shows lead stats', /wx:if="\{\{segment !== 'radar'\}\}" class="q-statsline"/.test(wxml) && /wx:else class="q-statsline">线索 \{\{leadCount\}\} 条 · 未官方核实/.test(wxml) && /class="q-statsline">来源 \{\{sourceLabel\}\} · 本期 \{\{eventCount\}\} 条 · \{\{productCount\}\} 个产品/.test(wxml));
-ok('wxml q-subtip hidden in radar', /segment !== 'radar' && onlySubscribed && !subscribedLenses.length/.test(wxml));
+ok('wxml filter sheet only rendered when opened (not radar-only)', /wx:if="\{\{showFilter\}\}" class="sheet-mask"/.test(wxml) && wxml.indexOf('还没有订阅视角，去「我的」设置') >= 0);
 ok('wxml product block explicit elif', wxml.indexOf('wx:elif="{{segment === \'lib\'}}"') >= 0);
 const radarTail = wxml.slice(wxml.indexOf('class="lead-list"'), wxml.indexOf('class="q-foot"'));
 ok('wxml no external link/copy in radar', wxml.indexOf('class="lead-list"') >= 0 && radarTail.indexOf('bindtap') < 0 && js.indexOf('匹配官方候选（未核实）') >= 0);

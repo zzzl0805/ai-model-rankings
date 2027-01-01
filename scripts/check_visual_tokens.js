@@ -170,8 +170,9 @@ const controlChecks = [
   ['miniprogram/pages/index/index.wxss', '.filtercap'], ['miniprogram/pages/index/index.wxss', '.searchinline'],
   ['miniprogram/pages/index/index.wxss', '.morebtn'], ['miniprogram/pages/index/index.wxss', '.search-chip'],
   ['miniprogram/pages/index/index.wxss', '.sheet-item'], ['miniprogram/pages/index/index.wxss', '.more-chip'],
-  ['miniprogram/pages/frontier/frontier.wxss', '.q-search'], ['miniprogram/pages/frontier/frontier.wxss', '.q-pill'],
-  ['miniprogram/pages/frontier/frontier.wxss', '.q-onlysub'], ['miniprogram/pages/frontier/frontier.wxss', '.seg-item.on'],
+  ['miniprogram/pages/frontier/frontier.wxss', '.q-search'], ['miniprogram/pages/frontier/frontier.wxss', '.filterbtn'],
+  ['miniprogram/pages/frontier/frontier.wxss', '.sheet-item'], ['miniprogram/pages/frontier/frontier.wxss', '.sheet-toggle'],
+  ['miniprogram/pages/frontier/frontier.wxss', '.sheet-reset'], ['miniprogram/pages/frontier/frontier.wxss', '.seg-item.on'],
   ['miniprogram/pages/recommend/recommend.wxss', '.budget-entry'], ['miniprogram/pages/recommend/recommend.wxss', '.select-link'],
   ['miniprogram/pages/recommend/recommend.wxss', '.back-btn'], ['miniprogram/pages/recommend/recommend.wxss', '.count-btn'],
   ['miniprogram/pages/recommend/recommend.wxss', '.count-active'],
@@ -199,8 +200,8 @@ const regionCss = read('miniprogram/components/region-toggle/region-toggle.wxss'
 ok('region-toggle active border control literal', /\.rt-on\s*\{[^}]*border-color:\s*#6E878E/i.test(regionCss));
 const sheetOn = ruleBlock(read('miniprogram/pages/index/index.wxss'), '.sheet-on');
 ok('sheet-on soft blue (not solid) index', /background:\s*var\(--q-blue-soft\)/.test(sheetOn) && /color:\s*var\(--q-blue\)/.test(sheetOn) && /border-color:\s*var\(--q-blue\)/.test(sheetOn), sheetOn.slice(0, 100));
-const onlySubOn = ruleBlock(read('miniprogram/pages/frontier/frontier.wxss'), '.q-onlysub.on');
-ok('q-onlysub on soft blue + boundary', /background:\s*var\(--q-blue-soft\)/.test(onlySubOn) && /border-color:\s*var\(--q-blue\)/.test(onlySubOn) && /color:\s*var\(--q-blue\)/.test(onlySubOn), onlySubOn.slice(0, 100));
+const filterOn = ruleBlock(read('miniprogram/pages/frontier/frontier.wxss'), '.filterbtn.on');
+ok('filterbtn on soft blue + boundary', /background:\s*var\(--q-blue-soft\)/.test(filterOn) && /border-color:\s*var\(--q-blue\)/.test(filterOn) && /color:\s*var\(--q-blue\)/.test(filterOn), filterOn.slice(0, 100));
 
 /* 4) icons: dimensions/size/pixel colors (alpha >=250, target ratio >=95%, old color = 0) */
 function decodePng(file) {

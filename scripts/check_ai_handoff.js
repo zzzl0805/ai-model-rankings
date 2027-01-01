@@ -381,6 +381,47 @@ fr2.onLoad({});
 ok('frontier empty payload shows empty agent state', fr2.data.filteredEvents.length === 0 && fr2.data.leadEvent === null && fr2.data.eventCount === 0 && !!fr2._agentFrontier);
 
 
+// ---------- 4b) frontier filter redesign behavior (v2.25) ----------
+(function testFrontierFilterRedesign() {
+  const app = makeApp({});
+  const ctx = loadPage('pages/frontier/frontier.js', app, 41);
+  ctx.onLoad({});
+  ok('frontier filter default summarized', ctx.data.view === 'generalist' && ctx.data.preset === 'all' && ctx.data.filterActive === false && ctx.data.filterSummary === '筛选' && ctx.data.showFilter === false && ctx.data.agentMode === false);
+  ctx.setPreset({ currentTarget: { dataset: { id: 'select_launch' } } });
+  ok('frontier preset cannot switch view / invalid combo ignored', ctx.data.view === 'generalist' && ctx.data.preset === 'all');
+  ctx.setView({ currentTarget: { dataset: { view: 'engineer' } } });
+  ok('frontier engineer view summary + results', ctx.data.view === 'engineer' && ctx.data.preset === 'all' && ctx.data.filterActive === true && ctx.data.filterSummary === '工程师' && ctx.data.filteredEvents.length > 0);
+  ctx.setPreset({ currentTarget: { dataset: { id: 'select_launch' } } });
+  ok('frontier engineer + launch multi summary', ctx.data.preset === 'select_launch' && ctx.data.filterSummary === '已筛 2 项' && ctx.data.filteredEvents.length > 0);
+  ctx.setView({ currentTarget: { dataset: { view: 'generalist' } } });
+  ok('frontier switching view resets incompatible preset', ctx.data.view === 'generalist' && ctx.data.preset === 'all' && ctx.data.filterSummary === '筛选');
+  ctx.setView({ currentTarget: { dataset: { view: 'investor' } } });
+  ok('frontier investor has real signal and no false empty', ctx.data.view === 'investor' && ctx.data.investorEmpty === false && ctx.data.filteredEvents.length > 0);
+  ctx.setView({ currentTarget: { dataset: { view: 'generalist' } } });
+  ctx.setData({ subscribedLenses: ['investor'] });
+  ctx.onToggleOnlySubscribed();
+  ok('frontier onlySubscribed auto-selects subscribed view', ctx.data.onlySubscribed === true && ctx.data.view === 'investor' && ctx.data.preset === 'all');
+  ctx.setView({ currentTarget: { dataset: { view: 'engineer' } } });
+  ok('frontier choosing unsubscribed view turns off onlySubscribed', ctx.data.onlySubscribed === false && ctx.data.view === 'engineer');
+  ctx.openFilter();
+  ok('frontier openFilter shows sheet', ctx.data.showFilter === true);
+  ctx.setView({ currentTarget: { dataset: { view: 'investor' } } });
+  ok('frontier filter actions keep sheet open', ctx.data.showFilter === true && ctx.data.view === 'investor');
+  ctx.setSegment({ currentTarget: { dataset: { segment: 'lib' } } });
+  ok('frontier setSegment closes sheet', ctx.data.showFilter === false && ctx.data.segment === 'lib');
+  ctx.setSegment({ currentTarget: { dataset: { segment: 'feed' } } });
+  ctx.setView({ currentTarget: { dataset: { view: 'investor' } } });
+  ctx.setData({ onlySubscribed: true, subscribedLenses: ['investor'] });
+  ctx.resetFilters();
+  ok('frontier resetFilters resets all + clears agent sheet', ctx.data.view === 'generalist' && ctx.data.preset === 'all' && ctx.data.onlySubscribed === false && ctx.data.filterSummary === '筛选');
+  ctx.applyAgentPayload && null;
+  ctx._agentFrontier = { kind: 'frontier', frontierDate: '2026-12-27', rows: [] };
+  ctx.renderAgentFrontier();
+  ok('frontier agent mode hides filter/sheet', ctx.data.agentMode === true && ctx.data.filterActive === false && ctx.data.filterSummary === '筛选' && ctx.data.showFilter === false);
+  ctx.resetFilters();
+  ok('frontier resetFilters clears agent mode', !ctx._agentFrontier && ctx.data.agentMode === false);
+})();
+
 // ---------- 5) task empty state + manual clear coverage + onShow pref persistence ----------
 (function testTaskEmptyAndClears() {
   const taskEmpty = resolveApi('findModelForTask.js', { task: 'coding', budget: 0.00001, currency: 'USD' });

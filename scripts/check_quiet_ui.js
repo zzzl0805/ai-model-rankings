@@ -429,7 +429,8 @@ ok('small links/chips get 44px hit expansion', /\.q-weekly::after\s*\{[^}]*top:\
   /\.search-chip::after\s*\{[^}]*top:\s*-6px/.test(iCss) &&
   /\.search-chip\s*\{[^}]*min-height:\s*44px/.test(rCss) &&
   /\.section-action\s*\{[^}]*min-height:\s*44px/.test(mCss) &&
-  /\.lens::after\s*\{[^}]*top:\s*-8px[^}]*bottom:\s*-8px/.test(fCss) && /\.lens\s*\{[^}]*height:\s*28px[^}]*min-height:\s*28px/.test(fCss));
+  /\.filterbtn::after\s*\{[^}]*top:\s*-9px[^}]*bottom:\s*-9px/.test(fCss) && /\.filterbtn\s*\{[^}]*height:\s*28px/.test(fCss));
+ok('frontier sheet 44 controls', /\.sheet-item\s*\{[^}]*min-height:\s*44px/.test(read('miniprogram/pages/frontier/frontier.wxss')) && /\.sheet-toggle\s*\{[^}]*min-height:\s*44px/.test(read('miniprogram/pages/frontier/frontier.wxss')) && /\.sheet-done\s*\{[^}]*min-height:\s*44px/.test(read('miniprogram/pages/frontier/frontier.wxss')) && /\.sheet-reset\s*\{[^}]*min-height:\s*44px/.test(read('miniprogram/pages/frontier/frontier.wxss')));
 ok('320 media rules present', ['miniprogram/pages/index/index.wxss', 'miniprogram/pages/frontier/frontier.wxss', 'miniprogram/pages/detail/detail.wxss', 'miniprogram/pages/recommend/recommend.wxss'].every(function (f) { return read(f).indexOf('@media (max-width: 340px)') >= 0; }));
 ok('index 320 does not hide overview/scene', !/@media[\s\S]*?\.(today|scenerail)[^{]*\{[^}]*display\s*:\s*none/.test(read('miniprogram/pages/index/index.wxss')));
 
@@ -458,7 +459,7 @@ ok('dynamic classes wired', /row-top/.test(read('miniprogram/pages/index/index.w
   /count-active/.test(read('miniprogram/pages/recommend/recommend.wxml')) && /action-on/.test(read('miniprogram/pages/detail/detail.wxml')) &&
   /dirty/.test(read('miniprogram/pages/mine/mine.wxml')) && /rt-on/.test(allQpCss));
 ok('data-* attributes kept', /data-segment="feed"/.test(read('miniprogram/pages/frontier/frontier.wxml')) &&
-  /data-view="generalist"/.test(read('miniprogram/pages/frontier/frontier.wxml')) &&
+  /data-view="\{\{item\.id\}\}"/.test(read('miniprogram/pages/frontier/frontier.wxml')) &&
   /data-id="all"/.test(read('miniprogram/pages/frontier/frontier.wxml')) &&
   /data-name="\{\{item\.name\}\}"/.test(read('miniprogram/pages/index/index.wxml')) &&
   /data-path="\{\{item\.path\}\}"/.test(read('miniprogram/pages/index/index.wxml')) &&
