@@ -112,3 +112,10 @@ python3 scripts/health_check.py --cloud  # 含云端指针，需开发者工具�
 - **UI 改动强制**：`role-ui-designer` + `ui-design-system`；必须有 `reports/ui-qa/v<major.minor>.json`（skills / 390+320 viewports / screenshots / measurements / contrast / golden run 或 waiver / Post-review pass）。设计评审用 UI 设计师角色，不用 general-purpose 顶替。
 - **领域强制（按路径）**：订阅/推送/云函数改动强制 `subscription-ops`；`package-ai`/小微/handoff/frontier 自动管道改动强制 `ai-product-eval`；落地页/榜单/SEO 入口改动强制 `landing-page-review`；UV/增长实验强制 `growth-experiment`。
 - **门禁**：`scripts/release.sh` 在上传前跑 `node scripts/check_skill_evidence.js <version>`；quick 回归含 `skill-evidence-contract`；缺证据不能上传。Post-review 通过后 review 文档必须保留独立一行 `Post-review: pass`（机器标记，不靠自然语言解析）。不要在所有 Edit/Write 上加 hook，只在发布/回归和 UI QA 产物上硬卡。
+
+## 产品七问门禁（2027-01-01 起，L1+ 硬门禁）
+
+- **L1+ feature 必须填写 `## 0.3 产品七问`**：用户与场景、价值主张与定位、核心体验闭环、内容/数据质量与信任、留存与理由、增长与分发、商业化与护城河；状态只允许 `[已明确]/[待验证假设]/[不适用]`，待验证须写验证方式与可测信号，不适用须写具体原因；规则唯一事实源 `docs/ops/product-change-sop.md §3.1`，skill 见 `.claude/skills/product-gates/SKILL.md`。
+- **门禁**：`node scripts/check_product_gates.js <version>` 在 `scripts/release.sh` 上传前强制运行（位于 check_skill_evidence 后、check_pages/upload 前）；quick 回归含 `product-gates-contract`（`--contract --self-test`）；L0 仅校验级别/依据/路径并跳过 0.3。
+- **模板**：`docs/templates/feature.md` 的 `## 0.3 产品七问` 占位（`级别：L?`、`[状态]`）必须替换后才可通过；外部 PM skills 仅作 `references/pm-frameworks.md` 自有摘要参考，不 vendor、不整仓依赖。
+

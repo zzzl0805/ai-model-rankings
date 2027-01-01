@@ -271,3 +271,8 @@
 ## v2.28.0 — 线索产品价值重做（2027-01-01 代码完成，未部署/未上传）
 
 - 线索分类分组、卡片一句话简报、详情五段决策简报（结论/能确认/不能确认+确认信号/三视角/下一步），跨页共享 leadBrief/leadSignalList；Post-review pass；quick/full 通过；headroom 22,234B；不改 schema/云函数/管道。
+
+
+## v2.29.0 — 产品七问强制门禁（2027-01-01 代码完成，未部署/未上传）
+
+- 新增 product-gates skill/参考库、feature §0.3 七问、check_product_gates.js、release.sh/quick suite/pulse/R-032/SOURCES；2.29.0 过、2.28.0 预期失败；Post-review pass；quick 22/22、full 28/28；无产品代码改动。

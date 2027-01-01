@@ -214,3 +214,16 @@ L0 也不得绕过数据安全阀、隐私、平台合规和基础回归。每�
 - **L0 边界**：L0 可跳过方案评审/独立评审，但任何经 `release.sh` 上传的版本都必须有最小 feature 路由 + review/Post-review 记录（`check_skill_evidence` 不豁免）；无 UI 改动不要求 ui-qa。
 - **不建议 PreToolUse 拦截所有编辑**：易绕过且催生填表合规；强制点放在 release/quick 门禁与 UI QA 产物。
 
+## 3.1 产品七问（L1+ 强制；唯一规则源）
+
+- **位置**：L1+ feature 文档必须有 `## 0.3 产品七问`，与 `## 0.1 技能路由` / `## 0.2 技能证据` 同级；入口在 Gate 1 方案评审前填写。
+- **七问**：1 用户与场景、2 价值主张与定位、3 核心体验闭环、4 内容/数据质量与信任、5 留存与理由、6 增长与分发、7 商业化与护城河。
+- **状态**：只允许 `[已明确]` / `[待验证假设]` / `[不适用]`；每条正文 ≥10 非空白字符；禁止空话/占位/复制；正文需含对应方向词（见 `scripts/check_product_gates.js`）。
+- **待验证假设**：正文须含“验证” + 方法/指标/周期类词 + 可测信号（数字+单位如 `%/天/周/月/季度`，或 `≥/≤/目标/基线/阈值` + 数字）。
+- **不适用**：正文以 `原因：` 开头、≥10 字并含具体类型词（纯内部/仅内部/纯文档/内部流程/工具链等）；L2/L3 仅“纯内部重构：”例外可 1-4 全不适用，且须 Capability ID + 仅内部路径（`miniprogram/utils/**`、`scripts/**`、`tests/**`，无 UI/数据/云函数）。
+- **分级**：
+  * L0：跳过 0.3；依据须含 错别字/纯文案/单页微样式/无逻辑小修；正向代码路径仅限 miniprogram 下 `*.wxml`/`*.wxss`（排除 `app.wxss`、`styles/tokens.wxss`；JS 文案按 L1）。
+  * L1：1-2 不得“不适用”；3-7 最多 3 项“不适用”；其余按状态/内容规则。
+  * L2/L3：1-4 必须 `[已明确]`（纯内部重构例外除外）；5-7 可已明确/待验证/不适用。
+- **命令与接线**：`node scripts/check_product_gates.js <version>`（`release.sh` 在 `check_skill_evidence` 后、`check_pages`/upload 前强制）；`--contract --self-test` 纳入 quick 回归 `product-gates-contract`；模板占位（`级别：L?`、`[状态]`）必须失败。
+- **与现有门禁关系**：不替代 `check_skill_evidence`（路由/UI QA/Post-review）；本门禁只检查产品七问；模板/技能/参考库：`.claude/skills/product-gates/`（参考库仅自有摘要+链接+许可提示，不 vendor）。

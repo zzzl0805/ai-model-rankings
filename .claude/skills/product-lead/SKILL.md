@@ -82,3 +82,8 @@ description: 本项目的产品负责人（主脑）。当用户要讨论产品�
 - 订阅/推送/云函数：加 `subscription-ops`；`package-ai`/小微/handoff/frontier LLM 管道：加 `ai-product-eval`。
 - UV/留存/转化实验：加 `growth-experiment`；版本/周月复盘：加 `pm-metrics-review`；真实用户研究才加 `role-ux-researcher`/`pm-synthesize-research`。
 - 无路由记录不得进入方案评审或实现；`scripts/check_skill_evidence.js` 会在上传前检查 `§0.1` 与 `§0.2`。
+
+
+## 产品七问（L1+ 强制；配合 product-gates）
+
+在路由输出/进入 `product-change-loop` 前，先写 feature 文档 `## 0.3 产品七问`（7 个方向；状态 `[已明确]/[待验证假设]/[不适用]`），并跑 `node scripts/check_product_gates.js <version>`；细则见 `.claude/skills/product-gates/SKILL.md` 与 `docs/ops/product-change-sop.md §3.1`。

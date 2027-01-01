@@ -873,6 +873,42 @@
       "baseline": "无技能证据门禁；L1+ 路由/UI QA/Post-review 可被跳过",
       "threshold": "contract + self-test 全过（缺路由/缺QA/pending 均被拒）",
       "report": "stdout + regression JSON"
+    },
+    {
+      "id": "product-gates-contract",
+      "layer": "L1",
+      "tier": "quick",
+      "required": true,
+      "command": [
+        "node",
+        "scripts/check_product_gates.js",
+        "--contract",
+        "--self-test"
+      ],
+      "goalIds": [
+        "G-001",
+        "G-002",
+        "G-005"
+      ],
+      "capabilityIds": [
+        "C-005",
+        "C-006"
+      ],
+      "triggers": [
+        "CLAUDE.md",
+        "docs/templates/feature.md",
+        "docs/ops/product-change-sop.md",
+        ".claude/skills/product-gates/**",
+        ".claude/skills/product-lead/SKILL.md",
+        ".claude/skills/product-change-loop/SKILL.md",
+        "scripts/check_product_gates.js",
+        "scripts/release.sh",
+        "testing/regression.config.json",
+        "docs/product/SOURCES.md"
+      ],
+      "baseline": "无产品七问门禁；L1+ feature 可跳过 7 方向价值校验",
+      "threshold": "contract + self-test 全过（缺七问/占位/空话/分级绕过/接线缺失均被拒）",
+      "report": "stdout + regression JSON"
     }
   ],
   "pulse": [
@@ -1044,14 +1080,24 @@
         "tests/**",
         "scripts/regression_runner.py",
         "scripts/check_deploy_consistency.py",
-        "scripts/goal_review.py"
+        "scripts/goal_review.py",
+        ".claude/skills/product-gates/**",
+        ".claude/skills/product-lead/**",
+        ".claude/skills/product-change-loop/**",
+        "docs/templates/feature.md",
+        "docs/ops/product-change-sop.md",
+        "scripts/check_product_gates.js",
+        "scripts/release.sh",
+        "docs/product/SOURCES.md",
+        "CLAUDE.md"
       ],
       "suites": [
         "regression-contract",
         "smoke",
         "deploy-consistency",
         "frontier-ui",
-        "skill-evidence-contract"
+        "skill-evidence-contract",
+        "product-gates-contract"
       ]
     },
     {

@@ -22,7 +22,7 @@ L0 也要做基础回归、数据安全阀、隐私/平台合规检查。级别�
 
 ## 强制流程
 
-1. 读 SOP；L1+ 先写 `docs/features/v<版本>-<主题>.md`（模板 `docs/templates/feature.md`）。
+1. 读 SOP；L1+ 先写 `docs/features/v<版本>-<主题>.md`（模板 `docs/templates/feature.md`），并填写 `## 0.3 产品七问`（product-gates；L1+ 必填，规则见 SOP §3.1）。
 2. 在 `docs/reviews/v<版本>-<主题>.md` 登记 reviewer manifest（角色/agent id/pending）。
 3. 并行分派只读评审，互不可见：
    - L1：1 个评审
@@ -57,3 +57,5 @@ L0 也要做基础回归、数据安全阀、隐私/平台合规检查。级别�
 - L1+ 改动必须先有 `product-lead` 的路由结论，并写入 feature 文档 `## 0.1 技能路由`（主导技能 + 本次启用技能）和 `## 0.2 技能证据`；没有路由不得进入评审/实现。
 - UI 改动必须路由 `role-ui-designer` + `ui-design-system`，并产出 `reports/ui-qa/v<major.minor>.json`（390/320、截图、rect、对比度、golden run/waiver、Post-review pass）；设计评审用 UI 设计师角色，不用 general-purpose 顶替。
 - 订阅/推送/小微/落地页/增长实验按路径路由对应技能；上传前 `scripts/release.sh` 会跑 `node scripts/check_skill_evidence.js <version>`，缺证据不能上传。quick 回归含 `skill-evidence-contract`。
+
+- **产品七问**：L1+ feature 必须填 `## 0.3 产品七问`，`node scripts/check_product_gates.js <version>`（release.sh 上传前强制，quick `product-gates-contract`）；本地 skill `.claude/skills/product-gates/SKILL.md`。
