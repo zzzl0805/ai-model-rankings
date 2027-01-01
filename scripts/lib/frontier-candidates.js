@@ -76,7 +76,7 @@ function normalizeSourceIds(item) {
   const srcs = Array.isArray(item && item.sources) ? item.sources : (Array.isArray(item && item.sourceIds) ? item.sourceIds : []);
   srcs.forEach(function (x) {
     const id = typeof x === 'string' ? x : (x && x.source ? x.source : '');
-    if (id && SOURCE_LABELS[id] && ids.indexOf(id) < 0 && ids.length < 3) ids.push(id);
+    if (id && Object.prototype.hasOwnProperty.call(SOURCE_LABELS, id) && ids.indexOf(id) < 0 && ids.length < 3) ids.push(id);
   });
   return ids;
 }
@@ -95,7 +95,28 @@ function payloadRevision(p) {
   return crypto.createHash('sha256').update(canonical(core)).digest('hex');
 }
 
-function buildClientPayload(doc) {
+function cleanSignals(r, sourceIds) {
+  const out = [];
+  const seen = Object.create(null);
+  const srcs = Array.isArray(r.sources) ? r.sources : [];
+  for (const s of srcs) {
+    if (!s || typeof s !== 'object') continue;
+    const src = String(s.source || '');
+    if (!Object.prototype.hasOwnProperty.call(SOURCE_LABELS, src) || sourceIds.indexOf(src) < 0) continue;
+    const mk = String(s.metric || '').trim();
+    if (!/^[A-Za-z][A-Za-z0-9_]{1,39}$/.test(mk)) continue;
+    const val = s.value;
+    if (typeof val !== 'number' || !isFinite(val) || val < 0) continue;
+    const k = src + '|' + mk + '|' + String(val);
+    if (seen[k]) continue;
+    seen[k] = 1;
+    out.push({ source: src, metric: mk, value: val });
+    if (out.length >= 3) break;
+  }
+  return out;
+}
+
+function collectNormalized(doc) {
   if (!doc || typeof doc !== 'object') return null;
   if (doc.schemaVersion !== POOL_SCHEMA) return null;
   const lead = (Array.isArray(doc.sources) ? doc.sources : []).filter(function (s) { return s && s.id === 'lead'; })[0];
@@ -128,11 +149,28 @@ function buildClientPayload(doc) {
       sourceIds: sourceIds,
       sourceLabels: sourceIds.map(function (id) { return SOURCE_LABELS[id]; }),
       matched: r.matched === true,
-      platformMatched: r.platformMatched === true
+      platformMatched: r.platformMatched === true,
+      signals: cleanSignals(r, sourceIds)
     });
   }
   items.sort(function (a, b) { return (b.score - a.score) || a.query.localeCompare(b.query) || a.key.localeCompare(b.key); });
   const top = items.slice(0, MAX_ITEMS);
+  return {
+    generatedAt: String(doc.generatedAt).slice(0, 40),
+    observedAt: String(lead.observedAt).slice(0, 40),
+    rows: top
+  };
+}
+
+function buildClientPayload(doc) {
+  const norm = collectNormalized(doc);
+  if (!norm) return null;
+  const top = norm.rows.map(function (r) {
+    return {
+      key: r.key, query: r.query, score: r.score, status: r.status, observedAt: r.observedAt,
+      sourceIds: r.sourceIds, sourceLabels: r.sourceLabels, matched: r.matched, platformMatched: r.platformMatched
+    };
+  });
   const sources = [];
   top.forEach(function (it) { it.sourceIds.forEach(function (id) { if (sources.indexOf(id) < 0) sources.push(id); }); });
   sources.sort();
@@ -144,13 +182,59 @@ function buildClientPayload(doc) {
   const p = {
     schemaVersion: SCHEMA,
     revision: '',
-    generatedAt: String(doc.generatedAt).slice(0, 40),
-    observedAt: String(lead.observedAt).slice(0, 40),
+    generatedAt: norm.generatedAt,
+    observedAt: norm.observedAt,
     items: top,
     summary: summary
   };
   p.revision = payloadRevision(p);
   return p;
+}
+
+function leadSignalsRevision(p) {
+  return crypto.createHash('sha256').update(canonical({ schemaVersion: '1.0', observedAt: p.observedAt, items: p.items })).digest('hex');
+}
+
+function buildLeadSignals(doc) {
+  const norm = collectNormalized(doc);
+  if (!norm) return null;
+  const items = {};
+  norm.rows.forEach(function (r) {
+    if (r.signals && r.signals.length) items[r.key] = r.signals;
+  });
+  const p = { schemaVersion: '1.0', revision: '', generatedAt: norm.generatedAt, observedAt: norm.observedAt, items: items };
+  p.revision = leadSignalsRevision(p);
+  return p;
+}
+
+function validLeadSignals(p) {
+  if (!p || typeof p !== 'object' || Array.isArray(p)) return false;
+  const ks = Object.keys(p).sort();
+  const want = ['generatedAt', 'items', 'observedAt', 'revision', 'schemaVersion'];
+  if (ks.length !== want.length || ks.some(function (k, i) { return k !== want[i]; })) return false;
+  if (p.schemaVersion !== '1.0') return false;
+  if (!/^[0-9a-f]{64}$/.test(String(p.revision || ''))) return false;
+  if (!validObservedAt(p.observedAt) || !validObservedAt(p.generatedAt)) return false;
+  if (!p.items || typeof p.items !== 'object' || Array.isArray(p.items)) return false;
+  if (JSON.stringify(p).indexOf('http') >= 0) return false;
+  for (const key of Object.keys(p.items)) {
+    if (!/^[a-z0-9\u4e00-\u9fff]{1,60}$/.test(key)) return false;
+    const arr = p.items[key];
+    if (!Array.isArray(arr) || !arr.length || arr.length > 3) return false;
+    const seen = Object.create(null);
+    for (const sig of arr) {
+      if (!sig || typeof sig !== 'object' || Array.isArray(sig)) return false;
+      const sk = Object.keys(sig).sort();
+      if (sk.length !== 3 || sk[0] !== 'metric' || sk[1] !== 'source' || sk[2] !== 'value') return false;
+      if (!Object.prototype.hasOwnProperty.call(SOURCE_LABELS, sig.source)) return false;
+      if (typeof sig.metric !== 'string' || !/^[A-Za-z][A-Za-z0-9_]{1,39}$/.test(sig.metric)) return false;
+      if (typeof sig.value !== 'number' || !isFinite(sig.value) || sig.value < 0) return false;
+      const dk = sig.source + '|' + sig.metric + '|' + String(sig.value);
+      if (seen[dk]) return false;
+      seen[dk] = 1;
+    }
+  }
+  return leadSignalsRevision(p) === p.revision;
 }
 
 function validClientPayload(p) {
@@ -219,12 +303,25 @@ function mergeIntoRankings(base, approved, candidatesDoc) {
       changedFrontier = true;
     }
   }
+  let changedSignals = false;
+  let signalsPayload = null;
   if (candidatesDoc) {
     payload = buildClientPayload(candidatesDoc);
-    if (payload && validClientPayload(payload) && (!base.frontierCandidates || base.frontierCandidates.revision !== payload.revision)) {
-      base.frontierCandidates = payload;
-      changedCandidates = true;
-    } else if (payload && !validClientPayload(payload)) {
+    if (payload && validClientPayload(payload)) {
+      if (!base.frontierCandidates || base.frontierCandidates.revision !== payload.revision) {
+        base.frontierCandidates = payload;
+        changedCandidates = true;
+      }
+      signalsPayload = buildLeadSignals(candidatesDoc);
+      if (signalsPayload && validLeadSignals(signalsPayload)) {
+        if (!base.frontierLeadSignals || base.frontierLeadSignals.revision !== signalsPayload.revision) {
+          base.frontierLeadSignals = signalsPayload;
+          changedSignals = true;
+        }
+      } else {
+        signalsPayload = null;
+      }
+    } else if (payload) {
       payload = null;
     }
   }
@@ -232,8 +329,10 @@ function mergeIntoRankings(base, approved, candidatesDoc) {
     base: base,
     changedFrontier: changedFrontier,
     changedCandidates: changedCandidates,
-    changed: changedFrontier || changedCandidates,
-    payload: payload
+    changedSignals: changedSignals,
+    changed: changedFrontier || changedCandidates || changedSignals,
+    payload: payload,
+    signalsPayload: signalsPayload
   };
 }
 
@@ -249,6 +348,9 @@ module.exports = {
   buildClientPayload: buildClientPayload,
   validClientPayload: validClientPayload,
   payloadRevision: payloadRevision,
+  buildLeadSignals: buildLeadSignals,
+  validLeadSignals: validLeadSignals,
+  leadSignalsRevision: leadSignalsRevision,
   mergeIntoRankings: mergeIntoRankings,
   compareRev: compareRev,
   canonical: canonical

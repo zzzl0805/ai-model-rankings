@@ -86,8 +86,15 @@ if(suf&&suf.length<max-1)return arr.slice(0,max-suf.length-1).join('')+'…'+suf
 return arr.slice(0,max-1).join('')+'…';
 }
 function leadTitle(q,ids){
-var raw=leadRepoName(q,ids)||String(q||'').trim()||'线索';
-return shortenLead(raw,20);
+var raw=String(q||'').trim();
+if(!raw)return'线索';
+var model=leadRepoName(raw,ids);
+if(!model)return shortenLead(raw,20);
+var org=raw.split('/')[0];
+if(org&&model.toLowerCase().indexOf(org.toLowerCase())===0)return shortenLead(model,26);
+var withOrg=org+' '+model;
+if(Array.from(withOrg).length<=26)return shortenLead(withOrg,26);
+return shortenLead(model,26);
 }
 function leadOrg(q,ids){
 if(!leadRepoName(q,ids))return'';

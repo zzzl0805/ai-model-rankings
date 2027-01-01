@@ -86,17 +86,35 @@ const extra = JSON.parse(JSON.stringify(p1)); extra.items[0].url = 'https://x.ex
 ok('validClientPayload rejects unknown/url field', fc.validClientPayload(extra) === false);
 ok('validClientPayload rejects bad status', (() => { const x = JSON.parse(JSON.stringify(p1)); x.items[0].status = 'bad'; x.revision = fc.payloadRevision(x); return fc.validClientPayload(x) === false; })());
 
-// 4) merge semantics
-const base = { frontier: { frontierRevision: '2.0.1e:2026-12-22.10:aaaaaaaaaaaa', contentHash: 'a'.repeat(64) }, frontierCandidates: p1 };
+// 4) merge semantics + v2.27 optional lead signals
+const sig1 = fc.buildLeadSignals(baseDoc());
+ok('lead signals built valid + values', !!sig1 && fc.validLeadSignals(sig1) && sig1.items.qwen435ba3b[0].metric === 'trending_new' && sig1.items.qwen435ba3b[0].value === 1540 && sig1.items.gpt63astra[0].value === 8);
+ok('lead candidates payload unchanged 9 keys (old clients safe)', p1.schemaVersion === '1.0' && p1.items.every(function (it) { return Object.keys(it).length === 9 && !('signals' in it); }) && fc.validClientPayload(p1));
+const base = { frontier: { frontierRevision: '2.0.1e:2026-12-22.10:aaaaaaaaaaaa', contentHash: 'a'.repeat(64) }, frontierCandidates: p1, frontierLeadSignals: sig1 };
 const rNo = fc.mergeIntoRankings(JSON.parse(JSON.stringify(base)), base.frontier, baseDoc());
-ok('merge same candidates no change', !rNo.changed && !rNo.changedFrontier && !rNo.changedCandidates);
+ok('merge same candidates no change', !rNo.changed && !rNo.changedFrontier && !rNo.changedCandidates && !rNo.changedSignals);
 const rCand = fc.mergeIntoRankings(JSON.parse(JSON.stringify(base)), base.frontier, baseDoc({ leadOnly: [{ key: 'newkey', query: 'New Model 9', score: 50, status: 'new', observedAt: '2026-12-27T08:30:00+08:00', sources: [{ source: 'hn' }], matched: false, platformMatched: false }] }));
 ok('merge candidate-only changes without frontierRevision', rCand.changed && rCand.changedCandidates && !rCand.changedFrontier && rCand.base.frontier.frontierRevision === base.frontier.frontierRevision);
 const rBad = fc.mergeIntoRankings(JSON.parse(JSON.stringify(base)), base.frontier, baseDoc({ sources: [{ id: 'lead', ok: false, skipped: false }] }));
-ok('merge invalid candidates keeps old', !rBad.changed && rBad.base.frontierCandidates.revision === p1.revision);
+ok('merge invalid candidates keeps old pair', !rBad.changed && rBad.base.frontierCandidates.revision === p1.revision && rBad.base.frontierLeadSignals.revision === sig1.revision);
 const apprNew = { frontierRevision: '2.0.1e:2026-12-23.1:bbbbbbbbbbbb', contentHash: 'b'.repeat(64) };
 const rFr = fc.mergeIntoRankings(JSON.parse(JSON.stringify(base)), apprNew, baseDoc());
-ok('merge newer frontier updates frontier only', rFr.changedFrontier && !rFr.changedCandidates && rFr.base.frontier === apprNew);
+ok('merge newer frontier updates frontier only', rFr.changedFrontier && !rFr.changedCandidates && !rFr.changedSignals && rFr.base.frontier === apprNew);
+// signals-only change (same candidate revision): hf value changes 1540 -> 1600
+const sigDoc2 = baseDoc(); sigDoc2.leadOnly[1].sources[0].value = 1600;
+const rSig = fc.mergeIntoRankings(JSON.parse(JSON.stringify(base)), base.frontier, sigDoc2);
+ok('merge signals-only sets changedSignals + changed, candidate rev unchanged', rSig.changed && rSig.changedSignals && !rSig.changedCandidates && rSig.base.frontierCandidates.revision === p1.revision && rSig.base.frontierLeadSignals.items.qwen435ba3b[0].value === 1600);
+// no valid signals -> valid empty payload clears old
+const noSigDoc = baseDoc(); noSigDoc.leadOnly.forEach(function (r) { r.sources = [{ source: r.sources[0].source }]; });
+const rClear = fc.mergeIntoRankings(JSON.parse(JSON.stringify(base)), base.frontier, noSigDoc);
+ok('merge valid doc without signals clears old with empty payload', rClear.changed && rClear.changedSignals && Object.keys(rClear.base.frontierLeadSignals.items).length === 0 && fc.validLeadSignals(rClear.base.frontierLeadSignals));
+ok('buildClientPayload/buildLeadSignals share invalid gate', fc.buildLeadSignals(baseDoc({ sources: [{ id: 'lead', ok: false }] })) === null && fc.buildLeadSignals(baseDoc({ schemaVersion: '1.0' })) === null && fc.buildLeadSignals(baseDoc({ sources: [{ id: 'lead', ok: true, observedAt: '2026-12-20T08:30:00+08:00' }] })) === null);
+// signals validity / rejection
+function sigPayload(mut) { const x = JSON.parse(JSON.stringify(sig1)); mut(x); const crypto = require('crypto'); x.revision = crypto.createHash('sha256').update(fc.canonical({ schemaVersion: '1.0', observedAt: x.observedAt, items: x.items })).digest('hex'); return x; }
+ok('validLeadSignals accepts empty items', fc.validLeadSignals({ schemaVersion: '1.0', revision: require('crypto').createHash('sha256').update(fc.canonical({ schemaVersion: '1.0', observedAt: sig1.observedAt, items: {} })).digest('hex'), generatedAt: sig1.generatedAt, observedAt: sig1.observedAt, items: {} }));
+ok('validLeadSignals strict date + own source keys', !fc.validLeadSignals(sigPayload(function (x) { x.observedAt = '2027-02-30'; })) && !fc.validLeadSignals(sigPayload(function (x) { x.observedAt = '2027-01-01garbage'; })) && !fc.validLeadSignals(sigPayload(function (x) { x.items.qwen435ba3b[0].source = 'toString'; })) && !decision.validFrontierLeadSignals(sigPayload(function (x) { x.observedAt = '2027-02-30'; })) && !decision.validFrontierLeadSignals(sigPayload(function (x) { x.items.qwen435ba3b[0].source = 'toString'; })));
+ok('validLeadSignals rejects empty array/string/negative/url/dup/unknown', !fc.validLeadSignals(sigPayload(function (x) { x.items.qwen435ba3b = []; })) && !fc.validLeadSignals(sigPayload(function (x) { x.items.qwen435ba3b[0].value = '1540'; })) && !fc.validLeadSignals(sigPayload(function (x) { x.items.qwen435ba3b[0].value = -1; })) && !fc.validLeadSignals(sigPayload(function (x) { x.items.qwen435ba3b[0].metric = 'http://x'; })) && !fc.validLeadSignals(sigPayload(function (x) { x.items.qwen435ba3b = [x.items.qwen435ba3b[0], x.items.qwen435ba3b[0]]; })) && !fc.validLeadSignals(sigPayload(function (x) { x.extra = 1; })) && !fc.validLeadSignals(sigPayload(function (x) { x.items.qwen435ba3b[0].value = NaN; })));
+ok('buildLeadSignals skips bad items + keeps uppercase metric + dedupes', (function () { const d = baseDoc(); d.leadOnly = [{ key: 'mix', query: 'Mix Model', score: 80, status: 'new', observedAt: '2026-12-27T08:30:00+08:00', sources: [{ source: 'hf', metric: 'trendingScore_delta', value: 500.5 }, { source: 'hf', metric: 'trendingScore_delta', value: 500.5 }, { source: 'news', metric: 'items_24h', value: 3 }, { source: 'hn', metric: 'bad metric', value: 1 }, { source: 'github', metric: 'x', value: 'https://bad' }, { source: 'hf', metric: 'trending_new', value: -2 }], matched: false, platformMatched: false }]; const p = fc.buildLeadSignals(d); return !!p && fc.validLeadSignals(p) && p.items.mix.length === 2 && p.items.mix[0].metric === 'trendingScore_delta' && p.items.mix[0].value === 500.5 && p.items.mix[1].metric === 'items_24h'; })());
 
 // 5) sync decision
 ok('validFrontierCandidates accepts', decision.validFrontierCandidates(p1));
@@ -106,12 +124,15 @@ ok('shouldUpload same candidate false', decision.shouldUpload({ lastUpdated: '20
 // candidate-only does not create pending/dispatch in source (static guards)
 const syncSrc = fs.readFileSync(path.join(ROOT, 'miniprogram/cloudfunctions/syncRankings/index.js'), 'utf8');
 ok('sync has candidate validation/fail-closed/pointer', syncSrc.indexOf('validFrontierCandidates') >= 0 && syncSrc.indexOf('frontierCandidatesRevision') >= 0 && syncSrc.indexOf('恢复云端旧候选失败') >= 0);
+ok('sync has lead signals validation/reconcile/pointer', syncSrc.indexOf('validFrontierLeadSignals') >= 0 && syncSrc.indexOf('reconcileLeadSignals') >= 0 && syncSrc.indexOf('frontierLeadSignalsRevision') >= 0 && syncSrc.indexOf('restore_old_pair') >= 0);
+ok('decision validFrontierLeadSignals + reconcile matrix', decision.validFrontierLeadSignals(sig1) && !decision.validFrontierLeadSignals(sigPayload(function (x) { x.items.qwen435ba3b[0].value = -1; })) && decision.reconcileLeadSignals({ candRestored: true, oldSignalsValid: true }) === 'restore_old' && decision.reconcileLeadSignals({ candRestored: true, oldSignalsValid: false }) === 'delete' && decision.reconcileLeadSignals({ candValid: true, hasIncoming: false, oldCandValid: true, oldSignalsValid: true }) === 'delete' && decision.reconcileLeadSignals({ candValid: true, hasIncoming: true, incomingValid: true, oldCandValid: true, oldSignalsValid: true }) === 'keep' && decision.reconcileLeadSignals({ candValid: true, hasIncoming: true, incomingValid: false, oldCandValid: true, oldSignalsValid: true }) === 'restore_old_pair' && decision.reconcileLeadSignals({ candValid: true, hasIncoming: true, incomingValid: false, oldCandValid: false, oldSignalsValid: true }) === 'delete' && decision.reconcileLeadSignals({ candValid: false, hasIncoming: true, incomingValid: true }) === 'delete');
+ok('shouldUpload lead signals revision incl empty clear', decision.shouldUpload({ lastUpdated: '2026-12-27', frontierRevision: base.frontier.frontierRevision, hasFrontier: true, candidateRevision: p1.revision, leadSignalsRevision: sig1.revision }, { lastUpdated: '2026-12-27', frontierRevision: base.frontier.frontierRevision, hasFrontier: true, candidateRevision: p1.revision, leadSignalsRevision: 'b'.repeat(64) }) === true && decision.shouldUpload({ lastUpdated: '2026-12-27', frontierRevision: base.frontier.frontierRevision, hasFrontier: true, candidateRevision: p1.revision, leadSignalsRevision: sig1.revision }, { lastUpdated: '2026-12-27', frontierRevision: base.frontier.frontierRevision, hasFrontier: true, candidateRevision: p1.revision, leadSignalsRevision: '' }) === true && decision.shouldUpload({ lastUpdated: '2026-12-27', frontierRevision: base.frontier.frontierRevision, hasFrontier: true, candidateRevision: p1.revision, leadSignalsRevision: sig1.revision }, { lastUpdated: '2026-12-27', frontierRevision: base.frontier.frontierRevision, hasFrontier: true, candidateRevision: p1.revision, leadSignalsRevision: sig1.revision }) === false);
 ok('sync dispatch keyed only frontier/ranking', /const frontierChanged = !!\(frontierRevision &&/.test(syncSrc) && /const rankingChanged = !!\(cur && cur.lastUpdated/.test(syncSrc));
-ok('getRankings returns candidate revision', fs.readFileSync(path.join(ROOT, 'miniprogram/cloudfunctions/getRankings/index.js'), 'utf8').indexOf('frontierCandidatesRevision') >= 0);
+ok('getRankings returns candidate + signals revision', (function(){ var g = fs.readFileSync(path.join(ROOT, 'miniprogram/cloudfunctions/getRankings/index.js'), 'utf8'); return g.indexOf('frontierCandidatesRevision') >= 0 && g.indexOf('frontierLeadSignalsRevision') >= 0; })());
 const publishSrc = fs.readFileSync(path.join(ROOT, '.github/workflows/frontier-publish.yml'), 'utf8');
-ok('publish merges candidates + any_changed', publishSrc.indexOf('mergeIntoRankings') >= 0 && publishSrc.indexOf('candidates_changed') >= 0 && publishSrc.indexOf('any_changed') >= 0);
+ok('publish merges candidates + signals + any_changed', publishSrc.indexOf('mergeIntoRankings') >= 0 && publishSrc.indexOf('changedSignals') >= 0 && publishSrc.indexOf('candidates_changed') >= 0 && publishSrc.indexOf('any_changed') >= 0);
 const updateData = fs.readFileSync(path.join(ROOT, '.github/workflows/update-data.yml'), 'utf8');
-ok('update-data preserves frontierCandidates', updateData.indexOf('prev.frontierCandidates') >= 0);
+ok('update-data preserves candidates + lead signals', updateData.indexOf('prev.frontierCandidates') >= 0 && updateData.indexOf('prev.frontierLeadSignals') >= 0);
 
 // 6) client source validator/read
 const payload = p1;
@@ -184,6 +205,7 @@ function readAll(files) { return files.map(f => fs.readFileSync(path.join(ROOT, 
   const meta = require(path.join(ROOT, 'miniprogram/utils/model-meta.js'));
   ok('lead title repo strips org only hf/github', rules.leadTitle('Qwen/Qwen4-35B-A3B', ['hf']) === 'Qwen4-35B-A3B' && rules.leadOrg('Qwen/Qwen4-35B-A3B', ['hf']) === 'Qwen' && rules.leadTitle('OpenAI/Google', ['news', 'hf']) === 'OpenAI/Google' && rules.leadOrg('OpenAI/Google', ['news', 'hf']) === '');
   ok('lead title slash phrase not split', rules.leadTitle('GPT-5.4 / Claude 4.7', ['news']) === 'GPT-5.4 / Claude 4.7' && rules.leadTitle('DeepSeek/OpenAI 价格对比', ['cn_media']) === 'DeepSeek/OpenAI 价格对比');
+  ok('lead title repo adds org context but keeps model for long org', rules.leadTitle('FermionResearch/Neutrino-2', ['hf']) === 'FermionResearch Neutrino-2' && rules.leadTitle('openbmb/MiniCPM-o-5_5', ['hf']) === 'openbmb MiniCPM-o-5_5' && rules.leadTitle('TelegramMessenger/TinyASR', ['hf']) === 'TelegramMessenger TinyASR' && rules.leadTitle('sentence-transformers/all-MiniLM-L6-v2', ['hf']) === 'all-MiniLM-L6-v2' && rules.leadTitle('togethercomputer/Qwen2.5-7B-Instruct', ['hf']) === 'Qwen2.5-7B-Instruct');
   ok('lead title single 20 threshold boundaries', rules.leadTitle('12345678901234567890', ['news']) === '12345678901234567890' && rules.leadTitle('123456789012345678901', ['news']) === '1234567890123456789…' && rules.leadTitle('1234567890123456789012', ['news']) === '1234567890123456789…' && rules.leadTitle('12345678901234567890123', ['news']) === '1234567890123456789…');
   ok('lead title keeps suffix and emoji codepoints', /…-Instruct$/.test(rules.leadTitle('VeryLongModelName-XYZ-Instruct', ['hf'])) && /…-\(High\)$/.test(rules.leadTitle('SomeVeryLongModelName-(High)', ['hf'])) && /…-Thinking-2507$/.test(rules.leadTitle('Qwen3-235B-A22B-Thinking-2507', ['hf'])) && rules.leadTitle('12345678901234567890😀', ['news']) === '1234567890123456789…');
   ok('lead observed date/time +08', rules.leadObserved('2027-01-01').text === '2027-01-01' && rules.leadObserved('2027-01-01').label === '观测日期' && rules.leadObserved('2027-01-01T02:22:00Z').text === '2027-01-01 10:22' && rules.leadObserved('2027-01-01T02:22:00Z').label === '观测时间（北京时间）');
@@ -216,6 +238,49 @@ function readAll(files) { return files.map(f => fs.readFileSync(path.join(ROOT, 
   delete require.cache[require.resolve(srcPath)];
   const got = require(srcPath).getLeadCandidates();
   ok('frontier-source keeps key/query unmodified', got.source === '云端' && got.items.length === 1 && got.items[0].key === 'gpt63astra' && got.items[0].query === 'GPT-6.3 Astra');
+  // client optional lead signals
+  global.getApp = function () { return { globalData: { cloudRankings: { frontierCandidates: p1, frontierLeadSignals: sig1 } } }; };
+  delete require.cache[require.resolve(srcPath)];
+  const srcMod = require(srcPath);
+  const gs = srcMod.getLeadSignals();
+  ok('client getLeadSignals reads optional valid payload', gs.source === '云端' && gs.items.qwen435ba3b && gs.items.qwen435ba3b[0].value === 1540 && gs.items.gpt63astra[0].metric === 'stories_24h');
+  global.getApp = function () { return { globalData: { cloudRankings: { frontierCandidates: p1, frontierLeadSignals: sigPayload(function (x) { x.items.qwen435ba3b[0].value = -1; }) } } }; };
+  delete require.cache[require.resolve(srcPath)];
+  ok('client getLeadSignals rejects invalid -> none', require(srcPath).getLeadSignals().source === 'none');
+  global.getApp = function () { return { globalData: { cloudRankings: { frontierCandidates: p1, frontierLeadSignals: sigPayload(function (x) { x.observedAt = '2027-02-30'; }) } } }; };
+  delete require.cache[require.resolve(srcPath)];
+  ok('client getLeadSignals rejects bad calendar date', require(srcPath).getLeadSignals().source === 'none');
+  global.getApp = function () { return { globalData: { cloudRankings: { frontierCandidates: p1, frontierLeadSignals: sigPayload(function (x) { x.items.qwen435ba3b[0].source = 'toString'; }) } } }; };
+  delete require.cache[require.resolve(srcPath)];
+  ok('client getLeadSignals rejects inherited source', require(srcPath).getLeadSignals().source === 'none');
+  global.getApp = function () { return { globalData: { cloudRankings: { frontierCandidates: p1 } } }; };
+  delete require.cache[require.resolve(srcPath)];
+  ok('client getLeadSignals absent -> none (old cloud fallback)', require(srcPath).getLeadSignals().source === 'none' && Object.keys(require(srcPath).getLeadSignals().items).length === 0);
+  // v2.27 signals formatting + detail decorate + card mapping
+  const view2 = require(leadViewPath);
+  const d1 = view2.decorateLead({ key: 'qwen435ba3b', query: 'Qwen/Qwen4-35B-A3B', score: 100, status: 'observing', observedAt: '2027-01-01T10:22:00+08:00', sourceIds: ['hf'], sourceLabels: ['Hugging Face'], matched: false, platformMatched: false }, [{ source: 'openrouter', metric: 'new_model', value: 1 }, { source: 'hf', metric: 'trending_new', value: 594 }]);
+  ok('decorateLead signals sort/labels/explain/value', d1.signalList.length === 2 && d1.signalList[0].name === 'Hugging Face · 趋势分' && d1.signalList[0].valueText === '594' && d1.signalList[0].explain.indexOf('trendingScore') >= 0 && d1.signalList[1].name === 'OpenRouter · 新上架模型' && d1.signalList[1].valueText === '' && d1.signalList[1].id === 'openrouter:new_model:1' && d1.reason.indexOf('公开信号显示：Hugging Face · 趋势分 594') >= 0 && d1.reason.indexOf('共 2 条') >= 0 && d1.orgInTitle === true && JSON.stringify(d1).indexOf('http') < 0);
+  const d2 = view2.decorateLead({ key: 'k', query: 'Model X', score: 10, status: 'new', observedAt: '2027-01-01', sourceIds: ['cn_media'], sourceLabels: ['量子位'], matched: false, platformMatched: false });
+  ok('decorateLead no signals -> empty signalList + generic reason', Array.isArray(d2.signalList) && d2.signalList.length === 0 && d2.reason.indexOf('该线索来自公开信号雷达') >= 0 && d2.orgInTitle === false);
+  const d3 = view2.decorateLead({ key: 'k2', query: 'Model Y', score: 10, status: 'new', observedAt: '2027-01-01', sourceIds: ['ranking_diff'], sourceLabels: ['榜单变化'], matched: false, platformMatched: false }, [{ source: 'ranking_diff', metric: 'new_top20', value: 16 }, { source: 'ranking_diff', metric: 'new_top20', value: 5 }, { source: 'ranking_diff', metric: 'rising', value: 4 }, { source: 'ranking_diff', metric: 'new_model', value: 1 }]);
+  ok('decorateLead duplicate source+metric values unique ids + ranking formats', d3.signalList.length === 3 && d3.signalList[0].id === 'ranking_diff:new_top20:16' && d3.signalList[1].id === 'ranking_diff:new_top20:5' && d3.signalList[0].valueText === '第 16 位' && d3.signalList[2].id === 'ranking_diff:rising:4' && d3.signalList[2].valueText === '+4 位' && new Set(d3.signalList.map(function (x) { return x.id; })).size === d3.signalList.length);
+  const d4 = view2.decorateLead({ key: 'k3', query: 'Model Z', score: 10, status: 'new', observedAt: '2027-01-01', sourceIds: ['hf'], sourceLabels: ['Hugging Face'], matched: false, platformMatched: false }, [{ source: 'hf', metric: 'trendingScore_delta', value: 500.5 }]);
+  ok('decorateLead uppercase metric delta', d4.signalList[0].name === 'Hugging Face · 趋势分日增' && d4.signalList[0].valueText === '+500.5' && d4.reason.indexOf('共 1 条') < 0);
+  // detail page load with signals fixture
+  global.getApp = function () { return { globalData: { cloudRankings: { frontierCandidates: p1, frontierLeadSignals: sig1 } } }; };
+  const p5 = makePage();
+  p5.onLoad({ key: encodeURIComponent(p1.items[0].key) });
+  ok('lead page decorates signals fixture', p5.data.lead && p5.data.lead.signalList.length === 1 && p5.data.lead.signalList[0].name === 'Hugging Face · 趋势分' && p5.data.lead.signalList[0].valueText === '1540' && p5.data.lead.reason.indexOf('公开信号显示') >= 0);
+  // frontier card with signals fixture
+  global.getApp = function () { return { globalData: { cloudRankings: { frontier: { schemaVersion: '2.0.1e', enabled: true, events: [], products: [], contentHash: 'a'.repeat(64), frontierRevision: '2.0.1e:2026-12-22.10:aaaaaaaaaaaa', presets: [], lenses: [] }, frontierCandidates: p1, frontierLeadSignals: sig1 } } }; };
+  delete require.cache[require.resolve(path.join(ROOT, 'miniprogram/pages/frontier/frontier.js'))];
+  let pageCfg2 = null; global.Page = function (o) { pageCfg2 = o; };
+  require(path.join(ROOT, 'miniprogram/pages/frontier/frontier.js'));
+  const inst2 = Object.assign({ data: JSON.parse(JSON.stringify(pageCfg2.data)), setData(p) { Object.assign(this.data, p); } }, pageCfg2);
+  inst2.load();
+  const qItem = inst2.data.leadItems.filter(function (x) { return x.key === 'qwen435ba3b'; })[0];
+  ok('frontier card maps signals name/value + orgInTitle', qItem && qItem.title === 'Qwen4-35B-A3B' && qItem.orgInTitle === true && qItem.signalName === 'Hugging Face · 趋势分' && qItem.signalVal === '1540' && inst2.data.leadItems.filter(function (x) { return x.key === 'gpt63astra'; })[0].signalName === 'Hacker News · 24h 讨论');
+  ok('frontier card no signals rows blank (old cloud)', (function () { global.getApp = function () { return { globalData: { cloudRankings: { frontierCandidates: p1 } } }; }; delete require.cache[require.resolve(path.join(ROOT, 'miniprogram/pages/frontier/frontier.js'))]; let c = null; global.Page = function (o) { c = o; }; require(path.join(ROOT, 'miniprogram/pages/frontier/frontier.js')); const i = Object.assign({ data: JSON.parse(JSON.stringify(c.data)), setData(p) { Object.assign(this.data, p); } }, c); i.load(); return i.data.leadItems.every(function (x) { return x.signalName === '' && x.signalVal === ''; }); })());
 })();
 
 if (fail) { console.error('\nFRONTIER_RADAR_CHECK_FAILED ' + fail); process.exit(1); }

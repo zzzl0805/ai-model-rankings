@@ -32,6 +32,7 @@ const QP_CSS = [
 const FIXED_COPY = {
   'miniprogram/pages/frontier/frontier.wxml': [
     '内容依据公开来源与合成研究假设，不是真人访谈；价格为页面快照，以官方为准；开源不等于免费或可商用；复制地址不跳转；投资人仅展示市场信号，不构成投资建议；AI 辅助整理/翻译，官方观点不代表本站立场。',
+    '仅展示信号关键词、来源、信号指标与信号分；不展示媒体正文、不采集用户搜索词、不触发订阅提醒。',
     '暂无合格市场信号；本版不展示投资卡，不构成投资建议',
     '查看完整产品库（60+）',
     '更新提醒已开启',
@@ -88,7 +89,7 @@ const FIXED_COPY = {
   ],
   'miniprogram/package-frontier/pages/lead/lead.wxml': [
     '线索来自公开信号雷达，未经官方回源确认，仅作观察，不代表官方发布，不构成投资建议。',
-    '仅展示信号关键词、来源、信号分与核对状态；不展示媒体正文、不采集用户搜索词、不触发订阅提醒。',
+    '仅展示信号关键词、来源、信号指标与信号分；不展示媒体正文、不采集用户搜索词、不触发订阅提醒。',
     '线索数据暂未加载，请返回前沿重试'
   ],
   'miniprogram/templates/model-landing.wxml': [
@@ -168,7 +169,7 @@ const REQUIRED = {
   'miniprogram/package-frontier/pages/product/product.wxml': ['product.introZh', 'product.repoUrl', 'bindtap="onCopyRepo"'],
   'miniprogram/package-frontier/pages/search/search.wxml': ['hasQuery', 'events', 'products', 'bindinput="onInput"', 'bindtap="openEvent"', 'bindtap="openProduct"'],
   'miniprogram/package-frontier/pages/weekly/weekly.wxml': ['events', 'bindtap="openEvent"'],
-  'miniprogram/package-frontier/pages/lead/lead.wxml': ['lead.title', 'lead.org', 'lead.sourceList', 'lead.reason', 'lead.matchLabel', 'lead.platformLabel', 'lead.observedText', 'lead.key', '信号关键词', '未官方核实']
+  'miniprogram/package-frontier/pages/lead/lead.wxml': ['lead.title', 'lead.org', 'lead.sourceList', 'lead.reason', 'lead.signalList', '信号拆解', 'lead.matchLabel', 'lead.platformLabel', 'lead.observedText', 'lead.key', '信号关键词', '未官方核实']
 };
 
 const HANDLER_PAIRS = [

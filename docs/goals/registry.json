@@ -275,7 +275,8 @@
         "R-025",
         "R-027",
         "R-028",
-        "R-029"
+        "R-029",
+        "R-030"
       ],
       "gaps": [
         "xAI/Meta AI/Zhipu/ERNIE/Hunyuan 暂无可稳定公开抓取源；Qwen RSS 停更，仅 HF/lead 候选",
@@ -359,7 +360,8 @@
         "R-026",
         "R-027",
         "R-028",
-        "R-029"
+        "R-029",
+        "R-030"
       ],
       "gaps": [
         "搜一搜搜索词/曝光/点击无 API，只有少量 no_data 快照",
@@ -437,7 +439,8 @@
         "R-026",
         "R-027",
         "R-028",
-        "R-029"
+        "R-029",
+        "R-030"
       ],
       "gaps": [
         "审核驳回原因尚未结构化回写到 registry",
@@ -488,7 +491,8 @@
         "R-026",
         "R-027",
         "R-028",
-        "R-029"
+        "R-029",
+        "R-030"
       ],
       "gaps": [
         "L4 真实指标回写仍需人工/后台快照",
@@ -1813,6 +1817,64 @@
       "baseline": "v2.25 线索：卡片标题为原始 query，无点击/详情页；远端 auto-publish 后主包 headroom 19,965B FAIL",
       "verification": "product-lead 路由 product-change-loop, role-ui-designer, ui-design-system, ux-ui-review, ai-product-eval；Review 设计 approve + 工程/红队 R1 reject→R2 approve_with_changes（0 blocker）：标题规则/包体压缩/旧门禁/信号关键词/key 保留；实现短标题/org/详情页/decorateLead 子包/压缩主包；Post-review 首轮 fail（query 清洗、unavailable 文案）→修复→pass 0 must_fix；实测 390 线索 7 条+详情+缺 key；门禁 superdesign 196、handoff 96、quiet hashes/覆盖、package 2,075,791B/headroom 21,361；quick 21/21（114954Z）、full 27/27（114957Z）；QA v2.26 postReview pass；check_skill_evidence 2.26.0 通过；320 仅静态；未上传/未提审。",
       "reviewAfter": "用户 390/320 真机看线索列表/详情/返回/缺 key；确认后继续选型/我的；上传唯一入口 scripts/release.sh 需用户明确允许；不提交审核。"
+    },
+    {
+      "id": "R-030",
+      "title": "v2.27 线索标题信息量 + 详情信号拆解（可选 frontierLeadSignals）",
+      "goalIds": [
+        "G-001",
+        "G-002",
+        "G-005"
+      ],
+      "capabilityIds": [
+        "C-001",
+        "C-003",
+        "C-005",
+        "C-006"
+      ],
+      "status": "implemented",
+      "implementation": [
+        "docs/features/v2.27-lead-signal-info.md",
+        "docs/reviews/v2.27-lead-signal-info.md",
+        "docs/product/2027-01-01-lead-signal-info-v2.27.md",
+        "scripts/lib/frontier-candidates.js",
+        "miniprogram/cloudfunctions/syncRankings/decision.js",
+        "miniprogram/cloudfunctions/syncRankings/index.js",
+        "miniprogram/cloudfunctions/getRankings/index.js",
+        ".github/workflows/update-data.yml",
+        ".github/workflows/frontier-publish.yml",
+        "miniprogram/utils/frontier-rules.js",
+        "miniprogram/utils/frontier-source.js",
+        "miniprogram/pages/frontier/frontier.js",
+        "miniprogram/pages/frontier/frontier.wxml",
+        "miniprogram/pages/frontier/frontier.wxss",
+        "miniprogram/package-frontier/pages/lead/lead-view.js",
+        "miniprogram/package-frontier/pages/lead/lead.js",
+        "miniprogram/package-frontier/pages/lead/lead.wxml",
+        "miniprogram/package-frontier/pages/lead/lead.wxss",
+        "scripts/check_frontier_radar.js",
+        "scripts/check_frontier_ui.js",
+        "scripts/check_quiet_ui.js",
+        "reports/ui-qa/v2.27.json"
+      ],
+      "tests": [
+        "frontier-ui",
+        "superdesign-ui",
+        "quiet-ui",
+        "wechat-ai-handoff",
+        "visual-tokens",
+        "regression-runner-contract"
+      ],
+      "releaseEvidence": [
+        "docs/features/v2.27-lead-signal-info.md",
+        "docs/reviews/v2.27-lead-signal-info.md",
+        "reports/ui-qa/v2.27.json",
+        "reports/regression/latest-quick.json",
+        "reports/regression/latest-full.json"
+      ],
+      "baseline": "v2.26 线索：标题裸模型名无信号数值，详情只有通用原因；客户端载荷剥离 sources metric/value",
+      "verification": "product-lead 路由 product-change-loop, role-ui-designer, ui-design-system, ux-ui-review, ai-product-eval, subscription-ops；4 轮评审（设计 approve，工程/红队 R1/R3 reject→R4 approve_with_changes，0 blocker）→ 实现：候选契约不变+可选顶层 frontierLeadSignals（build/valid/merge/update-data/publish + sync decision/reconcile/shouldUpload/pointer/getRankings）成对/清空/fail-closed；客户端 getLeadSignals/标题 org+model/卡片信号行/详情信号拆解口径；披露三处同步；压缩 model-meta/priced-models/util 保持 headroom 22,779B；Post-review 首轮 fail（radar 标点/quiet FIXED_COPY、坏日期/toString）→修复→pass 0 must_fix；实测旧云端降级 + 本地 pipeline fixture（cand 55c814db/sig 59c06614）390 截图/rect；门禁 superdesign 196、handoff 96、radar/ui/quiet/visual/package；quick 21/21（123844Z）、full 27/27（123848Z）；QA v2.27 postReview pass；check_skill_evidence 2.27.0 通过；未部署/未上传/未提审。",
+      "reviewAfter": "用户 390/320 真机看线索标题/信号行/详情信号拆解；部署需用户允许：客户端→sync/getRankings→pipeline；旧客户端安全；不提交审核；上传唯一入口 scripts/release.sh。"
     }
   ],
   "decisions": [

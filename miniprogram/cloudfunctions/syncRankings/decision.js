@@ -75,9 +75,56 @@ function validFrontierCandidates(p) {
   return true;
 }
 
+function validObs(s){var t=String(s||'');if(t.length<10||t.length>40)return false;if(!/^20\d{2}-\d{2}-\d{2}$/.test(t.slice(0,10)))return false;var a=t.slice(0,10).split('-').map(Number);var d=new Date(Date.UTC(a[0],a[1]-1,a[2]));if(d.getUTCFullYear()!==a[0]||d.getUTCMonth()!==a[1]-1||d.getUTCDate()!==a[2])return false;if(t.length===10)return true;return !isNaN(Date.parse(t));}
+function leadSignalsRev(p){return crypto.createHash('sha256').update(canon({schemaVersion:'1.0',observedAt:p.observedAt,items:p.items})).digest('hex');}
+function validFrontierLeadSignals(p) {
+  if (!p || typeof p !== 'object' || Array.isArray(p)) return false;
+  var ks = Object.keys(p).sort();
+  var want = ['generatedAt', 'items', 'observedAt', 'revision', 'schemaVersion'];
+  if (ks.length !== want.length || ks.some(function (k, i) { return k !== want[i]; })) return false;
+  if (p.schemaVersion !== '1.0') return false;
+  if (!/^[0-9a-f]{64}$/.test(String(p.revision || ''))) return false;
+  if (!validObs(p.observedAt) || !validObs(p.generatedAt)) return false;
+  if (!p.items || typeof p.items !== 'object' || Array.isArray(p.items)) return false;
+  if (JSON.stringify(p).indexOf('http') >= 0) return false;
+  var keys = Object.keys(p.items);
+  for (var i = 0; i < keys.length; i++) {
+    var key = keys[i];
+    if (!/^[a-z0-9\u4e00-\u9fff]{1,60}$/.test(key)) return false;
+    var arr = p.items[key];
+    if (!Array.isArray(arr) || !arr.length || arr.length > 3) return false;
+    var seen = {};
+    for (var j = 0; j < arr.length; j++) {
+      var sg = arr[j];
+      if (!sg || typeof sg !== 'object' || Array.isArray(sg)) return false;
+      var sk = Object.keys(sg).sort();
+      if (sk.length !== 3 || sk[0] !== 'metric' || sk[1] !== 'source' || sk[2] !== 'value') return false;
+      if (!Object.prototype.hasOwnProperty.call(CAND_SOURCES, sg.source)) return false;
+      if (typeof sg.metric !== 'string' || !/^[A-Za-z][A-Za-z0-9_]{1,39}$/.test(sg.metric)) return false;
+      if (typeof sg.value !== 'number' || !isFinite(sg.value) || sg.value < 0) return false;
+      var dk = sg.source + '|' + sg.metric + '|' + String(sg.value);
+      if (seen[dk]) return false;
+      seen[dk] = 1;
+    }
+  }
+  try { if (leadSignalsRev(p) !== p.revision) return false; } catch (e) { return false; }
+  return true;
+}
+function reconcileLeadSignals(o) {
+  o = o || {};
+  if (o.candRestored) return o.oldSignalsValid ? 'restore_old' : 'delete';
+  if (!o.candValid) return 'delete';
+  if (!o.hasIncoming) return 'delete';
+  if (o.incomingValid) return 'keep';
+  if (o.oldCandValid && o.oldSignalsValid) return 'restore_old_pair';
+  return 'delete';
+}
 function shouldUpload(current, incoming) {
   current = current || {};
   incoming = incoming || {};
+  var curSig = current.leadSignalsRevision || '';
+  var incSig = incoming.leadSignalsRevision || '';
+  if (incSig !== curSig) return true;
   var curCand = current.candidateRevision || '';
   var incCand = incoming.candidateRevision || '';
   if (incCand && incCand !== curCand) return true;
@@ -105,4 +152,4 @@ function shouldUpload(current, incoming) {
   }
   return false;
 }
-module.exports = { shouldUpload: shouldUpload, compareFrontierRevision: compareFrontierRevision, isFrontierDowngrade: isFrontierDowngrade, validFrontierCandidates: validFrontierCandidates };
+module.exports = { shouldUpload: shouldUpload, compareFrontierRevision: compareFrontierRevision, isFrontierDowngrade: isFrontierDowngrade, validFrontierCandidates: validFrontierCandidates, validFrontierLeadSignals: validFrontierLeadSignals, reconcileLeadSignals: reconcileLeadSignals };

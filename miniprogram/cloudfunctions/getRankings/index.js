@@ -51,6 +51,7 @@ exports.main = async (event, context) => {
       frontierRevision: doc.frontierRevision || '',
       frontierContentHash: doc.frontierContentHash || '',
       frontierCandidatesRevision: doc.frontierCandidatesRevision || '',
+      frontierLeadSignalsRevision: doc.frontierLeadSignalsRevision || '',
     };
   } catch (err) {
     return { code: -1, msg: err.message };

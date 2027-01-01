@@ -1,0 +1,126 @@
+{
+  "version": "v2.27",
+  "skills": [
+    "role-ui-designer",
+    "ui-design-system",
+    "ux-ui-review",
+    "ai-product-eval",
+    "subscription-ops"
+  ],
+  "viewports": {
+    "390": "devtools screenshot+rect; old cloud (no frontierLeadSignals) verified fallback; then local fixture injected into getApp().globalData.cloudRankings",
+    "320": "static (lead-signal flex name shrink/value flex-shrink:0; sig-head wraps; lead-title 26cp + 2 line clamp; sheet/detail break-all; font >=12)"
+  },
+  "screenshots": [
+    "/tmp/v227-390-radar.png",
+    "/tmp/v227-390-lead.png"
+  ],
+  "fixture": {
+    "source": "local pipeline/frontier_candidates.json via scripts/lib/frontier-candidates.js buildClientPayload + buildLeadSignals (NOT cloud live data)",
+    "candidatesRevision": "55c814db17e469da7d10daad08ef1bfa68bce697f733f40c99f4adb88030aec9",
+    "leadSignalsRevision": "59c066142ec3a827b739d3c3453b8c8d4b3a72231b76cb9f31f833bb1228f22e",
+    "signals": {
+      "neutrino2": "hf:trending_new=563",
+      "qwen435ba3b": "hf:trending_new=594",
+      "tinyasr": "hf:trending_new=3074",
+      "minicpmo55": "hf:trending_new=803",
+      "magi2": "hf:trending_new=543",
+      "英伟达...": "baidu_hot:baidu_hot_rank=16",
+      "特斯拉...": "baidu_hot:baidu_hot_rank=15"
+    }
+  },
+  "measurements": [
+    {
+      "screen": "radar old-cloud fallback",
+      "note": "titles FermionResearch Neutrino-2 / openbmb MiniCPM-o-5_5 / Qwen4-35B-A3B; orgInTitle true; signalName/signalVal empty; no signal line; no errors"
+    },
+    {
+      "screen": "radar fixture",
+      "element": "lead-item",
+      "top": 301,
+      "bottom": 419,
+      "height": 118
+    },
+    {
+      "screen": "radar fixture",
+      "element": "lead-q",
+      "top": 313,
+      "bottom": 333,
+      "note": "FermionResearch Neutrino-2"
+    },
+    {
+      "screen": "radar fixture",
+      "element": "lead-signal",
+      "top": 337,
+      "bottom": 354,
+      "note": "Hugging Face · 趋势分 + 563 (value fixed, not truncated)"
+    },
+    {
+      "screen": "radar fixture",
+      "note": "百度热搜 cards show 百度热搜 · 热搜名次 + 第 16 位 / 第 15 位"
+    },
+    {
+      "screen": "lead detail fixture",
+      "element": "lead-title",
+      "top": 63,
+      "bottom": 91,
+      "note": "FermionResearch Neutrino-2; org hidden (orgInTitle)"
+    },
+    {
+      "screen": "lead detail fixture",
+      "element": "lead-score",
+      "top": 129,
+      "bottom": 161
+    },
+    {
+      "screen": "lead detail fixture",
+      "element": "cards",
+      "rects": [
+        {
+          "top": 188,
+          "bottom": 299
+        },
+        {
+          "top": 309,
+          "bottom": 420
+        },
+        {
+          "top": 430,
+          "bottom": 620
+        }
+      ],
+      "disclose": {
+        "top": 632,
+        "bottom": 734
+      }
+    },
+    {
+      "screen": "lead detail fixture",
+      "note": "信号拆解: Hugging Face · 趋势分 563 + trendingScore 口径 (非下载量/名次); reason 引用真实信号; 无 signals 时走 信号来源 降级"
+    },
+    {
+      "screen": "320 static",
+      "note": "lead-signal name ellipsis + value nowrap; sig-v nowrap; org/raw break-word/break-all; no horizontal overflow"
+    },
+    {
+      "screen": "verify",
+      "note": "Post-review first pass fixes: radar/lead disclosure punctuation synced; strict observedAt calendar/date + own-property source validation in lib/decision/client; update-data validates prev signals; headroom 22,779B; quick 21/21 123628Z, full 27/27 123632Z"
+    },
+    {
+      "screen": "verify",
+      "note": "Post-review pass (0 must_fix); final headroom 22,779B; quick 21/21 123844Z, full 27/27 123848Z; old cloud fallback verified; fixture cand 55c814db / sig 59c06614"
+    }
+  ],
+  "contrast": {
+    "ink/canvas": "16.97",
+    "inkMuted/surface1": "9.35",
+    "inkSubtle/surface1": "5.78",
+    "accentText/surface1": "6.38",
+    "warnText/surface3": "5.78"
+  },
+  "golden": {
+    "status": "waiver",
+    "reason": "visual_style_golden baseline 仍为 v2.10；新信号行/详情用 390 DevTools 截图+rect 实测，脚本未重录，发版前实跑/重录"
+  },
+  "postReview": "pass"
+}

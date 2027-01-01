@@ -15,7 +15,7 @@ try {
 // 与 admin 页「一键上传」最终写入的云存储文件和指针完全一致。
 const cloud = require('wx-server-sdk');
 const https = require('https');
-const { shouldUpload, isFrontierDowngrade, validFrontierCandidates } = require('./decision.js');
+const { shouldUpload, isFrontierDowngrade, validFrontierCandidates, validFrontierLeadSignals, reconcileLeadSignals } = require('./decision.js');
 const { buildPushCopy, buildRankingCopy, buildRankingItems, buildRankingSignature } = require('./push-copy.js');
 
 cloud.init({ env: cloud.DYNAMIC_CURRENT_ENV });
@@ -108,7 +108,7 @@ async function downloadCloudFile(fileID) {
   return JSON.parse(buf.toString('utf-8'));
 }
 
-async function updatePointer(fileID, lastUpdated, radarRevision, radarUpdated, radarDisabled, frontierRevision, frontierContentHash, frontierCandidatesRevision, pendingDispatchRevision, pendingRankingRevision, pendingDispatchCursor, pendingRankingCursor, rankingSignature) {
+async function updatePointer(fileID, lastUpdated, radarRevision, radarUpdated, radarDisabled, frontierRevision, frontierContentHash, frontierCandidatesRevision, frontierLeadSignalsRevision, pendingDispatchRevision, pendingRankingRevision, pendingDispatchCursor, pendingRankingCursor, rankingSignature) {
   const meta = {
     fileID: fileID,
     lastUpdated: lastUpdated || '',
@@ -118,6 +118,7 @@ async function updatePointer(fileID, lastUpdated, radarRevision, radarUpdated, r
     frontierRevision: frontierRevision || '',
     frontierContentHash: frontierContentHash || '',
     frontierCandidatesRevision: frontierCandidatesRevision || '',
+    frontierLeadSignalsRevision: frontierLeadSignalsRevision || '',
     pendingDispatchRevision: pendingDispatchRevision || '',
     pendingRankingRevision: pendingRankingRevision || '',
     pendingDispatchCursor: Number(pendingDispatchCursor) || 0,
@@ -264,19 +265,54 @@ exports.main = async (event, context) => {
 
     // frontierCandidates（线索雷达）：严格校验；非法/缺失且云端已有候选时 fail-closed 恢复旧候选，绝不写空覆盖
     const cloudHasCandidates = !!(cur && cur.frontierCandidatesRevision);
-    if (!validFrontierCandidates(parsed.frontierCandidates) && cloudHasCandidates) {
+    let candValid = validFrontierCandidates(parsed.frontierCandidates);
+    let candRestored = false;
+    let oldFile = null;
+    let oldCandValid = false;
+    let oldSignalsValid = false;
+    let oldCand = null;
+    if (!candValid && cloudHasCandidates) {
       if (!cur.fileID) return { code: -1, msg: 'frontierCandidates 缺失且无云端旧文件可恢复' };
-      let oldC = null;
-      try { oldC = await downloadCloudFile(cur.fileID); } catch (e5) { return { code: -1, msg: '恢复云端旧候选失败' }; }
-      if (!oldC || !validFrontierCandidates(oldC.frontierCandidates)) return { code: -1, msg: '云端旧候选校验失败' };
-      parsed.frontierCandidates = oldC.frontierCandidates;
-      text = JSON.stringify(parsed);
-    } else if (parsed.frontierCandidates !== undefined && !validFrontierCandidates(parsed.frontierCandidates)) {
+      try { oldFile = await downloadCloudFile(cur.fileID); } catch (e5) { return { code: -1, msg: '恢复云端旧候选失败' }; }
+      if (!oldFile || !validFrontierCandidates(oldFile.frontierCandidates)) return { code: -1, msg: '云端旧候选校验失败' };
+      parsed.frontierCandidates = oldFile.frontierCandidates;
+      candValid = true;
+      candRestored = true;
+      oldCand = oldFile.frontierCandidates;
+      oldCandValid = true;
+      oldSignalsValid = validFrontierLeadSignals(oldFile.frontierLeadSignals);
+    } else if (!candValid && parsed.frontierCandidates !== undefined) {
       delete parsed.frontierCandidates;
       text = JSON.stringify(parsed);
     }
+    const hasIncomingSig = parsed.frontierLeadSignals !== undefined;
+    const incomingSigValid = hasIncomingSig && validFrontierLeadSignals(parsed.frontierLeadSignals);
+    if (cur && cur.fileID && !oldFile && candValid && hasIncomingSig && !incomingSigValid) {
+      try { oldFile = await downloadCloudFile(cur.fileID); } catch (e6) {}
+      if (oldFile) {
+        oldCand = oldFile.frontierCandidates;
+        oldCandValid = validFrontierCandidates(oldCand);
+        oldSignalsValid = validFrontierLeadSignals(oldFile.frontierLeadSignals);
+      }
+    }
+    const sigMode = reconcileLeadSignals({ candRestored: candRestored, candValid: candValid, hasIncoming: hasIncomingSig, incomingValid: incomingSigValid, oldCandValid: oldCandValid, oldSignalsValid: oldSignalsValid });
+    let sigChanged = false;
+    if (sigMode === 'delete') {
+      if (parsed.frontierLeadSignals !== undefined) { delete parsed.frontierLeadSignals; sigChanged = true; }
+    } else if (sigMode === 'restore_old') {
+      if (oldFile && validFrontierLeadSignals(oldFile.frontierLeadSignals)) { parsed.frontierLeadSignals = oldFile.frontierLeadSignals; sigChanged = true; }
+      else if (parsed.frontierLeadSignals !== undefined) { delete parsed.frontierLeadSignals; sigChanged = true; }
+    } else if (sigMode === 'restore_old_pair') {
+      if (oldCandValid) parsed.frontierCandidates = oldCand;
+      if (oldFile && validFrontierLeadSignals(oldFile.frontierLeadSignals)) parsed.frontierLeadSignals = oldFile.frontierLeadSignals;
+      else delete parsed.frontierLeadSignals;
+      sigChanged = true;
+    }
+    if (candRestored || sigChanged) text = JSON.stringify(parsed);
     const frontierCandidates = validFrontierCandidates(parsed.frontierCandidates) ? parsed.frontierCandidates : null;
     const frontierCandidatesRevision = frontierCandidates ? String(frontierCandidates.revision || '') : '';
+    const frontierLeadSignals = validFrontierLeadSignals(parsed.frontierLeadSignals) ? parsed.frontierLeadSignals : null;
+    const frontierLeadSignalsRevision = frontierLeadSignals ? String(frontierLeadSignals.revision || '') : '';
 
     const radar = parsed.radar && Array.isArray(parsed.radar.items) ? parsed.radar : null;
     const hasRadar = !!(radar && radar.items.length > 0);
@@ -293,6 +329,7 @@ exports.main = async (event, context) => {
       frontierRevision: cur ? (cur.frontierRevision || '') : '',
       hasFrontier: !!(cur && (cur.frontierRevision || cur.frontierContentHash)),
       candidateRevision: cur ? (cur.frontierCandidatesRevision || '') : '',
+      leadSignalsRevision: cur ? (cur.frontierLeadSignalsRevision || '') : '',
     };
     const rankingSignature = buildRankingSignature(parsed);
     const frontierDebug = parsed.frontier ? { schema: parsed.frontier.schemaVersion, events: (parsed.frontier.events || []).length, products: (parsed.frontier.products || []).length, hash: String(parsed.frontier.contentHash || '').slice(0, 8) } : { present: false };
@@ -300,6 +337,7 @@ exports.main = async (event, context) => {
       lastUpdated: lastUpdated, radarRevision: radarRevision, hasRadar: hasRadar,
       frontierRevision: frontierRevision, hasFrontier: hasFrontier,
       candidateRevision: frontierCandidatesRevision,
+      leadSignalsRevision: frontierLeadSignalsRevision,
     };
 
     const buildItems = function (f) {
@@ -378,6 +416,7 @@ exports.main = async (event, context) => {
                radarRevision: radarRevision, radarUpdated: radarUpdated,
                frontierRevision: frontierRevision, frontierContentHash: frontierContentHash,
                frontierCandidatesRevision: frontierCandidatesRevision,
+               frontierLeadSignalsRevision: frontierLeadSignalsRevision,
                frontierDebug: frontierDebug, dispatch: retryInfo };
     }
 
@@ -398,7 +437,7 @@ exports.main = async (event, context) => {
     const pendingCursor = frontierChanged ? 0 : Number((cur && cur.pendingDispatchCursor) || 0);
     const pendingRankingCursor = frontierChanged ? 0 : (rankingChanged ? 0 : Number((cur && cur.pendingRankingCursor) || 0));
     await updatePointer(up.fileID, lastUpdated, radarRevision, radarUpdated,
-      cur ? cur.radarDisabled === true : false, frontierRevision, frontierContentHash, frontierCandidatesRevision, pendingRev, pendingRanking, pendingCursor, pendingRankingCursor, rankingSignature);
+      cur ? cur.radarDisabled === true : false, frontierRevision, frontierContentHash, frontierCandidatesRevision, frontierLeadSignalsRevision, pendingRev, pendingRanking, pendingCursor, pendingRankingCursor, rankingSignature);
 
     // 前沿内容版本变化优先；否则排行/价格数据日期变化时触发榜单提醒；分批发送 + pending 重试
     let dispatchInfo = null;
@@ -416,7 +455,7 @@ exports.main = async (event, context) => {
     return { code: 0, msg: '同步成功', lastUpdated: lastUpdated, fileID: up.fileID,
              radarRevision: radarRevision, radarUpdated: radarUpdated,
              frontierRevision: frontierRevision, frontierContentHash: frontierContentHash,
-             frontierCandidatesRevision: frontierCandidatesRevision, frontierDebug: frontierDebug, dispatch: dispatchInfo };
+             frontierCandidatesRevision: frontierCandidatesRevision, frontierLeadSignalsRevision: frontierLeadSignalsRevision, frontierDebug: frontierDebug, dispatch: dispatchInfo };
   } catch (err) {
     return { code: -1, msg: (err && err.message) || String(err) };
   }

@@ -261,3 +261,8 @@
 ## v2.26.0 — 线索标题精简 + 线索详情页（2027-01-01 代码完成，未上传）
 
 - 线索卡片短标题/org/可点（44/aria/openLead）；新线索详情页（信号关键词/score/来源/核对/北京时间/披露，云未就绪与不存在区分）；key/query 保持原样；主包压缩修复 auto-publish 后包体 FAIL（headroom 21,361B）；Post-review pass；quick/full 通过；未上传/未提审。
+
+
+## v2.27.0 — 线索标题信息量 + 详情信号拆解（2027-01-01 代码完成，未部署/未上传）
+
+- 标题 org+model、卡片信号行（HF 趋势分 563 等）、详情信号拆解+口径；可选顶层 frontierLeadSignals（candidates 1.0 不变，旧客户端安全），pipeline/sync/update-data/publish 成对/清空/fail-closed；Post-review pass；quick/full 通过；headroom 22,779B；部署顺序客户端→云函数→pipeline。
