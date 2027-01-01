@@ -223,6 +223,6 @@
 - 用户选定 Linear；首屏改为「本期精选 · 国产优先」3 精选（真实数据计算、人民币≈、代理标注、去重不伪造）；完整榜单/筛选/搜索/更多/分享图/小微 handoff 收入二级视图；暗色 token/原创刻度标/8 深色 tab 图标 + 运行时恢复浅色；Review 4 轮 N/N 0 blocker；Post-review 三轮 fail 7→fail 3→pass（0 must_fix）；quick 20/20、full 26/26；未上传/未提审。
 
 
-## v2.19.0 — Linear Light 雾白首页配色（2027-01-01 代码完成，未上传）
+## v2.19.0 — Linear Light 雾白首页配色（2027-01-01 已上传体验版，未提审）
 
-- 用户反馈 v2.18 近黑太深；首页换 Linear Light 雾白（#F7F8FA 画布/白卡/淡紫主卡/墨字/lavender 单一强调），无渐变阴影；tabBar 浅色 accent + lavender 选中图标；region-toggle linear；删 8 深色图标；仅首页配色，不改数据/版式/二级功能；Post-review 3 轮 fail 2→fail 1→pass（0 must_fix）；未上传/未提审。
+- 用户反馈 v2.18 近黑太深；首页换 Linear Light 雾白（#F7F8FA 画布/白卡/淡紫主卡/墨字/lavender 单一强调），无渐变阴影；tabBar 浅色 accent + lavender 选中图标；region-toggle linear；删 8 深色图标；仅首页配色，不改数据/版式/二级功能；Post-review 3 轮 fail 2→fail 1→pass（0 must_fix）；已上传体验版 v2.19.0（commit 4ec5aea；27 gates 全过含 check_pages 82/82 + health_check --cloud；TOTAL 2,048,092B/main 1,815,092B）；未提审；待 MP 后台设为体验版。

@@ -1462,7 +1462,7 @@
         "C-005",
         "C-006"
       ],
-      "status": "implemented",
+      "status": "uploaded",
       "implementation": [
         "docs/features/v2.19-linear-light-home.md",
         "docs/reviews/v2.19-linear-light-home.md",
@@ -1493,11 +1493,12 @@
       "releaseEvidence": [
         "docs/features/v2.19-linear-light-home.md",
         "docs/reviews/v2.19-linear-light-home.md",
+        "pipeline/output/release-2.19.0.json",
         "reports/regression/latest-quick.json",
         "reports/regression/latest-full.json"
       ],
       "baseline": "v2.18 近黑 Linear 暗色首页（用户反馈太深）；包体 2,074,374B / headroom 22,778B；about v2.18.0",
-      "verification": "配色替换为雾白浅色：对比度 ink/canvas 16.97、muted 5.44/5.78、accent-text 6.01–6.38、white/accent 4.70、control 4.19/4.45、success 6.55/danger 7.06/warn 6.59（#126B42/#A62A22/#87500F）；无渐变/阴影；保留 3 精选/二级功能/数据逻辑。门禁 visual-tokens/superdesign 190/quiet/handoff 78/region/frontier/package（2,069,969B/headroom 27,183B）；quick 20/20（20270101T014608Z）/full 26/26（20270101T014611Z）；DevTools 390 实测浅色首屏/二级/云端 437；320 仅静态、check_pages/golden 未跑；未上传/未提审；Post-review 3 轮 fail 2→fail 1（仅文档）→pass（0 must_fix）。",
+      "verification": "配色替换为雾白浅色：对比度 ink/canvas 16.97、muted 5.44/5.78、accent-text 6.01–6.38、white/accent 4.70、control 4.19/4.45、success 6.55/danger 7.06/warn 6.59（#126B42/#A62A22/#87500F）；无渐变/阴影；保留 3 精选/二级功能/数据逻辑。门禁 visual-tokens/superdesign 190/quiet/handoff 78/region/frontier/package（2,069,969B/headroom 27,183B）；quick 20/20（20270101T014608Z）/full 26/26（20270101T014611Z）；DevTools 390 实测浅色首屏/二级/云端 437；320 仅静态、check_pages/golden 未跑；未上传/未提审；Post-review 3 轮 fail 2→fail 1（仅文档）→pass（0 must_fix）。；上传：commit 4ec5aea dirty=false；release.sh 2.19.0 27 gates 全过；check_pages 82/82 0 error + health_check --cloud 全链路（WECHAT_AUTOMATOR_WS connect 绕过 launch 环境失败，非跳过）；upload TOTAL 2,048,092B/main 1,815,092B；未提审；待 MP 后台设为体验版。",
       "reviewAfter": "390/320 真机观感与对比度复核；切 tab/返回 tabBar 恢复；用户确认浅色体系后再决定是否统一其他页/换全套图标；D7/D14 首页访问与搜索转化；上传唯一入口 scripts/release.sh 2.19.0 需用户明确允许，不提交审核。"
     }
   ],
