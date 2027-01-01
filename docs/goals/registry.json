@@ -352,7 +352,8 @@
         "R-022",
         "R-023",
         "R-024",
-        "R-025"
+        "R-025",
+        "R-026"
       ],
       "gaps": [
         "搜一搜搜索词/曝光/点击无 API，只有少量 no_data 快照",
@@ -426,7 +427,8 @@
         "R-022",
         "R-023",
         "R-024",
-        "R-025"
+        "R-025",
+        "R-026"
       ],
       "gaps": [
         "审核驳回原因尚未结构化回写到 registry",
@@ -473,7 +475,8 @@
         "R-022",
         "R-023",
         "R-024",
-        "R-025"
+        "R-025",
+        "R-026"
       ],
       "gaps": [
         "L4 真实指标回写仍需人工/后台快照",
@@ -1599,6 +1602,50 @@
       "baseline": "v2.20 控件 32–44px 视觉/整行，前沿首条正文 top 368；包体 2,075,313B/headroom 21,839B",
       "verification": "Review R1 设计/红队 reject（scroll 裁剪/旧 min-height 44/320 重叠/包体）→ R2 设计/工程 approve_with_changes + 红队 reject（scroll 内层裁剪）→ R3 红队 approve_with_changes；实现：pills 44 槽 enable-flex、seg/pill/lens 28+热区 44、320 row、scope/dim 36/30+hit、region linear 30+hit、删旧规则控包体；实测 frontier lead top 325（-43）、lens 同基线、seg/pill 行 36；包体 2,076,063B/headroom 21,089B；quick 20/20（20270101T055027Z）/full 26/26（20270101T055031Z）；320 仅静态；未上传/未提审；Post-review 首轮 fail 1（q-onlysub box-sizing 缺 → rect 30/热区 46 重叠 1px）→修（补 box-sizing，复测 28/44）→pass（0 must_fix）。",
       "reviewAfter": "用户 390/320 真机看控件比例与热区误触；确认后按同比例铺选型/我的/详情/榜单/子页；上传唯一入口 scripts/release.sh 2.22.0 需用户明确允许；不提交审核。"
+    },
+    {
+      "id": "R-026",
+      "title": "v2.23 排行页面 IA 去重与上下文优化（首页 + 完整榜单）",
+      "goalIds": [
+        "G-001",
+        "G-003",
+        "G-005"
+      ],
+      "capabilityIds": [
+        "C-003",
+        "C-005",
+        "C-006"
+      ],
+      "status": "implemented",
+      "implementation": [
+        "docs/features/v2.23-ranking-polish.md",
+        "docs/reviews/v2.23-ranking-polish.md",
+        "docs/product/2027-01-01-ranking-v2.23.md",
+        "miniprogram/pages/index/index.wxml",
+        "miniprogram/pages/index/index.js",
+        "miniprogram/pages/index/index.wxss",
+        "scripts/check_superdesign_ui.js",
+        "scripts/check_ai_handoff.js",
+        "reports/ui-qa/v2.23.json"
+      ],
+      "tests": [
+        "superdesign-ui",
+        "quiet-ui",
+        "wechat-ai-handoff",
+        "visual-tokens",
+        "goal-smoke",
+        "regression-runner-contract"
+      ],
+      "releaseEvidence": [
+        "docs/features/v2.23-ranking-polish.md",
+        "docs/reviews/v2.23-ranking-polish.md",
+        "reports/ui-qa/v2.23.json",
+        "reports/regression/latest-quick.json",
+        "reports/regression/latest-full.json"
+      ],
+      "baseline": "v2.21 排行页控件比例已调；首屏主卡来源重复、副标/kicker 重复国产优先、二级头部与列表头重复完整榜单、dim 重复类目；包体 2,076,063B/headroom 21,089B",
+      "verification": "按新门禁：product-lead 路由 + role-ui-designer/ui-design-system/ux-ui-review/ai-product-eval 证据；Review approve_with_changes（0 blocker，建议全部采纳）；实现仅 index.wxml 文案/表达式、index.js by 一行、index.wxss 末尾 320 两条；Post-review pass（0 must_fix）；check_ai_handoff 82/superdesign 191/quiet/visual/package 2,076,150B/headroom 21,002；quick 21/21（20270101T064010Z）、full 27/27（20270101T064013Z）；`reports/ui-qa/v2.23.json`（390/320、截图、measurements、contrast、golden waiver、postReview pass）；`check_skill_evidence 2.23.0` 待验证；320 仅静态；未上传/未提审。",
+      "reviewAfter": "用户 390/320 真机看文案去重与列表头；确认后按同一路由继续选型/我的；上传唯一入口 scripts/release.sh 2.24.0 需用户明确允许；不提交审核。"
     }
   ],
   "decisions": [

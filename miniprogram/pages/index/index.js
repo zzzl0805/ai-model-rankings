@@ -157,7 +157,7 @@ function buildCuratedPick(m, v, cat, opts) {
     priceWeak: weak,
     priceProxy: proxy,
     source: source,
-    by: provider + (sourceLine ? ' · ' + (proxy ? '代理' : (cur === 'CNY' ? (source || '官网') : '官网')) : '')
+    by: provider + (ctx ? ' · ' + ctx : '')
   };
 }
 function buildCuratedPicks(source) {

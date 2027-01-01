@@ -1,17 +1,17 @@
 {
   "schemaVersion": "1.0",
   "runner": "scripts/regression_runner.py",
-  "runId": "20270101T055031Z",
+  "runId": "20270101T064013Z",
   "tier": "full",
   "label": "",
-  "startedAt": "2027-01-01T05:50:31+00:00",
-  "endedAt": "2027-01-01T05:50:34+00:00",
-  "durationMs": 3744,
+  "startedAt": "2027-01-01T06:40:13+00:00",
+  "endedAt": "2027-01-01T06:40:17+00:00",
+  "durationMs": 3769,
   "configPath": "testing/regression.config.json",
   "projectRoot": "/Users/hanzilong/Code/ai-model-rankings",
   "source": {
-    "commitBefore": "cf3438c3bb5d8422ebd1dbfd162bca661b2fd504",
-    "commitAfter": "cf3438c3bb5d8422ebd1dbfd162bca661b2fd504",
+    "commitBefore": "103899212d8ddcff5bad8b2818a4593b9be4123c",
+    "commitAfter": "103899212d8ddcff5bad8b2818a4593b9be4123c",
     "dirtyBefore": true,
     "dirtyAfter": true,
     "dirtyFilesBefore": [
@@ -19,49 +19,47 @@
       " M docs/goals/registry.json",
       " M docs/ops/release.md",
       " M docs/progress.json",
-      " M miniprogram/components/region-toggle/region-toggle.wxss",
-      " M miniprogram/pages/frontier/frontier.wxml",
-      " M miniprogram/pages/frontier/frontier.wxss",
+      " M miniprogram/pages/index/index.js",
+      " M miniprogram/pages/index/index.wxml",
       " M miniprogram/pages/index/index.wxss",
       " M reports/regression/frontier_auto_eval.json",
       " M reports/regression/latest-full.json",
       " M reports/regression/latest-quick.json",
-      " M scripts/check_frontier_ui.js",
-      " M scripts/check_quiet_ui.js",
+      " M scripts/check_ai_handoff.js",
       " M scripts/check_superdesign_ui.js",
-      " M scripts/check_visual_tokens.js",
-      "?? docs/features/v2.21-control-density.md",
-      "?? docs/reviews/v2.21-control-density.md",
-      "?? reports/regression/20270101T053836Z-quick.json",
-      "?? reports/regression/20270101T053839Z-full.json",
-      "?? reports/regression/20270101T055027Z-quick.json"
+      "?? docs/features/v2.23-ranking-polish.md",
+      "?? docs/product/2027-01-01-ranking-v2.23.md",
+      "?? docs/reviews/v2.23-ranking-polish.md",
+      "?? reports/regression/20270101T063801Z-quick.json",
+      "?? reports/regression/20270101T063805Z-full.json",
+      "?? reports/regression/20270101T064010Z-quick.json",
+      "?? reports/ui-qa/v2.23.json"
     ],
     "dirtyFilesAfter": [
       "M docs/ROADMAP.md",
       " M docs/goals/registry.json",
       " M docs/ops/release.md",
       " M docs/progress.json",
-      " M miniprogram/components/region-toggle/region-toggle.wxss",
-      " M miniprogram/pages/frontier/frontier.wxml",
-      " M miniprogram/pages/frontier/frontier.wxss",
+      " M miniprogram/pages/index/index.js",
+      " M miniprogram/pages/index/index.wxml",
       " M miniprogram/pages/index/index.wxss",
       " M reports/regression/frontier_auto_eval.json",
       " M reports/regression/latest-full.json",
       " M reports/regression/latest-quick.json",
-      " M scripts/check_frontier_ui.js",
-      " M scripts/check_quiet_ui.js",
+      " M scripts/check_ai_handoff.js",
       " M scripts/check_superdesign_ui.js",
-      " M scripts/check_visual_tokens.js",
-      "?? docs/features/v2.21-control-density.md",
-      "?? docs/reviews/v2.21-control-density.md",
-      "?? reports/regression/20270101T053836Z-quick.json",
-      "?? reports/regression/20270101T053839Z-full.json",
-      "?? reports/regression/20270101T055027Z-quick.json"
+      "?? docs/features/v2.23-ranking-polish.md",
+      "?? docs/product/2027-01-01-ranking-v2.23.md",
+      "?? docs/reviews/v2.23-ranking-polish.md",
+      "?? reports/regression/20270101T063801Z-quick.json",
+      "?? reports/regression/20270101T063805Z-full.json",
+      "?? reports/regression/20270101T064010Z-quick.json",
+      "?? reports/ui-qa/v2.23.json"
     ]
   },
   "environment": {
-    "isolatedTmpDir": "/var/folders/wl/cvb_cd491pq1tymrkftyn5nr0000gn/T/regression-20270101T055031Z-_sr7yi40",
-    "tmpRoot": "/var/folders/wl/cvb_cd491pq1tymrkftyn5nr0000gn/T/regression-root-20270101T055031Z-0xvi2uuy",
+    "isolatedTmpDir": "/var/folders/wl/cvb_cd491pq1tymrkftyn5nr0000gn/T/regression-20270101T064013Z-c5czvx96",
+    "tmpRoot": "/var/folders/wl/cvb_cd491pq1tymrkftyn5nr0000gn/T/regression-root-20270101T064013Z-sihsszu1",
     "note": "child suites receive isolated TMPDIR; repo real-data snapshot compared before/after"
   },
   "snapshot": {
@@ -93,8 +91,8 @@
       },
       "docs/progress.json": {
         "exists": true,
-        "sha256": "827c8f01961d7900deba90cc640ce0964b88673870b58078da59178950a60f80",
-        "size": 41290
+        "sha256": "4f5b5ab4898499e23c1ae80d2b28d48efbf625ac9f3d1928c47a9994db4fe2cb",
+        "size": 42321
       }
     },
     "after": {
@@ -125,8 +123,8 @@
       },
       "docs/progress.json": {
         "exists": true,
-        "sha256": "827c8f01961d7900deba90cc640ce0964b88673870b58078da59178950a60f80",
-        "size": 41290
+        "sha256": "4f5b5ab4898499e23c1ae80d2b28d48efbf625ac9f3d1928c47a9994db4fe2cb",
+        "size": 42321
       }
     },
     "changed": [],
@@ -165,6 +163,7 @@
       "trend-logic",
       "llm-strategy",
       "superdesign-ui",
+      "skill-evidence-contract",
       "smoke:test_goal_smoke"
     ],
     "autoDiscoveredSmoke": [
@@ -199,6 +198,7 @@
       "health-check-cloud",
       "visual-golden",
       "superdesign-ui",
+      "skill-evidence-contract",
       "smoke:test_goal_smoke"
     ]
   },
@@ -235,7 +235,7 @@
       "status": "pass",
       "exitCode": 0,
       "durationMs": 19,
-      "stdoutTail": "/caps valid\nok   R-014 not orphan\nok   R-015 trace complete\nok   R-015 goals/caps valid\nok   R-015 not orphan\nok   R-016 trace complete\nok   R-016 goals/caps valid\nok   R-016 not orphan\nok   R-017 trace complete\nok   R-017 goals/caps valid\nok   R-017 not orphan\nok   R-018 trace complete\nok   R-018 goals/caps valid\nok   R-018 not orphan\nok   R-019 trace complete\nok   R-019 goals/caps valid\nok   R-019 not orphan\nok   R-020 trace complete\nok   R-020 goals/caps valid\nok   R-020 not orphan\nok   R-021 trace complete\nok   R-021 goals/caps valid\nok   R-021 not orphan\nok   R-022 trace complete\nok   R-022 goals/caps valid\nok   R-022 not orphan\nok   R-023 trace complete\nok   R-023 goals/caps valid\nok   R-023 not orphan\nok   R-024 trace complete\nok   R-024 goals/caps valid\nok   R-024 not orphan\nok   R-025 trace complete\nok   R-025 goals/caps valid\nok   R-025 not orphan\nok   unique suite IDs\nok   suite regression-contract metadata\nok   suite regression-contract goal/cap valid\nok   suite frontier-auto-unit metadata\nok   suite frontier-auto-unit goal/cap valid\nok   suite frontier-verify metadata\nok   suite frontier-verify goal/cap valid\nok   suite frontier-l4 metadata\nok   suite frontier-l4 goal/cap valid\nok   suite frontier-radar metadata\nok   suite frontier-radar goal/cap valid\nok   suite frontier-multisource metadata\nok   suite frontier-multisource goal/cap valid\nok   suite frontier-gate-negative metadata\nok   suite frontier-gate-negative goal/cap valid\nok   suite frontier-revision metadata\nok   suite frontier-revision goal/cap valid\nok   suite subscription-quota metadata\nok   suite subscription-quota goal/cap valid\nok   suite visual-tokens metadata\nok   suite visual-tokens goal/cap valid\nok   suite radar-sync metadata\nok   suite radar-sync goal/cap valid\nok   suite deploy-consistency metadata\nok   suite deploy-consistency goal/cap valid\nok   suite push-copy metadata\nok   suite push-copy goal/cap valid\nok   suite email-template metadata\nok   suite email-template goal/cap valid\nok   suite wechat-ai-skill metadata\nok   suite wechat-ai-skill goal/cap valid\nok   suite wechat-ai-handoff metadata\nok   suite wechat-ai-handoff goal/cap valid\nok   suite frontier-ui metadata\nok   suite frontier-ui goal/cap valid\nok   suite quiet-ui metadata\nok   suite quiet-ui goal/cap valid\nok   suite frontier-golden metadata\nok   suite frontier-golden goal/cap valid\nok   suite growth-plan metadata\nok   suite growth-plan goal/cap valid\nok   suite policy-loop metadata\nok   suite policy-loop goal/cap valid\nok   suite trend-signals metadata\nok   suite trend-signals goal/cap valid\nok   suite trend-logic metadata\nok   suite trend-logic goal/cap valid\nok   suite llm-strategy metadata\nok   suite llm-strategy goal/cap valid\nok   suite goal-review metadata\nok   suite goal-review goal/cap valid\nok   suite health-check-cloud metadata\nok   suite health-check-cloud goal/cap valid\nok   suite visual-golden metadata\nok   suite visual-golden goal/cap valid\nok   suite superdesign-ui metadata\nok   suite superdesign-ui goal/cap valid\nok   pulse frontier suites valid\nok   pulse frontier has match\nok   pulse subscription suites valid\nok   pulse subscription has match\nok   pulse growth suites valid\nok   pulse growth has match\nok   pulse trend suites valid\nok   pulse trend has match\nok   pulse llm suites valid\nok   pulse llm has match\nok   pulse data-sync suites valid\nok   pulse data-sync has match\nok   pulse meta suites valid\nok   pulse meta has match\nok   pulse ui suites valid\nok   pulse ui has match\nok   smoke test discovered\nok   test_goal_smoke.py metadata goal_ids\nok   test_goal_smoke.py metadata capability_ids\nok   test_goal_smoke.py metadata triggers\nok   test_goal_smoke.py metadata baseline\nok   test_goal_smoke.py metadata threshold\nok   test_goal_smoke.py metadata report\nok   test_goal_smoke.py goal_ids valid\nok   golden goal/cap valid\nok   baseline goal/cap valid\nok   golden cases non-empty\nok   baseline thresholds present\nok   docs: 无目标无验收 rule present\nREGRESSION_CONTRACT_OK\n",
+      "stdoutTail": "-016 not orphan\nok   R-017 trace complete\nok   R-017 goals/caps valid\nok   R-017 not orphan\nok   R-018 trace complete\nok   R-018 goals/caps valid\nok   R-018 not orphan\nok   R-019 trace complete\nok   R-019 goals/caps valid\nok   R-019 not orphan\nok   R-020 trace complete\nok   R-020 goals/caps valid\nok   R-020 not orphan\nok   R-021 trace complete\nok   R-021 goals/caps valid\nok   R-021 not orphan\nok   R-022 trace complete\nok   R-022 goals/caps valid\nok   R-022 not orphan\nok   R-023 trace complete\nok   R-023 goals/caps valid\nok   R-023 not orphan\nok   R-024 trace complete\nok   R-024 goals/caps valid\nok   R-024 not orphan\nok   R-025 trace complete\nok   R-025 goals/caps valid\nok   R-025 not orphan\nok   R-026 trace complete\nok   R-026 goals/caps valid\nok   R-026 not orphan\nok   unique suite IDs\nok   suite regression-contract metadata\nok   suite regression-contract goal/cap valid\nok   suite frontier-auto-unit metadata\nok   suite frontier-auto-unit goal/cap valid\nok   suite frontier-verify metadata\nok   suite frontier-verify goal/cap valid\nok   suite frontier-l4 metadata\nok   suite frontier-l4 goal/cap valid\nok   suite frontier-radar metadata\nok   suite frontier-radar goal/cap valid\nok   suite frontier-multisource metadata\nok   suite frontier-multisource goal/cap valid\nok   suite frontier-gate-negative metadata\nok   suite frontier-gate-negative goal/cap valid\nok   suite frontier-revision metadata\nok   suite frontier-revision goal/cap valid\nok   suite subscription-quota metadata\nok   suite subscription-quota goal/cap valid\nok   suite visual-tokens metadata\nok   suite visual-tokens goal/cap valid\nok   suite radar-sync metadata\nok   suite radar-sync goal/cap valid\nok   suite deploy-consistency metadata\nok   suite deploy-consistency goal/cap valid\nok   suite push-copy metadata\nok   suite push-copy goal/cap valid\nok   suite email-template metadata\nok   suite email-template goal/cap valid\nok   suite wechat-ai-skill metadata\nok   suite wechat-ai-skill goal/cap valid\nok   suite wechat-ai-handoff metadata\nok   suite wechat-ai-handoff goal/cap valid\nok   suite frontier-ui metadata\nok   suite frontier-ui goal/cap valid\nok   suite quiet-ui metadata\nok   suite quiet-ui goal/cap valid\nok   suite frontier-golden metadata\nok   suite frontier-golden goal/cap valid\nok   suite growth-plan metadata\nok   suite growth-plan goal/cap valid\nok   suite policy-loop metadata\nok   suite policy-loop goal/cap valid\nok   suite trend-signals metadata\nok   suite trend-signals goal/cap valid\nok   suite trend-logic metadata\nok   suite trend-logic goal/cap valid\nok   suite llm-strategy metadata\nok   suite llm-strategy goal/cap valid\nok   suite goal-review metadata\nok   suite goal-review goal/cap valid\nok   suite health-check-cloud metadata\nok   suite health-check-cloud goal/cap valid\nok   suite visual-golden metadata\nok   suite visual-golden goal/cap valid\nok   suite superdesign-ui metadata\nok   suite superdesign-ui goal/cap valid\nok   suite skill-evidence-contract metadata\nok   suite skill-evidence-contract goal/cap valid\nok   pulse frontier suites valid\nok   pulse frontier has match\nok   pulse subscription suites valid\nok   pulse subscription has match\nok   pulse growth suites valid\nok   pulse growth has match\nok   pulse trend suites valid\nok   pulse trend has match\nok   pulse llm suites valid\nok   pulse llm has match\nok   pulse data-sync suites valid\nok   pulse data-sync has match\nok   pulse meta suites valid\nok   pulse meta has match\nok   pulse ui suites valid\nok   pulse ui has match\nok   smoke test discovered\nok   test_goal_smoke.py metadata goal_ids\nok   test_goal_smoke.py metadata capability_ids\nok   test_goal_smoke.py metadata triggers\nok   test_goal_smoke.py metadata baseline\nok   test_goal_smoke.py metadata threshold\nok   test_goal_smoke.py metadata report\nok   test_goal_smoke.py goal_ids valid\nok   golden goal/cap valid\nok   baseline goal/cap valid\nok   golden cases non-empty\nok   baseline thresholds present\nok   docs: 无目标无验收 rule present\nREGRESSION_CONTRACT_OK\n",
       "stderrTail": ""
     },
     {
@@ -302,7 +302,7 @@
       ],
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 182,
+      "durationMs": 187,
       "stdoutTail": "== static checks ==\nok   auto signals nonfatal\nok   auto signals token extraheader\nok   auto candidates both commit paths\nok   auto push retries\nok   publish merges candidates\nok   publish data concurrency shared\nok   update-data preserves candidates\nok   sync candidate revision/fail-closed\nok   getRankings candidate revision\nok   client radar source candidate\nok   frontier radar segment\nok   v2.15 auto timeout 15m\nok   v2.15 safety env passthrough\nok   v2.15 fixtures present\n== local simulation ==\n{\n  \"exit\": 0,\n  \"stderr\": \"\",\n  \"candidatesSchema\": \"1.1\",\n  \"candidateSummary\": {\n    \"official\": 16,\n    \"platformCandidate\": 2,\n    \"leadOnly\": 5,\n    \"leadMatched\": 0,\n    \"platformMatched\": 1,\n    \"topLead\": [\n      {\n        \"query\": \"mistralai/NemoChonk-Nano-95B-A7B-Preview\",\n        \"score\": 100.0,\n        \"source\": \"hf\"\n      },\n      {\n        \"query\": \"Qwen/Qwen4-35B-A3B\",\n        \"score\": 90.0,\n        \"source\": \"hf\"\n      },\n      {\n        \"query\": \"OpenAI-6.3 Astra\",\n        \"score\": 82.0,\n        \"source\": \"hn\"\n      }\n    ]\n  },\n  \"sources\": {\n    \"openai\": {\n      \"ok\": true,\n      \"skipped\": false,\n      \"count\": 3\n    },\n    \"google\": {\n      \"ok\": true,\n      \"skipped\": false,\n      \"count\": 2\n    },\n    \"anthropic\": {\n      \"ok\": true,\n      \"skipped\": false,\n      \"count\": 1\n    },\n    \"deepseek\": {\n      \"ok\": true,\n      \"skipped\": false,\n      \"count\": 1\n    },\n    \"deepmind\": {\n      \"ok\": true,\n      \"skipped\": false,\n      \"count\": 6\n    },\n    \"mistral\": {\n      \"ok\": true,\n      \"skipped\": false,\n      \"count\": 0\n    },\n    \"seed\": {\n      \"ok\": true,\n      \"skipped\": false,\n      \"count\": 5\n    },\n    \"hf\": {\n      \"ok\": true,\n      \"skipped\": false,\n      \"count\": 2\n    },\n    \"lead\": {\n      \"ok\": true,\n      \"skipped\": false,\n      \"count\": 5\n    }\n  },\n  \"gate\": {\n    \"exit\": 0,\n    \"tail\": \"/product.wxml 无旧文案/占位\\nOK   package-frontier/pages/weekly/weekly.wxml 无旧文案/占位\\nOK   frontier product library entry\\nOK   investor market signal disclosure\\n\\nFRONTIER_CHECK_OK phase=c events=5 products=19\\n\"\n  },\n  \"merge\": {\n    \"valid\": true,\n    \"revisionStable\": true,\n    \"mergeChanged\": true,\n    \"changedFrontier\": true,\n    \"changedCandidates\": true,\n    \"frontierRevisionUnchanged\": true,\n    \"officialCount\": 16\n  }\n}\nFRONTIER_WORKFLOW_VERIFY_OK\n",
       "stderrTail": ""
     },
@@ -374,7 +374,7 @@
       ],
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 31,
+      "durationMs": 32,
       "stdoutTail": "ok   payload built\nok   payload top sorted score desc\nok   payload GPT sanitized no url\nok   revision ignores generatedAt\nok   payload source labels\nok   visible query banned filtered before top20\nok   top20 limit and stable sort\nok   Chinese keys preserved/deduped valid\nok   Chinese key payload passes sync/client validators\nok   empty key hashed valid\nok   key collision hash-suffixed unique\nok   empty leadOk is valid empty payload\nok   payload null on lead ok=false\nok   payload null on lead skipped\nok   payload null on lead missing observedAt\nok   payload null on old schema 1.0\nok   payload null on stale >48h\nok   validClientPayload rejects revision tamper\nok   validClientPayload rejects unknown/url field\nok   validClientPayload rejects bad status\nok   merge same candidates no change\nok   merge candidate-only changes without frontierRevision\nok   merge invalid candidates keeps old\nok   merge newer frontier updates frontier only\nok   validFrontierCandidates accepts\nok   validFrontierCandidates rejects tamper\nok   shouldUpload candidate-only true even radarDisabled/early-return\nok   shouldUpload same candidate false\nok   sync has candidate validation/fail-closed/pointer\nok   sync dispatch keyed only frontier/ranking\nok   getRankings returns candidate revision\nok   publish merges candidates + any_changed\nok   update-data preserves frontierCandidates\nok   frontier-source reads cloud candidates\nok   frontier-source rejects tampered\nok   wxml radar segment + copy\nok   wxml radar hides official stats/search/reminder/lenses\nok   wxml q-subtip hidden in radar\nok   wxml product block explicit elif\nok   wxml no external link/copy in radar\nok   js maps status/match/source\nok   wxml score label 信号分 / hint 未核实\nok   page load maps lead items\nok   page radar filter/empty state\nok   page radar query empty state\nok   no GPT/ChatGPT/urls in radar copy\n\nFRONTIER_RADAR_CHECK_OK\n",
       "stderrTail": ""
     },
@@ -407,7 +407,7 @@
       ],
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 573,
+      "durationMs": 578,
       "stdoutTail": "> safety_policy\nok deepmind reject low-signal Gemini 4 Pro customer stor\nok deepmind reject low-signal Gemini 4 Pro pricing updat\nok deepmind reject low-signal Gemini 4 Pro year in revie\nok deepmind reject low-signal Gemini 4 Pro tips and prom\nok deepmind reject low-signal Gemini 4 Pro military defe\nok deepmind accept Introducing Gemini 4 Neon\nok deepmind cue from title Introducing only\nok deepmind empty desc falls back to title quote\nok deepmind reject non-allowlist redirect\nok deepmind canonical strips UTM\nok deepmind meta single-quote inside double attr\nok meta_from_html handles apostrophe\nok deepmind bare Gemini rejected\nok http_get deflate decode\nok clean_text strips URLs\nok http_get gzip decode\nok hf fixture ok\nok hf excludes gpt/gguf/gated/private/old/fp8\nok hf BJ boundary date\nok hf autoPublishEligible false\nok hf url allowed form\nok hf Qwen vendor Alibaba\nok hf multi-tag derived filtered\nok hf 429/error optional not crash\nok hf missing fixture skipped\nok lead_match_key GPT-6.3 Astra\nok lead_match_key gpt63astra\nok lead_match_key OpenAI-6.3 Astra\nok lead_match_key Qwen/Qwen3-8B\nok lead_match_key Qwen3-8B\nok lead_match_key Claude Opus 4.6 (High)\nok lead_match_key Claude Opus 4.6 (Max)\nok lead_match_key GPT-4o\nok lead_match_key GPT-4o-mini\nok merged lead keys\nok lead fixture ok\nok lead exact generic filtered, real kept\nok lead top score normalized 0-100\nok lead rawValue preserved\nok lead sanitized GPT query\nok lead URLs preserved\nok lead bad sources rejected\nok lead nested source rejected\nok lead stale rejected\nok lead freshness boundary 2026-12-24T00:01:00+08:00\nok lead freshness boundary 2026-12-27T23:59:00+08:00\nok lead freshness boundary 2026-12-25T00:00:00+08:00\nok lead missing skipped\nok source priority keeps google over deepmind same model\nok v212 mistral fixture ok\nok v212 mistral optional\nok v212 seed fixture ok\nok v212 seed optional\nok v212 mistral model override\nok v212 seed models + research candidate, reject Recruit\nok v212 seed allowlist en blog\nok v212 mistral missing fixture skipped\nok v212 seed missing fixture skipped\nok v212 seed vendor ByteDance + domestic\nok v212 per-org model regex no broad Mistral/Seed false positive\nok v211 plan changed 5 events\nok v211 plan 2/2/1 slots\nok v211 final vendor <=2\nok v211 auto provenance allowed\nok v211 no lead fields in events\nok v211 visible no GPT/ChatGPT/absolute\nok v211 products 15-20\nok pool schema\nok pool official publishable by kind\nok pool lead matched official-only (platform separate)\nok pool sources includes hf/lead skipped flag\nok pool non-URL fields no GPT/ChatGPT\nok pool official URLs preserved valid\nok pool lead URLs preserved\nok pool <= 100KB\nok bad signals keeps official/HF pool + lead error\nok pool trim hard <=100KB\nok pool trim platform tags bounded\nok pool actual file bytes <= 100KB\nok 2+2 success with old third-vendor investor\nok 2+2 final vendor <=2\nok reused investor not bound to new candidate product\nok reused investor selected_meta not wrong source\nok 2+2 no third vendor fail closed\nok 2+2 third-vendor candidate chosen despite many same-vendor\nok 2+2 third-vendor event included\nok required failure fail closed + state archive preserved\nok optional deepmind failure does not block\nok required fail closed openai\nok required fail closed google\nok required fail closed anthropic\nok required fail closed deepseek\nok missing required status fail closed\nok build temp seed\nok new-source approved+seed passes check_frontier\nok default seed mismatch still fails gate\nok deepmind candidate selected in dm-only plan\nok deepmind event passes gate\nok deepmind blog url allowed python\nok deepmind.google blog URL passes gate\nok gate rejects absolute claim in auto event\nok curated fallback fixture exists\nok curated fallback evt_gpt63_astra passes gate (exempt from auto scan)\nok dry-run exits 0\nok dry-run writes nothing\nok seed failure exits nonzero\nok seed failure leaves approved/state/candidates untouched\nok atomic write valid & no tmp\n\nFRONTIER_MULTISOURCE_CHECK_OK\n",
       "stderrTail": ""
     },
@@ -442,7 +442,7 @@
       ],
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 983,
+      "durationMs": 982,
       "stdoutTail": "case: baseline\nok baseline passes\ncase: missing subtitle\nok negative rejected\ncase: visible 自动监测 in subtitle\nok negative rejected\ncase: weak limits disclosure\nok negative rejected\ncase: non-empty updated\nok negative rejected\ncase: visible 自动监测 in source name\nok negative rejected\ncase: missing tags\nok negative rejected\ncase: visible GPT\nok negative rejected\ncase: old auto contentStatus verified\nok negative rejected\ncase: missing payloadHash\nok negative rejected\ncase: missing lensCopy headline\nok negative rejected\ncase: missing lensCopy why\nok negative rejected\ncase: too many products >20\nok negative rejected\ncase: invalid contentKind\nok negative rejected\ncase: non-model event with relatedProductIds\nok negative rejected\ncase: non-model howToTry forbidden word\nok negative rejected\ncase: safety_policy event without FRONTIER_SAFETY_AUTO\nok negative rejected\ncase: prod_auto product\nok negative rejected\nok 20-product seed size 42993\nok auto workflow name matches publish trigger\nok publish checks out ref main\nok shared concurrency data-branch-publish\nok update-data no frontier workflow_run\nok update-data skip-data filter\nok update-data no approved injection\nok publish TZ Shanghai\nok auto TZ Shanghai\nok auto candidates committed in changed + state-only paths\nok auto signals fetch non-fatal\nok auto signals token not in clone URL\nok auto state-only retries push\nok auto optional lead arg\nok v2.12 update-data preserves frontierCandidates\nok v2.12 publish merges candidates\nok v2.12 sync/get candidate revision + fail-closed\nok v2.12 data-branch-publish concurrency shared\nok v2.12 shared candidates module\nok v2.12 frontier page radar segment\nok v2.15 auto workflow timeout 15m\nok v2.15 auto workflow safety env passthrough\n\nFRONTIER_GATE_CHECK_OK\n",
       "stderrTail": ""
     },
@@ -477,7 +477,7 @@
       ],
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 29,
+      "durationMs": 32,
       "stdoutTail": "ok cloud .10 > .9\nok cloud .2 < .10\nok cloud newer date\nok cloud equal\nok cloud downgrade true\nok cloud downgrade false\nok client comparator exported\nok client .10 > .9\nok client .2 < .10\nok client newer date wins\nok getContentDate exported\nok contentDate revision primary over contentReviewedAt\nok contentDate contentReviewedAt fallback\nok contentDate updated fallback\nok contentDate ignores autoUpdatedAt/events\nok contentDate rejects invalid formats\nok contentDate empty/null safe\nok seed/approved contentDate equal & valid\nok seed contentDate equals version date from frontierRevision\nok frontier page registered\nok frontier load uses content date not rankings lastUpdated\nok frontier load follows newer cloud frontier (revision date)\nok frontier load hides date when none (no data-date fallback)\nok frontier wxml hides date pill when no content date\nok frontier js uses getContentDate slice(5) and no getDataDate\n\nFRONTIER_REVISION_CHECK_OK\n",
       "stderrTail": ""
     },
@@ -553,7 +553,7 @@
       ],
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 69,
+      "durationMs": 68,
       "stdoutTail": " .sub-btn.on\nok control border >=3:1 (all declarations) miniprogram/pages/detail/detail.wxss .action-compare\nok control border >=3:1 (all declarations) miniprogram/package-frontier/styles/frontier.wxss .search-box\nok control border >=3:1 (all declarations) miniprogram/package-frontier/styles/frontier.wxss .btn.ghost\nok control border >=3:1 (all declarations) miniprogram/styles/model-landing.wxss .cta-sec\nok control border >=3:1 (all declarations) miniprogram/styles/model-landing.wxss .hero-cta-sec .hero-cta-inner\nok control border >=3:1 (all declarations) miniprogram/styles/model-landing.wxss .cta\nok control border >=3:1 (all declarations) miniprogram/styles/board-page.wxss .more-link\nok control border >=3:1 (all declarations) miniprogram/styles/board-page.wxss .scene-link\nok control border >=3:1 (all declarations) miniprogram/pages/calculator/calculator.wxss .scene-btn\nok control border >=3:1 (all declarations) miniprogram/pages/calculator/calculator.wxss .custom-input\nok control border >=3:1 (all declarations) miniprogram/pages/calculator/calculator.wxss .sort-btn\nok control border >=3:1 (all declarations) miniprogram/pages/calculator/calculator.wxss .calc-search-bar\nok control border >=3:1 (all declarations) miniprogram/pages/calculator/calculator.wxss .calc-provider-chip\nok control border >=3:1 (all declarations) miniprogram/pages/compare/compare.wxss .save-btn\nok control border >=3:1 (all declarations) miniprogram/pages/compare/compare.wxss .search-input\nok control border >=3:1 (all declarations) miniprogram/pages/compare/compare.wxss .picker-row\nok control border >=3:1 (all declarations) miniprogram/pages/budget/budget.wxss .budget-input\nok control border >=3:1 (all declarations) miniprogram/pages/budget/budget.wxss .chip\nok control border >=3:1 (all declarations) miniprogram/package-radar/pages/radar/radar.wxss .search-box\nok control border >=3:1 (all declarations) miniprogram/package-radar/pages/radar/radar.wxss .chip\nok control border >=3:1 (all declarations) miniprogram/package-radar/pages/radar/radar.wxss .sort-chip\nok region-toggle active border control literal\nok sheet-on soft blue (not solid) index\nok q-onlysub on soft blue + boundary\nok icon tab-rank.png size/bytes\nok icon tab-rank.png color #556B72\nok icon tab-rank-gold.png size/bytes\nok icon tab-rank-gold.png color #225E8E\nok icon tab-frontier.png size/bytes\nok icon tab-frontier.png color #556B72\nok icon tab-frontier-gold.png size/bytes\nok icon tab-frontier-gold.png color #225E8E\nok icon tab-recommend.png size/bytes\nok icon tab-recommend.png color #556B72\nok icon tab-recommend-gold.png size/bytes\nok icon tab-recommend-gold.png color #225E8E\nok icon tab-mine.png size/bytes\nok icon tab-mine.png color #556B72\nok icon tab-mine-gold.png size/bytes\nok icon tab-mine-gold.png color #225E8E\nok icon icon-bookmark-gray.png size/bytes\nok icon icon-bookmark-gray.png color #556B72\nok icon icon-bookmark-blue.png size/bytes\nok icon icon-bookmark-blue.png color #225E8E\nok icon icon-compare-gray.png size/bytes\nok icon icon-compare-gray.png color #556B72\nok icon icon-compare-blue.png size/bytes\nok icon icon-compare-blue.png color #225E8E\nok icon icon-image-white.png size/bytes\nok icon icon-image-white.png color #FFFFFF\nok icon tab-rank-lav.png size/bytes\nok icon tab-rank-lav.png color #4B55B8\nok icon tab-frontier-lav.png size/bytes\nok icon tab-frontier-lav.png color #4B55B8\nok icon tab-recommend-lav.png size/bytes\nok icon tab-recommend-lav.png color #4B55B8\nok icon tab-mine-lav.png size/bytes\nok icon tab-mine-lav.png color #4B55B8\nok index .page dark token remap complete\nok region-toggle linear light variant compact + aria\nok index light chrome constants match app.json and tokens\nok frontier .page Linear Light remap complete\nok v2.19 dark icons removed + index no dark toggle\nok frontier tabBar constants match app.json\nok index CSS accent/mark not used as text color\nok package size gate\nok self-test catches old color/raw hex/control text/small font/inline\n\nVISUAL_TOKENS_CHECK_OK\n",
       "stderrTail": ""
     },
@@ -616,8 +616,8 @@
       ],
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 48,
-      "stdoutTail": "commit=cf3438c dirty=True frontier=2.0.1e:2026-12-31.1:d340b55a035d events=5 products=19\nDEPLOY_CONSISTENCY_OK\n",
+      "durationMs": 47,
+      "stdoutTail": "commit=1038992 dirty=True frontier=2.0.1e:2026-12-31.1:d340b55a035d events=5 products=19\nDEPLOY_CONSISTENCY_OK\n",
       "stderrTail": ""
     },
     {
@@ -682,7 +682,7 @@
       ],
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 18,
+      "durationMs": 20,
       "stdoutTail": "ok   frontier subject\nok   frontier text has title/summary/item/cta/footer\nok   frontier html has visible dark text on light card\nok   frontier html no rgba/dark critical text\nok   frontier html includes item\nok   ranking subject\nok   ranking uses ranking kicker/footer/cta\nok   ranking no old frontier template wording\nok   ranking body intro visible\nok   ranking email includes ranking top items\nok   ranking email includes frontier picks\nok   html escape\nok   html escape summary\nok   no 自动监测\n\nEMAIL_TEMPLATE_CHECK_OK\n",
       "stderrTail": ""
     },
@@ -725,7 +725,7 @@
       ],
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 42,
+      "durationMs": 41,
       "stdoutTail": "dance\nok   search none shape\nok   search none no GPT/URL/banned\nok   search none content Chinese + disclaimer\nok   search none no echo query\nok   search long query bounded\nok   frontier default shape\nok   frontier default no GPT/URL/banned\nok   frontier default content Chinese + disclaimer\nok   frontier 5 events + sorted + sourceName\nok   frontier investor disclaimer/claim labels\nok   frontier no URLs/quotes/internal fields\nok   frontier limit clamp\nok   frontier invalid limit fallback\nok   rank coding handoff handoff is function\nok   rank coding handoff handoff shape\nok   rank coding handoff handoff safe (no GPT/URL/banned, query<=512)\nok   rank handoff rows fidelity/order\nok   rank handoff query fields\nok   rank resolver follows filtered structuredContent\nok   rank resolver empty subset -> empty=1\nok   rank cn handoff handoff is function\nok   rank cn handoff handoff shape\nok   rank cn handoff handoff safe (no GPT/URL/banned, query<=512)\nok   rank cn handoff region/rank\nok   rank global handoff handoff is function\nok   rank global handoff handoff shape\nok   rank global handoff handoff safe (no GPT/URL/banned, query<=512)\nok   rank global handoff region visible via scope\nok   rank all categories/dims/regions payload fidelity\nok   task handoff handoff is function\nok   task handoff handoff shape\nok   task handoff handoff safe (no GPT/URL/banned, query<=512)\nok   task handoff rows fidelity/order\nok   task cheap handoff handoff is function\nok   task cheap handoff handoff shape\nok   task cheap handoff handoff safe (no GPT/URL/banned, query<=512)\nok   task cheap handoff keeps order\nok   task resolver follows filtered structuredContent\nok   task no-match handoff handoff is function\nok   task no-match handoff handoff shape\nok   task no-match handoff handoff safe (no GPT/URL/banned, query<=512)\nok   task no-match handoff empty state + no CTA\nok   search handoff handoff is function\nok   search handoff handoff shape\nok   search handoff handoff safe (no GPT/URL/banned, query<=512)\nok   search handoff rows fidelity/order\nok   search handoff query no user text\nok   search resolver follows filtered structuredContent\nok   search resolver empty subset -> empty=1\nok   search none handoff handoff is function\nok   search none handoff handoff shape\nok   search none handoff handoff safe (no GPT/URL/banned, query<=512)\nok   search none handoff empty/no echo\nok   search empty query no handoff/CTA\nok   frontier handoff handoff is function\nok   frontier handoff handoff shape\nok   frontier handoff handoff safe (no GPT/URL/banned, query<=512)\nok   frontier handoff rows fidelity/order/limit\nok   frontier content no internal revision + CTA\nok   frontier limit3 handoff handoff is function\nok   frontier limit3 handoff handoff shape\nok   frontier limit3 handoff handoff safe (no GPT/URL/banned, query<=512)\nok   frontier limit3 handoff rows=3/query limit=3\nok   frontier resolver follows filtered structuredContent\nok   no CTA on error/empty branches\nok   CTA on data branches\nok   outputSchema ranking/task/search fields complete\nok   parseQuery string decodes\nok   parseQuery object safe decode\nok   shortPriceText cases\nok   validContext filter\nok   buildIndexView keeps payload order/fields\nok   buildIndexView empty rows valid / invalid kind null\nok   buildIndexView search provider has category/dim\nok   buildFrontierRows id unique/title/kindLabel\nok   pruneHandoffs removes expired\nok   region util all/cn unchanged\nok   app.js registers/consumes handoff cache\nok   index.js payload handoff wiring\nok   frontier.js payload handoff wiring\nok   release.sh formal guard covers AI handoff/main-package code\nok   snapshot object not mutated by API calls\nok   repeated calls deterministic\nok   SKILL.md no GPT/ChatGPT/URL/banned\nok   mcp.json no GPT/ChatGPT/URL/banned\nok   skill data hash computed\nok   self-test mcp byte calc excludes outputSchema/whitespace\nok   self-test banned regex catches absolute\nok   self-test banned regex allows disclaimer\n\nAI_SKILL_CHECK_OK 176 checks\n",
       "stderrTail": ""
     },
@@ -763,7 +763,7 @@
       ],
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 962,
+      "durationMs": 960,
       "stdoutTail": "x WXML renders agent price once via priceMeta/priceText and no duplicate context\nok   index agent dated name split derives display fields\nok   index onModelTap reverse lookup raw name\nok   index share neutral in agent view\nok   index poster blocked in agent view\nok   index global agent category visible scope/isAgent\nok   index onShow empty search handoff overrides old view\nok   index empty agent rankList empty and header 模型匹配\nok   index clearAgentView from empty resets search labels/list\nok   index applyCloudData replays agent payload\nok   index applyCloudData replay rankList and resets hero\nok   index applyCloudData preserves empty agent state\nok   index empty cloud replay clears rankList\nok   index search handoff no category keeps valid active cat/dim\nok   index manual search clears agent view\nok   index clearAgentView restores local date short\nok   index search mode rankList mirrors displayModels and clears hero\nok   index normal rankList starts at #01 and topModel derived\nok   index derived meta: compact price, sanitized context, dated display name\nok   index onLoadMore expands displayModels and rankList consistently\nok   index curated picks real data/text.coding MiMo\nok   index curated identity normalizes GPT display without visible GPT\nok   index curated missing zero price is unavailable not free\nok   index curated canonical dedupe preserves variants and strips dates\nok   index curated rank-based pick + cloud MiMo price fixture\nok   index curated no primary falls back (count 0)\nok   index curated picks by rank not array order\nok   index onOpenSearch opens full ranking + search focus\nok   index onBackToCurated returns curated and resets search/focus\nok   index curated share path has no query target\nok   index applyDeepLink from=share stays curated\nok   index applyDeepLink empty stays curated even regionPref=cn\nok   index applyDeepLink explicit target opens full ranking\nok   index applyDeepLink encoded QR scene decoded opens full ranking\nok   index applyDeepLink named scene c/d/r=cn decoded\nok   index applyDeepLink empty after deep link returns curated\nok   index onShow home tabBar light accent+4 lavender selected icons\nok   index onHide restores light tabBar exact app.json values\nok   index onShow after hide reapplies home light tabBar\nok   index onUnload restores light chrome\nok   index chrome APIs missing do not throw\nok   index onShow pendingBoard opens full ranking\nok   index openFullRanking syncs regionPref + applies filter\nok   index onBackToCurated after full resets to curated\nok   index curated onShareTimeline no query\nok   index agent payload forces full ranking\nok   index agent onBackToCurated restores curated/picks/date\nok   index primary missing page falls back to full view state\nok   index 2 models: rankList has #01–#02, summary 第 1–2 名\nok   index onLoad safe without getPageId/takeAgentHandoff\nok   index onLoad safe without takeAgentHandoff\nok   frontier onLoad renders payload 5 events/titles/order\nok   frontier handoff updated from frontierDate\nok   frontier rows duplicate id fallback unique\nok   frontier load/apply keeps agent rows\nok   frontier openEvent ignores fallback agent id\nok   frontier onShow keeps agent rows\nok   frontier onShow home tabBar accent+lav icons\nok   frontier onHide restores app.json light tabBar\nok   frontier onUnload restores light tabBar\nok   frontier tabBar APIs missing do not throw\nok   frontier setSegment restores normal products list\nok   frontier empty payload shows empty agent state\nok   index task matched:false empty state\nok   index onShow keeps agent view over regionPref\nok   index manual handlers clear agent view\nok   frontier manual handlers clear agent view\nok   frontier subscription success keeps agent view\nok   index late retry setup old view\nok   index late retry scheduled on fresh agent launch\nok   index late retry applies new payload\nok   frontier late retry scheduled on fresh agent launch\nok   frontier late retry applies payload rows\n\nAI_HANDOFF_CHECK_OK 82 checks\n",
       "stderrTail": ""
     },
@@ -795,7 +795,7 @@
       ],
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 51,
+      "durationMs": 44,
       "stdoutTail": "ok   wxml has lead-card\nok   wxml has leadEvent\nok   wxml has restEvents\nok   wxml has onGrantWechat\nok   wxml has openSearch\nok   wxml has openWeekly\nok   wxml has openEvent\nok   wxml has openProduct\nok   wxml has openLibrary\nok   wxml has 完整产品库\nok   wxml has 投资人仅展示市场信号\nok   wxml no 自动监测\nok   wxml no old masthead gradient legacy\nok   all static wxml classes styled\nok   wxss uses Quiet Premium tokens\nok   wxss no dark masthead\nok   wxss has quiet card/lead hierarchy\nok   wxss has hero and card hierarchy\nok   wxss lens text tabs compact 28 + 44 hit + empty flat\nok   wxss control density rows 36 + hit 44 + scroll 44 slot\nok   wxss 320 compact row layout + pillrow 12 margin\nok   wxss Linear Light page remap + flat no shadow\nok   js tabbar home accent + restore\nok   wxss no serif legacy\nok   wxss braces balanced\nok   wxss declarations well-formed\nok   js has lead/rest state\nok   js has slice for rest events\nok   wxml tag balance\n\nFRONTIER_UI_CHECK_OK\n",
       "stderrTail": ""
     },
@@ -843,8 +843,8 @@
       ],
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 69,
-      "stdoutTail": "PACKAGE_SIZE_OK files=376 bytes=2076063 limit=2097152 headroom=21089\n\nQUIET_UI_CHECK_OK\n",
+      "durationMs": 70,
+      "stdoutTail": "PACKAGE_SIZE_OK files=376 bytes=2076150 limit=2097152 headroom=21002\n\nQUIET_UI_CHECK_OK\n",
       "stderrTail": ""
     },
     {
@@ -880,7 +880,7 @@
       ],
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 62,
+      "durationMs": 63,
       "stdoutTail": "L2 frontier-golden goal=G-002\nok   classificationF1           current=1.0 baseline=1.0 threshold=1.0(gte)\nok   selectionExactMatch        current=1.0 baseline=1.0 threshold=1.0(gte)\nok   slotInvariants             current=1.0 baseline=1.0 threshold=1.0(gte)\nok   localizationCoverage       current=1.0 baseline=1.0 threshold=1.0(gte)\nok   provenanceCoverage         current=1.0 baseline=1.0 threshold=1.0(gte)\nok   investorSignalCoverage     current=1.0 baseline=1.0 threshold=1.0(gte)\nok   productRangeValid          current=1.0 baseline=1.0 threshold=1.0(gte)\nok   forbiddenVisibleCount      current=0 baseline=0 threshold=0(eq)\nok   maxSelectedAgeDays         current=7 baseline=7 threshold=7(lte)\nok   modelExtractionExact       current=1.0 baseline=1.0 threshold=1.0(gte)\nreport: reports/regression/frontier_auto_eval.json\nL2_EVAL_OK\n",
       "stderrTail": ""
     },
@@ -910,7 +910,7 @@
       ],
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 36,
+      "durationMs": 35,
       "stdoutTail": "ok no_data no actions\nok external no page create_page\nok covered title monitor\nok low ctr rewrite_title\nok search gap observe not auto\nok search gap >=20 auto create_page\nok future snapshot ignored\nok stale/no_data warnings\nok observing matched rankings promoted\nok matched observing -> create_page auto\nok apply find_model normalized\nALL OK\n",
       "stderrTail": ""
     },
@@ -940,7 +940,7 @@
       ],
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 24,
+      "durationMs": 22,
       "stdoutTail": "ok auto action recorded\nok measured effect\nok insufficient samples keep\nok positive calibrates within cap\nok negative calibrates down\nALL OK\n",
       "stderrTail": ""
     },
@@ -970,7 +970,7 @@
       ],
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 73,
+      "durationMs": 72,
       "stdoutTail": "ok canonical GPT-6.3 Astra (Max)\nok canonical OpenAI GPT-6.3 Astra\nok canonical   DeepSeek  V3.2 \nok canonical DeepSeek-V3.2\nok canonical Anthropic Claude 4.6\nok canonical Claude Duet\nok canonical Gemini 4 Carbon (High)\nok canonical Qwen4-Max (xHigh)\nok canonical GLM-5.4 (Max)\nok canonical ＧＰＴ－６．３　Ａｓｔｒａ\nok canonical Kimi K3.1 Pro\nok canonical openai/gpt-6.3-astra\nok hf 50 alone not candidate\nok exact 65 candidate\nok 2 sources candidate even <60\nok 2 sources over threshold\nok ranking100+hf50 <60 and one source\nok score cap <=100\nok hf delta 49\nok hf delta 50\nok hf delta 199\nok hf delta 200\nok hf delta 499\nok hf delta 500\nok hf no baseline no score\nok hn 1/50\nok hn 2/0\nok hn 1/100\nok hn 3/0\nok hn 1/300\nok hn budget skipped+error\nok hn budget by fake clock\nok github stars 19\nok github stars 20\nok github stars 100\nok github no token skip\nok github unrelated filtered\nok diff rising b delta3 ->60\nok diff c delta2 no rising\nok diff new model d\nok diff first run baseline no signals\nok diff new category baseline no new candidates\nok diff shrink protected\nok openrouter first run baseline no observing\nok openrouter new observing\nok openrouter truncated suppress\nok state trimmed <=300KB\nok state keeps top20\nok news count 1\nok news count 2\nok news count 5\nok news old items ignored\nok news bad xml error\nok hf discovery skips watchlist\nok baidu watchlist match\nok baidu domestic AI observing\nok baidu timeout error\nok cn_media 1\nok cn_media 2\nok cn_media 3\nok fixture cli exits 0\nok fixture observedAt fixed\nok fixture candidates\nok fixture top candidate\nok fixture observing\n\nALL OK\n",
       "stderrTail": ""
     },
@@ -999,7 +999,7 @@
       ],
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 21,
+      "durationMs": 23,
       "stdoutTail": "ok canonical GPT-6.3 Astra (Max)\nok canonical OpenAI GPT-6.3 Astra\nok canonical   DeepSeek  V3.2 \nok canonical DeepSeek-V3.2\nok canonical Anthropic Claude 4.6\nok canonical Claude Duet\nok canonical Gemini 4 Carbon (High)\nok canonical Qwen4-Max (xHigh)\nok canonical GLM-5.4 (Max)\nok canonical ＧＰＴ－６．３　Ａｓｔｒａ\nok canonical Kimi K3.1 Pro\nok canonical openai/gpt-6.3-astra\nok tag current\nok tag cross midnight\nok tag prev2\nok bjDate\nok bjHour\nok url https://github.com/x/y\nok url https://huggingface.co/openai/x\nok url https://news.ycombinator.com/item?id=1\nok url https://news.google.com/rss/search?q=x\nok url https://openrouter.ai/models\nok url https://cdn.jsdelivr.net/gh/a/b@data/rankings.json\nok url http://github.com/x/y\nok url https://github.com.evil.com/x\nok url https://huggingface.co@evil.com/x\nok url https://sub.github.com/x\nok url https://github.com:8443/x\nok url javascript:alert(1)\nok url https://evil.com/x\nok url https://github.com/x\nX: y\nok valid candidate\nok bad canonical rejected\nok evil url rejected\nok no evidence rejected\nok bad score rejected\nok observing validate\nok observing hf\nok news candidate valid\nok email escapes html\nok subject no crlf\nok valid email\nok multi email rejected\nok crlf email rejected\nok high eligible\nok high cooldown 3599s\nok high after 3600s\nok high already alerted\nok high digest sent today\nok digest after 9\nok digest before 9\nok digest skips high alerted\nok digest skips sent today\nok override title OpenAI\nok override slug\nok override bad canonical skipped\nALL OK\n",
       "stderrTail": ""
     },
@@ -1031,7 +1031,7 @@
       ],
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 100,
+      "durationMs": 99,
       "stdoutTail": "ok forbidden key scan\nok pii phone detected\nok mock proposal valid\nok empty evidence/summary rejected\nok ungrounded number drops\nok banned word drops item\nok pointer previous rejected\nok pointer valid\nok disabled zero call no proposal\nok mock ok writes proposal\nok missing config disabled keeps last-good\nok pages capped 40\nok date digits allowed\nok phone blocked\nALL OK\n",
       "stderrTail": ""
     },
@@ -1076,8 +1076,48 @@
       ],
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 36,
-      "stdoutTail": "/radar.wxml\nok   WXML tags miniprogram/package-radar/pages/radar/radar.wxml\nok   class coverage miniprogram/package-radar/pages/radar/radar.wxml\nok   handlers miniprogram/package-radar/pages/radar/radar.wxml\nok   WXML balance miniprogram/pages/board-coding/board-coding.wxml\nok   WXML tags miniprogram/pages/board-coding/board-coding.wxml\nok   class coverage miniprogram/pages/board-coding/board-coding.wxml\nok   handlers miniprogram/pages/board-coding/board-coding.wxml\nok   WXML balance miniprogram/pages/board-image/board-image.wxml\nok   WXML tags miniprogram/pages/board-image/board-image.wxml\nok   class coverage miniprogram/pages/board-image/board-image.wxml\nok   handlers miniprogram/pages/board-image/board-image.wxml\nok   WXML balance miniprogram/pages/board-cn/board-cn.wxml\nok   WXML tags miniprogram/pages/board-cn/board-cn.wxml\nok   class coverage miniprogram/pages/board-cn/board-cn.wxml\nok   handlers miniprogram/pages/board-cn/board-cn.wxml\nok   WXML balance miniprogram/pages/scene-video/scene-video.wxml\nok   WXML tags miniprogram/pages/scene-video/scene-video.wxml\nok   class coverage miniprogram/pages/scene-video/scene-video.wxml\nok   handlers miniprogram/pages/scene-video/scene-video.wxml\nok   WXML balance miniprogram/pages/scene-writing/scene-writing.wxml\nok   WXML tags miniprogram/pages/scene-writing/scene-writing.wxml\nok   class coverage miniprogram/pages/scene-writing/scene-writing.wxml\nok   handlers miniprogram/pages/scene-writing/scene-writing.wxml\nok   WXML balance miniprogram/pages/scene-vision/scene-vision.wxml\nok   WXML tags miniprogram/pages/scene-vision/scene-vision.wxml\nok   class coverage miniprogram/pages/scene-vision/scene-vision.wxml\nok   handlers miniprogram/pages/scene-vision/scene-vision.wxml\nok   WXML balance miniprogram/pages/scene-agent/scene-agent.wxml\nok   WXML tags miniprogram/pages/scene-agent/scene-agent.wxml\nok   class coverage miniprogram/pages/scene-agent/scene-agent.wxml\nok   handlers miniprogram/pages/scene-agent/scene-agent.wxml\nok   WXML balance miniprogram/pages/compare/compare.wxml\nok   WXML tags miniprogram/pages/compare/compare.wxml\nok   class coverage miniprogram/pages/compare/compare.wxml\nok   handlers miniprogram/pages/compare/compare.wxml\nok   WXML balance miniprogram/pages/calculator/calculator.wxml\nok   WXML tags miniprogram/pages/calculator/calculator.wxml\nok   class coverage miniprogram/pages/calculator/calculator.wxml\nok   handlers miniprogram/pages/calculator/calculator.wxml\nok   WXML balance miniprogram/pages/budget/budget.wxml\nok   WXML tags miniprogram/pages/budget/budget.wxml\nok   class coverage miniprogram/pages/budget/budget.wxml\nok   handlers miniprogram/pages/budget/budget.wxml\nok   WXML balance miniprogram/pages/methodology/methodology.wxml\nok   WXML tags miniprogram/pages/methodology/methodology.wxml\nok   class coverage miniprogram/pages/methodology/methodology.wxml\nok   handlers miniprogram/pages/methodology/methodology.wxml\nok   WXML balance miniprogram/package-about/pages/about/about.wxml\nok   WXML tags miniprogram/package-about/pages/about/about.wxml\nok   class coverage miniprogram/package-about/pages/about/about.wxml\nok   handlers miniprogram/package-about/pages/about/about.wxml\nok   WXML balance miniprogram/package-about/pages/privacy/privacy.wxml\nok   WXML tags miniprogram/package-about/pages/privacy/privacy.wxml\nok   class coverage miniprogram/package-about/pages/privacy/privacy.wxml\nok   handlers miniprogram/package-about/pages/privacy/privacy.wxml\nok   self-test svg/backdrop/url\nok   self-test hidden regex catches display none but not opacity .06\nok   self-test hero allowlist rejects ink/muted\nok   self-test invalid WXML tags caught\nok   self-test emoji caught\nok   self-test class coverage missing caught\nok   self-test hero delta down allows red-soft only\nok   self-test sd contract missing caught\nok   self-test 44px helper\nok   self-test radar forbidden class caught\nok   self-test class extraction finds dynamic + static\nSUPERDESIGN_UI_CHECK_OK 190 checks\n",
+      "durationMs": 35,
+      "stdoutTail": "/radar.wxml\nok   WXML tags miniprogram/package-radar/pages/radar/radar.wxml\nok   class coverage miniprogram/package-radar/pages/radar/radar.wxml\nok   handlers miniprogram/package-radar/pages/radar/radar.wxml\nok   WXML balance miniprogram/pages/board-coding/board-coding.wxml\nok   WXML tags miniprogram/pages/board-coding/board-coding.wxml\nok   class coverage miniprogram/pages/board-coding/board-coding.wxml\nok   handlers miniprogram/pages/board-coding/board-coding.wxml\nok   WXML balance miniprogram/pages/board-image/board-image.wxml\nok   WXML tags miniprogram/pages/board-image/board-image.wxml\nok   class coverage miniprogram/pages/board-image/board-image.wxml\nok   handlers miniprogram/pages/board-image/board-image.wxml\nok   WXML balance miniprogram/pages/board-cn/board-cn.wxml\nok   WXML tags miniprogram/pages/board-cn/board-cn.wxml\nok   class coverage miniprogram/pages/board-cn/board-cn.wxml\nok   handlers miniprogram/pages/board-cn/board-cn.wxml\nok   WXML balance miniprogram/pages/scene-video/scene-video.wxml\nok   WXML tags miniprogram/pages/scene-video/scene-video.wxml\nok   class coverage miniprogram/pages/scene-video/scene-video.wxml\nok   handlers miniprogram/pages/scene-video/scene-video.wxml\nok   WXML balance miniprogram/pages/scene-writing/scene-writing.wxml\nok   WXML tags miniprogram/pages/scene-writing/scene-writing.wxml\nok   class coverage miniprogram/pages/scene-writing/scene-writing.wxml\nok   handlers miniprogram/pages/scene-writing/scene-writing.wxml\nok   WXML balance miniprogram/pages/scene-vision/scene-vision.wxml\nok   WXML tags miniprogram/pages/scene-vision/scene-vision.wxml\nok   class coverage miniprogram/pages/scene-vision/scene-vision.wxml\nok   handlers miniprogram/pages/scene-vision/scene-vision.wxml\nok   WXML balance miniprogram/pages/scene-agent/scene-agent.wxml\nok   WXML tags miniprogram/pages/scene-agent/scene-agent.wxml\nok   class coverage miniprogram/pages/scene-agent/scene-agent.wxml\nok   handlers miniprogram/pages/scene-agent/scene-agent.wxml\nok   WXML balance miniprogram/pages/compare/compare.wxml\nok   WXML tags miniprogram/pages/compare/compare.wxml\nok   class coverage miniprogram/pages/compare/compare.wxml\nok   handlers miniprogram/pages/compare/compare.wxml\nok   WXML balance miniprogram/pages/calculator/calculator.wxml\nok   WXML tags miniprogram/pages/calculator/calculator.wxml\nok   class coverage miniprogram/pages/calculator/calculator.wxml\nok   handlers miniprogram/pages/calculator/calculator.wxml\nok   WXML balance miniprogram/pages/budget/budget.wxml\nok   WXML tags miniprogram/pages/budget/budget.wxml\nok   class coverage miniprogram/pages/budget/budget.wxml\nok   handlers miniprogram/pages/budget/budget.wxml\nok   WXML balance miniprogram/pages/methodology/methodology.wxml\nok   WXML tags miniprogram/pages/methodology/methodology.wxml\nok   class coverage miniprogram/pages/methodology/methodology.wxml\nok   handlers miniprogram/pages/methodology/methodology.wxml\nok   WXML balance miniprogram/package-about/pages/about/about.wxml\nok   WXML tags miniprogram/package-about/pages/about/about.wxml\nok   class coverage miniprogram/package-about/pages/about/about.wxml\nok   handlers miniprogram/package-about/pages/about/about.wxml\nok   WXML balance miniprogram/package-about/pages/privacy/privacy.wxml\nok   WXML tags miniprogram/package-about/pages/privacy/privacy.wxml\nok   class coverage miniprogram/package-about/pages/privacy/privacy.wxml\nok   handlers miniprogram/package-about/pages/privacy/privacy.wxml\nok   self-test svg/backdrop/url\nok   self-test hidden regex catches display none but not opacity .06\nok   self-test hero allowlist rejects ink/muted\nok   self-test invalid WXML tags caught\nok   self-test emoji caught\nok   self-test class coverage missing caught\nok   self-test hero delta down allows red-soft only\nok   self-test sd contract missing caught\nok   self-test 44px helper\nok   self-test radar forbidden class caught\nok   self-test class extraction finds dynamic + static\nSUPERDESIGN_UI_CHECK_OK 191 checks\n",
+      "stderrTail": ""
+    },
+    {
+      "id": "skill-evidence-contract",
+      "layer": "L1",
+      "tier": "quick",
+      "required": true,
+      "autoDiscovered": false,
+      "goalIds": [
+        "G-001",
+        "G-002",
+        "G-005"
+      ],
+      "capabilityIds": [
+        "C-005",
+        "C-006"
+      ],
+      "triggers": [
+        "CLAUDE.md",
+        "docs/templates/feature.md",
+        "docs/ops/product-change-sop.md",
+        ".claude/skills/product-lead/SKILL.md",
+        ".claude/skills/product-change-loop/SKILL.md",
+        "scripts/check_skill_evidence.js",
+        "scripts/release.sh",
+        "testing/regression.config.json"
+      ],
+      "baseline": "无技能证据门禁；L1+ 路由/UI QA/Post-review 可被跳过",
+      "threshold": "contract + self-test 全过（缺路由/缺QA/pending 均被拒）",
+      "report": "stdout + regression JSON",
+      "command": [
+        "node",
+        "scripts/check_skill_evidence.js",
+        "--contract",
+        "--self-test"
+      ],
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 23,
+      "stdoutTail": "SKILL_EVIDENCE_CONTRACT_OK\nSKILL_EVIDENCE_SELFTEST_OK\n",
       "stderrTail": ""
     },
     {
@@ -1118,7 +1158,7 @@
       ],
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 23,
+      "durationMs": 24,
       "stdoutTail": "ok   seed mirrors approved hash/revision\nok   events exactly 5\nok   lens mix 2/2/1\nok   4 auto non-investor events\nok   auto investor present\nok   15-20 products\nok   productDetail true remains 5\nok   relatedProductIds resolve\nok   auto products present and snapshot\nok   evt_auto_bytedanceproductupdateworldmodelseedworldlaunch20261229 visible forbidden=0\nok   evt_auto_bytedanceproductupdateworldmodelseedworldlaunch20261229 snapshot/publishedAt\nok   evt_auto_openaiproductupdatethenewopenaiforfinancialservicesgetssmarterwith20261223 visible forbidden=0\nok   evt_auto_openaiproductupdatethenewopenaiforfinancialservicesgetssmarterwith20261223 snapshot/publishedAt\nok   evt_auto_anthropicresearchtoolsforbuildingagoldenlibraryforallofmathematics20261223 visible forbidden=0\nok   evt_auto_anthropicresearchtoolsforbuildingagoldenlibraryforallofmathematics20261223 snapshot/publishedAt\nok   evt_auto_openairesearchanimatingworlds20261223 visible forbidden=0\nok   evt_auto_openairesearchanimatingworlds20261223 snapshot/publishedAt\nok   evt_auto_inv_bytedanceproductupdateworldmodelseedworldlaunch20261229 visible forbidden=0\nok   evt_auto_inv_bytedanceproductupdateworldmodelseedworldlaunch20261229 snapshot/publishedAt\nok   provenance coverage 100%\nok   chinese visible coverage 100%\nok   updated empty for auto frontier\nok   investor marketSignal 6 fields\nok   prod_auto_60ofourbiggestannouncements product visible forbidden=0\nok   prod_auto_claudeopus56sonnet56 product visible forbidden=0\nok   prod_auto_openai62cyber product visible forbidden=0\nok   prod_auto_embeddinggemma product visible forbidden=0\nok   search-daily has entries\nok   search-daily dated/status/note\nok   search-daily no negative UV\nok   growth report/actions present\nok   rankings.js present and non-trivial\nok   rankings lastUpdated present\nGOAL_SMOKE_OK {\"events\": 5, \"products\": 19, \"autoProducts\": 4, \"chineseCoverage\": 1.0, \"provenanceCoverage\": 1.0}\n",
       "stderrTail": ""
     }
@@ -1144,8 +1184,8 @@
     }
   ],
   "summary": {
-    "total": 26,
-    "passed": 26,
+    "total": 27,
+    "passed": 27,
     "failed": 0,
     "skipped": 3,
     "gateOk": true

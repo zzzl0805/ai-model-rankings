@@ -23,7 +23,7 @@
       <view class="curated-head">
         <view class="curated-kicker"><text class="curated-kicker-main">本期精选</text><text class="curated-kicker-sep">/</text><text>国产优先</text><text class="curated-kicker-sep">/</text><text>{{curatedPicks.updatedText || lastUpdatedCN}}快照</text></view>
         <text class="curated-h1">{{curatedPicks.title}}</text>
-        <text class="curated-sub">国产优先 · 人民币价格 · 分榜标注</text>
+        <text class="curated-sub">人民币价格 · 官网与代理价 · 分榜标注</text>
       </view>
     </view>
 
@@ -76,7 +76,7 @@
       </view>
 
       <view class="curated-entry" bindtap="openFullRanking" hover-class="btn-hover" aria-role="button" aria-label="查看全部榜单与筛选">
-        <view class="entry-left"><text class="entry-title">查看全部榜单与筛选</text><text class="entry-sub">全部 {{curatedPicks.totalCategories}} 类目</text></view>
+        <view class="entry-left"><text class="entry-title">查看全部榜单与筛选</text><text class="entry-sub">全部 {{curatedPicks.totalCategories}} 类目 · 搜索与筛选</text></view>
         <text class="entry-arrow">→</text>
       </view>
       <text class="curated-note">各榜独立计分，Elo 不可跨榜比较；人民币优先，美元价 ≈ 折算；代理价已标，以官网为准。</text>
@@ -113,8 +113,8 @@
     </view>
 
     <view class="scope-row">
-      <view class="dim-btn" bindtap="openFilter" hover-class="tab-hover" aria-role="button" aria-label="选择维度">
-        <text wx:if="{{!searchMode && !agentActive}}">{{activeCategoryName}} · {{activeDimensionName}}维度</text>
+      <view class="dim-btn" bindtap="openFilter" hover-class="tab-hover" aria-role="button" aria-label="{{searchMode || agentActive ? '筛选' : '选择榜单与维度'}}">
+        <text wx:if="{{!searchMode && !agentActive}}">{{activeDimensionName}}维度</text>
         <text wx:else>筛选</text>
         <view class="dim-caret"></view>
       </view>
@@ -144,7 +144,7 @@
     <block wx:elif="{{displayModels.length}}">
       <view class="sd-list-head">
         <view class="list-head-left">
-          <text class="sd-section-title">{{searchMode ? '匹配结果' : (agentActive ? '模型结果' : '完整榜单')}}</text>
+          <text class="sd-section-title">{{searchMode ? '匹配结果' : (agentActive ? '候选模型' : activeCategoryName + ' · ' + activeDimensionName)}}</text>
           <text wx:if="{{!searchMode && !agentActive && listSummary}}" class="sd-meta">{{listSummary}}{{allProxy ? ' · 均为代理价' : ''}}</text>
         </view>
         <text wx:if="{{searchMode && listSummary}}" class="sd-meta">{{listSummary}}{{allProxy ? ' · 均为代理价' : ''}}</text>

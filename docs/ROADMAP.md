@@ -241,3 +241,8 @@
 ## v2.22.0 — 技能路由与证据硬门禁（2027-01-01 流程/工具完成）
 
 - product-lead 路由写入模板/CLAUDE/SOP/Skills；check_skill_evidence 校验 feature 路由/review `Post-review: pass`/UI QA/领域路径触发；release.sh 上传前运行；quick 增 skill-evidence-contract；Review pass；未改产品 UI/数据。
+
+
+## v2.23.0 — 排行页面 IA 去重与上下文优化（2027-01-01 代码完成，未上传）
+
+- 按新技能门禁（product-lead 路由、UI QA、Post-review pass）：主卡来源去重、副标/入口文案、二级列表头上下文（类目·维度/候选模型/匹配结果）、dim 去重、320 wrap；quick 21/21、full 27/27；未上传/未提审。

@@ -1,0 +1,88 @@
+{
+  "version": "v2.23",
+  "skills": [
+    "role-ui-designer",
+    "ui-design-system",
+    "ux-ui-review",
+    "ai-product-eval"
+  ],
+  "viewports": {
+    "390": "devtools-screenshot-rect (2027-01-01)",
+    "320": "static (media max-width 340: list-head-left wrap, dim-btn padding 8, no new media block)"
+  },
+  "screenshots": [
+    "/tmp/v223-390-home.png",
+    "/tmp/v223-390-full.png"
+  ],
+  "measurements": [
+    {
+      "screen": "home",
+      "element": "curated-sub",
+      "top": 175,
+      "bottom": 194,
+      "text": "人民币价格 · 官网与代理价 · 分榜标注"
+    },
+    {
+      "screen": "home",
+      "element": "p-main",
+      "top": 208,
+      "bottom": 453,
+      "note": "by=月之暗面; sourceLine=CNY · 阿里云官网 (no duplicate)"
+    },
+    {
+      "screen": "home",
+      "element": "p-cta",
+      "top": 393,
+      "bottom": 437,
+      "height": 44
+    },
+    {
+      "screen": "home",
+      "element": "curated-entry",
+      "top": 632,
+      "bottom": 691,
+      "text": "全部 12 类目 · 搜索与筛选"
+    },
+    {
+      "screen": "full",
+      "element": "scope-row",
+      "top": 239,
+      "height": 36
+    },
+    {
+      "screen": "full",
+      "element": "list head normal",
+      "text": "文本 · 综合 第 1–50 名 · 共 135 个"
+    },
+    {
+      "screen": "full",
+      "element": "dim-btn",
+      "text": "综合维度",
+      "height": 30,
+      "hit": "30 border-box padding-box 28 + ::after -8×2 = 44 (rect 30 + hit 46≥44)"
+    },
+    {
+      "screen": "full",
+      "element": "agent list head",
+      "text": "候选模型 (WXML static)"
+    },
+    {
+      "screen": "full",
+      "element": "search list head",
+      "text": "匹配结果 (WXML static)"
+    }
+  ],
+  "contrast": {
+    "ink/canvas": "16.97",
+    "muted/surface1": "5.78",
+    "accentText/surface2": "5.78",
+    "accentText/accentSoft": "5.32",
+    "white/accent": "4.70",
+    "control/surface1": "4.45"
+  },
+  "golden": {
+    "status": "waiver",
+    "reason": "visual_style_golden baseline 仍为 v2.10（LEGACY_REMOVED_KEYS 已含旧 index 键，未重写）；本轮仅文本/IA 去重，无样式/token 改动；发版前按 release 清单实跑或单独豁免"
+  },
+  "postReview": "pass"
+}
