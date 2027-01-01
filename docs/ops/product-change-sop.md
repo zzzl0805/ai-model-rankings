@@ -204,3 +204,13 @@ L0 也不得绕过数据安全阀、隐私、平台合规和基础回归。每�
 - 多 agent 用 `Workflow`；评审/红队用独立 agent
 - 没有 Workflow 时，用独立 subagent；两者都不可用时**停止并上报用户，不得实现**。
 - **禁止降级为 L0。** 只有用户明确同意豁免时才能跳过，并在评审记录写明豁免人/范围/理由。
+
+## 3.0 技能路由与证据（2027-01-01 起，硬门禁）
+
+- **入口**：所有 L1+ 改动先由 `product-lead` 路由，在 feature 文档写 `## 0.1 技能路由`（主导技能：product-lead；本次启用技能：必须含 product-change-loop）与 `## 0.2 技能证据`。没有路由不进入 Gate 1/2。
+- **强制技能**：UI 改动 → `role-ui-designer` + `ui-design-system`（并产出 `reports/ui-qa/v<major.minor>.json`：390/320、截图、rect、对比度、golden run/waiver、Post-review pass）；订阅/推送/云函数 → `subscription-ops`；`package-ai`/小微/handoff/frontier LLM 管道 → `ai-product-eval`。条件强制：核心页结构/导航 → `ux-ui-review`；落地/榜单/SEO → `landing-page-review`；UV/增长实验 → `growth-experiment`；复盘 → `pm-metrics-review`；真实研究 → `role-ux-researcher`/`pm-synthesize-research`。
+- **门禁接线**：Post-review 通过后在 review 文档保留独立一行 `Post-review: pass`；`scripts/release.sh` 上传前运行 `node scripts/check_skill_evidence.js <version>`；quick 回归运行 `node scripts/check_skill_evidence.js --contract --self-test`（suite `skill-evidence-contract`）。缺证据或 Post-review 未 pass 不上传；不提供静默跳过。
+- **不强制**：`pm-write-spec`（与 feature 文档重叠）、`pm-positioning`、`pm-competitive-brief`、`pm-discovery`、`pm-roadmap-update` 按需；`product-lead` 不直接改代码。
+- **L0 边界**：L0 可跳过方案评审/独立评审，但任何经 `release.sh` 上传的版本都必须有最小 feature 路由 + review/Post-review 记录（`check_skill_evidence` 不豁免）；无 UI 改动不要求 ui-qa。
+- **不建议 PreToolUse 拦截所有编辑**：易绕过且催生填表合规；强制点放在 release/quick 门禁与 UI QA 产物。
+

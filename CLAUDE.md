@@ -105,3 +105,10 @@ python3 scripts/health_check.py --cloud  # 含云端指针，需开发者工具�
 - 改动涉及数据管道时，同步更新 `docs/DATA_PIPELINE.md`
 - 做出重大技术选择时，在 `docs/DECISIONS.md` 追加一条 ADR
 - 功能上线后，更新 `docs/ROADMAP.md` 的状态
+
+## 技能路由与证据（2027-01-01 起，硬门禁）
+
+- **L1+ 产品改动先由 `product-lead` 路由**：feature 文档必须有 `## 0.1 技能路由`（主导技能 `product-lead` + `本次启用技能`，含 `product-change-loop`）和 `## 0.2 技能证据`；无路由不进入评审/实现。L0 小修可跳过完整方案/独立评审，但**任何经 release.sh 上传的版本仍需最小 feature 路由 + review/Post-review 记录**，release 门禁不豁免。
+- **UI 改动强制**：`role-ui-designer` + `ui-design-system`；必须有 `reports/ui-qa/v<major.minor>.json`（skills / 390+320 viewports / screenshots / measurements / contrast / golden run 或 waiver / Post-review pass）。设计评审用 UI 设计师角色，不用 general-purpose 顶替。
+- **领域强制（按路径）**：订阅/推送/云函数改动强制 `subscription-ops`；`package-ai`/小微/handoff/frontier 自动管道改动强制 `ai-product-eval`；落地页/榜单/SEO 入口改动强制 `landing-page-review`；UV/增长实验强制 `growth-experiment`。
+- **门禁**：`scripts/release.sh` 在上传前跑 `node scripts/check_skill_evidence.js <version>`；quick 回归含 `skill-evidence-contract`；缺证据不能上传。Post-review 通过后 review 文档必须保留独立一行 `Post-review: pass`（机器标记，不靠自然语言解析）。不要在所有 Edit/Write 上加 hook，只在发布/回归和 UI QA 产物上硬卡。

@@ -6,6 +6,20 @@
 > 级别：L1 / L2 / L3（依据：）
 > 上传能力：可用 / 未登录
 
+## 0.1 技能路由（product-lead 必填；L1+ 开工前完成）
+
+- 主导技能：product-lead
+- 问题类型：功能 / UI / 增长 / 数据 / 合规 / 运维（可多选）
+- 本次启用技能：product-change-loop, role-ui-designer, ui-design-system（按触发增删；没有其他技能就只写 product-change-loop）
+- 跳过说明：不触发的技能及原因（如纯文案无 UI 结构改动不跑 ux-ui-review）
+
+## 0.2 技能证据（实现/验收完成时填；与路由一一对应）
+
+- product-change-loop：feature/review/Post-review/回归报告路径
+- role-ui-designer：（如路由包含）UI QA 报告 `reports/ui-qa/v<major.minor>.json` + 390/320 截图/rect
+- ui-design-system：（如路由包含）tokens/比例清单/门禁结果
+- 其他技能：产物或结论
+
 ## 0. 目标对齐（必填；无目标/无验收不开发）
 
 - Goal ID（来自 `docs/goals/registry.json`，只增不改）：
@@ -50,6 +64,7 @@
 
 - 评审文件：`docs/reviews/v<版本>-<主题>.md`
 - 轮次 / 各轮 verdict：
+- Post-review 机器标记：`Post-review: pass`（独立复核通过后保留独立一行；未通过不写）
 - Gate 2 N/N：
 
 ## 4. 风险

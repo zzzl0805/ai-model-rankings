@@ -16,7 +16,7 @@
 # Gates (all must pass; upload is the last step):
 #   islogin, fixture_meta, admin_route,
 #   check_identity, check_profiles, check_profile_data, check_list_price,
-#   check_fixture, check_audit, check_cost_value, check_radar, check_radar_sync, check_frontier, check_quiet_ui, check_superdesign_ui, check_frontier_ui, check_subscription_quota, check_frontier_revision, check_visual_tokens, check_pages, page_count,
+#   check_fixture, check_audit, check_cost_value, check_radar, check_radar_sync, check_frontier, check_quiet_ui, check_superdesign_ui, check_frontier_ui, check_subscription_quota, check_frontier_revision, check_visual_tokens, check_skill_evidence, check_pages, page_count,
 #   health_check, package_size, manifest, upload
 #
 # Manifest: pipeline/output/release-<version>.json (git-ignored).
@@ -519,6 +519,7 @@ fi
 run_step check_subscription_quota node "$ROOT/scripts/check_subscription_quota.js" --self-test
 run_step check_frontier_revision node "$ROOT/scripts/check_frontier_revision.js"
 run_step check_visual_tokens node "$ROOT/scripts/check_visual_tokens.js" --self-test
+run_step check_skill_evidence node "$ROOT/scripts/check_skill_evidence.js" "$VERSION"
 
 CURRENT_STEP="check_pages"
 export CHECK_PAGES_COUNT_FILE="$PAGE_COUNT_FILE"

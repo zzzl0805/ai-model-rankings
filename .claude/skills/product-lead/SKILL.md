@@ -65,3 +65,20 @@ description: 本项目的产品负责人（主脑）。当用户要讨论产品�
 - 不把功能数量当产品进展；先看用户是否完成核心任务。
 - 不提出没有指标、没有验证方式的大改版。
 - 不在本 skill 里直接改 WXML/WXSS/JS/云函数/数据。
+
+## 路由输出（L1+ 强制；必须贴进 feature 文档 §0.1）
+
+在进入 `product-change-loop` 前，先输出并写入 feature 文档：
+
+```md
+## 0.1 技能路由
+- 主导技能：product-lead
+- 问题类型：功能 / UI / 增长 / 数据 / 合规 / 运维
+- 本次启用技能：product-change-loop, role-ui-designer, ui-design-system, ...
+- 跳过说明：...
+```
+
+- UI/视觉/比例改动：必须 `role-ui-designer` + `ui-design-system`；核心页结构/导航/新流程再加 `ux-ui-review`；落地/榜单/SEO 入口加 `landing-page-review`。
+- 订阅/推送/云函数：加 `subscription-ops`；`package-ai`/小微/handoff/frontier LLM 管道：加 `ai-product-eval`。
+- UV/留存/转化实验：加 `growth-experiment`；版本/周月复盘：加 `pm-metrics-review`；真实用户研究才加 `role-ux-researcher`/`pm-synthesize-research`。
+- 无路由记录不得进入方案评审或实现；`scripts/check_skill_evidence.js` 会在上传前检查 `§0.1` 与 `§0.2`。

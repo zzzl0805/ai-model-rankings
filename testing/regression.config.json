@@ -839,6 +839,40 @@
       "baseline": "v2.13.2 Quiet Premium 分散样式/41.5KB 余量",
       "threshold": "0 fail; shared sd-* contract + hero contrast + 44px/320 + class coverage + platform safety",
       "report": "stdout + regression JSON"
+    },
+    {
+      "id": "skill-evidence-contract",
+      "layer": "L1",
+      "tier": "quick",
+      "required": true,
+      "command": [
+        "node",
+        "scripts/check_skill_evidence.js",
+        "--contract",
+        "--self-test"
+      ],
+      "goalIds": [
+        "G-001",
+        "G-002",
+        "G-005"
+      ],
+      "capabilityIds": [
+        "C-005",
+        "C-006"
+      ],
+      "triggers": [
+        "CLAUDE.md",
+        "docs/templates/feature.md",
+        "docs/ops/product-change-sop.md",
+        ".claude/skills/product-lead/SKILL.md",
+        ".claude/skills/product-change-loop/SKILL.md",
+        "scripts/check_skill_evidence.js",
+        "scripts/release.sh",
+        "testing/regression.config.json"
+      ],
+      "baseline": "无技能证据门禁；L1+ 路由/UI QA/Post-review 可被跳过",
+      "threshold": "contract + self-test 全过（缺路由/缺QA/pending 均被拒）",
+      "report": "stdout + regression JSON"
     }
   ],
   "pulse": [
@@ -1016,7 +1050,8 @@
         "regression-contract",
         "smoke",
         "deploy-consistency",
-        "frontier-ui"
+        "frontier-ui",
+        "skill-evidence-contract"
       ]
     },
     {

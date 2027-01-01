@@ -236,3 +236,8 @@
 ## v2.21.0 — 控件/内容比例体系（2027-01-01 代码完成，未上传）
 
 - 根因：44px 热区被当成控件视觉/整行高度，控件压过正文。前沿切换/筛选视觉 28px、行 36、热区 44（pills enable-flex 44 槽），首条正文 top 368→325；首页二级 scope 36、dim/region 30+热区 44；cat/filter/CTA 保持 44；删旧规则控包体 21,111B；quick/full 通过；未上传/未提审；Post-review fail 1→修→pass（0 must_fix）；未上传/未提审。
+
+
+## v2.22.0 — 技能路由与证据硬门禁（2027-01-01 流程/工具完成）
+
+- product-lead 路由写入模板/CLAUDE/SOP/Skills；check_skill_evidence 校验 feature 路由/review `Post-review: pass`/UI QA/领域路径触发；release.sh 上传前运行；quick 增 skill-evidence-contract；Review pass；未改产品 UI/数据。

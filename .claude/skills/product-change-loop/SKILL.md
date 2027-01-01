@@ -51,3 +51,9 @@ L0 也要做基础回归、数据安全阀、隐私/平台合规检查。级别�
 - 把未返回的评审当通过
 - 因工具不可用降级为 L0；应停止上报
 - 用页面回归代替数据正确性
+
+## 技能路由前置（2027-01-01 起）
+
+- L1+ 改动必须先有 `product-lead` 的路由结论，并写入 feature 文档 `## 0.1 技能路由`（主导技能 + 本次启用技能）和 `## 0.2 技能证据`；没有路由不得进入评审/实现。
+- UI 改动必须路由 `role-ui-designer` + `ui-design-system`，并产出 `reports/ui-qa/v<major.minor>.json`（390/320、截图、rect、对比度、golden run/waiver、Post-review pass）；设计评审用 UI 设计师角色，不用 general-purpose 顶替。
+- 订阅/推送/小微/落地页/增长实验按路径路由对应技能；上传前 `scripts/release.sh` 会跑 `node scripts/check_skill_evidence.js <version>`，缺证据不能上传。quick 回归含 `skill-evidence-contract`。
