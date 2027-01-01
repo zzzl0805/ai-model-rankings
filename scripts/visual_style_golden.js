@@ -12,7 +12,8 @@ const path = require('path');
 const { spawnSync } = require('child_process');
 const ROOT = path.resolve(__dirname, '..');
 const BASELINE_PATH = path.join(ROOT, 'testing/baselines/visual_style_baseline.json');
-const SHOT_DIR = '/tmp/ai-ui-shots-v2.14';
+const SHOT_DIR = '/tmp/ai-ui-shots-v2.19';
+const LEGACY_REMOVED_KEYS = ['index.featurepill', 'index.today', 'index.eloColor', 'index.filterBorder', 'index.headerBgImage', 'index.pageBg'];
 const WRITE = process.argv.includes('--write-baseline');
 const SELFTEST = process.argv.includes('--self-test');
 const CLI = process.env.WECHAT_CLI || '/Applications/wechatwebdevtools.app/Contents/MacOS/cli';
@@ -29,7 +30,8 @@ function colorToRgb(hex) {
 const RGB = {
   bg: colorToRgb('#EEF3F5'), surface: colorToRgb('#FCFEFD'), soft: colorToRgb('#E4EEF1'), ink: colorToRgb('#17282E'),
   ink2: colorToRgb('#40555C'), muted: colorToRgb('#556B72'), line: colorToRgb('#D7E4E8'), control: colorToRgb('#6E878E'),
-  blue: colorToRgb('#225E8E'), blueActive: colorToRgb('#184A70'), blueSoft: colorToRgb('#E3EEF5'), blueBorder: colorToRgb('#C3D8E7'), greenSoft: colorToRgb('#E4F2EC'), onBlue: colorToRgb('#FFFFFF'), amber: colorToRgb('#B45309')
+  blue: colorToRgb('#225E8E'), blueActive: colorToRgb('#184A70'), blueSoft: colorToRgb('#E3EEF5'), blueBorder: colorToRgb('#C3D8E7'), greenSoft: colorToRgb('#E4F2EC'), onBlue: colorToRgb('#FFFFFF'), amber: colorToRgb('#B45309'),
+  linCanvas: colorToRgb('#F7F8FA'), linSurface: colorToRgb('#FFFFFF'), linSurface2: colorToRgb('#F1F3FF'), linInk: colorToRgb('#14161F'), linMuted: colorToRgb('#5E6675'), linControl: colorToRgb('#6E788A'), linHairline: colorToRgb('#E4E7EE'), linHairlineStrong: colorToRgb('#CFD4DF'), linAccent: colorToRgb('#5E6AD2'), linOnAccent: colorToRgb('#FFFFFF'), linAccentText: colorToRgb('#4B55B8')
 };
 
 function canWriteBaseline(fails) { return fails.length === 0; }
@@ -68,6 +70,13 @@ if (SELFTEST) {
     }), selector, props);
     return Array.isArray(res) ? res : (res ? [res] : []);
   }
+  async function rectsOf(selector) {
+    const res = await mp.evaluate((sel) => new Promise(function (resolve) {
+      const query = wx.createSelectorQuery();
+      query.selectAll(sel).fields({ rect: true, size: true }, function (data) { resolve(data || []); }).exec();
+    }), selector);
+    return Array.isArray(res) ? res : (res ? [res] : []);
+  }
   async function styleOf(selector, props) {
     const arr = await q(selector, props);
     ok('selector exists ' + selector, arr.length > 0);
@@ -89,7 +98,7 @@ if (SELFTEST) {
     let n = 0;
     for (const sel of selectors) {
       const arr = await q(sel, ['background-color']);
-      arr.forEach(function (e) { if (e['background-color'] === RGB.blue || e['background-color'] === RGB.blueActive) n++; });
+      arr.forEach(function (e) { if (e['background-color'] === RGB.blue || e['background-color'] === RGB.blueActive || e['background-color'] === RGB.linAccent) n++; });
     }
     return n;
   }
@@ -115,52 +124,52 @@ if (SELFTEST) {
   function borderColor(s) { return s ? s['border-top-color'] : ''; }
 
   try {
-    mp = await automator.launch({ cliPath: CLI, projectPath: ROOT, trustProject: true, timeout: 60000 });
+    const wsEndpoint = process.env.WECHAT_AUTOMATOR_WS || '';
+    mp = wsEndpoint ? await automator.connect({ wsEndpoint: wsEndpoint }) : await automator.launch({ cliPath: CLI, projectPath: ROOT, trustProject: true, timeout: 60000 });
     const sys = await mp.systemInfo();
     record('env', { windowWidth: sys.windowWidth, pixelRatio: sys.pixelRatio, SDKVersion: sys.SDKVersion, model: sys.model, platform: sys.platform });
     ok('env windowWidth sane', sys.windowWidth >= 320 && sys.windowWidth <= 430, JSON.stringify(sys));
 
-    // 1. index
+    // 1. index（v2.19 Linear Light 浅色精选首屏 + 二级完整榜单）
     let page = await mp.reLaunch('/pages/index/index'); await page.waitFor(900);
     await shot('01-index');
-    let pg = await styleOf('.page', ['background-color']);
-    ok('index page bg', pg && pg['background-color'] === RGB.bg, JSON.stringify(pg));
+    let pg = await styleOf('.page', ['background-color', 'color']);
+    ok('index page bg Linear canvas', pg && pg['background-color'] === RGB.linCanvas && pg.color === RGB.linInk, JSON.stringify(pg));
     record('index.pageBg', pg && pg['background-color']);
     let hd = await styleOf('.q-header', ['background-image']);
-    ok('index header gradient', hd && /linear-gradient/.test(hd['background-image'] || '') && (hd['background-image'] || '').indexOf('232, 241, 243') >= 0, hd && hd['background-image']);
-    record('index.headerBgImage', hd && hd['background-image']);
-    let today = await styleOf('.today', ['background-color', 'border-top-color', 'border-top-width', 'border-radius', 'color']);
-    ok('index today hero blue-active card', today && today['background-color'] === RGB.blueActive && today['border-top-color'] === RGB.blueBorder && parseFloat(today['border-top-width']) >= 1 && parseFloat(today['border-radius']) >= 16 && today.color === RGB.onBlue, JSON.stringify(today));
-    record('index.today', today);
-    let heroName = await styleOf('.today-name', ['color']);
-    ok('index hero name on-blue', heroName && heroName.color === RGB.onBlue, JSON.stringify(heroName));
-    let heroLabel = await styleOf('.today-label', ['color']);
-    ok('index hero label blue-soft', heroLabel && heroLabel.color === RGB.blueSoft, JSON.stringify(heroLabel));
-    let heroNote = await styleOf('.today-note', ['color']);
-    ok('index hero note blue-soft', heroNote && heroNote.color === RGB.blueSoft, JSON.stringify(heroNote));
-    let heroAct = await styleOf('.today-action', ['color', 'height']);
-    ok('index hero action on-blue + 44px', heroAct && heroAct.color === RGB.onBlue && parseFloat(heroAct.height) >= 44, JSON.stringify(heroAct));
-    let elo = await styleOf('.today-elo-v', ['color']);
-    ok('index elo on-blue', elo && elo.color === RGB.onBlue, JSON.stringify(elo));
-    record('index.eloColor', elo && elo.color);
-    let fc = await styleOf('.filtercap', ['border-top-color', 'height']);
-    ok('index filter border control + 44px', fc && fc['border-top-color'] === RGB.control && parseFloat(fc.height) >= 44, JSON.stringify(fc));
-    record('index.filterBorder', fc && fc['border-top-color']);
-    let pill = await styleOf('.featurepill', ['background-color', 'color']);
-    ok('index featurepill green-soft/blue-active', pill && pill['background-color'] === RGB.greenSoft && pill.color === RGB.blueActive, JSON.stringify(pill));
-    record('index.featurepill', pill);
-    let activeCat = await styleOf('.cat-chip.sd-pill-on', ['background-color', 'color', 'height']);
-    ok('index active category solid blue-active + 44px', activeCat && activeCat['background-color'] === RGB.blueActive && activeCat.color === RGB.onBlue && parseFloat(activeCat.height) >= 44, JSON.stringify(activeCat));
-    let segOn = await styleOf('.sd-seg-on', ['background-color', 'border-top-color', 'height']);
-    ok('index active seg surface + control border + 44px', segOn && segOn['background-color'] === RGB.surface && segOn['border-top-color'] === RGB.control && parseFloat(segOn.height) >= 44, JSON.stringify(segOn));
-    let badge = await styleOf('.sd-rank-badge', ['height']);
-    ok('index rank badge 24px', badge && Math.abs(parseFloat(badge.height) - 24) < 1.5, JSON.stringify(badge));
+    ok('index header flat no gradient', hd && (hd['background-image'] || 'none') === 'none', JSON.stringify(hd));
+    let pMain = await styleOf('.p-main', ['background-color', 'background-image', 'border-top-color', 'border-radius', 'box-shadow']);
+    ok('index curated main surface-2 flat', pMain && pMain['background-color'] === RGB.linSurface2 && (pMain['background-image'] || 'none') === 'none' && pMain['border-top-color'] === RGB.linHairlineStrong && (pMain['box-shadow'] || 'none') === 'none' && parseFloat(pMain['border-radius']) >= 12, JSON.stringify(pMain));
+    record('index.pMain', pMain);
+    let pName = await styleOf('.p-name', ['color']);
+    ok('index curated name ink', pName && pName.color === RGB.linInk, JSON.stringify(pName));
+    let pCta = await styleOf('.p-cta', ['background-color', 'color', 'min-height']);
+    ok('index curated CTA accent solid 44', pCta && pCta['background-color'] === RGB.linAccent && pCta.color === RGB.linOnAccent && parseFloat(pCta['min-height']) >= 44, JSON.stringify(pCta));
+    let linSearch = await styleOf('.lin-search', ['width', 'height']);
+    ok('index search icon 44x44', linSearch && parseFloat(linSearch.width) >= 44 && parseFloat(linSearch.height) >= 44, JSON.stringify(linSearch));
+    let entry = await styleOf('.curated-entry', ['min-height']);
+    ok('index curated entry 44 hit', entry && parseFloat(entry['min-height']) >= 44, JSON.stringify(entry));
+    let pRow = await rectsOf('.p-alt .p-row');
+    ok('index curated 2 secondary picks within 390', pRow.length === 2 && pRow[0].top < sys.windowHeight && pRow[1].bottom <= sys.windowHeight, JSON.stringify({ n: pRow.length, b1: pRow[1] && pRow[1].bottom, vh: sys.windowHeight }));
+    await overflowCheck('index-curated', sys);
+    const sbIndex = await solidBlueCount(['.p-cta']);
+    ok('index primary solid accent CTA count <= 1', sbIndex <= 1, String(sbIndex));
+    record('index.solidBlueCount', sbIndex);
+    await page.callMethod('openFullRanking'); await page.waitFor(600);
+    let fc = await styleOf('.filtercap', ['border-top-color', 'height', 'width']);
+    ok('index full filter border control + 44x44', fc && fc['border-top-color'] === RGB.linControl && parseFloat(fc.height) >= 44 && parseFloat(fc.width) >= 44, JSON.stringify(fc));
+    let moreBtn = await styleOf('.morebtn', ['height', 'width']);
+    ok('index full morebtn 44x44', moreBtn && parseFloat(moreBtn.height) >= 44 && parseFloat(moreBtn.width) >= 44, JSON.stringify(moreBtn));
+    let rowRect = await rectsOf('.listcard .row');
     let pdIndex = await page.data();
-    let rowArr = await q('.listcard .row', ['height']);
-    ok('index rankList/displayModels consistency', Array.isArray(pdIndex.rankList) && pdIndex.rankList.length === Math.max(0, pdIndex.displayModels.length - 3) && rowArr.length <= pdIndex.displayModels.length && rowArr.length === pdIndex.rankList.length, JSON.stringify({ rank: (pdIndex.rankList || []).length, display: pdIndex.displayModels.length, rows: rowArr.length }));
-    record('index.heroNameColor', heroName && heroName.color);
-    ok('index solid-blue CTA/selection count <= 1', (await solidBlueCount(['.load-more', '.today-action', '.featurepill', '.cat-chip.sd-pill-on'])) <= 1);
-    await overflowCheck('index', sys);
+    ok('index full rankList/displayModels consistency #01–N', Array.isArray(pdIndex.rankList) && pdIndex.rankList.length === pdIndex.displayModels.length && rowRect.length === pdIndex.displayModels.length, JSON.stringify({ rank: (pdIndex.rankList || []).length, display: pdIndex.displayModels.length, rows: rowRect.length }));
+    const vhIndex = Math.min(760, Number(sys.windowHeight) || 760);
+    if (sys.windowWidth <= 340) {
+      ok('index 320 full first row visible', rowRect.length >= 1 && rowRect[0].top < sys.windowHeight && rowRect[0].bottom <= sys.windowHeight, JSON.stringify({ count: rowRect.length, top0: rowRect[0] && rowRect[0].top, bottom0: rowRect[0] && rowRect[0].bottom, vh: sys.windowHeight }));
+    } else {
+      ok('index first 3 full rows visible in 390 viewport', rowRect.length >= 3 && rowRect[0].top < vhIndex && rowRect[2].bottom <= vhIndex, JSON.stringify({ count: rowRect.length, top0: rowRect[0] && rowRect[0].top, bottom2: rowRect[2] && rowRect[2].bottom, vh: vhIndex }));
+    }
+    await overflowCheck('index-full', sys);
 
     // 2. frontier
     page = await mp.switchTab('/pages/frontier/frontier'); await page.waitFor(900);
@@ -168,7 +177,7 @@ if (SELFTEST) {
     pg = await styleOf('.page', ['background-color']); ok('frontier page bg', pg && pg['background-color'] === RGB.bg, JSON.stringify(pg)); record('frontier.pageBg', pg && pg['background-color']);
     hd = await styleOf('.q-header', ['background-image']); ok('frontier header gradient', hd && /linear-gradient/.test(hd['background-image'] || ''), hd && hd['background-image']); record('frontier.headerBgImage', hd && hd['background-image']);
     let lead = await styleOf('.lead-card', ['background-color', 'border-top-color', 'border-radius']);
-    ok('frontier lead card border + radius', lead && lead['border-top-color'] === RGB.line && parseFloat(lead['border-radius']) >= 16, JSON.stringify(lead)); record('frontier.leadCard', lead);
+    ok('frontier lead card border + radius', lead && lead['border-top-color'] === RGB.line && parseFloat(lead['border-radius']) >= 14, JSON.stringify(lead)); record('frontier.leadCard', lead);
     let qp = await styleOf('.q-pill.on', ['background-color', 'color', 'border-top-color']);
     ok('frontier active pill soft blue', qp && qp['background-color'] === RGB.blueSoft && qp.color === RGB.blue && qp['border-top-color'] === RGB.blue, JSON.stringify(qp)); record('frontier.pillOn', qp);
     try { await page.callMethod('onToggleOnlySubscribed'); await sleep(250); } catch (e) {}
@@ -271,16 +280,26 @@ if (SELFTEST) {
       record(name + '.titleColor', t && t.color);
     }
 
+    // v2.16 landing CTA（首屏主 CTA 唯一）
+    for (const [lname, lroute, wantPrimary] of [['landing-cta-model', '/pages/model-gpt-6-3-astra/model-gpt-6-3-astra', true], ['landing-cta-family', '/pages/family-gemini-4/family-gemini-4', true]]) {
+      page = await mp.reLaunch(lroute); await page.waitFor(800);
+      const cta = await styleOf('.hero-cta-primary .hero-cta-inner', ['background-color', 'color', 'height']);
+      ok(lname + ' hero primary solid blue', cta && cta['background-color'] === RGB.blue && cta.color === RGB.onBlue && parseFloat(cta.height) >= 40, JSON.stringify(cta));
+      const sbCount = await solidBlueCount(['.hero-cta-primary .hero-cta-inner', '.cta', '.cta-sec']);
+      ok(lname + ' solid-blue CTA count == 1', sbCount === 1, String(sbCount));
+      await overflowCheck(lname, sys);
+    }
+
     // baseline compare/write（仅零失败 + 固定 390 环境才写；保留旧 key）
     if (WRITE) {
       let oldBase = null;
       try { oldBase = JSON.parse(fs.readFileSync(BASELINE_PATH, 'utf8')); } catch (e) {}
       const oldKeys = Object.keys((oldBase && oldBase.checks) || {});
-      const missingOld = oldKeys.filter(function (k) { return !(k in observed); });
+      const missingOld = oldKeys.filter(function (k) { return !(k in observed) && LEGACY_REMOVED_KEYS.indexOf(k) < 0; });
       ok('baseline write preconditions', canWriteBaseline(fails) && isStandardEnv(observed.env) && missingOld.length === 0, JSON.stringify({ fails: fails.length, env: observed.env, missingOld: missingOld }));
       if (canWriteBaseline(fails) && isStandardEnv(observed.env) && missingOld.length === 0) {
         fs.mkdirSync(path.dirname(BASELINE_PATH), { recursive: true });
-        fs.writeFileSync(BASELINE_PATH, JSON.stringify({ meta: { version: '2.14.0', writtenAt: new Date().toISOString(), note: 'runtime computed style golden (automator); screenshots /tmp/ai-ui-shots-v2.14 (not committed)', env: observed.env }, checks: observed }, null, 2) + '\n');
+        fs.writeFileSync(BASELINE_PATH, JSON.stringify({ meta: { version: '2.18.0', writtenAt: new Date().toISOString(), note: 'runtime computed style golden (automator); screenshots /tmp/ai-ui-shots-v2.18 (not committed)', env: observed.env }, checks: observed }, null, 2) + '\n');
         console.log('BASELINE_WRITTEN ' + path.relative(ROOT, BASELINE_PATH));
       }
     } else {

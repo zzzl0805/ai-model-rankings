@@ -36,6 +36,200 @@ function sdValidContext(v) {
   var s = String(v == null ? '' : v).trim();
   return /^[0-9]+(?:\.[0-9]+)?[KM]$/i.test(s) ? s : '';
 }
+function shortDate(s) {
+  var str = String(s || '').trim();
+  var m = str.match(/-(\d{2})-(\d{2})$/);
+  return m ? (m[1] + '-' + m[2]) : (str ? str.slice(-5) : '');
+}
+function splitDatedName(baseName, variant) {
+  var base = String(baseName || '').trim();
+  var v = String(variant || '').trim();
+  if (!v) {
+    var pm = base.match(/^(.*)\s+\(([^()]+)\)$/);
+    if (pm) { base = pm[1].trim(); v = pm[2].trim(); }
+  }
+  var m = base.match(/^(.+)-(\d{4})(\d{2})(\d{2})$/);
+  if (!m) return { displayBaseName: base, displayVariant: v };
+  var date = m[3] + m[4];
+  var dv = v ? (v + ' · ' + date) : date;
+  return { displayBaseName: m[1], displayVariant: dv };
+}
+function compactPriceMeta(text, unit) {
+  var raw = String(text == null ? '' : text).trim();
+  var u = String(unit || '').trim();
+  if (!raw || raw === '—' || raw === '— / —' || raw === '暂无公开价' || raw === '暂无公开价格' || raw === '见来源') return '暂无公开价';
+  var out = raw.replace(/\.00(?=\s|\/|$)/g, '');
+  if (u && /\d/.test(out) && out.indexOf(u) < 0) out += u;
+  return out;
+}
+function sourceLabel(source, proxy) {
+  var s = String(source || '').trim();
+  if (!s) return '';
+  if (/openrouter/i.test(s)) return 'OpenRouter 代理';
+  if (proxy && !/官网|官方/.test(s)) return s + ' 代理';
+  if (/^openai\.com$/i.test(s)) return 'OpenAI 官网';
+  if (/^deepseek\.com$/i.test(s)) return 'DeepSeek 官网';
+  return s;
+}
+function listSummaryText(visibleLen, total, rankListLen, searchMode) {
+  if (searchMode) return '共 ' + total + ' 个结果';
+  if (!rankListLen) return '共 ' + total + ' 个';
+  if (visibleLen <= 1) return '第 1 名 · 共 ' + total + ' 个';
+  return '第 1–' + visibleLen + ' 名 · 共 ' + total + ' 个';
+}
+
+function shortDateCN(s) {
+  var str = String(s || '').trim();
+  var m = str.match(/-(\d{2})-(\d{2})$/);
+  if (!m) return shortDate(str);
+  return String(parseInt(m[1], 10)) + '月' + String(parseInt(m[2], 10)) + '日';
+}
+function fmtCNY(n) {
+  var x = Number(n);
+  if (!isFinite(x) || x <= 0) return '';
+  if (x < 0.01) return '0.01';
+  if (x < 10) return x.toFixed(2).replace(/\.?0+$/, '');
+  return x.toFixed(1).replace(/\.0$/, '');
+}
+function canonicalModelKey(name) {
+  var s = String(name || '').toLowerCase();
+  s = s.replace(/[（(]\s*(?:19|20)\d{2}[-/.]?\d{2}[-/.]?\d{2}\s*[)）]/g, '');
+  s = s.replace(/[（(]\s*(?:19|20)\d{2}[-/.]\d{1,2}[-/.]\d{1,2}\s*[)）]/g, '');
+  s = s.replace(/[,，]\s*(?:19|20)\d{2}[-/.]?\d{2}[-/.]?\d{2}\s*(?=[)）])/g, '');
+  s = s.replace(/[,，]\s*(?:19|20)\d{2}[-/.]\d{1,2}[-/.]\d{1,2}\s*(?=[)）])/g, '');
+  s = s.replace(/[-_\s]?(?:19|20)\d{2}[-/.]?\d{2}[-/.]?\d{2}/g, '');
+  s = s.replace(/[（(]\s*[,，]?\s*[)）]/g, '');
+  s = s.replace(/[,，]\s*[)）]/g, ')');
+  s = s.replace(/\s+/g, '');
+  return s;
+}
+function buildCuratedPick(m, v, cat, opts) {
+  opts = opts || {};
+  var sp = splitDatedName(v.displayName || m.name || '', '');
+  var provider = v.provider || vendorName(m.provider);
+  var ctx = sdValidContext(m.context);
+  var p = m.price || null;
+  var source = String(p && p.source || '').trim();
+  var proxy = /openrouter/i.test(source);
+  var cur = String(p && p.currency || 'USD').toUpperCase();
+  var inC = p ? Number(p.inputCNY) : 0;
+  var outC = p ? Number(p.outputCNY) : 0;
+  var inU = p ? Number(p.input) : 0;
+  var outU = p ? Number(p.output) : 0;
+  var priceMain = '暂无公开价';
+  var priceNote = '公开渠道未提供';
+  var sourceLine = '';
+  var metaFix = '暂无公开价';
+  var weak = true;
+  if (p && /免费/.test(source)) {
+    priceMain = '免费'; priceNote = '公开渠道'; sourceLine = source || '免费'; metaFix = '免费'; weak = false;
+  } else if (inC > 0 && outC > 0) {
+    var f1 = fmtCNY(inC), f2 = fmtCNY(outC);
+    var approx = cur !== 'CNY';
+    priceMain = (approx ? '≈' : '') + '¥' + f1 + ' / ' + (approx ? '≈' : '') + '¥' + f2;
+    priceNote = '输入 / 输出 · 每百万 tokens';
+    metaFix = (approx ? '≈' : '') + '¥' + f1 + '/¥' + f2 + '/M' + (proxy ? ' · 代理' : (source ? ' · ' + source : ''));
+    sourceLine = cur === 'CNY'
+      ? ('CNY · ' + (proxy ? '代理价' : (source || '官网')))
+      : ('≈ 折算 · ' + (proxy ? '代理' : '官网'));
+    weak = false;
+  } else if (p) {
+    var lp = listPrice.formatListPrice(p, cat || 'text', 'all');
+    if (lp && lp.visual) { priceMain = '计价见来源'; priceNote = '按来源计价'; metaFix = '计价见来源'; sourceLine = ''; weak = true; }
+    else if (lp && lp.status === 'numeric' && lp.text) { priceMain = lp.text; priceNote = '输入 / 输出 · 每百万 tokens'; metaFix = compactPriceMeta(lp.text, lp.unit || ''); sourceLine = lp.source || ''; weak = false; }
+  }
+  var metaRest = provider + (ctx ? ' · ' + ctx : '') + ' ·';
+  return {
+    name: m.name || '',
+    baseName: sp.displayBaseName || v.displayName || m.name || '',
+    variant: sp.displayVariant || '',
+    provider: provider,
+    context: ctx,
+    tag: opts.tag || '',
+    use: opts.use || '',
+    eloLabel: opts.eloLabel || '文本 Elo',
+    elo: (Math.round((Number(m.elo) || 0) * 10) / 10).toFixed(1),
+    priceMain: priceMain,
+    priceNote: priceNote,
+    sourceLine: sourceLine,
+    metaRest: metaRest,
+    metaFix: metaFix,
+    priceWeak: weak,
+    priceProxy: proxy,
+    source: source,
+    by: provider + (sourceLine ? ' · ' + (proxy ? '代理' : (cur === 'CNY' ? (source || '官网') : '官网')) : '')
+  };
+}
+function buildCuratedPicks(source) {
+  var data = (source && source.data) || {};
+  var textRows = (data.text && data.text.overall) || [];
+  var codingRows = (data.text && data.text.coding) || [];
+  function rowsWithIdentity(rows) {
+    return (rows || []).map(function (m, idx) {
+      var v = identity.apply(m);
+      return { m: m, v: v, key: canonicalModelKey(v.displayName || m.name || ''), rank: Number(m.rank) || (idx + 1) };
+    }).sort(function (a, b) { return a.rank - b.rank; });
+  }
+  var text = rowsWithIdentity(textRows);
+  var primaryRow = text.filter(function (x) { return x.v.isCN; })[0] || null;
+  if (!primaryRow) return { primary: null, global: null, coding: null, count: 0, title: '模型排行', updatedText: shortDateCN(source && source.lastUpdated || '') };
+  var primary = buildCuratedPick(primaryRow.m, primaryRow.v, 'text', {
+    tag: '国产综合第 1', use: '通用对话 / 写作', eloLabel: '文本综合 Elo'
+  });
+  var used = {}; used[primaryRow.key] = 1;
+  var globalRow = text.filter(function (x) { return !x.v.isCN && !used[x.key]; })[0] || null;
+  var global = null;
+  if (globalRow) {
+    used[globalRow.key] = 1;
+    var gTag = globalRow.rank === 1 ? '全球综合第 1 · 通用对话' : ('海外最高 · 综合第 ' + globalRow.rank + ' · 通用对话');
+    global = buildCuratedPick(globalRow.m, globalRow.v, 'text', { tag: gTag, use: '', eloLabel: '文本 Elo' });
+  }
+  var coding = null;
+  var codingAll = rowsWithIdentity(codingRows);
+  var codingCn = codingAll.filter(function (x) { return x.v.isCN; });
+  var codingRow = codingCn[0] || null;
+  if (codingRow && !used[codingRow.key]) {
+    coding = buildCuratedPick(codingRow.m, codingRow.v, 'text', { tag: '写代码 · 国产第 1', use: '', eloLabel: '编程 Elo' });
+    used[codingRow.key] = 1;
+  }
+  var count = 1 + (global ? 1 : 0) + (coding ? 1 : 0);
+  var codingIndex = global ? 3 : 2;
+  var title = count === 3 ? '模型排行，先看这 3 个。' : (count === 2 ? '模型排行，先看这 2 个。' : '模型排行，先看这 1 个。');
+  return {
+    primary: primary, global: global, coding: coding, count: count, codingIndex: codingIndex, title: title,
+    updatedText: shortDateCN(source && source.lastUpdated || ''),
+    totalCategories: (source && source.categories && source.categories.length) || 12
+  };
+}
+
+var TAB_LIGHT = { color: '#556B72', selectedColor: '#225E8E', backgroundColor: '#FCFEFD', borderStyle: 'white' };
+var TAB_HOME = { color: '#5E6675', selectedColor: '#4B55B8', backgroundColor: '#FFFFFF', borderStyle: 'white' };
+var TAB_ICONS = [
+  { index: 0, name: 'rank' }, { index: 1, name: 'frontier' },
+  { index: 2, name: 'recommend' }, { index: 3, name: 'mine' }
+];
+function safeCall(fn, arg) { try { if (typeof fn === 'function') fn(arg); } catch (e) {} }
+function applyTabTheme(home) {
+  if (typeof wx === 'undefined') return;
+  var style = home ? TAB_HOME : TAB_LIGHT;
+  safeCall(wx.setTabBarStyle, Object.assign({}, style, { success: function () {}, fail: function () {} }));
+  TAB_ICONS.forEach(function (it) {
+    var icon = 'assets/icons/tab-' + it.name + '.png';
+    var on = home ? ('assets/icons/tab-' + it.name + '-lav.png') : ('assets/icons/tab-' + it.name + '-gold.png');
+    safeCall(wx.setTabBarItem, { index: it.index, iconPath: icon, selectedIconPath: on, success: function () {}, fail: function () {} });
+  });
+}
+function applyLinearChrome() {
+  applyTabTheme(true);
+}
+function restoreLightChrome() {
+  applyTabTheme(false);
+}
+function scrollTop() {
+  if (typeof wx === 'undefined') return;
+  safeCall(wx.pageScrollTo, { scrollTop: 0, duration: 0, success: function () {}, fail: function () {} });
+}
+
 function sdPriceChips(m) {
   var txt = String(m && m.priceText || '');
   var unit = String(m && m.priceUnit || '');
@@ -52,17 +246,22 @@ function sdPriceChips(m) {
 }
 function sdTopModel(m) {
   if (!m) return null;
+  var rawBase = m.baseName || m.displayName || m.name || '';
+  var sp = splitDatedName(rawBase, m.variant || '');
   return {
     name: m.name || '',
     displayName: m.displayName || m.name || '',
-    baseName: m.baseName || m.displayName || m.name || '',
-    variant: m.variant || '',
+    baseName: sp.displayBaseName || rawBase,
+    variant: sp.displayVariant || '',
     provider: m.provider || '',
     context: sdValidContext(m.context),
     scoreLabel: m.isAgent ? '净提升率' : 'Elo',
     eloText: m.eloText || '',
     priceChips: sdPriceChips(m),
+    priceStatus: m.priceStatus || '',
+    priceWeak: m.priceStatus !== 'numeric' || !!m.priceVisual || /计价见来源|暂无公开价/.test(m.priceText || ''),
     priceSource: m.priceSource || '',
+    priceSourceLabel: sourceLabel(m.priceSource, !!m.priceProxy),
     priceProxy: !!m.priceProxy,
     isAgent: !!m.isAgent
   };
@@ -109,6 +308,12 @@ Page({
     isAgent: false,
     showGuide: false,
     lastUpdated: '',
+    lastUpdatedShort: '',
+    lastUpdatedCN: '',
+    fullRankingOpen: false,
+    curatedReady: false,
+    curatedPicks: null,
+    searchFocus: false,
     dataSource: '本地', // 云端 or 本地
     region: 'all',      // all | cn
     regionCountTotal: 0,
@@ -168,12 +373,17 @@ Page({
       categories: rankings.categories,
       allDimensions: rankings.dimensions,
       lastUpdated: rankings.lastUpdated || '',
+      lastUpdatedShort: shortDate(rankings.lastUpdated || ''),
+      lastUpdatedCN: shortDateCN(rankings.lastUpdated || ''),
+      curatedPicks: buildCuratedPicks(rankings),
+      curatedReady: true,
       dataSource: source,
       exchangeRate: rankings.exchangeRate || 0,
       exchangeRateDate: rankings.exchangeRateDate || '',
       exchangeRateFallback: !!rankings.exchangeRateFallback,
     });
 
+    that._localLastUpdated = rankings.lastUpdated || '';
     var baseTitle = function (n) { return String(n || '').replace(/\s*\([^)]*\)\s*$/, ''); };
     that.setData({
       hotLinks: (landingConfig.models || []).map(function (m) {
@@ -227,7 +437,15 @@ Page({
     var view = handoffUtil.buildIndexView(payload);
     if (!view) return false;
     this._agentView = { payload: payload, view: view };
-    var rows = view.rows || [];
+    var rows = (view.rows || []).map(function (r) {
+      var rawBase = r.baseName || r.name || '';
+      var sp = splitDatedName(rawBase, r.variant || '');
+      return Object.assign({}, r, {
+        displayBaseName: sp.displayBaseName,
+        displayVariant: sp.displayVariant,
+        priceMeta: compactPriceMeta(r.priceText, r.priceUnit || '')
+      });
+    });
     var isSearch = view.kind === 'search';
     var isTask = view.kind === 'task';
     var scopeSuffix = '';
@@ -255,6 +473,8 @@ Page({
     var agentHeaderSub = '来自小微 · ' + agentDim + (updated ? ' · 数据快照 ' + updated : '');
     this.setData({
       agentActive: true,
+      fullRankingOpen: true,
+      searchFocus: false,
       agentRows: rows,
       agentEmpty: !!view.empty,
       displayModels: rows,
@@ -282,6 +502,8 @@ Page({
       activeDimensionName: dimLabel,
       isAgent: false,
       lastUpdated: updated,
+      lastUpdatedShort: shortDate(updated),
+      lastUpdatedCN: shortDateCN(updated),
       priceHeader: '价格',
       priceUnit: '',
       ctxNote: '',
@@ -300,9 +522,12 @@ Page({
     if (this.data.agentActive || (this.data.agentRows && this.data.agentRows.length) || this.data.agentEmpty || this.data.searchText === '未找到匹配') {
       var catName = this.getCatName(this.data.activeCategory);
       var dimName = this.getDimName(this.data.activeDimension) || '综合';
+      var localUpdated = this._localLastUpdated || this.data.lastUpdated || '';
       this.setData({
         agentActive: false, agentRows: [], agentEmpty: false, searchText: '', searchMode: false, searchScenes: [],
-        activeCategoryName: catName, activeDimensionName: dimName
+        activeCategoryName: catName, activeDimensionName: dimName,
+        lastUpdated: localUpdated, lastUpdatedShort: shortDate(localUpdated), lastUpdatedCN: shortDateCN(localUpdated),
+        curatedPicks: buildCuratedPicks(rankings)
       });
     }
   },
@@ -333,39 +558,48 @@ Page({
   applyDeepLink: function (options) {
     options = options || {};
     this._agentView = null;
-    var cat = options.category || '';
-    var dim = options.dim || 'overall';
-    var region = options.region || regionUtil.load();
+    var raw = options || {};
+    var rawScene = (raw.scene !== undefined && raw.scene !== null) ? String(raw.scene) : '';
+    var decodedScene = rawScene;
+    if (rawScene) { try { decodedScene = decodeURIComponent(rawScene); } catch (e) {} }
+    var hasSceneTarget = /(^|[?&])[cdr]=/.test(decodedScene);
+    var truthyFlag = raw.pendingBoard === true || raw.pendingBoard === '1' || raw.pendingBoard === 1 || raw.openFull === true || raw.openFull === '1' || raw.openFull === 1;
+    var hasRaw = !!(raw.category || raw.dim || raw.region || hasSceneTarget || truthyFlag);
+    var cat = raw.category || '';
+    var dim = raw.dim || 'overall';
+    var region = raw.region || regionUtil.load();
 
-    // 小程序码：scene='c=7&d=0&r=1'（类目/维度按下标编码，控制在 32 字符内）
-    if (options.scene) {
+    if (decodedScene) {
       var that = this;
-      var scene = String(options.scene);
-      try { scene = decodeURIComponent(scene); } catch (e) {}
-      if (/(^|&)r=/.test(scene)) this._explicitRegion = true;
-      scene.split('&').forEach(function (pair) {
+      if (/(^|&)r=/.test(decodedScene)) this._explicitRegion = true;
+      decodedScene.split('&').forEach(function (pair) {
         var kv = pair.split('=');
         var k = kv[0];
         var v = kv[1] || '';
         if (k === 'c') {
-          var ci = parseInt(v, 10);
           var cats = that.data.categories || [];
+          var ci = parseInt(v, 10);
           if (ci >= 0 && ci < cats.length) cat = cats[ci].id;
+          else cats.forEach(function (c) { if (c.id === v || c.name === v) cat = c.id; });
         } else if (k === 'd') {
-          var di = parseInt(v, 10);
           var dims = that.data.allDimensions || [];
+          var di = parseInt(v, 10);
           if (di >= 0 && di < dims.length) dim = dims[di].id;
+          else dims.forEach(function (d) { if (d.id === v || d.name === v) dim = d.id; });
         } else if (k === 'r') {
-          region = v === '1' ? 'cn' : (v === '2' ? 'intl' : 'all');
+          region = (v === '1' || v === 'cn') ? 'cn' : ((v === '2' || v === 'intl' || v === 'global') ? 'intl' : 'all');
         }
       });
     }
     if (region === 'intl') region = 'all';
     if (['all', 'cn'].indexOf(region) < 0) region = 'all';
-    if (options.region) this._explicitRegion = true;
+    if (raw.region) this._explicitRegion = true;
     var validCat = false;
     (this.data.categories || []).forEach(function (c) { if (c.id === cat) validCat = true; });
-    this.setData({ region: region, sortOrder: 'desc', searchText: '', visibleCount: 50, agentActive: false, agentRows: [], agentEmpty: false });
+    this.setData({
+      region: region, sortOrder: 'desc', searchText: '', visibleCount: 50, agentActive: false, agentRows: [], agentEmpty: false,
+      fullRankingOpen: hasRaw, searchMode: false, searchFocus: false
+    });
     this.loadRankings(validCat ? cat : 'text', dim);
   },
 
@@ -399,6 +633,9 @@ Page({
 
   // 转发给好友：标题带榜单信息，落地到当前榜单
   onShareAppMessage: function () {
+    if (!this.data.fullRankingOpen && !this.data.searchMode && !this.data.agentActive && this.data.curatedPicks && this.data.curatedPicks.primary) {
+      return { title: '模型排行，先看这 ' + this.data.curatedPicks.count + ' 个｜AI模型排行', path: '/pages/index/index?from=share' };
+    }
     if (this.data.agentActive) return { title: 'AI模型排行', path: '/pages/index/index' };
     var cat = this.data.activeCategory;
     var dim = this.data.activeDimension;
@@ -424,6 +661,9 @@ Page({
 
   // 分享到朋友圈
   onShareTimeline: function () {
+    if (!this.data.fullRankingOpen && !this.data.searchMode && !this.data.agentActive && this.data.curatedPicks && this.data.curatedPicks.primary) {
+      return { title: '模型排行，先看这 ' + this.data.curatedPicks.count + ' 个｜AI模型排行', query: '' };
+    }
     if (this.data.agentActive) return { title: 'AI模型排行', query: '' };
     var cat = this.data.activeCategory;
     var dim = this.data.activeDimension;
@@ -560,7 +800,16 @@ Page({
 
   usePoster: presentImage,
 
+  onHide: function () {
+    restoreLightChrome();
+  },
+
+  onUnload: function () {
+    restoreLightChrome();
+  },
+
   onShow: function () {
+    applyLinearChrome();
     var app = null;
     try { app = getApp(); } catch (e) {}
     var entry = null;
@@ -610,7 +859,7 @@ Page({
     }
     if (this._explicitRegion) { this._explicitRegion = false; return; }
     var pref = regionUtil.load();
-    if (pref !== this.data.region) { this.setData({ region: pref }); this.applyFilter(); }
+    if (pref !== this.data.region && (this.data.fullRankingOpen || this.data.searchMode || this.data.agentActive)) { this.setData({ region: pref }); this.applyFilter(); }
     // 落地页「查看完整榜单」通过 globalData 传参（switchTab 不能带参数）
     if (app && app.globalData && app.globalData.pendingBoard) {
       var pending2 = app.globalData.pendingBoard;
@@ -633,6 +882,8 @@ Page({
             this._scheduleAgentRetry();
           } else if (q2.category || q2.dim || q2.region || q2.scene) {
             this.applyDeepLink(q2);
+          } else if ((q2.from === 'share' || q2.from === 'timeline') && this.data.fullRankingOpen) {
+            this.onBackToCurated();
           }
         }
       }
@@ -650,9 +901,13 @@ Page({
     var app = getApp();
     if (app.globalData && app.globalData.cloudRankings && rankings !== app.globalData.cloudRankings) {
       rankings = app.globalData.cloudRankings;
+      this._localLastUpdated = rankings.lastUpdated || '';
       this.setData({
         dataSource: '云端',
         lastUpdated: rankings.lastUpdated || '',
+        lastUpdatedShort: shortDate(rankings.lastUpdated || ''),
+        lastUpdatedCN: shortDateCN(rankings.lastUpdated || ''),
+        curatedPicks: buildCuratedPicks(rankings),
         exchangeRate: rankings.exchangeRate || 0,
         exchangeRateDate: rankings.exchangeRateDate || '',
         exchangeRateFallback: !!rankings.exchangeRateFallback,
@@ -795,6 +1050,48 @@ Page({
       console.error('[Index] loadRankings error:', e);
       that.setData({ loading: false, models: [], displayModels: [], overview: null, topModel: null, podiumRest: [], rankList: [], listSummary: '', headerTitle: (that.getCatName(that.data.activeCategory) + '模型排行'), headerSub: 'LMArena 人类投票 Elo · 公开渠道价格' });
     }
+  },
+
+  openFullRanking: function (mode) {
+    var m = (typeof mode === 'string') ? mode : '';
+    this.clearAgentView();
+    var pref = regionUtil.load();
+    var that = this;
+    var pure = typeof mode === 'object' && mode !== null;
+    var wantSearch = m === 'search' || (pure && mode.currentTarget && mode.currentTarget.dataset && mode.currentTarget.dataset.search === 'search');
+    this.setData({
+      fullRankingOpen: true,
+      searchFocus: wantSearch,
+      showFilter: false,
+      showMore: false,
+      region: pref
+    }, function () {
+      that.applyFilter();
+      if (wantSearch) that.setData({ searchFocus: true });
+      scrollTop();
+    });
+  },
+
+  onOpenSearch: function () {
+    this.openFullRanking('search');
+  },
+
+  buildCuratedPicks: function (source) {
+    return buildCuratedPicks(source);
+  },
+
+  onBackToCurated: function () {
+    var that = this;
+    this.clearAgentView();
+    var cat = this.data.activeCategory || 'text';
+    var dim = this.data.activeDimension || 'overall';
+    this.setData({
+      fullRankingOpen: false, searchText: '', searchMode: false, searchFocus: false,
+      showFilter: false, showMore: false, searchScenes: [], visibleCount: 50,
+      curatedPicks: buildCuratedPicks(rankings), lastUpdatedCN: shortDateCN(rankings.lastUpdated || '')
+    });
+    this.loadRankings(cat, dim);
+    scrollTop();
   },
 
   openFilter: function () { this.setData({ showFilter: true }); },
@@ -998,6 +1295,11 @@ Page({
       copy.priceSource = lp.source || '';
       copy.priceStatus = lp.status || '';
       copy.priceVisual = !!lp.visual;
+      copy.priceMeta = compactPriceMeta(lp.text, lp.unit);
+      copy.contextText = sdValidContext(m.context);
+      var spName = splitDatedName(copy.baseName || copy.displayName || copy.name || '', copy.variant || '');
+      copy.displayBaseName = spName.displayBaseName;
+      copy.displayVariant = spName.displayVariant;
       copy.tie = false;
       copy.lowSample = (m.votes > 0 && m.votes < 1000);
       copy.rank = copy.origRank;
@@ -1023,13 +1325,13 @@ Page({
     var overviewVal = searchMode ? null : this.buildOverview(sorted);
     var normal = !searchMode && !this.data.agentActive && !!overviewVal;
     var topModel = (normal && sorted.length) ? sdTopModel(sorted[0]) : null;
-    var podiumRest = (normal && sorted.length) ? sorted.slice(1, 3).map(function (m, idx) { return sdPodium(m, idx); }) : [];
-    var rankList = normal ? visibleModels.slice(3) : visibleModels;
+    var podiumRest = [];
+    var rankList = visibleModels;
     var headerTitle = searchMode ? '搜索结果' : (this.getCatName(this.data.activeCategory) + '模型排行');
     var headerSub = searchMode ? ('跨类目 · ' + sorted.length + ' 条匹配') : 'LMArena 人类投票 Elo · 公开渠道价格';
     var listSummary = normal
-      ? (rankList.length ? ('第 4–' + visibleModels.length + ' 名 · 共 ' + sorted.length + ' 个') : ('共 ' + sorted.length + ' 个'))
-      : (searchMode ? ('共 ' + sorted.length + ' 个结果') : '');
+      ? listSummaryText(visibleModels.length, sorted.length, rankList.length, false)
+      : (searchMode ? listSummaryText(0, sorted.length, sorted.length, true) : '');
     this.setData({
       filteredModels: sorted,
       filteredCount: sorted.length,
@@ -1071,10 +1373,10 @@ Page({
     var next = (this.data.visibleCount || 50) + 50;
     var visibleModels = all.slice(0, next);
     var normal = !this.data.searchMode && !this.data.agentActive && !!this.data.overview;
-    var rankList = normal ? visibleModels.slice(3) : visibleModels;
+    var rankList = visibleModels;
     var listSummary = normal
-      ? (rankList.length ? ('第 4–' + visibleModels.length + ' 名 · 共 ' + all.length + ' 个') : ('共 ' + all.length + ' 个'))
-      : (this.data.searchMode ? ('共 ' + all.length + ' 个结果') : '');
+      ? listSummaryText(visibleModels.length, all.length, rankList.length, false)
+      : (this.data.searchMode ? listSummaryText(0, all.length, all.length, true) : '');
     this.setData({
       visibleCount: next,
       displayModels: visibleModels,
@@ -1085,6 +1387,7 @@ Page({
   },
 
   onReachBottom: function () {
+    if (!this.data.fullRankingOpen && !this.data.searchMode && !this.data.agentActive) return;
     if (this.data.hasMore && !this.data.loading) this.onLoadMore();
   },
 

@@ -61,3 +61,8 @@ page { background: var(--q-bg); font-size: 14px; }
 .masthead-title { font-size: 26px; line-height: 32px; letter-spacing: -0.5px; }
 .section-title { font-size: 15px; line-height: 20px; }
 .feedback-btn { border-radius: 999px; }
+
+
+.masthead-title{font-size:22px;line-height:28px;letter-spacing:-0.3px;}
+.card,.section{border-radius:14px;}
+.section-title{font-size:14px;line-height:18px;}

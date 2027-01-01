@@ -202,3 +202,27 @@
 - 用户选择 A：只扩官方源 + 官方研究/产品/安全/政策内容；不自动发布媒体/社区。
 - 实现：`contentKind` 四类；`model_release` 严格具体模型+cue（标题/官方 meta desc；with 仅明确发布前缀；金融服务→product_update）；deny-first 低信号/政治语境/绝对化/AI 相关性；`research`/`product_update` 自动；`safety_policy` 非政治安全默认 `FRONTIER_SAFETY_AUTO=0` 仅候选池；`cardKind/type` 保持 capability 兼容老客户端；非模型 subject/akey、模板、caveat 披露、引文 ≤300、不建产品、旧 auto 产品保留至 20；Anthropic 35s 含 sitemap/news6+research4+roots2+page date；翻译 v4 kind 校验/纯中文 fallback；push-copy kind-aware；workflow 15min + safety env；v2.15 fixtures / 测试 / 文档 / registry R-019；quick 20/20、full 26/26。
 - 状态：已合并 main（8c41d15）、上传体验版 v2.14.0（2026-12-31，含 v2.15 前沿）、部署 syncRankings（push-copy）；手动前沿 run #16/发布 #14 成功，data 分支 2026-12-31.1；未提审（pipeline 合入 main 后由下一次 frontier-auto Actions 自动发布 data 分支；发布前需按 release.md 顺序先客户端+云函数部署；safety 默认关闭）。
+
+
+## v2.16（2026-12-31，代码完成，待 Post-review/上传）
+
+- Superdesign 紧凑化：修复 v2.14 体验版「太大/排版不和谐」；390×844 首屏露出榜单首行，共享 44px 外盒 + 32px 视觉内层，统一字/间距/圆角 scale。
+- 首访/落地页转化：59 个模型/系列落地页首屏 CTA（单实底蓝）；洞察/场景榜移到列表后。
+- 观测：本版不做自定义埋点/不改隐私；用微信后台页面路径/来源/分享参数 + 人工周快照；不宣称 UV 归因。
+- 状态：静态/VM/quick/full 通过（check_superdesign_ui 168、headroom 41,152 B）；Post-review 首轮 fail 4 must_fix 已修、复核中；运行时 check_pages/visual_style_golden 未跑；未上传、未提审；v2.13.2 已上传体验版/待提审（以 MP 后台为准），不修改/不覆盖/不重复上传。
+
+
+## v2.17（2026-12-31）：首页 Editorial Leaderboard 高保真落地（只做首页）
+
+- 基于 role-ui-designer + ui-design-system 高保真：首页从「4 排控件+胶囊堆叠」改为「类目文字 tab + 维度/地区轻工具 + Top1 渐变分数卡 + #02 起统一列表」；列表价格前置、320 全行 meta 换行；agent 保留价格、日期 MM-DD、DeepSeek 日期拆分。
+- 代码/静态/VM/quick/full 通过；DevTools 390 实测 44px/62px/首屏 4 行 + 文生图 2 行 hero；Post-review 首轮 fail 4 must_fix 已修待复核；check_pages/visual_style_golden 因 automator reLaunch abort 未完整跑；未上传、未提审、未 bump about。
+
+
+## v2.18.0 — Linear 暗色品牌首页（2027-01-01 代码完成，未上传）
+
+- 用户选定 Linear；首屏改为「本期精选 · 国产优先」3 精选（真实数据计算、人民币≈、代理标注、去重不伪造）；完整榜单/筛选/搜索/更多/分享图/小微 handoff 收入二级视图；暗色 token/原创刻度标/8 深色 tab 图标 + 运行时恢复浅色；Review 4 轮 N/N 0 blocker；Post-review 三轮 fail 7→fail 3→pass（0 must_fix）；quick 20/20、full 26/26；未上传/未提审。
+
+
+## v2.19.0 — Linear Light 雾白首页配色（2027-01-01 代码完成，未上传）
+
+- 用户反馈 v2.18 近黑太深；首页换 Linear Light 雾白（#F7F8FA 画布/白卡/淡紫主卡/墨字/lavender 单一强调），无渐变阴影；tabBar 浅色 accent + lavender 选中图标；region-toggle linear；删 8 深色图标；仅首页配色，不改数据/版式/二级功能；Post-review 3 轮 fail 2→fail 1→pass（0 must_fix）；未上传/未提审。

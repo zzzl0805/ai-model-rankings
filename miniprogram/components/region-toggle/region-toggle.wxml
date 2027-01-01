@@ -1,8 +1,8 @@
-<view class="region-toggle">
-  <view class="rt-item {{value === 'all' ? 'rt-on' : ''}}" data-value="all" bindtap="onTap">
+<view class="region-toggle {{dark ? 'region-toggle--dark' : ''}} {{linear ? 'region-toggle--linear' : ''}}">
+  <view class="rt-item {{value === 'all' ? 'rt-on' : ''}}" data-value="all" bindtap="onTap" aria-role="button" aria-checked="{{value === 'all'}}">
     <text>全部</text><text class="rt-count">{{total}}</text>
   </view>
-  <view class="rt-item {{value === 'cn' ? 'rt-on' : ''}}" data-value="cn" bindtap="onTap">
+  <view class="rt-item {{value === 'cn' ? 'rt-on' : ''}}" data-value="cn" bindtap="onTap" aria-role="button" aria-checked="{{value === 'cn'}}">
     <text>仅国产</text><text class="rt-count">{{domestic}}</text>
   </view>
 </view>

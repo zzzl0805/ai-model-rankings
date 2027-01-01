@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "project": "ai-model-rankings",
-  "updatedAt": "2026-12-30",
+  "updatedAt": "2027-01-01",
   "ownerPolicy": {
     "goalIds": "append-only；修改/废弃必须新增决策记录，不原地改名",
     "orphanReview": "每季度或每次大版本前检查 requirements 是否仍指向有效 goal/capability 与验收测试",
@@ -344,7 +344,11 @@
       ],
       "requirements": [
         "R-003",
-        "R-007"
+        "R-007",
+        "R-020",
+        "R-021",
+        "R-022",
+        "R-023"
       ],
       "gaps": [
         "搜一搜搜索词/曝光/点击无 API，只有少量 no_data 快照",
@@ -357,7 +361,10 @@
         "trend-signals",
         "trend-logic",
         "llm-strategy",
-        "frontier-radar"
+        "frontier-radar",
+        "superdesign-ui",
+        "quiet-ui",
+        "wechat-ai-handoff"
       ],
       "stageGate": "策略校准/动作队列/回归 fixture 全过；连续 2 周 UV 无改善则停止新薄页并转已有页优化"
     },
@@ -409,7 +416,11 @@
         "R-012",
         "R-013",
         "R-014",
-        "R-018"
+        "R-018",
+        "R-020",
+        "R-021",
+        "R-022",
+        "R-023"
       ],
       "gaps": [
         "审核驳回原因尚未结构化回写到 registry",
@@ -423,7 +434,9 @@
         "goal-smoke",
         "health-check-cloud",
         "deploy-consistency",
-        "superdesign-ui"
+        "superdesign-ui",
+        "quiet-ui",
+        "wechat-ai-handoff"
       ],
       "stageGate": "可见违规=0；release.sh 全门禁通过才允许上传；上线后用户/审核反馈回写复盘"
     },
@@ -448,7 +461,11 @@
         "R-011",
         "R-014",
         "R-018",
-        "R-019"
+        "R-019",
+        "R-020",
+        "R-021",
+        "R-022",
+        "R-023"
       ],
       "gaps": [
         "L4 真实指标回写仍需人工/后台快照",
@@ -463,7 +480,9 @@
         "visual-golden",
         "superdesign-ui",
         "frontier-auto-unit",
-        "push-copy"
+        "push-copy",
+        "quiet-ui",
+        "wechat-ai-handoff"
       ],
       "stageGate": "新需求无目标对齐/验收测试不得评审通过；改什么必跑脉冲矩阵；e2e 不允许静默 SKIP"
     }
@@ -1274,6 +1293,212 @@
       "baseline": "v2.13.2/2.14 前沿仅官方模型发布；12-22..30 官方研究/产品/安全内容被模型名+发布词过滤；12-30 dry-run 误收 Google 年度盘点",
       "verification": "Round 1 3 reject + 1 approve_with_changes → Round 2 2 approve + 1 approve_with_changes + 1 reject → Round 3 4/4 0 blocker；实现后 Post-review 首轮 fail（3 must_fix：模型整句、空 desc 引文、eval/golden/verify/L4 未落地）→ 修复并复核 pass（0 must_fix）；check_frontier_auto/multisource/gate/eval/verify/L4/push-copy/quiet/superdesign/ui 等全绿；quick 20/20（20261230T063313Z）、full 26/26（20261230T063302Z）；主包 headroom >40KB；未合并 main、未上传；pipeline 合入后由 next Actions 发布 data，需先客户端+云函数 push-copy 部署；safety_policy 默认关闭仅候选池。",
       "reviewAfter": "合并后观察下一次/次日 frontier-auto run 候选/选中/产品/fallback/源失败；30 天内看四类分布与投诉；safety 默认关闭，人工启用前抽检；若某 kind 噪声高按 kind 关闭"
+    },
+    {
+      "id": "R-020",
+      "title": "v2.16 Superdesign 紧凑化 + 首访/落地页 CTA（本版不含自定义埋点）",
+      "goalIds": [
+        "G-001",
+        "G-003",
+        "G-005"
+      ],
+      "capabilityIds": [
+        "C-003",
+        "C-005",
+        "C-006"
+      ],
+      "status": "implemented",
+      "implementation": [
+        "docs/features/v2.16-compact-ui-growth.md",
+        "miniprogram/app.wxss",
+        "miniprogram/pages/index/index.wxml",
+        "miniprogram/pages/index/index.wxss",
+        "miniprogram/templates/model-landing.wxml",
+        "miniprogram/styles/model-landing.wxss",
+        "miniprogram/pages/detail/detail.wxss",
+        "miniprogram/pages/frontier/frontier.wxss",
+        "miniprogram/pages/recommend/recommend.wxss",
+        "miniprogram/pages/mine/mine.wxss",
+        "miniprogram/styles/board-page.wxss",
+        "miniprogram/components/board/board.wxss",
+        "miniprogram/components/region-toggle/region-toggle.wxss",
+        "miniprogram/package-frontier/styles/frontier.wxss",
+        "miniprogram/package-radar/pages/radar/radar.wxss",
+        "miniprogram/pages/compare/compare.wxss",
+        "miniprogram/pages/calculator/calculator.wxss",
+        "miniprogram/pages/budget/budget.wxss",
+        "miniprogram/pages/methodology/methodology.wxss",
+        "miniprogram/package-about/pages/about/about.wxml",
+        "miniprogram/package-about/pages/about/about.wxss",
+        "miniprogram/package-about/pages/privacy/privacy.wxss",
+        "scripts/check_superdesign_ui.js",
+        "scripts/check_quiet_ui.js",
+        "scripts/check_subscription_quota.js",
+        "scripts/check_push_copy.js",
+        "scripts/visual_style_golden.js"
+      ],
+      "tests": [
+        "superdesign-ui",
+        "quiet-ui",
+        "visual-tokens",
+        "wechat-ai-handoff",
+        "goal-smoke",
+        "regression-runner-contract"
+      ],
+      "releaseEvidence": [
+        "docs/features/v2.16-compact-ui-growth.md",
+        "docs/reviews/v2.16-compact-ui-growth.md",
+        "reports/regression/latest-quick.json",
+        "reports/regression/latest-full.json"
+      ],
+      "baseline": "v2.14.0 体验版：主控件视觉 44px、wordmark 27px、Top1 30px、卡片 radius 16–20；390×844 首屏无榜单行；59 落地页首屏无 CTA；主包 headroom 49,131B",
+      "verification": "Review Round 1 3 reject + 1 approve_with_changes → Round 2 4/4 0 blocker 全部 approve_with_changes（Gate 2 通过）；实现后：check_superdesign_ui 168 checks、check_quiet_ui、check_visual_tokens、check_frontier_ui、check_region_toggle、check_ai_handoff、check_package_size（headroom 41,152B）、quick 20/20、full 26/26；运行时 check_pages/visual_style_golden 未执行（需普通编译模式，未抢屏），体验版未上传；详见 docs/features/v2.16 与 docs/reviews/v2.16；Post-review 首轮 fail 4 must_fix → 修复 → 复核 pass（0 must_fix）",
+      "reviewAfter": "体验版发布后 D7/D14 人工周快照（微信后台页面访问人数/落地页/详情路径）；30 天复盘是否继续紧凑化、是否另案做 reportEvent 匿名埋点"
+    },
+    {
+      "id": "R-021",
+      "title": "v2.17 首页 Editorial Leaderboard 高保真落地（只做首页）",
+      "goalIds": [
+        "G-001",
+        "G-003",
+        "G-005"
+      ],
+      "capabilityIds": [
+        "C-003",
+        "C-005",
+        "C-006"
+      ],
+      "status": "implemented",
+      "implementation": [
+        "docs/features/v2.17-home-editorial-ui.md",
+        "miniprogram/pages/index/index.wxml",
+        "miniprogram/pages/index/index.wxss",
+        "miniprogram/pages/index/index.js",
+        "miniprogram/components/region-toggle/region-toggle.wxss",
+        "scripts/check_superdesign_ui.js",
+        "scripts/check_quiet_ui.js",
+        "scripts/check_ai_handoff.js",
+        "scripts/visual_style_golden.js"
+      ],
+      "tests": [
+        "superdesign-ui",
+        "quiet-ui",
+        "wechat-ai-handoff",
+        "visual-tokens",
+        "goal-smoke",
+        "regression-runner-contract"
+      ],
+      "releaseEvidence": [
+        "docs/features/v2.17-home-editorial-ui.md",
+        "docs/reviews/v2.17-home-editorial-ui.md",
+        "reports/regression/latest-quick.json",
+        "reports/regression/latest-full.json"
+      ],
+      "baseline": "v2.16 首页：4 排控件、Top1 卡 6 类信息、Top2/3 双卡截断、列表三列挤压；主包 headroom 41,152B；390 可用高 ~760",
+      "verification": "设计高保真（role-ui-designer + ui-design-system + orca-native-chat）；Review Round 1 4/4 reject → Round 2 3 approve_with_changes + 1 reject → Round 3 3 approve_with_changes + 1 reject → Round 4 4/4 0 blocker（approve/approve_with_changes）；实现：首页重排（类目文字 tab+更多、维度/地区单行、hero baseName+variant 2行、priceMeta/代理/搜索类目固定+provider 省略、320 全行 meta-tail 换行、列表 #02 起、洞察卡+conclusion 列表后、agent 价格保留/去重 context、日期 MM-DD、hover-class）；check_superdesign_ui 182 checks、check_quiet_ui、check_visual_tokens、check_ai_handoff 50 checks、check_region_toggle、check_package_size（主包 2,049,214B / headroom 47,938B）、quick 20/20（20261231T105323Z）、full 26/26（20261231T105327Z）；DevTools 390 真实测量：windowHeight 762、cat-tab 44、filtercap/morebtn 44x44、searchinline/scope-row 44、row 62、#02–#05 top 508–756（4行可见）；check_pages/visual_style_golden 未完整运行（automator reLaunch abort / baseline 仍 v2.10），未上传/未提审；Post-review 首轮 fail 4 must_fix（旧 CSS nowrap/泄漏/包体、视觉类价格未弱化、门禁/文档）→ 已修复（裁剪 CSS、hero 2行/amber-soft/border0、priceWeak、补 44/320/agent/red-soft 断言、allProxy 取舍文档），待复核",
+      "reviewAfter": "DevTools 390/320 截图与真实数据（含搜索/国产/agent/长名）复核；用户确认首页后再评审是否铺落地页/详情页；D7/D14 微信后台页面访问对比"
+    },
+    {
+      "id": "R-022",
+      "title": "v2.18 排行首页 Linear 暗色品牌落地（本期精选 · 国产优先，完整榜单二级视图）",
+      "goalIds": [
+        "G-001",
+        "G-003",
+        "G-005"
+      ],
+      "capabilityIds": [
+        "C-003",
+        "C-005",
+        "C-006"
+      ],
+      "status": "implemented",
+      "implementation": [
+        "docs/features/v2.18-linear-home.md",
+        "docs/reviews/v2.18-linear-home.md",
+        "miniprogram/pages/index/index.wxml",
+        "miniprogram/pages/index/index.wxss",
+        "miniprogram/pages/index/index.js",
+        "miniprogram/pages/index/index.json",
+        "miniprogram/styles/tokens.wxss",
+        "miniprogram/components/region-toggle/region-toggle.js",
+        "miniprogram/components/region-toggle/region-toggle.wxml",
+        "miniprogram/components/region-toggle/region-toggle.wxss",
+        "miniprogram/assets/icons/tab-*-dark*.png",
+        "scripts/lib/visual-tokens.js",
+        "scripts/check_visual_tokens.js",
+        "scripts/check_superdesign_ui.js",
+        "scripts/check_quiet_ui.js",
+        "scripts/check_ai_handoff.js",
+        "scripts/visual_style_golden.js"
+      ],
+      "tests": [
+        "superdesign-ui",
+        "quiet-ui",
+        "wechat-ai-handoff",
+        "visual-tokens",
+        "goal-smoke",
+        "regression-runner-contract"
+      ],
+      "releaseEvidence": [
+        "docs/features/v2.18-linear-home.md",
+        "docs/reviews/v2.18-linear-home.md",
+        "reports/regression/latest-quick.json",
+        "reports/regression/latest-full.json"
+      ],
+      "baseline": "v2.17 浅色 Editorial 首页（用户反馈仍不够好）；主包 2,049,214B / headroom 47,938B；about v2.16.0；快照 2026-11-17",
+      "verification": "Review Round1 4/4 reject → Round2 2 reject+1 approve_with_changes → Round3 3 approve_with_changes+1 reject → Round4 红队 approve_with_changes（0 blocker，N/N）；实现按 §2.9：Linear 暗色 token/.page 重映射/原创三根刻度标/首屏 3 精选（01 Kimi K3 (Max) 1487.4 ¥20/¥100；02 Gemini 4 Carbon (High) 1526.2 ≈¥13.4/¥66.8 代理；03 text.coding 国产第1 MiMo-V2.6-Pro 小米 1538.2 ≈¥2.87/¥5.81 代理 1050K）；curated 由 identity.apply 真实数据计算+去重隐藏不伪造；二级完整榜单/搜索/12类目/8维度/region-toggle dark/更多/分享图/handoff；8 深色 tab 图标 + setTabBarItem/setTabBarStyle/onHide/onUnload 恢复 app.json 精确值；index.json 深色壳；applyDeepLink raw+decoded scene+pendingBoard；rankList=displayModels/listSummary 第1–N；dark icons/contrast/门禁更新。静态门禁与 quick 20/20（20270101T011840Z）/full 26/26（20270101T011843Z）；包体 2,074,374B/headroom 22,778B；check_superdesign 190、handoff 78；Post-review 首轮 fail 7→修；二轮 fail 3（括号日期/测试/记录）→修；三轮 pass（0 must_fix）；DevTools 视觉/真机未验证部分见 Post-review 诚实边界；未上传/未提审。",
+      "reviewAfter": "DevTools/真机 390/320 实测暗色首屏、下拉/状态栏/tabBar 切换恢复、切 tab/进详情返回；云端 12-17 快照（含 GPT→OpenAI 与 03 云价）验证；用户确认后评估是否铺其他页/换全套图标；D7/D14 首页访问与搜索/详情转化对比；上传唯一入口 scripts/release.sh 2.18.0 且需用户明确允许，不提交审核。"
+    },
+    {
+      "id": "R-023",
+      "title": "v2.19 排行首页 Linear Light 雾白配色体系（替换过深暗色）",
+      "goalIds": [
+        "G-001",
+        "G-003",
+        "G-005"
+      ],
+      "capabilityIds": [
+        "C-003",
+        "C-005",
+        "C-006"
+      ],
+      "status": "implemented",
+      "implementation": [
+        "docs/features/v2.19-linear-light-home.md",
+        "docs/reviews/v2.19-linear-light-home.md",
+        "miniprogram/styles/tokens.wxss",
+        "miniprogram/pages/index/index.wxml",
+        "miniprogram/pages/index/index.wxss",
+        "miniprogram/pages/index/index.js",
+        "miniprogram/pages/index/index.json",
+        "miniprogram/components/region-toggle/region-toggle.js",
+        "miniprogram/components/region-toggle/region-toggle.wxml",
+        "miniprogram/components/region-toggle/region-toggle.wxss",
+        "miniprogram/assets/icons/tab-*-lav.png",
+        "scripts/lib/visual-tokens.js",
+        "scripts/check_visual_tokens.js",
+        "scripts/check_superdesign_ui.js",
+        "scripts/check_quiet_ui.js",
+        "scripts/check_ai_handoff.js",
+        "scripts/visual_style_golden.js"
+      ],
+      "tests": [
+        "superdesign-ui",
+        "quiet-ui",
+        "wechat-ai-handoff",
+        "visual-tokens",
+        "goal-smoke",
+        "regression-runner-contract"
+      ],
+      "releaseEvidence": [
+        "docs/features/v2.19-linear-light-home.md",
+        "docs/reviews/v2.19-linear-light-home.md",
+        "reports/regression/latest-quick.json",
+        "reports/regression/latest-full.json"
+      ],
+      "baseline": "v2.18 近黑 Linear 暗色首页（用户反馈太深）；包体 2,074,374B / headroom 22,778B；about v2.18.0",
+      "verification": "配色替换为雾白浅色：对比度 ink/canvas 16.97、muted 5.44/5.78、accent-text 6.01–6.38、white/accent 4.70、control 4.19/4.45、success 6.55/danger 7.06/warn 6.59（#126B42/#A62A22/#87500F）；无渐变/阴影；保留 3 精选/二级功能/数据逻辑。门禁 visual-tokens/superdesign 190/quiet/handoff 78/region/frontier/package（2,069,969B/headroom 27,183B）；quick 20/20（20270101T014608Z）/full 26/26（20270101T014611Z）；DevTools 390 实测浅色首屏/二级/云端 437；320 仅静态、check_pages/golden 未跑；未上传/未提审；Post-review 3 轮 fail 2→fail 1（仅文档）→pass（0 must_fix）。",
+      "reviewAfter": "390/320 真机观感与对比度复核；切 tab/返回 tabBar 恢复；用户确认浅色体系后再决定是否统一其他页/换全套图标；D7/D14 首页访问与搜索转化；上传唯一入口 scripts/release.sh 2.19.0 需用户明确允许，不提交审核。"
     }
   ],
   "decisions": [

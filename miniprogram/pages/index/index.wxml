@@ -1,204 +1,230 @@
 <view class="page">
-  <view class="q-header" style="padding-top:{{statusBarHeight}}px;">
-    <view class="q-navrow" style="padding-right:{{menuRight}}px;">
-      <view class="sd-brand"><text class="sd-logo">A</text><text class="sd-brand-name">AI 模型排行</text></view>
-    </view>
-    <view class="sd-title-row">
-      <text class="q-wordmark">{{headerTitle}}</text>
-      <text class="q-datepill"><text class="sd-live-dot"></text>{{lastUpdated}} 快照</text>
-    </view>
-    <view class="q-subrow">
-      <text class="q-sub-left">{{headerSub}}</text>
-      <text wx:if="{{!searchMode}}" class="sd-scope">{{activeCategoryName}} · {{activeDimensionName}}</text>
-    </view>
-  </view>
-
-  <view class="filterrow">
-    <view class="filtercap" bindtap="openFilter">
-      <view class="icon-sliders"><view class="isl-line"></view><view class="isl-line"></view><view class="isl-line"></view></view>
-      <text class="filtercap-text">{{activeCategoryName}}</text>
-      <view class="caret"></view>
-    </view>
-    <view class="searchinline">
-      <view class="q-ic-search"></view>
-      <input class="search-input" placeholder="搜索模型、厂商" value="{{searchText}}" bindinput="onSearchInput" />
-      <text wx:if="{{searchText}}" class="search-clear" bindtap="onSearchClear">✕</text>
-    </view>
-    <view class="morebtn" bindtap="openMore">
-      <view class="icon-more"><text></text><text></text><text></text></view>
-    </view>
-  </view>
-
-  <scroll-view class="sd-cat-scroll" scroll-x scroll-into-view="cat-{{activeCategory}}" enhanced show-scrollbar="{{false}}">
-    <view wx:for="{{categories}}" wx:key="id" id="cat-{{item.id}}" class="sd-pill cat-chip {{!searchMode && !agentActive && activeCategory===item.id ? 'sd-pill-on' : ''}}" data-id="{{item.id}}" bindtap="onCategoryChange">{{item.name}}</view>
-  </scroll-view>
-
-  <view class="sd-controls">
-    <scroll-view class="sd-seg dim-scroll" scroll-x scroll-into-view="dim-{{activeDimension}}" enhanced show-scrollbar="{{false}}">
-      <view wx:for="{{dimensions}}" wx:key="id" id="dim-{{item.id}}" class="sd-seg-item dim-chip {{activeDimension===item.id ? 'sd-seg-on' : ''}}" data-id="{{item.id}}" bindtap="onDimensionChange">{{item.name}}</view>
-    </scroll-view>
-    <view class="region-row">
-      <region-toggle value="{{region}}" total="{{regionCountTotal}}" domestic="{{regionCountCN}}" bind:change="onRegionToggle" />
-    </view>
-  </view>
-
-  <view wx:if="{{overview && !searchText}}" class="today sd-hero-card">
-    <view class="today-head">
-      <text class="featurepill"><text class="q-dot amber"></text>TOP 1 · {{activeCategoryName}} · {{activeDimensionName}}</text>
-      <view class="today-action" bindtap="onGeneratePoster">
-        <text class="q-ic-image"></text>
-        <text>{{generatingPoster ? '生成中…' : '生成图片'}}</text>
+  <block wx:if="{{!curatedReady}}">
+    <view class="q-header lin-head" style="padding-top:{{statusBarHeight}}px;">
+      <view class="q-navrow" style="padding-right:{{menuRight}}px;">
+        <view class="lin-brand"><view class="lin-mark" aria-hidden="true"><view class="lin-bar lin-bar-a"></view><view class="lin-bar lin-bar-b"></view><view class="lin-bar lin-bar-c"></view></view><text class="sd-brand-name">AI 模型排行</text></view>
+        <text wx:if="{{lastUpdated}}" class="q-updated" aria-role="text" aria-label="{{lastUpdated}} 快照"><text class="sd-live-dot"></text>{{lastUpdatedShort}} 快照</text>
       </view>
     </view>
-    <view class="today-main">
-      <view class="today-left">
-        <text class="today-label">今日榜首 · {{activeCategoryName}} · {{activeDimensionName}}</text>
-        <text class="today-name">{{topModel.name || overview.top.name}}</text>
-        <text wx:if="{{topModel && topModel.provider}}" class="today-by">{{topModel.provider}}<text wx:if="{{topModel.context}}"> · 上下文 {{topModel.context}}</text></text>
+    <view class="center-box"><view class="q-empty"><text class="q-empty-title">加载中…</text><text class="q-empty-copy">正在读取榜单</text></view></view>
+  </block>
+
+  <block wx:elif="{{curatedPicks && curatedPicks.primary && !fullRankingOpen && !searchMode && !agentActive}}">
+    <view class="q-header lin-head curated-head-wrap" style="padding-top:{{statusBarHeight}}px;">
+      <view class="q-navrow" style="padding-right:{{menuRight}}px;">
+        <view class="lin-brand" aria-label="AI 模型排行">
+          <view class="lin-mark" aria-hidden="true"><view class="lin-bar lin-bar-a"></view><view class="lin-bar lin-bar-b"></view><view class="lin-bar lin-bar-c"></view></view>
+          <text class="sd-brand-name">AI 模型排行</text>
+        </view>
+        <view class="lin-nav-right">
+          <view class="lin-search" bindtap="onOpenSearch" hover-class="btn-hover" aria-role="button" aria-label="搜索模型"><view class="q-ic-search"><view class="q-ic-ring"></view><view class="q-ic-handle"></view></view></view>
+        </view>
       </view>
-      <view class="today-elo">
-        <text class="today-elo-k">{{isAgent ? '净提升率' : 'Elo'}}</text>
-        <text class="today-elo-v">{{overview.top.value}}<text wx:if="{{overview.top.delta}}" class="today-delta">{{overview.top.delta}}</text></text>
-      </view>
-    </view>
-    <view wx:if="{{topModel && (topModel.priceChips.length || topModel.priceSource)}}" class="today-chips">
-      <text wx:for="{{topModel.priceChips}}" wx:key="*this" class="today-chip">{{item}}</text>
-      <text wx:if="{{topModel.priceSource}}" class="today-source">{{topModel.priceSource}}{{topModel.priceProxy ? '（代理）' : ''}}</text>
-    </view>
-    <text wx:if="{{conclusion}}" class="today-note">{{conclusion}}</text>
-  </view>
-
-  <view wx:if="{{overview && !searchText && podiumRest.length}}" class="sd-podium">
-    <view wx:for="{{podiumRest}}" wx:key="name" class="mini sd-card {{podiumRest.length===1 ? 'mini-wide' : ''}}" data-name="{{item.name}}" bindtap="onModelTap">
-      <view class="rk"><text>TOP {{item.rank}}</text><text class="rk-num">{{item.rankDisplay}}</text></view>
-      <text class="name">{{item.baseName}}<text wx:if="{{item.variant}}"> ({{item.variant}})</text></text>
-      <text class="by">{{item.provider}}<text wx:if="{{item.context}}"> · {{item.context}}</text></text>
-      <view class="elo"><text>{{item.eloDisplay}}</text><text class="elo-k">{{item.isAgent ? '净提升率' : 'ELO'}}</text></view>
-    </view>
-  </view>
-
-  <view wx:if="{{overview && !searchText}}" class="minis sd-insights">
-    <view class="mtile sd-card">
-      <text class="mtile-k">{{overview.up.label}}</text>
-      <view class="mtile-v"><text class="mtile-nm">{{overview.up.name}}</text><text class="mtile-num up">{{overview.up.value}}</text></view>
-    </view>
-    <view class="mtile sd-card">
-      <text class="mtile-k">{{overview.third.label}}</text>
-      <view class="mtile-v"><text class="mtile-nm">{{overview.third.name}}</text><text class="mtile-num">{{overview.third.value}}</text></view>
-    </view>
-  </view>
-
-  <view wx:if="{{!searchText}}" class="scenerail">
-    <text class="scenerail-label">场景榜</text>
-    <navigator class="scenerail-link" url="/pages/board-coding/board-coding">AI编程模型排行</navigator>
-    <navigator class="scenerail-link" url="/pages/scene-writing/scene-writing">AI写作模型排行</navigator>
-    <navigator class="scenerail-link" url="/pages/scene-vision/scene-vision">AI视觉理解模型排行</navigator>
-  </view>
-
-  <view wx:if="{{searchMode && searchScenes.length}}" class="search-scenes">
-    <text class="search-scenes-label">榜单 / 场景</text>
-    <view wx:for="{{searchScenes}}" wx:key="id" class="search-scene" data-path="{{item.path}}" bindtap="onSearchSceneTap">
-      <text>{{item.name}}</text>
-      <text class="search-scene-arrow">›</text>
-    </view>
-  </view>
-
-  <view wx:if="{{rankList.length && listSummary}}" class="sd-list-head">
-    <text class="sd-section-title"><text class="sd-list-ic"></text>完整榜单</text>
-    <text class="sd-meta">{{listSummary}}</text>
-  </view>
-
-  <view wx:if="{{rankList.length}}" class="colhead">
-    <text class="ch-rank">#</text>
-    <text class="ch-model">模型</text>
-    <view class="ch-right">
-      <text>{{searchMode ? '分数' : (isAgent ? '净提升率' : 'Elo')}}</text>
-      <text>{{priceHeader}}</text>
-    </view>
-  </view>
-
-  <view wx:if="{{loading}}" class="center-box">
-    <view class="q-empty">
-      <text class="q-empty-title">加载中…</text>
-      <text class="q-empty-copy">正在读取榜单</text>
-    </view>
-  </view>
-  <view wx:elif="{{displayModels.length===0 && !(searchMode && searchScenes.length)}}" class="center-box">
-    <view class="q-empty">
-      <text class="q-empty-title">{{region === 'cn' ? (searchText ? '国产暂无匹配，查看全部' : '该维度暂无国产模型') : (searchText ? '没有匹配的模型' : '该维度暂无数据')}}</text>
-      <view wx:if="{{region === 'cn'}}" class="search-chips">
-        <view class="search-chip" bindtap="onViewAll">查看全部 {{regionCountTotal}} 个</view>
-      </view>
-      <view wx:if="{{searchMode && region !== 'cn'}}" class="search-chips">
-        <view wx:for="{{searchChips}}" wx:key="id" class="search-chip" data-path="{{item.path}}" bindtap="onSearchSceneTap">{{item.name}}</view>
+      <view class="curated-head">
+        <view class="curated-kicker"><text class="curated-kicker-main">本期精选</text><text class="curated-kicker-sep">/</text><text>国产优先</text><text class="curated-kicker-sep">/</text><text>{{curatedPicks.updatedText || lastUpdatedCN}}快照</text></view>
+        <text class="curated-h1">{{curatedPicks.title}}</text>
+        <text class="curated-sub">国产优先 · 人民币价格 · 分榜标注</text>
       </view>
     </view>
-  </view>
 
-  <block wx:elif="{{rankList.length}}">
-    <view class="listcard">
-      <view wx:for="{{rankList}}" wx:key="name" class="row {{!searchMode && item.rank <= 3 ? 'row-top' : ''}} {{!overview && index === 0 ? 'row-first' : ''}}" data-name="{{item.name}}" bindtap="onModelTap">
-        <text class="rank sd-rank-badge {{item.rank <= 3 ? 'sd-rank-top' : ''}}">{{item.rankDisplay}}</text>
-        <view class="row-main">
-          <view class="name-line">
-            <text class="model-name">{{item.baseName}}</text>
-            <text wx:if="{{item.variant}}" class="variant"> · {{item.variant}}</text>
-            <text wx:if="{{item.delta > 0}}" class="delta delta-up">+{{item.delta}}</text>
-            <text wx:elif="{{item.delta < 0}}" class="delta delta-down">{{item.delta}}</text>
-            <text wx:elif="{{item.isNew}}" class="delta delta-new">新</text>
+    <view class="curated-body">
+      <view class="p-main" bindtap="onModelTap" data-name="{{curatedPicks.primary.name}}" hover-class="row-hover" aria-role="button" aria-label="查看 {{curatedPicks.primary.baseName}} 详情">
+        <view class="p-top">
+          <view class="p-tag"><view class="p-tag-dot"></view><text>{{curatedPicks.primary.tag}}</text></view>
+          <text wx:if="{{curatedPicks.primary.use}}" class="p-use">{{curatedPicks.primary.use}}</text>
+        </view>
+        <view class="p-name-row">
+          <text class="p-name">{{curatedPicks.primary.baseName}}</text>
+          <text wx:if="{{curatedPicks.primary.variant}}" class="p-variant">({{curatedPicks.primary.variant}})</text>
+        </view>
+        <text wx:if="{{curatedPicks.primary.by}}" class="p-by">{{curatedPicks.primary.by}}</text>
+        <view class="p-nums">
+          <view class="p-elo">
+            <text class="p-elo-v">{{curatedPicks.primary.elo}}</text>
+            <text class="p-elo-k">{{curatedPicks.primary.eloLabel}}</text>
           </view>
-          <text class="row-meta">{{item.provider}}<text wx:if="{{searchMode}}" class="search-cat"> · {{item.categoryName}}</text><text wx:if="{{item.priceSource}}" class="price-source"> · {{item.priceSource}}</text></text>
+          <view class="p-price">
+            <text class="p-price-v {{curatedPicks.primary.priceWeak ? 'weak' : ''}}">{{curatedPicks.primary.priceMain}}</text>
+            <text class="p-price-note">{{curatedPicks.primary.priceNote}}</text>
+          </view>
         </view>
-        <view class="row-right">
-          <text class="elo">{{item.eloText}}{{item.isAgent ? '%' : ''}}</text>
-          <text wx:if="{{item.priceText}}" class="price">{{item.priceText}}<text wx:if="{{(searchMode || region === 'cn') && item.priceUnit}}" class="price-unit">{{item.priceUnit}}</text></text>
-          <text wx:else class="price price-none">—</text>
+        <view class="p-foot">
+          <text wx:if="{{curatedPicks.primary.sourceLine}}" class="p-source">{{curatedPicks.primary.sourceLine}}</text>
+          <view class="p-cta" aria-role="button" aria-label="查看完整详情">查看完整详情 →</view>
         </view>
-        <view class="sd-chevron"></view>
       </view>
+
+      <view wx:if="{{curatedPicks.global || curatedPicks.coding}}" class="p-alt">
+        <view wx:if="{{curatedPicks.global}}" class="p-row" bindtap="onModelTap" data-name="{{curatedPicks.global.name}}" hover-class="row-hover" aria-role="button" aria-label="查看 {{curatedPicks.global.baseName}} 详情">
+          <text class="r-idx">02</text>
+          <view class="r-main">
+            <text class="r-tag">{{curatedPicks.global.tag}}</text>
+            <view class="r-name-line"><text class="r-name">{{curatedPicks.global.baseName}}</text><text wx:if="{{curatedPicks.global.variant}}" class="r-variant">({{curatedPicks.global.variant}})</text></view>
+            <view class="r-meta"><text class="r-meta-rest">{{curatedPicks.global.metaRest}}</text><text class="r-meta-fix">{{curatedPicks.global.metaFix}}</text></view>
+          </view>
+          <view class="r-right"><text class="r-elo">{{curatedPicks.global.elo}}</text><text class="r-k">{{curatedPicks.global.eloLabel}}</text></view>
+        </view>
+        <view wx:if="{{curatedPicks.coding}}" class="p-row" bindtap="onModelTap" data-name="{{curatedPicks.coding.name}}" hover-class="row-hover" aria-role="button" aria-label="查看 {{curatedPicks.coding.baseName}} 详情">
+          <text class="r-idx">0{{curatedPicks.codingIndex}}</text>
+          <view class="r-main">
+            <text class="r-tag">{{curatedPicks.coding.tag}}</text>
+            <view class="r-name-line"><text class="r-name">{{curatedPicks.coding.baseName}}</text><text wx:if="{{curatedPicks.coding.variant}}" class="r-variant">({{curatedPicks.coding.variant}})</text></view>
+            <view class="r-meta"><text class="r-meta-rest">{{curatedPicks.coding.metaRest}}</text><text class="r-meta-fix">{{curatedPicks.coding.metaFix}}</text></view>
+          </view>
+          <view class="r-right"><text class="r-elo">{{curatedPicks.coding.elo}}</text><text class="r-k">{{curatedPicks.coding.eloLabel}}</text></view>
+        </view>
+      </view>
+
+      <view class="curated-entry" bindtap="openFullRanking" hover-class="btn-hover" aria-role="button" aria-label="查看全部榜单与筛选">
+        <view class="entry-left"><text class="entry-title">查看全部榜单与筛选</text><text class="entry-sub">全部 {{curatedPicks.totalCategories}} 类目</text></view>
+        <text class="entry-arrow">→</text>
+      </view>
+      <text class="curated-note">各榜独立计分，Elo 不可跨榜比较；人民币优先，美元价 ≈ 折算；代理价已标，以官网为准。</text>
     </view>
   </block>
 
-  <view wx:if="{{overview && !searchText && !rankList.length && displayModels.length}}" class="sd-endnote">已展示全部 {{displayModels.length}} 个模型</view>
+  <block wx:else>
+    <view class="q-header lin-head full-head" style="padding-top:{{statusBarHeight}}px;">
+      <view class="q-navrow" style="padding-right:{{menuRight}}px;">
+        <view wx:if="{{curatedPicks && curatedPicks.primary}}" class="back-btn" bindtap="onBackToCurated" hover-class="btn-hover" aria-role="button" aria-label="返回精选"><text class="back-arrow">←</text><text>精选</text></view>
+        <text class="full-title">{{agentActive ? '模型结果' : (searchMode ? '搜索结果' : '完整榜单')}}</text>
+        <view class="morebtn" bindtap="openMore" hover-class="btn-hover" aria-role="button" aria-label="更多"><view class="icon-more"><text></text><text></text><text></text></view></view>
+      </view>
+      <view class="full-sub">
+        <text wx:if="{{lastUpdated}}" class="q-updated" aria-role="text" aria-label="{{lastUpdated}} 快照"><text class="sd-live-dot"></text>{{lastUpdatedShort}} 快照</text>
+        <text class="full-sub-text">{{headerSub}}</text>
+      </view>
+    </view>
 
-  <view wx:if="{{hasMore}}" class="load-more" bindtap="onLoadMore">
-    <text>加载更多（还有 {{filteredCount - displayModels.length}} 个）</text>
-  </view>
+    <view class="filterrow">
+      <view class="searchinline">
+        <view class="q-ic-search"><view class="q-ic-ring"></view><view class="q-ic-handle"></view></view>
+        <input class="search-input" placeholder="搜索模型、厂商" placeholder-class="search-ph" value="{{searchText}}" focus="{{searchFocus}}" confirm-type="search" bindinput="onSearchInput" aria-label="搜索模型、厂商" />
+        <text wx:if="{{searchText}}" class="search-clear" bindtap="onSearchClear" aria-role="button" aria-label="清空搜索">✕</text>
+      </view>
+      <view wx:if="{{!agentActive}}" class="poster-btn" bindtap="onGeneratePoster" hover-class="btn-hover" aria-role="button" aria-label="生成分享图"><text>{{generatingPoster ? '生成中…' : '生成分享图'}}</text></view>
+      <view class="filtercap" bindtap="openFilter" hover-class="btn-hover" aria-role="button" aria-label="筛选"><view class="icon-sliders"><view class="isl-line"></view><view class="isl-line"></view><view class="isl-line"></view></view></view>
+    </view>
+
+    <view class="cat-row">
+      <scroll-view class="cat-scroll" scroll-x scroll-into-view="cat-{{activeCategory}}" enhanced show-scrollbar="{{false}}">
+        <view wx:for="{{categories}}" wx:key="id" id="cat-{{item.id}}" class="cat-tab {{!searchMode && !agentActive && activeCategory===item.id ? 'cat-on' : ''}}" data-id="{{item.id}}" bindtap="onCategoryChange" hover-class="tab-hover">{{item.name}}</view>
+      </scroll-view>
+    </view>
+
+    <view class="scope-row">
+      <view class="dim-btn" bindtap="openFilter" hover-class="tab-hover" aria-role="button" aria-label="选择维度">
+        <text wx:if="{{!searchMode && !agentActive}}">{{activeCategoryName}} · {{activeDimensionName}}维度</text>
+        <text wx:else>筛选</text>
+        <view class="dim-caret"></view>
+      </view>
+      <view class="region-row">
+        <region-toggle linear="{{true}}" value="{{region}}" total="{{regionCountTotal}}" domestic="{{regionCountCN}}" bind:change="onRegionToggle" />
+      </view>
+    </view>
+
+    <view wx:if="{{searchMode && searchScenes.length}}" class="search-scenes">
+      <text class="search-scenes-label">榜单 / 场景</text>
+      <view wx:for="{{searchScenes}}" wx:key="id" class="search-scene" data-path="{{item.path}}" bindtap="onSearchSceneTap" hover-class="tab-hover">
+        <text>{{item.name}}</text><text class="search-scene-arrow">›</text>
+      </view>
+    </view>
+
+    <view wx:if="{{loading}}" class="center-box">
+      <view class="q-empty"><text class="q-empty-title">加载中…</text><text class="q-empty-copy">正在读取榜单</text></view>
+    </view>
+    <view wx:elif="{{displayModels.length===0 && !(searchMode && searchScenes.length)}}" class="center-box">
+      <view class="q-empty">
+        <text class="q-empty-title">{{region === 'cn' ? (searchText ? '国产暂无匹配，查看全部' : '该维度暂无国产模型') : (searchText ? '没有匹配的模型' : '该维度暂无数据')}}</text>
+        <view wx:if="{{region === 'cn'}}" class="search-chips"><view class="search-chip" bindtap="onViewAll" hover-class="tab-hover">查看全部 {{regionCountTotal}} 个</view></view>
+        <view wx:if="{{searchMode && region !== 'cn'}}" class="search-chips"><view wx:for="{{searchChips}}" wx:key="id" class="search-chip" data-path="{{item.path}}" bindtap="onSearchSceneTap" hover-class="tab-hover">{{item.name}}</view></view>
+      </view>
+    </view>
+
+    <block wx:elif="{{displayModels.length}}">
+      <view class="sd-list-head">
+        <view class="list-head-left">
+          <text class="sd-section-title">{{searchMode ? '匹配结果' : (agentActive ? '模型结果' : '完整榜单')}}</text>
+          <text wx:if="{{!searchMode && !agentActive && listSummary}}" class="sd-meta">{{listSummary}}{{allProxy ? ' · 均为代理价' : ''}}</text>
+        </view>
+        <text wx:if="{{searchMode && listSummary}}" class="sd-meta">{{listSummary}}{{allProxy ? ' · 均为代理价' : ''}}</text>
+        <text wx:elif="{{!agentActive}}" class="section-sort">{{isAgent ? '按净提升率 ↓' : '按 Elo ↓'}}</text>
+      </view>
+      <view class="listcard">
+        <view wx:for="{{displayModels}}" wx:key="name" class="row {{!searchMode && !agentActive && item.rank <= 3 ? 'row-top' : ''}} {{!overview && index === 0 ? 'row-first' : ''}}" data-name="{{item.name}}" bindtap="onModelTap" hover-class="row-hover">
+          <text class="rank {{!searchMode && !agentActive && item.rank <= 3 ? 'rank-top' : ''}}">{{item.rankDisplay}}</text>
+          <view class="row-main">
+            <view class="name-line">
+              <text class="model-name">{{item.displayBaseName || item.baseName}}</text>
+              <text wx:if="{{item.displayVariant || item.variant}}" class="variant">({{item.displayVariant || item.variant}})</text>
+              <text wx:if="{{item.delta > 0}}" class="delta delta-up">+{{item.delta}}</text>
+              <text wx:elif="{{item.delta < 0}}" class="delta delta-down">{{item.delta}}</text>
+              <text wx:elif="{{item.isNew}}" class="delta delta-new">新</text>
+            </view>
+            <view class="row-meta">
+              <text class="meta-fixed">{{item.priceMeta || item.priceText || '暂无公开价'}}</text>
+              <view class="meta-tail">
+                <text wx:if="{{!agentActive && item.priceProxy && !allProxy}}" class="meta-proxy">代理</text>
+                <text wx:if="{{searchMode && !agentActive && item.categoryName}}" class="meta-cat">{{item.categoryName}}</text>
+                <text class="meta-rest">{{item.provider}}<text wx:if="{{!agentActive && item.contextText}}"> · {{item.contextText}}</text></text>
+              </view>
+            </view>
+          </view>
+          <view class="row-right">
+            <text class="elo">{{item.eloText}}{{item.isAgent ? '%' : ''}}</text>
+            <text wx:if="{{item.delta > 0}}" class="row-delta rank-delta">▲ {{item.delta}}</text>
+            <text wx:elif="{{item.delta < 0}}" class="row-delta rank-delta">▼ {{0 - item.delta}}</text>
+          </view>
+        </view>
+      </view>
+    </block>
+
+    <view wx:if="{{overview && !searchText}}" class="insight-card">
+      <text class="insight-title">本期看点</text>
+      <view class="insight-row"><text class="insight-label">榜首</text><text class="insight-value">{{overview.top.name}} · Elo {{overview.top.value}}{{overview.top.delta ? ' ' + overview.top.delta : ''}}</text></view>
+      <view class="insight-row"><text class="insight-label">{{overview.up.label}}</text><text class="insight-value">{{overview.up.name}} {{overview.up.value}}</text></view>
+      <view class="insight-row"><text class="insight-label">{{overview.third.label}}</text><text class="insight-value">{{overview.third.name}} {{overview.third.value}}</text></view>
+      <text wx:if="{{conclusion}}" class="insight-conclusion">{{conclusion}}</text>
+    </view>
+
+    <view wx:if="{{!searchText}}" class="scenerail">
+      <text class="scenerail-label">场景榜</text>
+      <navigator class="scenerail-link" url="/pages/board-coding/board-coding" hover-class="tab-hover">AI编程模型排行</navigator>
+      <navigator class="scenerail-link" url="/pages/scene-writing/scene-writing" hover-class="tab-hover">AI写作模型排行</navigator>
+      <navigator class="scenerail-link" url="/pages/scene-vision/scene-vision" hover-class="tab-hover">AI视觉理解模型排行</navigator>
+    </view>
+
+    <view wx:if="{{!searchMode && !agentActive && !hasMore && displayModels.length}}" class="sd-endnote">已展示全部 {{displayModels.length}} 个模型</view>
+    <view wx:if="{{hasMore}}" class="load-more" bindtap="onLoadMore" hover-class="load-hover"><text>加载更多（还有 {{filteredCount - displayModels.length}} 个）</text></view>
+  </block>
 
   <poster id="poster" />
 
   <view wx:if="{{showMore}}" class="sheet-mask" bindtap="closeMore">
     <view class="more-sheet" catchtap="noop">
-      <view class="sheet-head">
-        <text class="sheet-title">更多</text>
-        <text class="sheet-done" bindtap="closeMore">完成</text>
-      </view>
+      <view class="sheet-head"><text class="sheet-title">更多</text><text class="sheet-done" bindtap="closeMore" hover-class="tab-hover">完成</text></view>
       <scroll-view scroll-y class="more-scroll">
         <text class="sheet-label">场景榜</text>
         <view class="more-row">
-          <navigator class="more-chip" url="/pages/board-coding/board-coding">AI编程模型排行</navigator>
-          <navigator class="more-chip" url="/pages/scene-writing/scene-writing">AI写作模型排行</navigator>
-          <navigator class="more-chip" url="/pages/scene-vision/scene-vision">AI视觉理解模型排行</navigator>
+          <navigator class="more-chip" url="/pages/board-coding/board-coding" hover-class="tab-hover">AI编程模型排行</navigator>
+          <navigator class="more-chip" url="/pages/scene-writing/scene-writing" hover-class="tab-hover">AI写作模型排行</navigator>
+          <navigator class="more-chip" url="/pages/scene-vision/scene-vision" hover-class="tab-hover">AI视觉理解模型排行</navigator>
         </view>
         <text class="sheet-label">固定榜单</text>
         <view class="more-row">
-          <navigator class="more-chip" url="/pages/board-cn/board-cn">国产AI模型排行</navigator>
-          <navigator class="more-chip" url="/pages/board-image/board-image">AI画图模型排行</navigator>
+          <navigator class="more-chip" url="/pages/board-cn/board-cn" hover-class="tab-hover">国产AI模型排行</navigator>
+          <navigator class="more-chip" url="/pages/board-image/board-image" hover-class="tab-hover">AI画图模型排行</navigator>
         </view>
         <text class="sheet-label">工具</text>
         <view class="more-row">
-          <navigator class="more-chip" url="/pages/budget/budget">预算选型</navigator>
-          <view class="more-chip" bindtap="onPosterFromMore">{{generatingPoster ? '生成中…' : '生成图片'}}</view>
-          <navigator class="more-chip" url="/pages/methodology/methodology">评分方法论</navigator>
+          <navigator class="more-chip" url="/pages/budget/budget" hover-class="tab-hover">预算选型</navigator>
+          <view wx:if="{{!agentActive}}" class="more-chip" bindtap="onPosterFromMore" hover-class="tab-hover">{{generatingPoster ? '生成中…' : '生成分享图'}}</view>
+          <navigator class="more-chip" url="/pages/methodology/methodology" hover-class="tab-hover">评分方法论</navigator>
         </view>
         <text class="sheet-label">热门模型</text>
-        <view class="more-row">
-          <navigator wx:for="{{hotLinks}}" wx:key="label" class="more-chip" url="{{item.path}}">{{item.label}}</navigator>
-        </view>
+        <view class="more-row"><navigator wx:for="{{hotLinks}}" wx:key="label" class="more-chip" url="{{item.path}}" hover-class="tab-hover">{{item.label}}</navigator></view>
         <text class="sheet-label">模型系列</text>
-        <view class="more-row">
-          <navigator wx:for="{{familyLinks}}" wx:key="label" class="more-chip" url="{{item.path}}">{{item.label}}</navigator>
-        </view>
+        <view class="more-row"><navigator wx:for="{{familyLinks}}" wx:key="label" class="more-chip" url="{{item.path}}" hover-class="tab-hover">{{item.label}}</navigator></view>
         <text class="sheet-label">数据说明</text>
         <text class="more-note">{{ctxNote}}</text>
         <text class="more-note">统计：名次按 Elo 点估计，CI 重叠不代表差异显著；样本 &lt;1000 仅在详情标注。</text>
@@ -210,18 +236,11 @@
 
   <view wx:if="{{showFilter}}" class="sheet-mask" bindtap="closeFilter">
     <view class="sheet" catchtap="noop">
-      <view class="sheet-head">
-        <text class="sheet-title">选择榜单</text>
-        <text class="sheet-done" bindtap="closeFilter">完成</text>
-      </view>
+      <view class="sheet-head"><text class="sheet-title">选择榜单</text><text class="sheet-done" bindtap="closeFilter" hover-class="tab-hover">完成</text></view>
       <text class="sheet-label">类目</text>
-      <view class="sheet-grid">
-        <view wx:for="{{categories}}" wx:key="id" class="sheet-item {{activeCategory===item.id ? 'sheet-on' : ''}}" data-id="{{item.id}}" bindtap="onCategoryChange">{{item.name}}</view>
-      </view>
+      <view class="sheet-grid"><view wx:for="{{categories}}" wx:key="id" class="sheet-item {{activeCategory===item.id ? 'sheet-on' : ''}}" data-id="{{item.id}}" bindtap="onCategoryChange" hover-class="tab-hover">{{item.name}}</view></view>
       <text class="sheet-label">维度</text>
-      <view class="sheet-grid">
-        <view wx:for="{{dimensions}}" wx:key="id" class="sheet-item {{activeDimension===item.id ? 'sheet-on' : ''}}" data-id="{{item.id}}" bindtap="onFilterDimension">{{item.name}}</view>
-      </view>
+      <view class="sheet-grid"><view wx:for="{{dimensions}}" wx:key="id" class="sheet-item {{activeDimension===item.id ? 'sheet-on' : ''}}" data-id="{{item.id}}" bindtap="onFilterDimension" hover-class="tab-hover">{{item.name}}</view></view>
     </view>
   </view>
 </view>

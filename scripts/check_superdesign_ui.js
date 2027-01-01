@@ -92,7 +92,9 @@ function heroBadColors(css) {
   Object.keys(map).forEach(function (sel) {
     if (/::/.test(sel)) return;
     const c = map[sel].color;
-    if (c && c.indexOf('var(') >= 0 && !allowed.test(c)) bad.push(sel + '=' + c);
+    if (!c || c.indexOf('var(') < 0) return;
+    if (sel === '.today-delta.down' && /var\(--q-red-soft\)/.test(c)) return;
+    if (!allowed.test(c)) bad.push(sel + '=' + c);
   });
   return bad;
 }
@@ -101,16 +103,18 @@ function classCoverageMissing(wxml, cssText) {
   return staticClasses(wxml).filter(function (c) { return !allowed.has(c); });
 }
 function sdContractIssues(css) {
-  const m = lastDecls(css, /^\.sd-[a-z-]+$/);
+  const m = lastDecls(css, /^\.sd-[a-z-]+(?: \.sd-[a-z-]+)?$/);
   const issues = [];
   function need(sel, fn, label) { if (!m[sel] || !fn(m[sel])) issues.push(sel + ':' + label); }
-  need('.sd-card', d => /var\(--q-surface\)/.test(d.background || '') && /1px solid var\(--q-line\)/.test(d.border || '') && /16px/.test(d['border-radius'] || '') && /var\(--q-card-shadow\)/.test(d['box-shadow'] || ''), 'card exact');
-  need('.sd-hero-card', d => /var\(--q-blue-active\)/.test(d.background || '') && /var\(--q-on-blue\)/.test(d.color || '') && /18px/.test(d['border-radius'] || '') && /var\(--q-blue-border\)/.test(d.border || ''), 'hero exact');
-  need('.sd-pill', d => /44px/.test(d['min-height'] || '') && /999px/.test(d['border-radius'] || ''), 'pill 44');
-  need('.sd-pill-on', d => /var\(--q-blue-active\)/.test(d.background || '') && /var\(--q-on-blue\)/.test(d.color || ''), 'pill-on solid');
-  need('.sd-seg-item', d => /44px/.test(d['min-height'] || ''), 'seg 44');
-  need('.sd-seg-on', d => /var\(--q-control\)/.test(d['border-color'] || ''), 'seg-on control');
-  need('.sd-rank-badge', d => /border-box/.test(d['box-sizing'] || '') && /24px/.test(d['min-width'] || '') && /24px/.test(d.height || ''), 'badge 24');
+  need('.sd-card', d => /var\(--q-surface\)/.test(d.background || '') && /1px solid var\(--q-line\)/.test(d.border || '') && /14px/.test(d['border-radius'] || '') && /var\(--q-card-shadow\)/.test(d['box-shadow'] || ''), 'card exact');
+  need('.sd-hero-card', d => /var\(--q-blue-active\)/.test(d.background || '') && /var\(--q-on-blue\)/.test(d.color || '') && /16px/.test(d['border-radius'] || '') && /var\(--q-blue-border\)/.test(d.border || ''), 'hero exact');
+  need('.sd-pill', d => /44px/.test(d['min-height'] || '') && /transparent/.test(d.background || ''), 'pill outer 44');
+  need('.sd-pill-inner', d => /32px/.test(d.height || '') && /999px/.test(d['border-radius'] || '') && /var\(--q-control\)/.test(d.border || ''), 'pill inner 32');
+  need('.sd-pill-on .sd-pill-inner', d => /var\(--q-blue-active\)/.test(d.background || '') && /var\(--q-on-blue\)/.test(d.color || ''), 'pill-on solid inner');
+  need('.sd-seg-item', d => /44px/.test(d['min-height'] || ''), 'seg outer 44');
+  need('.sd-seg-item-inner', d => /32px/.test(d.height || ''), 'seg inner 32');
+  need('.sd-seg-on .sd-seg-item-inner', d => /var\(--q-control\)/.test(d['border-color'] || ''), 'seg-on inner control');
+  need('.sd-rank-badge', d => /border-box/.test(d['box-sizing'] || '') && /22px/.test(d['min-width'] || '') && /22px/.test(d.height || ''), 'badge 22');
   if (!m['.sd-section-title']) issues.push('.sd-section-title:missing');
   if (!m['.sd-meta']) issues.push('.sd-meta:missing');
   return issues;
@@ -165,8 +169,8 @@ const appCss = readMp('app.wxss');
   const idxCss = readMp('pages/index/index.wxss');
   const bad = heroBadColors(idxCss);
   ok('index hero foreground tokens allowlisted', bad.length === 0, bad.join('; '));
-  const ic = lastDecls(idxCss, /^\.today-action \.q-ic-image/);
-  ok('index hero image icon recolored on-blue', /var\(--q-on-blue\)/.test((ic['.today-action .q-ic-image'] || {})['border-color'] || '') && /var\(--q-on-blue\)/.test((ic['.today-action .q-ic-image::before'] || {}).background || '') && /var\(--q-on-blue\)/.test((ic['.today-action .q-ic-image::after'] || {})['border-bottom-color'] || ''));
+  const pc = lastDecls(idxCss, /^\.p-cta$/);
+  ok('index curated CTA accent solid 44', /var\(--q-lin-accent\)/.test((pc['.p-cta'] || {}).background || '') && /var\(--q-lin-on-accent\)/.test((pc['.p-cta'] || {}).color || '') && /44px/.test((pc['.p-cta'] || {})['min-height'] || ''));
   const detCss = readMp('pages/detail/detail.wxss');
   const dm = lastDecls(detCss, /^\.hero( |$)/);
   ok('detail .hero dark card', /var\(--q-blue-active\)/.test((dm['.hero'] || {}).background || '') && /var\(--q-on-blue\)/.test((dm['.hero'] || {}).color || ''));
@@ -177,36 +181,54 @@ const appCss = readMp('app.wxss');
 const idxWxml = readMp('pages/index/index.wxml');
 const idxCss = readMp('pages/index/index.wxss');
 (function indexChecks() {
-  ['sd-hero-card','sd-podium','sd-list-head','sd-cat-scroll','sd-controls','sd-rank-badge','sd-pill-on','sd-pill','sd-seg-item','sd-seg-on','sd-card','sd-insights','sd-chevron'].forEach(function (c) {
+  ['curated-head','p-main','p-alt','p-row','p-cta','curated-entry','full-head','back-btn','searchinline','filtercap','cat-row','cat-scroll','cat-tab','morebtn','scope-row','dim-btn','row-meta','meta-fixed','meta-tail','row-right','insight-card','scenerail','poster-btn','lin-mark'].forEach(function (c) {
     ok('index uses .' + c, idxWxml.indexOf(c) >= 0);
   });
-  ok('index hero structure required fields', idxWxml.indexOf('overview.top.name') >= 0 && idxWxml.indexOf('overview.top.value') >= 0 && idxWxml.indexOf('overview.top.delta') >= 0 && idxWxml.indexOf('overview.up.name') >= 0 && idxWxml.indexOf('overview.third.name') >= 0 && idxWxml.indexOf('activeCategoryName') >= 0 && idxWxml.indexOf('activeDimensionName') >= 0 && idxWxml.indexOf('bestPlac') < 0);
+  ok('index drops old pill/podium/seg/editorial hero', !/sd-podium|sd-rank-badge|cat-chip|sd-seg-item|sd-pill|sd-hero-card|<view class="today/.test(idxWxml));
+  ok('index curated/secondary structure required fields', idxWxml.indexOf('curatedPicks.primary.baseName') >= 0 && idxWxml.indexOf('curatedPicks.global') >= 0 && idxWxml.indexOf('curatedPicks.coding') >= 0 && idxWxml.indexOf('overview.top.name') >= 0 && idxWxml.indexOf('overview.top.value') >= 0 && idxWxml.indexOf('overview.top.delta') >= 0 && idxWxml.indexOf('overview.up.name') >= 0 && idxWxml.indexOf('overview.third.name') >= 0 && idxWxml.indexOf('activeCategoryName') >= 0 && idxWxml.indexOf('activeDimensionName') >= 0 && idxWxml.indexOf('bestPlac') < 0);
   ok('index no 官方公开价格 copy', !/官方公开价格/.test(idxWxml) && !/官方公开价格/.test(readMp('pages/index/index.js')));
   ok('index no display:none / hidden compliance styles', !hiddenStyles(idxCss));
-  ok('index list branch uses rankList length', /wx:elif="\{\{rankList\.length\}\}"/.test(idxWxml) && /wx:elif="\{\{displayModels\.length===0 && !\(searchMode && searchScenes\.length\)\}\}"/.test(idxWxml));
-  const ics = lastDecls(idxCss, /^\.(sd-pill|sd-seg-item|today-action|filtercap|searchinline|morebtn|sd-controls|sd-podium|mini|sd-cat-scroll)$/);
-  const apps = lastDecls(appCss, /^\.(sd-pill|sd-seg-item)$/);
-  ok('index new controls 44px', /44px/.test((apps['.sd-pill'] || {})['min-height'] || '') && /44px/.test((apps['.sd-seg-item'] || {})['min-height'] || '') && /44px/.test((ics['.today-action'] || {})['min-height'] || '') && /44px/.test((ics['.filtercap'] || {}).height || '') && /44px/.test((ics['.searchinline'] || {}).height || '') && /44px/.test((ics['.morebtn'] || {}).height || ''));
-  ok('index 320 rules present', /@media\s*\(max-width:\s*340px\)/.test(idxCss) && /(^|[}\s])\.sd-controls\s*\{[^}]*flex-wrap:\s*wrap/.test(idxCss) && /(^|[}\s])\.mini\s*\{[^}]*flex:\s*1 1 100%/.test(idxCss) && /(^|\s)\.today-main\s*\{[^}]*flex-wrap:\s*wrap/.test(idxCss));
+  ok('index curated footnote fixed copy', idxWxml.indexOf('各榜独立计分，Elo 不可跨榜比较；人民币优先，美元价 ≈ 折算；代理价已标，以官网为准。') >= 0);
+  ok('index list branch wx:elif adjacent', /wx:elif="\{\{displayModels\.length===0 && !\(searchMode && searchScenes\.length\)\}\}"[\s\S]*?<block wx:elif="\{\{displayModels\.length\}\}">/.test(idxWxml));
+  const d = lastDecls(idxCss, /^\.(cat-tab|cat-scroll|filtercap|searchinline|search-clear|morebtn|dim-btn|scope-row|scenerail-link|load-more|row|search-chip|search-chip::after|lin-search|curated-entry|back-btn|poster-btn|p-cta|p-main)$/);
+  ok('index real 44px controls', /44px/.test((d['.cat-tab'] || {}).height || '') && /44px/.test((d['.cat-scroll'] || {}).height || '') && /44px/.test((d['.filtercap'] || {}).width || '') && /44px/.test((d['.filtercap'] || {}).height || '') && /44px/.test((d['.searchinline'] || {}).height || '') && /44px/.test((d['.search-clear'] || {})['min-width'] || '') && /44px/.test((d['.morebtn'] || {}).height || '') && /44px/.test((d['.dim-btn'] || {}).height || '') && /44px/.test((d['.scope-row'] || {}).height || '') && /44px/.test((d['.scenerail-link'] || {}).height || '') && /44px/.test((d['.load-more'] || {})['min-height'] || '') && /62px/.test((d['.row'] || {})['min-height'] || '') && /44px/.test((d['.lin-search'] || {}).width || '') && /44px/.test((d['.curated-entry'] || {})['min-height'] || '') && /44px/.test((d['.back-btn'] || {})['min-height'] || '') && /44px/.test((d['.poster-btn'] || {})['min-width'] || '') && /44px/.test((d['.p-cta'] || {})['min-height'] || ''));
+  ok('index search-chip 44 + after hit expansion', /44px/.test((d['.search-chip'] || {})['min-height'] || '') && /-6px/.test((d['.search-chip::after'] || {}).top || ''));
+  const last320 = idxCss.slice(idxCss.lastIndexOf('@media'));
+  ok('index 320 last media overrides base', /@media\s*\(max-width:\s*340px\)/.test(last320) && /\.filterrow\s*\{[^}]*flex-wrap:\s*nowrap/.test(last320) && /\.searchinline\s*\{[^}]*order:\s*0/.test(last320) && /\.row-meta\s*\{[^}]*flex-wrap:\s*wrap/.test(last320) && /\.meta-tail\s*\{[^}]*flex:\s*1 1 100%/.test(last320) && /\.r-meta\s*\{[^}]*flex-wrap:\s*wrap/.test(last320));
+  ok('index hover-class styles exist', ['.row-hover','.btn-hover','.tab-hover','.load-hover'].every(function (x) { return idxCss.indexOf(x) >= 0; }));
+  const aux = lastDecls(idxCss, /^\.(more-chip|search-scene|sheet-done|sheet-item)$/);
+  ok('index sheet/search/chip 44px real boxes', /44px/.test((aux['.more-chip'] || {})['min-height'] || '') && /44px/.test((aux['.search-scene'] || {})['min-height'] || '') && /44px/.test((aux['.sheet-done'] || {})['min-height'] || '') && /44px/.test((aux['.sheet-item'] || {})['min-height'] || ''));
+  ok('index 320 scope single line + p-name clamp + weak price', /\.scope-row\s*\{[^}]*height:\s*44px/.test(idxCss) && /\.p-main\s*\{[^}]*box-shadow:\s*none/.test(idxCss) && /\.p-name\s*\{[^}]*-webkit-line-clamp:\s*2/.test(idxCss) && /\.p-name\s*\{[^}]*white-space:\s*normal/.test(idxCss) && /\.p-price-v\.weak/.test(idxCss));
+  ok('index Linear light flat tokens + no gradient in page CSS', /\.p-main\s*\{[^}]*background:\s*var\(--q-lin-surface-2\)/.test(idxCss) && /\.page\s*\{[^}]*--q-bg:\s*var\(--q-lin-canvas\)/.test(idxCss) && !/linear-gradient/.test(idxCss) && /\.p-tag-dot\s*\{[^}]*var\(--q-lin-accent\)/.test(idxCss) && /\.lin-bar\s*\{[^}]*var\(--q-lin-mark\)/.test(idxCss));
+  ok('index 320 meta tail wraps + r-meta fix protected', /\.row-meta\s*\{[^}]*flex-wrap:\s*wrap/.test(last320) && /\.meta-tail\s*\{[^}]*flex:\s*1 1 100%/.test(last320) && /\.r-meta-fix\s*\{[^}]*flex-shrink:\s*0/.test(idxCss) && /\.r-meta-fix\s*\{[^}]*white-space:\s*normal/.test(last320));
+  ok('index WXML tags no i/b/small + no inline hex', tagIssues(idxWxml).length === 0 && !/#[0-9A-Fa-f]{3,8}/.test(idxWxml));
+  ok('index region-toggle linear/aria + secondary 44', /<region-toggle linear="\{\{true\}\}"/.test(idxWxml) && /aria-checked/.test(readMp('components/region-toggle/region-toggle.wxml')) && /\.region-toggle--linear/.test(readMp('components/region-toggle/region-toggle.wxss')) && /\.rt-item\s*\{[^}]*height:\s*44px/.test(readMp('components/region-toggle/region-toggle.wxss')));
+  ok('index aria labels present', /aria-label="搜索模型"/.test(idxWxml) && /aria-label="返回精选"/.test(idxWxml) && /aria-label="生成分享图"/.test(idxWxml) && /aria-label="\{\{lastUpdated\}\} 快照"/.test(idxWxml));
+  const idxJson = JSON.parse(readMp('pages/index/index.json'));
+  ok('index.json light shell', idxJson.navigationBarTextStyle === 'black' && idxJson.navigationBarBackgroundColor === '#F7F8FA' && idxJson.backgroundColor === '#F7F8FA' && idxJson.backgroundTextStyle === 'dark' && idxJson.backgroundColorTop === '#F7F8FA' && idxJson.backgroundColorBottom === '#F7F8FA');
 })();
+
+ok('model-landing hero CTA structure', idxWxml.length > 0 && /hero-cta/.test(readMp('templates/model-landing.wxml')) && /hero-cta-primary/.test(readMp('templates/model-landing.wxml')) && /hero-cta-sec/.test(readMp('templates/model-landing.wxml')) && /bindtap="goDetail"/.test(readMp('templates/model-landing.wxml')) && /bindtap="goHome"/.test(readMp('templates/model-landing.wxml')));
+ok('model-landing hero CTA 44px hit + tonal border control', /height:\s*44px/.test(readMp('styles/model-landing.wxss')) && /hero-cta-sec \.hero-cta-inner[^{]*\{[^}]*var\(--q-control\)/.test(readMp('styles/model-landing.wxss')) && /hero-cta-primary \.hero-cta-inner[^{]*\{[^}]*var\(--q-blue\)/.test(readMp('styles/model-landing.wxss')));
+ok('model-landing single solid-blue CTA (bottom .cta tonal)', /hero-cta-primary \.hero-cta-inner\s*\{[^}]*background:\s*var\(--q-blue\)/.test(readMp('styles/model-landing.wxss')) && /\.cta\s*\{[^}]*background:\s*var\(--q-blue-soft\)/.test(readMp('styles/model-landing.wxss')) && /\.cta\s*\{[^}]*border:\s*1px solid var\(--q-control\)/.test(readMp('styles/model-landing.wxss')));
 
 // ---------- 5) per-page coverage + declarations ----------
 const OVERRIDE_CHECKS = [
-  ['miniprogram/pages/frontier/frontier.wxss', /\.lead-card[^{]*\{[^}]*border-radius:\s*16px/, 'frontier lead-card radius 16'],
-  ['miniprogram/pages/recommend/recommend.wxss', /\.scene-card[^{]*\{[^}]*border-radius:\s*16px/, 'recommend scene-card radius 16'],
-  ['miniprogram/pages/mine/mine.wxss', /\.sub-section[^{]*\{[^}]*border-radius:\s*16px/, 'mine sub-section radius 16'],
-  ['miniprogram/pages/detail/detail.wxss', /\.card\s*\{[^}]*border-radius:\s*16px/, 'detail card radius 16'],
-  ['miniprogram/styles/model-landing.wxss', /\.card\s*\{[^}]*border-radius:\s*16px/, 'model-landing card radius 16'],
-  ['miniprogram/styles/board-page.wxss', /\.scene-body\s*\{[^}]*border-radius:\s*16px/, 'board-page scene-body radius 16'],
-  ['miniprogram/components/board/board.wxss', /\.board\s*\{[^}]*border-radius:\s*16px/, 'board component radius 16'],
-  ['miniprogram/package-frontier/styles/frontier.wxss', /\.article,\s*\.section\s*\{[^}]*border-radius:\s*16px/, 'package-frontier card radius 16'],
+  ['miniprogram/pages/frontier/frontier.wxss', /\.lead-card[^{]*\{[^}]*border-radius:\s*14px/, 'frontier lead-card radius 14'],
+  ['miniprogram/pages/recommend/recommend.wxss', /\.scene-card[^{]*\{[^}]*border-radius:\s*14px/, 'recommend scene-card radius 14'],
+  ['miniprogram/pages/mine/mine.wxss', /\.sub-section[^{]*\{[^}]*border-radius:\s*14px/, 'mine sub-section radius 14'],
+  ['miniprogram/pages/detail/detail.wxss', /\.card\s*\{[^}]*border-radius:\s*14px/, 'detail card radius 14'],
+  ['miniprogram/styles/model-landing.wxss', /\.card\s*\{[^}]*border-radius:\s*14px/, 'model-landing card radius 14'],
+  ['miniprogram/styles/board-page.wxss', /\.scene-body\s*\{[^}]*border-radius:\s*14px/, 'board-page scene-body radius 14'],
+  ['miniprogram/components/board/board.wxss', /\.board\s*\{[^}]*border-radius:\s*14px/, 'board component radius 14'],
+  ['miniprogram/package-frontier/styles/frontier.wxss', /\.article,\s*\.section\s*\{[^}]*border-radius:\s*14px/, 'package-frontier card radius 14'],
   ['miniprogram/package-radar/pages/radar/radar.wxss', /\.chip,\s*\.sort-chip,\s*\.empty-reset\s*\{[^}]*min-height:\s*44px/, 'radar controls 44px'],
-  ['miniprogram/pages/compare/compare.wxss', /\.card,\s*\.group-card\s*\{[^}]*border-radius:\s*16px/, 'compare card radius 16'],
-  ['miniprogram/pages/calculator/calculator.wxss', /\.card,\s*\.custom-card[^{]*\{[^}]*border-radius:\s*16px/, 'calculator card radius 16'],
-  ['miniprogram/pages/budget/budget.wxss', /\.card,\s*\.anchor-card[^{]*\{[^}]*border-radius:\s*16px/, 'budget card radius 16'],
-  ['miniprogram/pages/methodology/methodology.wxss', /\.card,\s*\.section\s*\{[^}]*border-radius:\s*16px/, 'methodology card radius 16'],
-  ['miniprogram/package-about/pages/about/about.wxss', /\.section,\s*\.contact-card\s*\{[^}]*border-radius:\s*16px/, 'about card radius 16'],
-  ['miniprogram/package-about/pages/privacy/privacy.wxss', /\.section,\s*\.contact-card,\s*\.footer-section\s*\{[^}]*border-radius:\s*16px/, 'privacy card radius 16']
+  ['miniprogram/pages/compare/compare.wxss', /\.card,\s*\.group-card\s*\{[^}]*border-radius:\s*14px/, 'compare card radius 14'],
+  ['miniprogram/pages/calculator/calculator.wxss', /\.card,\s*\.custom-card[^{]*\{[^}]*border-radius:\s*14px/, 'calculator card radius 14'],
+  ['miniprogram/pages/budget/budget.wxss', /\.card,\s*\.anchor-card[^{]*\{[^}]*border-radius:\s*14px/, 'budget card radius 14'],
+  ['miniprogram/pages/methodology/methodology.wxss', /\.card,\s*\.section\s*\{[^}]*border-radius:\s*14px/, 'methodology card radius 14'],
+  ['miniprogram/package-about/pages/about/about.wxss', /\.section,\s*\.contact-card\s*\{[^}]*border-radius:\s*14px/, 'about card radius 14'],
+  ['miniprogram/package-about/pages/privacy/privacy.wxss', /\.section,\s*\.contact-card,\s*\.footer-section\s*\{[^}]*border-radius:\s*14px/, 'privacy card radius 14']
 ];
 OVERRIDE_CHECKS.forEach(function (row) { ok(row[2], row[1].test(read(row[0]))); });
 ok('recommend page header uses sd-page-head/title/sub', idxWxml.length > 0 && readMp('pages/recommend/recommend.wxml').indexOf('sd-page-head') >= 0 && readMp('pages/recommend/recommend.wxml').indexOf('sd-page-title') >= 0 && readMp('pages/recommend/recommend.wxml').indexOf('sd-page-sub') >= 0);
@@ -282,7 +304,8 @@ COVER.forEach(function (row) {
   ok('self-test invalid WXML tags caught', tagIssues('<view><b>x</b><small>y</small></view>').join(',') === 'b,small' && tagIssues('<view><text>x</text></view>').length === 0);
   ok('self-test emoji caught', hasEmoji('ok 😀') && !hasEmoji('ok ★ › ≈'));
   ok('self-test class coverage missing caught', classCoverageMissing('<view class="a missing"></view>', '.a{color:var(--q-ink);}').join(',') === 'missing');
-  ok('self-test sd contract missing caught', sdContractIssues('.sd-card{border-radius:20px;}').length > 0 && sdContractIssues(appCss).length === 0);
+  ok('self-test hero delta down allows red-soft only', heroBadColors('.today-delta.down { color: var(--q-red-soft); }').length === 0 && heroBadColors('.today-name { color: var(--q-red-soft); }').length === 1);
+ok('self-test sd contract missing caught', sdContractIssues('.sd-card{border-radius:20px;}').length > 0 && sdContractIssues(appCss).length === 0);
   ok('self-test 44px helper', heightAtLeast('.x{min-height:44px;}', '.x', 44) && !heightAtLeast('.x{height:30px;}', '.x', 44));
   ok('self-test radar forbidden class caught', radarClassIssues('<view class="app top"></view>').length === 2 && radarClassIssues(readMp('package-radar/pages/radar/radar.wxml')).length === 0);
   ok('self-test class extraction finds dynamic + static', staticClasses('<view class="a b {{x ? \'c\' : \'\'}}"></view>').join(',').indexOf('a') >= 0 && staticClasses('<view class="a b {{x ? \'c\' : \'\'}}"></view>').join(',').indexOf('c') >= 0);

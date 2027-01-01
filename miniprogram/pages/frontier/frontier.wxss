@@ -1,4 +1,4 @@
-/* pages/frontier/frontier.wxss — Quiet Premium */
+
 .page {
   min-height: 100vh;
   padding-bottom: calc(36px + env(safe-area-inset-bottom));
@@ -130,7 +130,7 @@
   text-overflow: ellipsis;
 }
 
-/* Reminder */
+
 .reminder-bar {
   margin: 8px 16px 0;
   border: 1px solid var(--q-line);
@@ -192,7 +192,7 @@
   color: var(--q-green);
 }
 
-/* Controls */
+
 .segrow {
   min-height: 44px;
   margin: 6px 16px 0;
@@ -362,7 +362,7 @@
   color: var(--q-muted);
 }
 
-/* Empty */
+
 .q-empty {
   margin: 10px 16px 0;
   padding: 28px 18px;
@@ -387,7 +387,7 @@
   color: var(--q-muted);
 }
 
-/* Lead story */
+
 .lead-card {
   margin: 10px 16px 0;
   padding: 14px 16px 12px;
@@ -517,7 +517,7 @@
   white-space: nowrap;
 }
 
-/* More stories */
+
 .morehead {
   position: relative;
   margin: 13px 20px 6px;
@@ -646,7 +646,7 @@
   color: var(--q-muted);
 }
 
-/* Product library */
+
 .product-list {
   margin: 6px 16px 0;
 }
@@ -778,7 +778,7 @@
 }
 
 
-/* v2.12 线索雷达（仅线索，未核实，不代表官方发布） */
+
 .radar-head {
   margin: 10px 16px 0;
   min-height: 28px;
@@ -935,7 +935,7 @@
   white-space: nowrap;
 }
 
-/* v2.14 Superdesign · Product System（frontier 覆写；保留 grad-hero/soft-blue 门禁选择器） */
+
 .lead-card, .news-list, .product-list, .q-weekly, .reminder-bar { border-radius: 16px; box-shadow: var(--q-card-shadow); }
 .lead-card { padding: 14px 15px; }
 .news-row, .product { border-radius: 14px; }
@@ -945,3 +945,11 @@
 .q-pill, .q-onlysub { min-height: 44px; }
 .lens { border-radius: 999px; background: var(--q-surface); }
 .radar-head { border-radius: 16px; box-shadow: var(--q-card-shadow); }
+
+
+.q-header{padding-bottom:6px;}
+.q-wordmark{font-size:22px;line-height:27px;letter-spacing:-0.3px;}
+.lead-card{padding:11px 12px;border-radius:14px;}
+.lead-title{font-size:18px;line-height:23px;}
+.card,.news-list,.product-list,.q-weekly,.reminder-bar{border-radius:14px;}
+.news-row,.product{border-radius:12px;}

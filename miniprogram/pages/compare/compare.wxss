@@ -116,3 +116,7 @@ page { background: var(--q-bg); }
 .masthead-title { font-size: 26px; line-height: 32px; letter-spacing: -0.5px; }
 .save-btn, .poster-btn { border-radius: 999px; }
 .picker-row { border-radius: 14px; }
+
+
+.masthead-title{font-size:22px;line-height:28px;letter-spacing:-0.3px;}
+.card,.group-card{border-radius:14px;}

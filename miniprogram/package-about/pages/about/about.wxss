@@ -188,3 +188,9 @@ page { background: var(--q-bg); font-size: 14px; }
 .hero-name { font-size: 28px; line-height: 34px; letter-spacing: -0.5px; }
 .section-title { font-size: 15px; line-height: 20px; }
 .hero-version { border-radius: 999px; }
+
+
+.hero-icon{font-size:72rpx;margin-bottom:12rpx;}
+.hero-name{font-size:22px;line-height:28px;letter-spacing:-0.3px;}
+.section,.contact-card{border-radius:14px;}
+.section-title{font-size:14px;line-height:18px;}

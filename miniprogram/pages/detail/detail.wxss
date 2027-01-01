@@ -1,4 +1,4 @@
-/* pages/detail/detail.wxss — Quiet Premium */
+
 .page {
   min-height: 100vh;
   padding-bottom: calc(112px + env(safe-area-inset-bottom));
@@ -31,7 +31,7 @@
   font-weight: 700;
 }
 
-/* Hero */
+
 .hero {
   padding: 4px 16px 0;
   background: transparent;
@@ -72,7 +72,7 @@
   line-height: 18px;
 }
 
-/* Cards */
+
 .card {
   margin: 10px 16px 0;
   padding: 13px 15px 12px;
@@ -120,7 +120,7 @@
   color: var(--q-blue);
 }
 
-/* Metrics */
+
 .metrics-card {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -181,7 +181,7 @@
   margin-top: 7px;
 }
 
-/* Specs */
+
 .spec-row {
   display: flex;
   align-items: baseline;
@@ -206,7 +206,7 @@
   word-break: break-all;
 }
 
-/* Rankings */
+
 .rank-row {
   display: flex;
   align-items: center;
@@ -250,7 +250,7 @@
   font-feature-settings: "tnum";
 }
 
-/* Dimensions */
+
 .dim-row {
   display: flex;
   align-items: center;
@@ -269,7 +269,7 @@
   font-feature-settings: "tnum";
 }
 
-/* Pros & cons */
+
 .pros-cons {
   display: flex;
   flex-wrap: wrap;
@@ -298,7 +298,7 @@
   color: var(--q-amber-ink);
 }
 
-/* Link rows */
+
 .link-row {
   display: flex;
   align-items: center;
@@ -325,7 +325,7 @@
   color: var(--q-muted);
 }
 
-/* More */
+
 .more-toggle {
   display: flex;
   align-items: center;
@@ -381,7 +381,7 @@
   padding: 0 16px;
 }
 
-/* Fixed action bar */
+
 .action-bar {
   position: fixed;
   left: 0;
@@ -460,7 +460,7 @@
   }
 }
 
-/* v2.14 Superdesign · Product System（detail 覆写） */
+
 .hero { margin: 10px 16px 0; padding: 16px 15px 14px; background: var(--q-blue-active); color: var(--q-on-blue); border: 1px solid var(--q-blue-border); border-radius: 18px; box-shadow: var(--q-card-shadow-lift), var(--q-inset-highlight); }
 .hero .hero-kicker { color: var(--q-blue-soft); font-size: 12px; }
 .hero .hero-title { color: var(--q-on-blue); font-size: 23px; line-height: 29px; }
@@ -470,3 +470,10 @@
 .card-title { font-size: 15px; line-height: 20px; }
 .action-primary { border-radius: 999px; }
 .action-fav { border-radius: 999px; }
+
+
+.hero{margin:8px 16px 0;padding:11px 12px;border-radius:16px;}
+.hero .hero-title{font-size:20px;line-height:26px;}
+.card{margin:8px 16px 0;padding:11px 13px;border-radius:14px;}
+.card-title{margin-bottom:6px;font-size:13px;line-height:18px;}
+.body{font-size:13px;line-height:19px;}

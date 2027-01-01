@@ -1,4 +1,4 @@
-/* pages/mine/mine.wxss — Quiet Premium */
+
 page {
   background: var(--q-bg);
   color: var(--q-ink);
@@ -12,7 +12,7 @@ page {
   background: var(--q-bg);
 }
 
-/* Header */
+
 .header {
   background: var(--q-grad-hero);
   padding: 0 16px 10px;
@@ -37,7 +37,7 @@ page {
   color: var(--q-ink-2);
 }
 
-/* Subscription card */
+
 .sub-section {
   margin: 10px 16px 0;
   background: var(--q-grad-card);
@@ -323,7 +323,7 @@ page {
   box-shadow: none;
 }
 
-/* Sections */
+
 .section {
   margin: 14px 16px 0;
 }
@@ -556,7 +556,7 @@ page {
   }
 }
 
-/* v2.14 Superdesign · Product System（mine 覆写；不改 WXML 分支/固定文案） */
+
 .header { padding-bottom: 12px; }
 .header-title { font-size: 27px; line-height: 33px; letter-spacing: -0.5px; }
 .sub-section, .section { background: var(--q-surface); border: 1px solid var(--q-line); border-radius: 16px; box-shadow: var(--q-card-shadow); }
@@ -566,3 +566,8 @@ page {
 .sub-title { font-size: 15px; line-height: 20px; }
 .sub-tag { border-radius: 999px; }
 .sub-btn, .section-action { border-radius: 999px; }
+
+
+.header-title{font-size:22px;line-height:27px;letter-spacing:-0.3px;}
+.sub-section,.section{padding:11px 12px;border-radius:14px;}
+.sub-title,.section-title{font-size:14px;line-height:18px;}

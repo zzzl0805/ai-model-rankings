@@ -180,7 +180,7 @@ const controlChecks = [
   ['miniprogram/pages/mine/mine.wxss', '.sub-btn'], ['miniprogram/pages/mine/mine.wxss', '.sub-btn.on'],
   ['miniprogram/pages/detail/detail.wxss', '.action-compare'],
   ['miniprogram/package-frontier/styles/frontier.wxss', '.search-box'], ['miniprogram/package-frontier/styles/frontier.wxss', '.btn.ghost'],
-  ['miniprogram/styles/model-landing.wxss', '.cta-sec'], ['miniprogram/styles/board-page.wxss', '.more-link'],
+  ['miniprogram/styles/model-landing.wxss', '.cta-sec'], ['miniprogram/styles/model-landing.wxss', '.hero-cta-sec .hero-cta-inner'], ['miniprogram/styles/model-landing.wxss', '.cta'], ['miniprogram/styles/board-page.wxss', '.more-link'],
   ['miniprogram/styles/board-page.wxss', '.scene-link'],
   ['miniprogram/pages/calculator/calculator.wxss', '.scene-btn'], ['miniprogram/pages/calculator/calculator.wxss', '.custom-input'],
   ['miniprogram/pages/calculator/calculator.wxss', '.sort-btn'], ['miniprogram/pages/calculator/calculator.wxss', '.calc-search-bar'],
@@ -252,7 +252,9 @@ const iconSpecs = [
   ['tab-mine.png', 81, 81, '#556B72'], ['tab-mine-gold.png', 81, 81, '#225E8E'],
   ['icon-bookmark-gray.png', 60, 60, '#556B72'], ['icon-bookmark-blue.png', 60, 60, '#225E8E'],
   ['icon-compare-gray.png', 60, 60, '#556B72'], ['icon-compare-blue.png', 60, 60, '#225E8E'],
-  ['icon-image-white.png', 60, 60, '#FFFFFF']
+  ['icon-image-white.png', 60, 60, '#FFFFFF'],
+  ['tab-rank-lav.png', 81, 81, '#4B55B8'], ['tab-frontier-lav.png', 81, 81, '#4B55B8'],
+  ['tab-recommend-lav.png', 81, 81, '#4B55B8'], ['tab-mine-lav.png', 81, 81, '#4B55B8']
 ];
 const oldIconColors = ['#1D4ED8', '#66696F'].map(T.normHex);
 iconSpecs.forEach(function (spec) {
@@ -277,6 +279,12 @@ iconSpecs.forEach(function (spec) {
   }
   ok('icon ' + spec[0] + ' color ' + spec[3], opaque > 0 && match / opaque >= 0.95 && old === 0, 'opaque=' + opaque + ' match=' + match + ' old=' + old);
 });
+
+ok('index .page dark token remap complete', (function(){ var css=read('miniprogram/pages/index/index.wxss'); var m=css.match(/\.page\s*\{([^}]*)\}/); var b=m?m[1]:''; return ['--q-bg:var(--q-lin-canvas)','--q-surface:var(--q-lin-surface-1)','--q-soft:var(--q-lin-surface-2)','--q-ink:var(--q-lin-ink)','--q-ink-2:var(--q-lin-ink-muted)','--q-muted:var(--q-lin-ink-subtle)','--q-line:var(--q-lin-hairline)','--q-control:var(--q-lin-control)','--q-blue:var(--q-lin-accent-text)','--q-blue-soft:var(--q-lin-accent-soft)','--q-green:var(--q-lin-success-text)','--q-red:var(--q-lin-danger-text)','--q-amber-ink:var(--q-lin-warn-text)','--q-card-shadow:none','--q-cta-shadow:none'].every(function(x){ return b.indexOf(x)>=0; }); })());
+ok('region-toggle linear light variant + aria', (function(){ var c=read('miniprogram/components/region-toggle/region-toggle.wxss'), w=read('miniprogram/components/region-toggle/region-toggle.wxml'); return /\.region-toggle--linear\s*\{[^}]*background:\s*#EEF0F5/.test(c) && /\.region-toggle--linear \.rt-on\s*\{[^}]*border-color:\s*#5E6AD2/.test(c) && /\.region-toggle--linear \.rt-on\s*\{[^}]*box-shadow:\s*none/.test(c) && /aria-checked/.test(w) && /aria-role="button"/.test(w) && /\.rt-item\s*\{[^}]*height:\s*44px/.test(c); })());
+ok('index light chrome constants match app.json and tokens', (function(){ var js=read('miniprogram/pages/index/index.js'); var app=JSON.parse(read('miniprogram/app.json')); return js.indexOf("color: '#556B72', selectedColor: '#225E8E', backgroundColor: '#FCFEFD', borderStyle: 'white'")>=0 && js.indexOf("color: '#5E6675', selectedColor: '#4B55B8', backgroundColor: '#FFFFFF', borderStyle: 'white'")>=0 && app.tabBar.borderStyle==='white' && js.indexOf('/assets/icons')<0 && js.indexOf("assets/icons/tab-' + it.name + '-lav.png")>=0; })());
+ok('v2.19 dark icons removed + index no dark toggle', ['rank','frontier','recommend','mine'].every(function(n){ return !fs.existsSync(path.join(MP, 'assets/icons/tab-' + n + '-dark.png')) && !fs.existsSync(path.join(MP, 'assets/icons/tab-' + n + '-dark-on.png')); }) && !/region-toggle\s+dark=/.test(read('miniprogram/pages/index/index.wxml')));
+ok('index CSS accent/mark not used as text color', !/(?:^|[;{}\s])color\s*:\s*var\(--q-lin-(?:accent|mark)\)/.test(read('miniprogram/pages/index/index.wxss')));
 
 /* 5) package headroom */
 const pkg = spawnSync(process.execPath, [path.join(ROOT, 'scripts/check_package_size.js')], { encoding: 'utf8' });

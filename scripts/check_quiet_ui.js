@@ -44,6 +44,7 @@ const FIXED_COPY = {
     '继续提醒我（1 次）'
   ],
   'miniprogram/pages/index/index.wxml': [
+    '各榜独立计分，Elo 不可跨榜比较；人民币优先，美元价 ≈ 折算；代理价已标，以官网为准。',
     '统计：名次按 Elo 点估计，CI 重叠不代表差异显著；样本 &lt;1000 仅在详情标注。',
     '价格：列表统一按 $（全部）或 ¥（仅国产）展示，≈ 为折算；「代理」为 OpenRouter 渠道价；以厂商官网为准。',
     '计分：各榜独立计分，Elo 不可跨榜比较；筛选后名次按当前榜单重排。',
@@ -122,7 +123,7 @@ const FIXED_COPY = {
     '人工收录 {{total}} 个公开仓库，非 GitHub 全站。数据来自 GitHub 公开 API，由本站抓取，非实时；页面标注抓取日期。'
   ],
   'miniprogram/package-about/pages/about/about.wxml': [
-    'v2.14.0',
+    'v2.19.0',
     '5 条已回源官方前沿事件、15–20 个产品数据记录；另设「线索」仅展示公开信号雷达关键词（未核实、非官方发布）',
     '自动发布内容据官方来源整理/数据快照，未独立实测',
     '微信 AI（小微）查询：仅在你的设备上使用随包内置的公开数据快照进行只读匹配',
@@ -153,7 +154,7 @@ const FRONTIER_BANNED = ['下载', '安装', '客户端', '应用商店', '推�
 
 const REQUIRED = {
   'miniprogram/pages/frontier/frontier.wxml': ['leadEvent', 'restEvents', 'filteredEvents', 'filteredProducts', 'eventCount', 'productCount', 'sourceLabel', 'onlySubscribed', 'subscribedLenses', 'wechatReminderEnabled', 'wechatQuota', 'wechatTemplateId', 'wechatReminderBusy', 'investorEmpty', 'presets', 'lenses', 'segment', 'view', 'preset', 'statusBarHeight', 'menuRight'],
-  'miniprogram/pages/index/index.wxml': ['overview.top.name', 'overview.top.value', 'overview.top.delta', 'overview.up.label', 'overview.up.name', 'overview.up.value', 'overview.third.label', 'overview.third.name', 'overview.third.value', 'conclusion', 'lastUpdated', 'activeCategoryName', 'activeDimensionName', 'searchText', 'searchScenes', 'searchChips', 'regionCountTotal', 'regionCountCN', 'priceHeader', 'generatingPoster', 'showFilter', 'showMore', 'categories', 'dimensions', 'hotLinks', 'familyLinks', 'ctxNote', 'isAgent', 'hasMore', 'filteredCount', 'statusBarHeight', 'menuRight', 'id="poster"', 'catchtap="noop"', 'bind:change="onRegionToggle"', 'bindtap="onGeneratePoster"', 'bindtap="onPosterFromMore"'],
+  'miniprogram/pages/index/index.wxml': ['overview.top.name', 'overview.top.value', 'overview.top.delta', 'overview.up.label', 'overview.up.name', 'overview.up.value', 'overview.third.label', 'overview.third.name', 'overview.third.value', 'conclusion', 'lastUpdated', 'activeCategoryName', 'activeDimensionName', 'searchText', 'searchScenes', 'searchChips', 'regionCountTotal', 'regionCountCN', 'generatingPoster', 'showFilter', 'showMore', 'categories', 'dimensions', 'hotLinks', 'familyLinks', 'ctxNote', 'isAgent', 'hasMore', 'filteredCount', 'statusBarHeight', 'menuRight', 'id="poster"', 'catchtap="noop"', 'bind:change="onRegionToggle"', 'bindtap="onGeneratePoster"', 'bindtap="onPosterFromMore"'],
   'miniprogram/pages/detail/detail.wxml': ['priceView.text', 'priceView.displayUnit', 'archivePending', 'primaryRank', 'primaryTotal', 'scoreLabel', 'primaryElo', 'contextText', 'bestFor', 'hasSpecs', 'categoryRanks', 'dimensions', 'strengths', 'limitations', 'familyVariants', 'peers', 'showMore', 'showCompany', 'companySummary', 'companyMeta', 'timeline', 'verifiedAt', 'updatedDate', 'id="poster"', 'bindtap="toggleFavorite"', 'bindtap="toggleCompare"', 'bindtap="onGeneratePoster"', 'bindtap="copyDocs"', 'bindtap="copySources"', 'bindtap="toggleMore"', 'bindtap="goHome"', 'bindtap="goFamilyPage"', 'bindtap="onFamilyVariantTap"', 'bindtap="onPeerTap"'],
   'miniprogram/pages/recommend/recommend.wxml': ['bind:change="onRegionToggle"', 'bindtap="goBudget"', 'bindtap="goCompare"', 'bindtap="goCalculator"', 'selectedScene', 'sceneFallback', 'recommendedModels', 'confidence', 'votes', 'priceText', 'priceUnit', 'bindtap="onBackToScenes"', 'bindtap="onCountChange"', 'bindtap="onModelTap"', 'bindtap="goToCompare"', 'bindtap="onViewAll"'],
   'miniprogram/pages/mine/mine.wxml': ['stats', 'subHasSubscription', 'subStatus', 'subDirty', 'subSaved', 'subSummary', 'subTopics', 'subChannelMap', 'subEmail', 'subEmailVerified', 'subEmailCode', 'subCodeSent', 'subWechatQuota', 'subWechatTemplateId', 'favorites', 'rankDelta', 'priceDelta', 'groups', 'calcHistory', 'catchtap="onRemoveFavorite"', 'catchtap="onDeleteGroup"', 'bindtap="onClearCalc"', 'bindtap="goMethodology"', 'bindtap="goAbout"', 'bindtap="goPrivacy"', 'bindtap="goRanking"', 'statusBarHeight', 'menuRight'],
@@ -421,6 +422,8 @@ const fCss = read('miniprogram/pages/frontier/frontier.wxss');
 const iCss = read('miniprogram/pages/index/index.wxss');
 const rCss = read('miniprogram/pages/recommend/recommend.wxss');
 const mCss = read('miniprogram/pages/mine/mine.wxss');
+// v2.17: priceHeader removed from index REQUIRED — no separate price column; prices are inline per row with data notes kept.
+ok('index 320 navrow short date compact + aria retained', /aria-label="\{\{lastUpdated\}\} 快照"/.test(read('miniprogram/pages/index/index.wxml')) && /\.q-updated\s*\{[^}]*font-size:\s*12px/.test(read('miniprogram/pages/index/index.wxss')) && /\.sd-brand-name\s*\{[^}]*font-size:\s*12px/.test(read('miniprogram/pages/index/index.wxss')) && /\.q-updated\s*\{[^}]*flex-shrink:\s*0/.test(read('miniprogram/pages/index/index.wxss')));
 ok('small links/chips get 44px hit expansion', /\.q-weekly::after\s*\{[^}]*top:\s*-10px/.test(fCss) &&
   /\.scenerail-link::after\s*\{[^}]*top:\s*-13px/.test(iCss) &&
   /\.search-chip::after\s*\{[^}]*top:\s*-6px/.test(iCss) &&

@@ -2,17 +2,18 @@
 .region-toggle {
   display: flex;
   align-items: center;
-  height: 46px;
-  padding: 1px 3px;
+  height: 44px;
+  padding: 0 3px;
   background: #E4EEF1;
-  border-radius: 13px;
+  border-radius: 12px;
   box-sizing: border-box;
 }
 .rt-item {
-  flex: 1;
+  flex: 0 0 auto;
+  white-space: nowrap;
   height: 44px;
-  padding: 0 10px;
-  border-radius: 11px;
+  padding: 0 8px;
+  border-radius: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -42,3 +43,37 @@
   color: #225E8E;
   font-weight: 600;
 }
+
+/* v2.18 Linear dark variant（仅首页二级视图；默认浅色不变） */
+.region-toggle--dark {
+  background: #141516;
+  box-shadow: none;
+  border: 0;
+  padding: 0 2px;
+}
+.region-toggle--dark .rt-item { color: #8A8F98; border-radius: 9px; }
+.region-toggle--dark .rt-on {
+  background: #0F1011;
+  border-color: #5E6AD2;
+  color: #F7F8F8;
+  box-shadow: none;
+}
+.region-toggle--dark .rt-count { color: #8A8F98; }
+.region-toggle--dark .rt-on .rt-count { color: #C7C9FF; }
+
+/* v2.19 Linear light variant（首页浅色；默认浅色其他页不变） */
+.region-toggle--linear {
+  background: #EEF0F5;
+  box-shadow: none;
+  border: 0;
+  padding: 0 2px;
+}
+.region-toggle--linear .rt-item { color: #5E6675; border-radius: 9px; }
+.region-toggle--linear .rt-on {
+  background: #FFFFFF;
+  border-color: #5E6AD2;
+  color: #14161F;
+  box-shadow: none;
+}
+.region-toggle--linear .rt-count { color: #5E6675; }
+.region-toggle--linear .rt-on .rt-count { color: #4B55B8; }

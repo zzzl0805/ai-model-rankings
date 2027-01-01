@@ -1,4 +1,4 @@
-/* styles/model-landing.wxss — Quiet Premium */
+
 page {
   background: var(--q-bg);
   color: var(--q-ink);
@@ -275,12 +275,33 @@ page {
   }
 }
 
-/* v2.14 Superdesign · Product System（59 个模型/系列落地页共享覆写；保留 hero-title ink 与固定文本） */
-.hero { padding-bottom: 16px; }
+
 .hero-kicker { display: inline-block; padding: 3px 9px; border-radius: 999px; background: var(--q-blue-soft); color: var(--q-blue); font-size: 12px; font-weight: 700; }
-.card { border-radius: 16px; box-shadow: var(--q-card-shadow); }
-.card-title { font-size: 15px; line-height: 20px; }
 .chip { border-radius: 999px; padding: 5px 10px; background: var(--q-blue-soft); color: var(--q-blue); border: 1px solid var(--q-blue-border); font-size: 12px; }
-.rank-row, .link-row, .spec-row { min-height: 44px; }
-.cta { border-radius: 999px; }
-.cta-sec { border-radius: 999px; }
+
+.hero{padding:4px 16px 0;}
+.hero-title{font-size:22px;line-height:28px;}
+.hero-sub{margin-top:3px;font-size:12px;line-height:17px;}
+.hero-cta{display:flex;align-items:center;gap:8px;margin-top:8px;}
+.hero-cta-primary,.hero-cta-btn{display:inline-flex;align-items:center;justify-content:center;height:44px;min-height:44px;padding:0;border:0;background:transparent;box-sizing:border-box;}
+.hero-cta-inner{display:inline-flex;align-items:center;justify-content:center;height:40px;min-height:40px;padding:0 14px;border-radius:999px;font-size:13px;line-height:18px;font-weight:700;box-sizing:border-box;white-space:nowrap;}
+.hero-cta-primary .hero-cta-inner{background:var(--q-blue);color:var(--q-on-blue);border:1px solid var(--q-blue);}
+.hero-cta-sec .hero-cta-inner{background:var(--q-blue-soft);color:var(--q-blue);border:1px solid var(--q-control);}
+.cta-hover .hero-cta-inner{opacity:0.86;}
+.hero-cta-sec{display:inline-flex;align-items:center;justify-content:center;height:44px;min-height:44px;padding:0;border:0;background:transparent;box-sizing:border-box;}
+.body{padding-top:2px;}
+.card{margin:8px 16px 0;padding:11px 13px;border-radius:14px;box-shadow:var(--q-card-shadow);}
+.intro-card{padding:11px 13px;}
+.card-title{margin-bottom:6px;font-size:13px;line-height:18px;}
+.card-note{margin:-1px 0 6px;}
+.text{font-size:13px;line-height:19px;}
+.stat{padding:4px 10px 4px 0;}
+.chip{min-height:24px;margin:0 6px 4px 0;padding:0 9px;}
+.rank-row{min-height:34px;padding:6px 0;}
+.link-row{min-height:44px;}
+.spec-row{min-height:40px;}
+.cta{min-height:44px;border-radius:999px;background:var(--q-blue-soft);color:var(--q-blue);border:1px solid var(--q-control);box-shadow:none;}
+.cta-sec{min-height:44px;border-radius:999px;}
+@media (max-width:340px){.hero-title{font-size:20px;line-height:26px;}
+.card{margin-left:12px;margin-right:12px;padding:10px 12px;}
+}

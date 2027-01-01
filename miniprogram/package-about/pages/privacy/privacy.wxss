@@ -87,3 +87,8 @@ page { background: var(--q-bg); font-size: 14px; }
 .section, .contact-card, .footer-section { border-radius: 16px; box-shadow: var(--q-card-shadow); }
 .page-title { font-size: 26px; line-height: 32px; letter-spacing: -0.5px; }
 .section-title { font-size: 15px; line-height: 20px; }
+
+
+.page-title{font-size:22px;line-height:28px;letter-spacing:-0.3px;}
+.section,.contact-card,.footer-section{border-radius:14px;}
+.section-title{font-size:14px;line-height:18px;}

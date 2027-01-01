@@ -39,4 +39,26 @@ page {
   --q-card-shadow-lift: 0 10px 28px rgba(23, 52, 72, .08);
   --q-cta-shadow: 0 6px 16px rgba(34, 94, 142, .20);
   --q-inset-highlight: inset 0 1px 0 rgba(255, 255, 255, .16);
+
+  /* v2.18/v2.19 Linear 浅色「雾白」（仅排行首页 .page 重映射；其他页保持浅色） */
+  --q-lin-canvas: #F7F8FA;
+  --q-lin-surface-1: #FFFFFF;
+  --q-lin-surface-2: #F1F3FF;
+  --q-lin-surface-3: #EEF0F5;
+  --q-lin-ink: #14161F;
+  --q-lin-ink-muted: #3F4756;
+  --q-lin-ink-subtle: #5E6675;
+  --q-lin-accent: #5E6AD2;
+  --q-lin-accent-hover: #4B55B8;
+  --q-lin-accent-text: #4B55B8;
+  --q-lin-on-accent: #FFFFFF;
+  --q-lin-hairline: #E4E7EE;
+  --q-lin-hairline-strong: #CFD4DF;
+  --q-lin-accent-soft: #E7E9FF;
+  --q-lin-mark: #6C77DC;
+  --q-lin-control: #6E788A;
+  --q-lin-success-text: #126B42;
+  --q-lin-danger-text: #A62A22;
+  --q-lin-warn-text: #87500F;
+  --q-lin-mask: rgba(20, 22, 31, .38);
 }

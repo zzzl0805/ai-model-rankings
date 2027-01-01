@@ -25,3 +25,9 @@
 1. 在 `/Users/hanzilong/Code/product-skills-research/` 重新 clone/更新来源仓库；
 2. 只把需要更新的 SKILL/参考文件复制到 `.claude/skills/`，保持上述 `name` 与来源说明；
 3. 更新本文件 commit 与日期；不要引入外部工具硬依赖或全量技能。
+
+## UI 品牌语言研究（2027-01-01）
+
+| 来源仓库 | commit | 许可证 | 本项目使用 |
+|---|---|---|---|
+| `VoltAgent/awesome-design-md` | `990a5dc` | MIT（Copyright (c) 2026 VoltAgent；文本见 `docs/product/licenses/awesome-design-md-LICENSE`） | 仅作为 Linear 品牌语言的研究参考（`design-md/linear.app/DESIGN.md`）；第三方分析，非 Linear 官方、无背书；不复制 Linear logo/专有字体/截图，不把 DESIGN.md 原文搬进仓库；高保真原型留在 `ai-ui-lab` 不入库 |

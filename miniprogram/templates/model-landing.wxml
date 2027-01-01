@@ -5,6 +5,10 @@
       <text class="hero-kicker">AI模型排行</text>
       <text class="hero-title">{{heroTitle}}</text>
       <text class="hero-sub">{{subtitle}}</text>
+      <view class="hero-cta">
+        <view wx:if="{{detailName}}" class="hero-cta-primary" bindtap="goDetail" aria-role="button" aria-label="查看完整详情" hover-class="cta-hover"><text class="hero-cta-inner">查看完整详情</text></view>
+        <view class="hero-cta-btn {{detailName ? 'hero-cta-sec' : 'hero-cta-primary'}}" bindtap="goHome" aria-role="button" aria-label="看完整排行" hover-class="cta-hover"><text class="hero-cta-inner">看完整排行</text></view>
+      </view>
     </view>
 
     <view class="body">

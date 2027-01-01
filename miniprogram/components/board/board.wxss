@@ -110,3 +110,8 @@
 .board-row { min-height: 60px; }
 .col-rank { font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
 .rank-top { background: #E4EEF1; color: #225E8E; }
+
+
+.board{border-radius:14px;}
+.board-row{min-height:54px;}
+.board-meta,.row-provider,.row-price{font-size:12px;line-height:17px;}

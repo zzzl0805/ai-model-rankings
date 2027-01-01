@@ -443,3 +443,8 @@ page {
 .section-label { font-size: 12px; }
 .search-box { border-radius: 14px; min-height: 44px; }
 .btn { border-radius: 999px; min-height: 44px; }
+
+
+.article,.section{border-radius:14px;padding:11px 13px;}
+.btn{min-height:44px;border-radius:999px;}
+.title{letter-spacing:-0.2px;}

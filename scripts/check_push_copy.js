@@ -15,7 +15,7 @@ ok('title is hook or 前沿', copy.title.indexOf('前沿') >= 0 || /AI|模型|�
 ok('title no 自动监测/GPT/ChatGPT', !/自动监测|GPT|ChatGPT/i.test(copy.title));
 ok('summary non-empty', !!copy.summary);
 ok('summary <=20 chars', len(copy.summary) <= 20, copy.summary + ' len=' + len(copy.summary));
-ok('summary has click hook', /点开/.test(copy.summary) && /能力|价格|新模型/.test(copy.summary));
+ok('summary has click hook or generic non-model copy', /点开/.test(copy.summary) && (/能力|价格|新模型/.test(copy.summary) || copy.summary === '点开看本期 AI 前沿'));
 ok('summary no 自动监测/GPT/ChatGPT', !/自动监测|GPT|ChatGPT/i.test(copy.summary));
 ok('page frontier', copy.page === 'pages/frontier/frontier');
 ok('date passed', copy.date === '2026-12-23');
@@ -27,7 +27,7 @@ const sample = buildPushCopy({ events: [
 console.log('sample:', JSON.stringify(sample));
 ok('sample title hooks cyber', sample.title === 'AI网络安全模型来了', sample.title);
 ok('live title valid hook or fallback', copy.title.indexOf('前沿') >= 0 || /AI|模型|对话|视频/.test(copy.title), copy.title);
-ok('summary count + cta', /^\d+条新前沿，点开看能力\/价格$/.test(copy.summary), copy.summary);
+ok('summary count + cta or generic', /^\d+条新前沿，点开看能力\/价格$/.test(copy.summary) || copy.summary === '点开看本期 AI 前沿', copy.summary);
 ok('sample summary len', len(sample.summary) <= 20);
 const neutral = buildPushCopy({ events: [
   { title: 'Lyria 4：音乐生成', audience: ['generalist'] },

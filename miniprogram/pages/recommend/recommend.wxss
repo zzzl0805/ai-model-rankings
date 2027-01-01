@@ -1,4 +1,4 @@
-/* pages/recommend/recommend.wxss — Quiet Premium */
+
 page {
   background: var(--q-bg);
   color: var(--q-ink);
@@ -397,7 +397,7 @@ page {
   }
 }
 
-/* v2.14 Superdesign · Product System（recommend 覆写） */
+
 .sd-page-head { padding-top: 8px; padding-bottom: 2px; }
 .scene-card, .model-card, .result-header { border-radius: 16px; box-shadow: var(--q-card-shadow); }
 .scene-card { background: var(--q-surface); border: 1px solid var(--q-line); }
@@ -406,3 +406,10 @@ page {
 .scene-desc { font-size: 12px; line-height: 18px; }
 .compare-action { border-radius: 999px; }
 .budget-entry, .select-link { border-radius: 14px; }
+
+
+.sd-page-head{padding:6px 16px 0;}
+.scene-card{margin:0 0 8px;padding:10px 12px;border-radius:14px;}.model-card{margin:0 0 8px;padding:10px 12px;border-radius:14px;}.result-header{margin:8px 0 0;padding:10px 16px 0;border-radius:0;box-shadow:none;}
+.scene-name{font-size:14px;line-height:19px;}
+.model-name{font-size:14px;line-height:18px;}
+.model-meta,.model-provider,.result-reason{font-size:12px;line-height:17px;}

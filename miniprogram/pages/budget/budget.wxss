@@ -56,3 +56,7 @@ page { background: var(--q-bg); }
 .hero-title { font-size: 26px; line-height: 32px; letter-spacing: -0.5px; }
 .chip, .seg-on { border-radius: 999px; }
 .seg { border-radius: 12px; }
+
+
+.hero-title{font-size:22px;line-height:28px;letter-spacing:-0.3px;}
+.card,.anchor-card,.free-card,.result{border-radius:14px;}
