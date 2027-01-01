@@ -13,7 +13,7 @@ page{background:var(--q-lin-canvas);}
 .sd-brand-name{font-size:12px;line-height:16px;font-weight:600;color:var(--q-ink);letter-spacing:.2px;}
 .q-updated{display:inline-flex;align-items:center;gap:5px;flex-shrink:0;font-size:12px;line-height:16px;color:var(--q-muted);white-space:nowrap;}
 .sd-live-dot{width:5px;height:5px;border-radius:999px;background:var(--q-green);display:inline-block;}
-.lin-nav-right{display:flex;align-items:center;gap:4px;flex-shrink:0;}
+.lin-nav-right{display:flex;align-items:center;gap:4px;flex-shrink:0;margin-right:18px;}
 .lin-search{width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:8px;border:1px solid transparent;box-sizing:border-box;}
 .btn-hover{background:var(--q-lin-surface-3);}
 .q-ic-search{width:16px;height:16px;position:relative;display:block;flex-shrink:0;}
