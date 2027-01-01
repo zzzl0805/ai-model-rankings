@@ -201,3 +201,4 @@ page{background:var(--q-lin-canvas);}
 .list-head-left{flex-wrap:wrap;row-gap:2px;}
 .sd-list-head{row-gap:2px;}
 }
+.r-arrow{font-size:12px;line-height:16px;color:var(--q-muted);}

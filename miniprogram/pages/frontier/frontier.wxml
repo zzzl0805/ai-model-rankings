@@ -9,6 +9,8 @@
     </view>
     <view class="q-subrow">
       <text class="q-sub-left">公开来源 · 中文整理</text>
+      <view wx:if="{{segment !== 'radar'}}" class="q-statsline">来源 {{sourceLabel}} · 本期 {{eventCount}} 条 · {{productCount}} 个产品</view>
+      <view wx:else class="q-statsline">线索 {{leadCount}} 条 · 未官方核实</view>
     </view>
   </view>
 
@@ -17,8 +19,6 @@
       <view class="q-ic-search"></view>
       <text class="q-search-ph">搜模型、产品、能力</text>
     </view>
-    <view wx:if="{{segment !== 'radar'}}" class="q-statsline">本期 {{eventCount}} 条前沿 · {{productCount}} 个产品 · 来源 {{sourceLabel}}</view>
-    <view wx:else class="q-statsline">线索 {{leadCount}} 条 · 公开信号雷达 · 未官方核实</view>
 
     <view wx:if="{{segment !== 'radar' && wechatReminderEnabled && wechatTemplateId}}" class="reminder-bar {{wechatQuota > 0 ? 'on' : ''}}">
       <view class="reminder-copy">

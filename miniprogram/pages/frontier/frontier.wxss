@@ -6,14 +6,14 @@
 .q-weekly{ position:relative;padding:10px 0;font-size:12px;font-weight:600;color:var(--q-blue);white-space:nowrap;}
 .q-weekly::after{ content:"";position:absolute;left:-6px;right:-6px;top:-10px;bottom:-10px;}
 .q-datepill{ height:24px;padding:0 10px;border-radius:999px;background:var(--q-soft);color:var(--q-muted);font-size:12px;font-weight:600;display:inline-flex;align-items:center;white-space:nowrap;font-variant-numeric:tabular-nums;font-feature-settings:"tnum";}
-.q-subrow{ height:20px;display:flex;align-items:center;}
-.q-sub-left{ font-size:12px;line-height:18px;color:var(--q-ink-2);}
+.q-subrow{ height:20px;display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.q-sub-left{ flex-shrink:0;white-space:nowrap;font-size:12px;line-height:18px;color:var(--q-ink-2);}
 .q-content{ padding-bottom:8px;}
 .q-search{ margin:3px 16px 0;height:44px;padding:0 13px;border-radius:14px;background:var(--q-surface);border:1px solid var(--q-control);display:flex;align-items:center;gap:8px;box-sizing:border-box;}
 .q-ic-search{ width:15px;height:15px;border:1.7px solid var(--q-muted);border-radius:50%;position:relative;flex-shrink:0;box-sizing:border-box;}
 .q-ic-search::after{ content:"";position:absolute;width:6px;height:1.7px;border-radius:2px;background:var(--q-muted);right:-4px;bottom:-1px;transform:rotate(45deg);}
 .q-search-ph{ flex:1;min-width:0;font-size:12.5px;color:var(--q-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.q-statsline{ margin:8px 20px 0;font-size:12px;line-height:17px;color:var(--q-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.q-statsline{ flex:1 1 auto;min-width:0;margin:0;text-align:right;font-size:12px;line-height:17px;color:var(--q-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .reminder-bar{ margin:8px 16px 0;border:1px solid var(--q-line);min-height:52px;padding:8px 12px 8px 14px;border-radius:16px;background:var(--q-surface);box-shadow:var(--q-card-shadow);display:flex;align-items:center;justify-content:space-between;gap:10px;box-sizing:border-box;}
 .reminder-bar.on{ background:var(--q-blue-tint);border-color:var(--q-blue-border);}
 .reminder-copy{ min-width:0;}
@@ -227,7 +227,6 @@ page{ background:var(--q-lin-canvas);}
 .reminder-title{line-height:17px;}
 .reminder-sub{line-height:15px;margin-top:1px;}
 .reminder-btn{height:44px;padding:0 12px;}
-.q-statsline{margin:6px 16px 0;}
 .q-header{padding-bottom:4px;}
 .lead-card{margin-top:8px;}
 @media (max-width: 340px){

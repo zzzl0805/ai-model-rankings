@@ -272,7 +272,8 @@
         "R-018",
         "R-019",
         "R-024",
-        "R-025"
+        "R-025",
+        "R-027"
       ],
       "gaps": [
         "xAI/Meta AI/Zhipu/ERNIE/Hunyuan 暂无可稳定公开抓取源；Qwen RSS 停更，仅 HF/lead 候选",
@@ -353,7 +354,8 @@
         "R-023",
         "R-024",
         "R-025",
-        "R-026"
+        "R-026",
+        "R-027"
       ],
       "gaps": [
         "搜一搜搜索词/曝光/点击无 API，只有少量 no_data 快照",
@@ -428,7 +430,8 @@
         "R-023",
         "R-024",
         "R-025",
-        "R-026"
+        "R-026",
+        "R-027"
       ],
       "gaps": [
         "审核驳回原因尚未结构化回写到 registry",
@@ -476,7 +479,8 @@
         "R-023",
         "R-024",
         "R-025",
-        "R-026"
+        "R-026",
+        "R-027"
       ],
       "gaps": [
         "L4 真实指标回写仍需人工/后台快照",
@@ -1646,6 +1650,54 @@
       "baseline": "v2.21 排行页控件比例已调；首屏主卡来源重复、副标/kicker 重复国产优先、二级头部与列表头重复完整榜单、dim 重复类目；包体 2,076,063B/headroom 21,089B",
       "verification": "按新门禁：product-lead 路由 + role-ui-designer/ui-design-system/ux-ui-review/ai-product-eval 证据；Review approve_with_changes（0 blocker，建议全部采纳）；实现仅 index.wxml 文案/表达式、index.js by 一行、index.wxss 末尾 320 两条；Post-review pass（0 must_fix）；check_ai_handoff 82/superdesign 191/quiet/visual/package 2,076,150B/headroom 21,002；quick 21/21（20270101T064010Z）、full 27/27（20270101T064013Z）；`reports/ui-qa/v2.23.json`（390/320、截图、measurements、contrast、golden waiver、postReview pass）；`check_skill_evidence 2.23.0` 待验证；320 仅静态；未上传/未提审。",
       "reviewAfter": "用户 390/320 真机看文案去重与列表头；确认后按同一路由继续选型/我的；上传唯一入口 scripts/release.sh 2.24.0 需用户明确允许；不提交审核。"
+    },
+    {
+      "id": "R-027",
+      "title": "v2.24 首页 + 前沿页信息层级与可点性优化",
+      "goalIds": [
+        "G-001",
+        "G-002",
+        "G-005"
+      ],
+      "capabilityIds": [
+        "C-001",
+        "C-003",
+        "C-005",
+        "C-006"
+      ],
+      "status": "implemented",
+      "implementation": [
+        "docs/features/v2.24-home-frontier-polish.md",
+        "docs/reviews/v2.24-home-frontier-polish.md",
+        "docs/product/2027-01-01-home-frontier-v2.24.md",
+        "miniprogram/pages/frontier/frontier.wxml",
+        "miniprogram/pages/frontier/frontier.wxss",
+        "miniprogram/pages/index/index.wxml",
+        "miniprogram/pages/index/index.wxss",
+        "scripts/check_frontier_ui.js",
+        "scripts/check_frontier_radar.js",
+        "scripts/check_superdesign_ui.js",
+        "reports/ui-qa/v2.24.json"
+      ],
+      "tests": [
+        "frontier-ui",
+        "superdesign-ui",
+        "quiet-ui",
+        "wechat-ai-handoff",
+        "visual-tokens",
+        "goal-smoke",
+        "regression-runner-contract"
+      ],
+      "releaseEvidence": [
+        "docs/features/v2.24-home-frontier-polish.md",
+        "docs/reviews/v2.24-home-frontier-polish.md",
+        "reports/ui-qa/v2.24.json",
+        "reports/regression/latest-quick.json",
+        "reports/regression/latest-full.json"
+      ],
+      "baseline": "v2.23 排行页；前沿 lead-card top 325；首页次选无 chevron；包体 2,076,228B/headroom 20,924B",
+      "verification": "product-lead 路由：product-change-loop, role-ui-designer, ui-design-system, ux-ui-review；Review 设计/工程 approve_with_changes + 红队 R1 reject→R2 approve（N/N 0 blocker）；实现：前沿 statsline 入 q-subrow（来源前置/radar else/旧 margin 删除）lead top 325→302（-23）；首页 r-arrow 在 r-k 内 2 处不挤 meta；Post-review pass（0 must_fix）；check_frontier_ui/radar/superdesign 192/quiet/visual/handoff 82/package 2,076,444B/headroom 20,708；quick 21/21（20270101T065436Z）、full 27/27（20270101T065439Z）；QA v2.24（390/320、screenshots、measurements、contrast、golden waiver、postReview pass）；`check_skill_evidence 2.24.0` 待验证；320 仅静态/341–375 未抽查；未上传/未提审。",
+      "reviewAfter": "用户 390/320/375 真机确认前沿 header 统计行、首页 02/03 chevron；按同一路由继续选型/我的；上传唯一入口 scripts/release.sh 需用户明确允许；不提交审核。"
     }
   ],
   "decisions": [

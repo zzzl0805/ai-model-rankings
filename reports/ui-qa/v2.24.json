@@ -1,0 +1,81 @@
+{
+  "version": "v2.24",
+  "skills": [
+    "role-ui-designer",
+    "ui-design-system",
+    "ux-ui-review"
+  ],
+  "viewports": {
+    "390": "devtools-screenshot-rect (2027-01-01)",
+    "320": "static (media max-width 340: q-sub-left nowrap, q-statsline flex ellipsis, p-row r-meta wrap; no new media block)"
+  },
+  "screenshots": [
+    "/tmp/v224-390-frontier.png",
+    "/tmp/v224-390-home2.png"
+  ],
+  "measurements": [
+    {
+      "screen": "frontier",
+      "element": "q-subrow",
+      "top": 83,
+      "bottom": 103,
+      "height": 20,
+      "note": "statsline moved into header subrow"
+    },
+    {
+      "screen": "frontier",
+      "element": "q-statsline",
+      "top": 85,
+      "bottom": 102,
+      "text": "来源 云端 · 本期 5 条 · 19 个产品",
+      "text_align": "right"
+    },
+    {
+      "screen": "frontier",
+      "element": "q-search",
+      "top": 111,
+      "bottom": 155
+    },
+    {
+      "screen": "frontier",
+      "element": "lead-card",
+      "top": 302,
+      "previous_top": 325,
+      "delta": -23
+    },
+    {
+      "screen": "frontier",
+      "element": "radar statsline",
+      "text": "线索 N 条 · 未官方核实 (WXML static/radar branch)"
+    },
+    {
+      "screen": "home",
+      "element": "p-row 02",
+      "top": 466,
+      "meta": "OpenAI · 1050K · ≈¥53.4/¥267.1/M · 代理 (not truncated)"
+    },
+    {
+      "screen": "home",
+      "element": "r-arrow",
+      "note": "inside r-k: 文本 Elo › / 编程 Elo ›; 2 occurrences; no extra flex width"
+    },
+    {
+      "screen": "frontier",
+      "element": "320 static q-subrow",
+      "note": "left 公开来源·中文整理 nowrap ~105px; right flex 1 1 auto min-width 0 ellipsis; sourceLabel first (本地种子 visible, tail may ellipsis ~12px); no wrap; required fields retained"
+    }
+  ],
+  "contrast": {
+    "ink/canvas": "16.97",
+    "muted/surface1": "5.78",
+    "accentText/surface2": "5.78",
+    "accentText/accentSoft": "5.32",
+    "white/accent": "4.70",
+    "control/surface1": "4.45"
+  },
+  "golden": {
+    "status": "waiver",
+    "reason": "visual_style_golden baseline 仍为 v2.10（未重写）；本轮仅信息层级/文案/容器排布（无 token/配色/字号变化）；发版前按 release 清单重录/实跑"
+  },
+  "postReview": "pass"
+}

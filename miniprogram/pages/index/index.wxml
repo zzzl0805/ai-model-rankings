@@ -62,7 +62,7 @@
             <view class="r-name-line"><text class="r-name">{{curatedPicks.global.baseName}}</text><text wx:if="{{curatedPicks.global.variant}}" class="r-variant">({{curatedPicks.global.variant}})</text></view>
             <view class="r-meta"><text class="r-meta-rest">{{curatedPicks.global.metaRest}}</text><text class="r-meta-fix">{{curatedPicks.global.metaFix}}</text></view>
           </view>
-          <view class="r-right"><text class="r-elo">{{curatedPicks.global.elo}}</text><text class="r-k">{{curatedPicks.global.eloLabel}}</text></view>
+          <view class="r-right"><text class="r-elo">{{curatedPicks.global.elo}}</text><text class="r-k">{{curatedPicks.global.eloLabel}}<text class="r-arrow" aria-hidden="true"> ›</text></text></view>
         </view>
         <view wx:if="{{curatedPicks.coding}}" class="p-row" bindtap="onModelTap" data-name="{{curatedPicks.coding.name}}" hover-class="row-hover" aria-role="button" aria-label="查看 {{curatedPicks.coding.baseName}} 详情">
           <text class="r-idx">0{{curatedPicks.codingIndex}}</text>
@@ -71,7 +71,7 @@
             <view class="r-name-line"><text class="r-name">{{curatedPicks.coding.baseName}}</text><text wx:if="{{curatedPicks.coding.variant}}" class="r-variant">({{curatedPicks.coding.variant}})</text></view>
             <view class="r-meta"><text class="r-meta-rest">{{curatedPicks.coding.metaRest}}</text><text class="r-meta-fix">{{curatedPicks.coding.metaFix}}</text></view>
           </view>
-          <view class="r-right"><text class="r-elo">{{curatedPicks.coding.elo}}</text><text class="r-k">{{curatedPicks.coding.eloLabel}}</text></view>
+          <view class="r-right"><text class="r-elo">{{curatedPicks.coding.elo}}</text><text class="r-k">{{curatedPicks.coding.eloLabel}}<text class="r-arrow" aria-hidden="true"> ›</text></text></view>
         </view>
       </view>
 

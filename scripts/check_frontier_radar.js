@@ -130,6 +130,7 @@ const wxml = fs.readFileSync(path.join(ROOT, 'miniprogram/pages/frontier/frontie
 const js = fs.readFileSync(path.join(ROOT, 'miniprogram/pages/frontier/frontier.js'), 'utf8');
 ok('wxml radar segment + copy', wxml.indexOf('data-segment="radar"') >= 0 && wxml.indexOf('线索雷达') >= 0 && wxml.indexOf('未经官方回源确认') >= 0 && wxml.indexOf('不代表官方发布') >= 0 && wxml.indexOf('不构成投资建议') >= 0);
 ok('wxml radar hides official stats/search/reminder/lenses', /wx:if="\{\{segment !== 'radar'\}\}" class="q-search"/.test(wxml) && wxml.indexOf("segment !== 'radar' && wechatReminderEnabled") >= 0 && /wx:if="\{\{segment !== 'radar'\}\}" class="lenses"/.test(wxml) && /wx:if="\{\{segment !== 'radar'\}\}" class="pillrow"/.test(wxml));
+ok('wxml radar hides official statsline and shows lead stats', /wx:if="\{\{segment !== 'radar'\}\}" class="q-statsline"/.test(wxml) && /wx:else class="q-statsline">线索 \{\{leadCount\}\} 条 · 未官方核实/.test(wxml) && /class="q-statsline">来源 \{\{sourceLabel\}\} · 本期 \{\{eventCount\}\} 条 · \{\{productCount\}\} 个产品/.test(wxml));
 ok('wxml q-subtip hidden in radar', /segment !== 'radar' && onlySubscribed && !subscribedLenses.length/.test(wxml));
 ok('wxml product block explicit elif', wxml.indexOf('wx:elif="{{segment === \'lib\'}}"') >= 0);
 const radarTail = wxml.slice(wxml.indexOf('class="lead-list"'), wxml.indexOf('class="q-foot"'));
