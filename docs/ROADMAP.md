@@ -226,3 +226,8 @@
 ## v2.19.0 — Linear Light 雾白首页配色（2027-01-01 已上传体验版，未提审）
 
 - 用户反馈 v2.18 近黑太深；首页换 Linear Light 雾白（#F7F8FA 画布/白卡/淡紫主卡/墨字/lavender 单一强调），无渐变阴影；tabBar 浅色 accent + lavender 选中图标；region-toggle linear；删 8 深色图标；仅首页配色，不改数据/版式/二级功能；Post-review 3 轮 fail 2→fail 1→pass（0 must_fix）；已上传体验版 v2.19.0（commit 4ec5aea；27 gates 全过含 check_pages 82/82 + health_check --cloud；TOTAL 2,048,092B/main 1,815,092B）；未提审；待 MP 后台设为体验版。
+
+
+## v2.20.0 — 前沿页面 Linear Light 统一（2027-01-01 代码完成，未上传）
+
+- 仅 frontier 页面级 Linear Light：lead 淡紫卡、白卡 hairline、无渐变阴影、reminder accent CTA、中性 seg；tabBar home accent+lav 图标精确恢复；门禁/回归/390 实测通过；未上传/未提审；Post-review 3 轮 fail 2→fail 1→pass（0 must_fix）；未上传/未提审。

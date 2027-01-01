@@ -354,8 +354,23 @@ nav.length = 0;
 fr.openEvent({ currentTarget: { dataset: { id: 'agent_0' } } });
 ok('frontier openEvent ignores fallback agent id', nav.length === 0);
 // onShow persists agent view (subscription promise async rejects -> catch)
+chrome.tabStyle.length = 0; chrome.tabItem.length = 0;
 fr.onShow();
 ok('frontier onShow keeps agent rows', fr.data.filteredEvents.length === 5);
+ok('frontier onShow home tabBar accent+lav icons', chrome.tabStyle.length === 1 && chrome.tabStyle[0].selectedColor === '#4B55B8' && chrome.tabStyle[0].backgroundColor === '#FFFFFF' && chrome.tabStyle[0].borderStyle === 'white' && chrome.tabItem.length === 4 && chrome.tabItem.every(function(it,i){ return it.index === i && it.selectedIconPath === 'assets/icons/tab-' + ['rank','frontier','recommend','mine'][i] + '-lav.png'; }));
+chrome.tabStyle.length = 0; chrome.tabItem.length = 0;
+fr.onHide();
+ok('frontier onHide restores app.json light tabBar', chrome.tabStyle.length === 1 && chrome.tabStyle[0].selectedColor === '#225E8E' && chrome.tabStyle[0].backgroundColor === '#FCFEFD' && chrome.tabItem.length === 4 && chrome.tabItem[1].selectedIconPath === 'assets/icons/tab-frontier-gold.png');
+chrome.tabStyle.length = 0; chrome.tabItem.length = 0;
+fr.onUnload();
+ok('frontier onUnload restores light tabBar', chrome.tabStyle.length === 1 && chrome.tabStyle[0].selectedColor === '#225E8E');
+(function(){
+  var saved = { s: wx.setTabBarStyle, i: wx.setTabBarItem };
+  delete wx.setTabBarStyle; delete wx.setTabBarItem;
+  var threw = false; try { fr.onShow(); fr.onHide(); fr.onUnload(); } catch (e) { threw = true; }
+  wx.setTabBarStyle = saved.s; wx.setTabBarItem = saved.i;
+  ok('frontier tabBar APIs missing do not throw', !threw);
+})();
 // segment switch clears agent view and restores normal products/leads
 fr.setSegment({ currentTarget: { dataset: { segment: 'lib' } } });
 ok('frontier setSegment restores normal products list', !fr._agentFrontier && fr.data.segment === 'lib' && fr.data.filteredProducts.length > 0, String(fr.data.filteredProducts.length));

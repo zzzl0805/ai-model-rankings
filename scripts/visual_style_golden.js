@@ -12,7 +12,7 @@ const path = require('path');
 const { spawnSync } = require('child_process');
 const ROOT = path.resolve(__dirname, '..');
 const BASELINE_PATH = path.join(ROOT, 'testing/baselines/visual_style_baseline.json');
-const SHOT_DIR = '/tmp/ai-ui-shots-v2.19';
+const SHOT_DIR = '/tmp/ai-ui-shots-v2.20';
 const LEGACY_REMOVED_KEYS = ['index.featurepill', 'index.today', 'index.eloColor', 'index.filterBorder', 'index.headerBgImage', 'index.pageBg'];
 const WRITE = process.argv.includes('--write-baseline');
 const SELFTEST = process.argv.includes('--self-test');
@@ -31,7 +31,7 @@ const RGB = {
   bg: colorToRgb('#EEF3F5'), surface: colorToRgb('#FCFEFD'), soft: colorToRgb('#E4EEF1'), ink: colorToRgb('#17282E'),
   ink2: colorToRgb('#40555C'), muted: colorToRgb('#556B72'), line: colorToRgb('#D7E4E8'), control: colorToRgb('#6E878E'),
   blue: colorToRgb('#225E8E'), blueActive: colorToRgb('#184A70'), blueSoft: colorToRgb('#E3EEF5'), blueBorder: colorToRgb('#C3D8E7'), greenSoft: colorToRgb('#E4F2EC'), onBlue: colorToRgb('#FFFFFF'), amber: colorToRgb('#B45309'),
-  linCanvas: colorToRgb('#F7F8FA'), linSurface: colorToRgb('#FFFFFF'), linSurface2: colorToRgb('#F1F3FF'), linInk: colorToRgb('#14161F'), linMuted: colorToRgb('#5E6675'), linControl: colorToRgb('#6E788A'), linHairline: colorToRgb('#E4E7EE'), linHairlineStrong: colorToRgb('#CFD4DF'), linAccent: colorToRgb('#5E6AD2'), linOnAccent: colorToRgb('#FFFFFF'), linAccentText: colorToRgb('#4B55B8')
+  linCanvas: colorToRgb('#F7F8FA'), linSurface: colorToRgb('#FFFFFF'), linSurface2: colorToRgb('#F1F3FF'), linInk: colorToRgb('#14161F'), linMuted: colorToRgb('#5E6675'), linControl: colorToRgb('#6E788A'), linHairline: colorToRgb('#E4E7EE'), linHairlineStrong: colorToRgb('#CFD4DF'), linAccent: colorToRgb('#5E6AD2'), linOnAccent: colorToRgb('#FFFFFF'), linAccentText: colorToRgb('#4B55B8'), linAccentSoft: colorToRgb('#E7E9FF'), linSurface3: colorToRgb('#EEF0F5')
 };
 
 function canWriteBaseline(fails) { return fails.length === 0; }
@@ -98,7 +98,7 @@ if (SELFTEST) {
     let n = 0;
     for (const sel of selectors) {
       const arr = await q(sel, ['background-color']);
-      arr.forEach(function (e) { if (e['background-color'] === RGB.blue || e['background-color'] === RGB.blueActive || e['background-color'] === RGB.linAccent) n++; });
+      arr.forEach(function (e) { if (e['background-color'] === RGB.blue || e['background-color'] === RGB.blueActive || e['background-color'] === RGB.linAccent || e['background-color'] === RGB.linAccentText) n++; });
     }
     return n;
   }
@@ -174,15 +174,15 @@ if (SELFTEST) {
     // 2. frontier
     page = await mp.switchTab('/pages/frontier/frontier'); await page.waitFor(900);
     await shot('02-frontier');
-    pg = await styleOf('.page', ['background-color']); ok('frontier page bg', pg && pg['background-color'] === RGB.bg, JSON.stringify(pg)); record('frontier.pageBg', pg && pg['background-color']);
-    hd = await styleOf('.q-header', ['background-image']); ok('frontier header gradient', hd && /linear-gradient/.test(hd['background-image'] || ''), hd && hd['background-image']); record('frontier.headerBgImage', hd && hd['background-image']);
-    let lead = await styleOf('.lead-card', ['background-color', 'border-top-color', 'border-radius']);
-    ok('frontier lead card border + radius', lead && lead['border-top-color'] === RGB.line && parseFloat(lead['border-radius']) >= 14, JSON.stringify(lead)); record('frontier.leadCard', lead);
+    pg = await styleOf('.page', ['background-color', 'color']); ok('frontier page bg Linear Light', pg && pg['background-color'] === RGB.linCanvas && pg.color === RGB.linInk, JSON.stringify(pg)); record('frontier.pageBg', pg && pg['background-color']);
+    hd = await styleOf('.q-header', ['background-image']); ok('frontier header flat no gradient', hd && (hd['background-image'] || 'none') === 'none', JSON.stringify(hd)); record('frontier.headerBgImage', hd && hd['background-image']);
+    let lead = await styleOf('.lead-card', ['background-color', 'border-top-color', 'border-radius', 'box-shadow']);
+    ok('frontier lead card soft lavender + hairline + no shadow', lead && lead['background-color'] === RGB.linSurface2 && lead['border-top-color'] === RGB.linHairlineStrong && (lead['box-shadow'] || 'none') === 'none' && parseFloat(lead['border-radius']) >= 14, JSON.stringify(lead)); record('frontier.leadCard', lead);
     let qp = await styleOf('.q-pill.on', ['background-color', 'color', 'border-top-color']);
-    ok('frontier active pill soft blue', qp && qp['background-color'] === RGB.blueSoft && qp.color === RGB.blue && qp['border-top-color'] === RGB.blue, JSON.stringify(qp)); record('frontier.pillOn', qp);
+    ok('frontier active pill soft lavender', qp && qp['background-color'] === RGB.linAccentSoft && qp.color === RGB.linAccentText && qp['border-top-color'] === RGB.linAccentText, JSON.stringify(qp)); record('frontier.pillOn', qp);
     try { await page.callMethod('onToggleOnlySubscribed'); await sleep(250); } catch (e) {}
     let os = await styleOf('.q-onlysub.on', ['background-color', 'color', 'border-top-color']);
-    ok('frontier onlysub on soft blue', os && os['background-color'] === RGB.blueSoft && os.color === RGB.blue && os['border-top-color'] === RGB.blue, JSON.stringify(os)); record('frontier.onlySubOn', os);
+    ok('frontier onlysub on soft lavender', os && os['background-color'] === RGB.linAccentSoft && os.color === RGB.linAccentText && os['border-top-color'] === RGB.linAccentText, JSON.stringify(os)); record('frontier.onlySubOn', os);
     try { await page.callMethod('onToggleOnlySubscribed'); await sleep(200); } catch (e) {}
     ok('frontier solid-blue CTA count <= 1', (await solidBlueCount(['.q-pill.on', '.q-onlysub.on', '.reminder-btn'])) <= 1);
     await overflowCheck('frontier', sys);
@@ -299,7 +299,7 @@ if (SELFTEST) {
       ok('baseline write preconditions', canWriteBaseline(fails) && isStandardEnv(observed.env) && missingOld.length === 0, JSON.stringify({ fails: fails.length, env: observed.env, missingOld: missingOld }));
       if (canWriteBaseline(fails) && isStandardEnv(observed.env) && missingOld.length === 0) {
         fs.mkdirSync(path.dirname(BASELINE_PATH), { recursive: true });
-        fs.writeFileSync(BASELINE_PATH, JSON.stringify({ meta: { version: '2.18.0', writtenAt: new Date().toISOString(), note: 'runtime computed style golden (automator); screenshots /tmp/ai-ui-shots-v2.18 (not committed)', env: observed.env }, checks: observed }, null, 2) + '\n');
+        fs.writeFileSync(BASELINE_PATH, JSON.stringify({ meta: { version: '2.20.0', writtenAt: new Date().toISOString(), note: 'runtime computed style golden (automator); screenshots /tmp/ai-ui-shots-v2.20 (not committed)', env: observed.env }, checks: observed }, null, 2) + '\n');
         console.log('BASELINE_WRITTEN ' + path.relative(ROOT, BASELINE_PATH));
       }
     } else {

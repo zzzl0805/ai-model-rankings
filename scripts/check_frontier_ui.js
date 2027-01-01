@@ -28,6 +28,9 @@ ok('wxss uses Quiet Premium tokens', wxss.indexOf('var(--q-bg') >= 0 && wxss.ind
 ok('wxss no dark masthead', !/#0F172A|#0B1220|#F3F6FB/.test(wxss));
 ok('wxss has quiet card/lead hierarchy', wxss.indexOf('.card') >= 0 && wxss.indexOf('.lead-card') >= 0 && wxss.indexOf('.lead-title') >= 0);
 ok('wxss has hero and card hierarchy', wxss.indexOf('.lead-card') >= 0 && wxss.indexOf('.lead-title') >= 0 && wxss.indexOf('.card') >= 0);
+ok('wxss lens text tabs transparent + 44 box model + empty flat', /\.lens\s*\{[^}]*background:\s*transparent/.test(wxss) && /\.lens\s*\{[^}]*border-radius:\s*0/.test(wxss) && /\.lens\s*\{[^}]*display:\s*inline-flex/.test(wxss) && /\.lens\s*\{[^}]*box-sizing:\s*border-box/.test(wxss) && /\.lens\s*\{[^}]*min-height:\s*44px/.test(wxss) && /\.lens\s*\{[^}]*padding:\s*0/.test(wxss) && /\.q-empty\s*\{[^}]*border:\s*0/.test(wxss));
+ok('wxss Linear Light page remap + flat no shadow', /\.page\s*\{[^}]*--q-bg:\s*var\(--q-lin-canvas\)/.test(wxss) && /--q-grad-hero:\s*var\(--q-lin-canvas\)/.test(wxss) && /--q-card-shadow:\s*none/.test(wxss) && /--q-cta-shadow:\s*none/.test(wxss) && /\.lead-card\s*\{[^}]*background:\s*var\(--q-lin-surface-2\)/.test(wxss) && /\.reminder-btn\s*\{[^}]*background:\s*var\(--q-lin-accent\)/.test(wxss));
+ok('js tabbar home accent + restore', js.indexOf("selectedColor: '#4B55B8'") >= 0 && js.indexOf("backgroundColor: '#FFFFFF'") >= 0 && js.indexOf("-lav.png") >= 0 && /onShow:\s*function\s*\(\)\s*\{\s*applyTabTheme\(true\)/.test(js) && /onHide:\s*function\s*\(\)\s*\{\s*restoreTabTheme\(\)/.test(js) && /onUnload:\s*function\s*\(\)\s*\{\s*restoreTabTheme\(\)/.test(js));
 ok('wxss no serif legacy', !/Songti SC|STSong/.test(wxss));
 ok('wxss braces balanced', (wxss.match(/\{/g) || []).length === (wxss.match(/\}/g) || []).length);
 const cssBody = wxss.replace(/\/\*[\s\S]*?\*\//g, '');

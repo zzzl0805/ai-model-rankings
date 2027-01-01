@@ -4,6 +4,25 @@ var source = require('../../utils/frontier-source.js');
 var subscription = require('../../utils/subscription.js');
 var handoffUtil = require('../../utils/agent-handoff.js');
 
+var TAB_LIGHT = { color: '#556B72', selectedColor: '#225E8E', backgroundColor: '#FCFEFD', borderStyle: 'white' };
+var TAB_HOME = { color: '#5E6675', selectedColor: '#4B55B8', backgroundColor: '#FFFFFF', borderStyle: 'white' };
+var TAB_ICONS = [
+  { index: 0, name: 'rank' }, { index: 1, name: 'frontier' },
+  { index: 2, name: 'recommend' }, { index: 3, name: 'mine' }
+];
+function safeCall(fn, arg) { try { if (typeof fn === 'function') fn(arg); } catch (e) {} }
+function applyTabTheme(home) {
+  if (typeof wx === 'undefined') return;
+  var style = home ? TAB_HOME : TAB_LIGHT;
+  safeCall(wx.setTabBarStyle, Object.assign({}, style, { success: function () {}, fail: function () {} }));
+  TAB_ICONS.forEach(function (it) {
+    var icon = 'assets/icons/tab-' + it.name + '.png';
+    var on = home ? ('assets/icons/tab-' + it.name + '-lav.png') : ('assets/icons/tab-' + it.name + '-gold.png');
+    safeCall(wx.setTabBarItem, { index: it.index, iconPath: icon, selectedIconPath: on, success: function () {}, fail: function () {} });
+  });
+}
+function restoreTabTheme() { applyTabTheme(false); }
+
 Page({
   data: {
     updated: '',
@@ -105,6 +124,7 @@ Page({
     this.load();
   },
   onShow: function () {
+    applyTabTheme(true);
     if (this.consumeAgentHandoff(null)) return;
     if (this._agentFrontier) {
       this.renderAgentFrontier();
@@ -120,6 +140,14 @@ Page({
     this.load();
     this.loadSubscription();
   },
+  onHide: function () {
+    restoreTabTheme();
+  },
+
+  onUnload: function () {
+    restoreTabTheme();
+  },
+
   onCloudDataReady: function () { this.load(); this.loadSubscription(); },
   loadSubscription: function () {
     var that = this;
