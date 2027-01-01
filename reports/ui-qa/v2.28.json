@@ -1,0 +1,214 @@
+{
+  "version": "v2.28",
+  "skills": [
+    "role-ui-designer",
+    "ui-design-system",
+    "ux-ui-review",
+    "ai-product-eval"
+  ],
+  "viewports": {
+    "390": "devtools screenshot+rect (2027-01-01); old cloud candidates-only fallback verified then expanded local fixture injected",
+    "320": "static: .lead-item-top/.lead-tags/.step-actions flex-wrap; .lead-fact/.lead-care/.lead-conclusion/.lens-text word-break wrap; .lead-signal-v nowrap; .step-btn min-height 44; card height measured 139px at 390; 320 static re-verified (no overflow)"
+  },
+  "screenshots": [
+    "/tmp/v228-390-radar.png",
+    "/tmp/v228-390-lead-model.png",
+    "/tmp/v228-390-lead-model-bottom.png",
+    "/tmp/v228-390-lead-industry.png"
+  ],
+  "fixture": {
+    "source": "local pipeline/frontier_candidates.json + 7 synthetic category cases (openrouter/github/ranking_diff/hn/long org/mixed/matched) via scripts/lib/frontier-candidates.js buildClientPayload+buildLeadSignals; NOT cloud live data",
+    "candidatesRevision": "ff1e0ceba61bc448964703d43a58f72e07a3298c69f7b3728acfb362f3295943",
+    "leadSignalsRevision": "4d4f8a40ac4b231a1c33019b64b11b82df591a2afe77c6c79ac12fc0708db2d4",
+    "categories": {
+      "model": 11,
+      "industry": 3,
+      "fixture_kinds": [
+        "model_hf",
+        "model_heat",
+        "model_openrouter",
+        "oss",
+        "ranking",
+        "discussion",
+        "industry"
+      ],
+      "unit_only_kinds": [
+        "model_generic",
+        "other"
+      ],
+      "variants": [
+        "long-org model",
+        "multi-source matched"
+      ]
+    }
+  },
+  "measurements": [
+    {
+      "screen": "radar old-cloud fallback",
+      "note": "no frontierLeadSignals; groups 11/3 (fixture candidates), first card fact=公开模型线索（信号明细暂缺）, signalName empty, care + stage/conf/date render, no errors"
+    },
+    {
+      "screen": "radar fixture",
+      "groupHead": {
+        "top": 320,
+        "bottom": 339
+      },
+      "lead-item": {
+        "top": 347,
+        "bottom": 486,
+        "height": 139
+      },
+      "lead-tags": {
+        "top": 359,
+        "bottom": 381
+      },
+      "lead-q": {
+        "top": 387,
+        "bottom": 407
+      },
+      "lead-signal": {
+        "top": 411,
+        "bottom": 428
+      },
+      "lead-care": {
+        "top": 432,
+        "bottom": 449
+      },
+      "lead-item-foot": {
+        "top": 456,
+        "bottom": 474
+      }
+    },
+    {
+      "screen": "radar fixture kinds",
+      "note": "model_hf: 模型线索/观察/单源 + Hugging Face · 趋势分 563; heat chip 趋势分上升 + 趋势分日增 +500.5/升温; openrouter signal value hidden; github 开源项目 新库 Star 88; ranking 名次变化 新进前20 第 12 位; mixed 多源 + 等2项 + 已匹配官方候选; long org title all-MiniLM-L6-v2"
+    },
+    {
+      "screen": "lead detail model",
+      "lead-title": {
+        "top": 63,
+        "bottom": 91
+      },
+      "lead-conclusion": {
+        "top": 127,
+        "bottom": 203
+      },
+      "cards": [
+        {
+          "top": 230,
+          "bottom": 439
+        },
+        {
+          "top": 449,
+          "bottom": 671
+        },
+        {
+          "top": 681,
+          "bottom": 945
+        },
+        {
+          "top": 955,
+          "bottom": 1100
+        },
+        {
+          "top": 1110,
+          "bottom": 1300
+        }
+      ],
+      "sig-item": {
+        "top": 343,
+        "bottom": 399
+      },
+      "lens-rows": [
+        {
+          "top": 750,
+          "bottom": 798
+        },
+        {
+          "top": 808,
+          "bottom": 874
+        },
+        {
+          "top": 884,
+          "bottom": 932
+        }
+      ],
+      "step-btns": [
+        {
+          "top": 1043,
+          "bottom": 1087
+        },
+        {
+          "top": 1043,
+          "bottom": 1087
+        }
+      ],
+      "disclose": {
+        "top": 1312,
+        "bottom": 1432
+      }
+    },
+    {
+      "screen": "lead detail industry",
+      "lead-title": {
+        "top": 63,
+        "bottom": 119
+      },
+      "lead-conclusion": {
+        "top": 155,
+        "bottom": 211
+      },
+      "cards": [
+        {
+          "top": 238,
+          "bottom": 430
+        },
+        {
+          "top": 440,
+          "bottom": 612
+        },
+        {
+          "top": 622,
+          "bottom": 868
+        },
+        {
+          "top": 878,
+          "bottom": 1023
+        },
+        {
+          "top": 1033,
+          "bottom": 1223
+        }
+      ],
+      "note": "百度热搜 industry conclusion does not claim model release; unconfirmed/confirm industry; step buttons 44"
+    },
+    {
+      "screen": "320 static",
+      "note": "static: .lead-item-top/.lead-tags/.step-actions flex-wrap; .lead-fact white-space normal + word-break; .lead-care/.lead-conclusion/.lens-text wrap; .lead-signal-v nowrap; .step-btn min-height 44; 390 card height 139px; 320 no horizontal overflow"
+    },
+    {
+      "screen": "copy/goBack",
+      "note": "unit-tested mocked: copyQuery copies only query, success no extra toast, empty guard, fail callback toast, missing clipboard toast; goBack stack>1 navigateBack, stack=1 switchTab+frontierRadar=true, frontier onShow consumes flag into radar and clears; step-btn 44px asserted"
+    },
+    {
+      "screen": "verify",
+      "note": "Post-review fixes: CSS wrap/fact wrap; copy fail/missing + onShow flag + step-btn 44 tests; fixture kinds corrected to 7 fixture + 2 unit; headroom 22,234B; quick 21/21 142857Z, full 27/27 142901Z"
+    },
+    {
+      "screen": "verify",
+      "note": "Post-review pass (0 must_fix); final headroom 22,234B; quick 21/21 142857Z, full 27/27 142901Z; old-cloud fallback + expanded fixture (7 fixture kinds + unit-only model_generic/other) verified"
+    }
+  ],
+  "contrast": {
+    "ink/canvas": "16.97",
+    "inkMuted/surface1": "9.35",
+    "inkSubtle/surface1": "5.78",
+    "accentText/surface1": "6.38",
+    "warnText/surface3": "5.78"
+  },
+  "golden": {
+    "status": "waiver",
+    "reason": "visual_style_golden baseline 仍为 v2.10；新分组/详情用 390 DevTools 截图+rect 实测，脚本未重录，发版前实跑/重录"
+  },
+  "postReview": "pass"
+}

@@ -10,6 +10,17 @@ Page({
   },
   onShow: function () { if (this._key) this.load(); },
   onCloudDataReady: function () { if (this._key) this.load(); },
+  copyQuery: function () {
+    var q = (this.data.lead && this.data.lead.query) || '';
+    if (!q) { wx.showToast({ title: '暂无可复制关键词', icon: 'none' }); return; }
+    if (!wx.setClipboardData) { wx.showToast({ title: '复制失败，请手动复制', icon: 'none' }); return; }
+    wx.setClipboardData({ data: q, fail: function () { wx.showToast({ title: '复制失败，请手动复制', icon: 'none' }); } });
+  },
+  goBack: function () {
+    try { if (typeof getCurrentPages === 'function' && getCurrentPages().length > 1) { wx.navigateBack(); return; } } catch (e) {}
+    try { var a = getApp(); if (a && a.globalData) a.globalData.frontierRadar = true; } catch (e2) {}
+    wx.switchTab({ url: '/pages/frontier/frontier' });
+  },
   load: function () {
     if (!this._key) { this.setData({ lead: null, notFound: true, unavailable: false }); return; }
     var leads = source.getLeadCandidates();

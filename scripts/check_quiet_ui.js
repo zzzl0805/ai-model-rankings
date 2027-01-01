@@ -32,7 +32,7 @@ const QP_CSS = [
 const FIXED_COPY = {
   'miniprogram/pages/frontier/frontier.wxml': [
     '内容依据公开来源与合成研究假设，不是真人访谈；价格为页面快照，以官方为准；开源不等于免费或可商用；复制地址不跳转；投资人仅展示市场信号，不构成投资建议；AI 辅助整理/翻译，官方观点不代表本站立场。',
-    '仅展示信号关键词、来源、信号指标与信号分；不展示媒体正文、不采集用户搜索词、不触发订阅提醒。',
+    '仅展示信号关键词、来源、信号指标、信号分与基于公开信号的推测说明；不展示媒体正文、不采集用户搜索词、不触发订阅提醒。',
     '暂无合格市场信号；本版不展示投资卡，不构成投资建议',
     '查看完整产品库（60+）',
     '更新提醒已开启',
@@ -89,7 +89,7 @@ const FIXED_COPY = {
   ],
   'miniprogram/package-frontier/pages/lead/lead.wxml': [
     '线索来自公开信号雷达，未经官方回源确认，仅作观察，不代表官方发布，不构成投资建议。',
-    '仅展示信号关键词、来源、信号指标与信号分；不展示媒体正文、不采集用户搜索词、不触发订阅提醒。',
+    '仅展示信号关键词、来源、信号指标、信号分与基于公开信号的推测说明；不展示媒体正文、不采集用户搜索词、不触发订阅提醒。',
     '线索数据暂未加载，请返回前沿重试'
   ],
   'miniprogram/templates/model-landing.wxml': [
@@ -160,7 +160,7 @@ const FIXED_COPY = {
 const FRONTIER_BANNED = ['下载', '安装', '客户端', '应用商店', '推荐', '最佳', '第一', '榜首', '排行', '排名', '榜', '微信', '小程序', '公众号', '二维码', '精选', '值得看', '高星', 'web-view', '浏览器打开'];
 
 const REQUIRED = {
-  'miniprogram/pages/frontier/frontier.wxml': ['leadEvent', 'restEvents', 'filteredEvents', 'filteredProducts', 'eventCount', 'productCount', 'sourceLabel', 'onlySubscribed', 'subscribedLenses', 'wechatReminderEnabled', 'wechatQuota', 'wechatTemplateId', 'wechatReminderBusy', 'investorEmpty', 'presets', 'lenses', 'segment', 'view', 'preset', 'statusBarHeight', 'menuRight'],
+  'miniprogram/pages/frontier/frontier.wxml': ['leadEvent', 'restEvents', 'filteredEvents', 'filteredProducts', 'eventCount', 'productCount', 'sourceLabel', 'onlySubscribed', 'subscribedLenses', 'wechatReminderEnabled', 'wechatQuota', 'wechatTemplateId', 'wechatReminderBusy', 'investorEmpty', 'presets', 'lenses', 'segment', 'view', 'preset', 'statusBarHeight', 'menuRight', 'leadGroups', 'item.catLabel', 'item.care', 'item.fact'],
   'miniprogram/pages/index/index.wxml': ['overview.top.name', 'overview.top.value', 'overview.top.delta', 'overview.up.label', 'overview.up.name', 'overview.up.value', 'overview.third.label', 'overview.third.name', 'overview.third.value', 'conclusion', 'lastUpdated', 'activeCategoryName', 'activeDimensionName', 'searchText', 'searchScenes', 'searchChips', 'regionCountTotal', 'regionCountCN', 'generatingPoster', 'showFilter', 'showMore', 'categories', 'dimensions', 'hotLinks', 'familyLinks', 'ctxNote', 'isAgent', 'hasMore', 'filteredCount', 'statusBarHeight', 'menuRight', 'id="poster"', 'catchtap="noop"', 'bind:change="onRegionToggle"', 'bindtap="onGeneratePoster"', 'bindtap="onPosterFromMore"'],
   'miniprogram/pages/detail/detail.wxml': ['priceView.text', 'priceView.displayUnit', 'archivePending', 'primaryRank', 'primaryTotal', 'scoreLabel', 'primaryElo', 'contextText', 'bestFor', 'hasSpecs', 'categoryRanks', 'dimensions', 'strengths', 'limitations', 'familyVariants', 'peers', 'showMore', 'showCompany', 'companySummary', 'companyMeta', 'timeline', 'verifiedAt', 'updatedDate', 'id="poster"', 'bindtap="toggleFavorite"', 'bindtap="toggleCompare"', 'bindtap="onGeneratePoster"', 'bindtap="copyDocs"', 'bindtap="copySources"', 'bindtap="toggleMore"', 'bindtap="goHome"', 'bindtap="goFamilyPage"', 'bindtap="onFamilyVariantTap"', 'bindtap="onPeerTap"'],
   'miniprogram/pages/recommend/recommend.wxml': ['bind:change="onRegionToggle"', 'bindtap="goBudget"', 'bindtap="goCompare"', 'bindtap="goCalculator"', 'selectedScene', 'sceneFallback', 'recommendedModels', 'confidence', 'votes', 'priceText', 'priceUnit', 'bindtap="onBackToScenes"', 'bindtap="onCountChange"', 'bindtap="onModelTap"', 'bindtap="goToCompare"', 'bindtap="onViewAll"'],
@@ -169,7 +169,7 @@ const REQUIRED = {
   'miniprogram/package-frontier/pages/product/product.wxml': ['product.introZh', 'product.repoUrl', 'bindtap="onCopyRepo"'],
   'miniprogram/package-frontier/pages/search/search.wxml': ['hasQuery', 'events', 'products', 'bindinput="onInput"', 'bindtap="openEvent"', 'bindtap="openProduct"'],
   'miniprogram/package-frontier/pages/weekly/weekly.wxml': ['events', 'bindtap="openEvent"'],
-  'miniprogram/package-frontier/pages/lead/lead.wxml': ['lead.title', 'lead.org', 'lead.sourceList', 'lead.reason', 'lead.signalList', '信号拆解', 'lead.matchLabel', 'lead.platformLabel', 'lead.observedText', 'lead.key', '信号关键词', '未官方核实']
+  'miniprogram/package-frontier/pages/lead/lead.wxml': ['lead.title', 'lead.org', 'lead.conclusion', 'lead.reason', 'lead.signalList', '信号拆解', 'lead.sourceList', 'lead.unconfirmed', 'lead.confirmSignals', 'lead.lensList', 'lead.nextStep', 'lead.matchLabel', 'lead.platformLabel', 'lead.observedText', 'lead.key', '信号关键词', '未官方核实', '信号分（辅助）', 'bindtap="copyQuery"', 'bindtap="goBack"']
 };
 
 const HANDLER_PAIRS = [

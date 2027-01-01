@@ -162,8 +162,9 @@ const radarTail = wxml.slice(wxml.indexOf('class="lead-list"'), wxml.indexOf('cl
 const radarTap = radarTail.replace(/bindtap="openLead"/g, '');
 ok('wxml lead detail tap only (no external link/copy)', wxml.indexOf('class="lead-list"') >= 0 && radarTail.indexOf('bindtap="openLead"') >= 0 && radarTap.indexOf('bindtap') < 0 && !/openURL|navigator|copy|https?:\/\//i.test(radarTail));
 ok('wxml lead card concise fields', /data-key="\{\{item\.key\}\}"/.test(radarTail) && /class="lead-q">\{\{item\.title\}\}/.test(radarTail) && /\{\{item\.org\}\}/.test(radarTail) && /class="lead-arrow"/.test(radarTail) && /aria-label="查看线索详情：\{\{item\.title\}\}"/.test(radarTail) && radarTail.indexOf('{{item.query}}') < 0);
-ok('js maps status/match/source', js.indexOf('source.getLeadCandidates') >= 0 && (js + leadViewSrc).indexOf('匹配官方候选（未核实）') >= 0 && js.indexOf('新线索') >= 0 && js.indexOf('信号分') === -1);
-ok('wxml score label 信号分 / hint 未核实', wxml.indexOf('信号分 {{item.score}}') >= 0 && wxml.indexOf('未核实 · 仅线索') >= 0);
+const rulesSrc = fs.readFileSync(path.join(ROOT, 'miniprogram/utils/frontier-rules.js'), 'utf8');
+ok('js maps status/match/source', js.indexOf('source.getLeadCandidates') >= 0 && (js + leadViewSrc).indexOf('匹配官方候选（未核实）') >= 0 && (js + rulesSrc).indexOf('新线索') >= 0 && js.indexOf('信号分') === -1);
+ok('wxml card hint + detail auxiliary score', wxml.indexOf('未核实 · 仅线索') >= 0 && wxml.indexOf('{{item.score}}') < 0 && fs.readFileSync(path.join(ROOT, 'miniprogram/package-frontier/pages/lead/lead.wxml'), 'utf8').indexOf('信号分（辅助）') >= 0);
 ok('wxml lead detail page copy', wxml.indexOf('bindtap="openLead"') >= 0 && fs.readFileSync(path.join(ROOT, 'miniprogram/package-frontier/pages/lead/lead.wxml'), 'utf8').indexOf('信号关键词') >= 0);
 // page controller load via Page stub
 let pageCfg = null;
@@ -210,7 +211,7 @@ function readAll(files) { return files.map(f => fs.readFileSync(path.join(ROOT, 
   ok('lead title keeps suffix and emoji codepoints', /…-Instruct$/.test(rules.leadTitle('VeryLongModelName-XYZ-Instruct', ['hf'])) && /…-\(High\)$/.test(rules.leadTitle('SomeVeryLongModelName-(High)', ['hf'])) && /…-Thinking-2507$/.test(rules.leadTitle('Qwen3-235B-A22B-Thinking-2507', ['hf'])) && rules.leadTitle('12345678901234567890😀', ['news']) === '1234567890123456789…');
   ok('lead observed date/time +08', rules.leadObserved('2027-01-01').text === '2027-01-01' && rules.leadObserved('2027-01-01').label === '观测日期' && rules.leadObserved('2027-01-01T02:22:00Z').text === '2027-01-01 10:22' && rules.leadObserved('2027-01-01T02:22:00Z').label === '观测时间（北京时间）');
   const dec = view.decorateLead({ key: 'gpt63astra', query: 'Qwen/Qwen4-35B-A3B', score: 89.6, status: 'new', observedAt: '2027-01-01T10:22:00+08:00', sourceIds: ['hf'], sourceLabels: ['Hugging Face'], matched: true, platformMatched: false });
-  ok('decorateLead fields concise/honest', dec.title === 'Qwen4-35B-A3B' && dec.org === 'Qwen' && dec.score === 90 && dec.statusLabel === '新线索' && dec.matchLabel === '匹配官方候选（未核实）' && dec.platformLabel === '暂无平台候选匹配' && dec.sourceList.length === 1 && dec.sourceList[0].note.indexOf('Hugging Face') >= 0 && dec.reason.indexOf('信号分 90/100') >= 0 && JSON.stringify(dec).indexOf('http') < 0 && JSON.stringify(dec).indexOf('rawValue') < 0 && JSON.stringify(dec).indexOf('metric') < 0);
+  ok('decorateLead fields concise/honest', dec.title === 'Qwen4-35B-A3B' && dec.org === 'Qwen' && dec.score === 90 && dec.statusLabel === '新线索' && dec.matchLabel === '匹配官方候选（未核实）' && dec.platformLabel === '暂无平台候选匹配' && dec.sourceList.length === 1 && dec.sourceList[0].note.indexOf('Hugging Face') >= 0 && dec.reason.indexOf('公开模型线索') >= 0 && dec.reason.indexOf('信号分') < 0 && dec.signalList.length === 0 && JSON.stringify(dec).indexOf('http') < 0 && JSON.stringify(dec).indexOf('rawValue') < 0 && JSON.stringify(dec).indexOf('metric') < 0);
   ok('model-meta preserves lead key/query', meta.sanitizeVisible({ key: 'gpt63astra', query: 'GPT-6.3 Astra' }).key === 'gpt63astra' && meta.sanitizeVisible({ key: 'gpt63astra', query: 'GPT-6.3 Astra' }).query === 'GPT-6.3 Astra');
 })();
 
@@ -258,10 +259,10 @@ function readAll(files) { return files.map(f => fs.readFileSync(path.join(ROOT, 
   ok('client getLeadSignals absent -> none (old cloud fallback)', require(srcPath).getLeadSignals().source === 'none' && Object.keys(require(srcPath).getLeadSignals().items).length === 0);
   // v2.27 signals formatting + detail decorate + card mapping
   const view2 = require(leadViewPath);
-  const d1 = view2.decorateLead({ key: 'qwen435ba3b', query: 'Qwen/Qwen4-35B-A3B', score: 100, status: 'observing', observedAt: '2027-01-01T10:22:00+08:00', sourceIds: ['hf'], sourceLabels: ['Hugging Face'], matched: false, platformMatched: false }, [{ source: 'openrouter', metric: 'new_model', value: 1 }, { source: 'hf', metric: 'trending_new', value: 594 }]);
-  ok('decorateLead signals sort/labels/explain/value', d1.signalList.length === 2 && d1.signalList[0].name === 'Hugging Face · 趋势分' && d1.signalList[0].valueText === '594' && d1.signalList[0].explain.indexOf('trendingScore') >= 0 && d1.signalList[1].name === 'OpenRouter · 新上架模型' && d1.signalList[1].valueText === '' && d1.signalList[1].id === 'openrouter:new_model:1' && d1.reason.indexOf('公开信号显示：Hugging Face · 趋势分 594') >= 0 && d1.reason.indexOf('共 2 条') >= 0 && d1.orgInTitle === true && JSON.stringify(d1).indexOf('http') < 0);
+  const d1 = view2.decorateLead({ key: 'qwen435ba3b', query: 'Qwen/Qwen4-35B-A3B', score: 100, status: 'observing', observedAt: '2027-01-01T10:22:00+08:00', sourceIds: ['hf', 'openrouter'], sourceLabels: ['Hugging Face', 'OpenRouter'], matched: false, platformMatched: false }, [{ source: 'openrouter', metric: 'new_model', value: 1 }, { source: 'hf', metric: 'trending_new', value: 594 }]);
+  ok('decorateLead signals sort/labels/explain/value', d1.signalList.length === 2 && d1.signalList[0].name === 'Hugging Face · 趋势分' && d1.signalList[0].valueText === '594' && d1.signalList[0].explain.indexOf('trendingScore') >= 0 && d1.signalList[1].name === 'OpenRouter · 新上架模型' && d1.signalList[1].valueText === '' && d1.signalList[1].id === 'openrouter:new_model:1' && d1.reason.indexOf('公开信号：Hugging Face · 趋势分 594') >= 0 && d1.reason.indexOf('多源') >= 0 && d1.conclusion.indexOf('多源信号（Hugging Face、OpenRouter）') >= 0 && d1.confLabel === '多源' && d1.care.indexOf('多源') >= 0 && d1.unconfirmed.length === 3 && d1.lensList.length === 3 && d1.nextStep.indexOf('不提供关注或订阅') >= 0 && JSON.stringify(d1).indexOf('http') < 0);
   const d2 = view2.decorateLead({ key: 'k', query: 'Model X', score: 10, status: 'new', observedAt: '2027-01-01', sourceIds: ['cn_media'], sourceLabels: ['量子位'], matched: false, platformMatched: false });
-  ok('decorateLead no signals -> empty signalList + generic reason', Array.isArray(d2.signalList) && d2.signalList.length === 0 && d2.reason.indexOf('该线索来自公开信号雷达') >= 0 && d2.orgInTitle === false);
+  ok('decorateLead no signals -> empty signalList + fact reason', Array.isArray(d2.signalList) && d2.signalList.length === 0 && d2.reason.indexOf('公开讨论或媒体报道出现提及') >= 0 && d2.reason.indexOf('信号明细暂缺') < 0 && d2.orgInTitle === false);
   const d3 = view2.decorateLead({ key: 'k2', query: 'Model Y', score: 10, status: 'new', observedAt: '2027-01-01', sourceIds: ['ranking_diff'], sourceLabels: ['榜单变化'], matched: false, platformMatched: false }, [{ source: 'ranking_diff', metric: 'new_top20', value: 16 }, { source: 'ranking_diff', metric: 'new_top20', value: 5 }, { source: 'ranking_diff', metric: 'rising', value: 4 }, { source: 'ranking_diff', metric: 'new_model', value: 1 }]);
   ok('decorateLead duplicate source+metric values unique ids + ranking formats', d3.signalList.length === 3 && d3.signalList[0].id === 'ranking_diff:new_top20:16' && d3.signalList[1].id === 'ranking_diff:new_top20:5' && d3.signalList[0].valueText === '第 16 位' && d3.signalList[2].id === 'ranking_diff:rising:4' && d3.signalList[2].valueText === '+4 位' && new Set(d3.signalList.map(function (x) { return x.id; })).size === d3.signalList.length);
   const d4 = view2.decorateLead({ key: 'k3', query: 'Model Z', score: 10, status: 'new', observedAt: '2027-01-01', sourceIds: ['hf'], sourceLabels: ['Hugging Face'], matched: false, platformMatched: false }, [{ source: 'hf', metric: 'trendingScore_delta', value: 500.5 }]);
@@ -270,7 +271,7 @@ function readAll(files) { return files.map(f => fs.readFileSync(path.join(ROOT, 
   global.getApp = function () { return { globalData: { cloudRankings: { frontierCandidates: p1, frontierLeadSignals: sig1 } } }; };
   const p5 = makePage();
   p5.onLoad({ key: encodeURIComponent(p1.items[0].key) });
-  ok('lead page decorates signals fixture', p5.data.lead && p5.data.lead.signalList.length === 1 && p5.data.lead.signalList[0].name === 'Hugging Face · 趋势分' && p5.data.lead.signalList[0].valueText === '1540' && p5.data.lead.reason.indexOf('公开信号显示') >= 0);
+  ok('lead page decorates signals fixture', p5.data.lead && p5.data.lead.signalList.length === 1 && p5.data.lead.signalList[0].name === 'Hugging Face · 趋势分' && p5.data.lead.signalList[0].valueText === '1540' && p5.data.lead.reason.indexOf('公开信号：Hugging Face · 趋势分 1540') >= 0 && p5.data.lead.conclusion.indexOf('Hugging Face 公开趋势出现模型仓库') >= 0 && p5.data.lead.lensList.length === 3);
   // frontier card with signals fixture
   global.getApp = function () { return { globalData: { cloudRankings: { frontier: { schemaVersion: '2.0.1e', enabled: true, events: [], products: [], contentHash: 'a'.repeat(64), frontierRevision: '2.0.1e:2026-12-22.10:aaaaaaaaaaaa', presets: [], lenses: [] }, frontierCandidates: p1, frontierLeadSignals: sig1 } } }; };
   delete require.cache[require.resolve(path.join(ROOT, 'miniprogram/pages/frontier/frontier.js'))];
@@ -280,7 +281,76 @@ function readAll(files) { return files.map(f => fs.readFileSync(path.join(ROOT, 
   inst2.load();
   const qItem = inst2.data.leadItems.filter(function (x) { return x.key === 'qwen435ba3b'; })[0];
   ok('frontier card maps signals name/value + orgInTitle', qItem && qItem.title === 'Qwen4-35B-A3B' && qItem.orgInTitle === true && qItem.signalName === 'Hugging Face · 趋势分' && qItem.signalVal === '1540' && inst2.data.leadItems.filter(function (x) { return x.key === 'gpt63astra'; })[0].signalName === 'Hacker News · 24h 讨论');
+    ok('frontier leadGroups grouped + search rebuilds groups', (function () { var g0 = inst2.data.leadGroups || []; var okg = g0.length === 2 && g0[0].id === 'model' && g0[0].count === 1 && g0[1].id === 'industry' && g0[1].count === 1; inst2.setData({ query: 'Qwen' }); inst2.apply(); var g1 = inst2.data.leadGroups || []; var okq = g1.length === 1 && g1[0].items.length === 1 && g1[0].items[0].key === 'qwen435ba3b'; inst2.setData({ query: 'zzzz' }); inst2.apply(); var okz = inst2.data.leadEmpty === true && inst2.data.leadGroups.length === 0; inst2.setData({ query: '' }); inst2.apply(); return okg && okq && okz; })());
   ok('frontier card no signals rows blank (old cloud)', (function () { global.getApp = function () { return { globalData: { cloudRankings: { frontierCandidates: p1 } } }; }; delete require.cache[require.resolve(path.join(ROOT, 'miniprogram/pages/frontier/frontier.js'))]; let c = null; global.Page = function (o) { c = o; }; require(path.join(ROOT, 'miniprogram/pages/frontier/frontier.js')); const i = Object.assign({ data: JSON.parse(JSON.stringify(c.data)), setData(p) { Object.assign(this.data, p); } }, c); i.load(); return i.data.leadItems.every(function (x) { return x.signalName === '' && x.signalVal === ''; }); })());
+})();
+
+
+// 10) v2.28 product brief: categories, oss lens, multi/old fallback, copy/goBack
+(function testLeadBriefV228() {
+  const rules = require(path.join(ROOT, 'miniprogram/utils/frontier-rules.js'));
+  const view = require(leadViewPath);
+  function brief(ids, sigs, labels, status) { return rules.leadBrief({ sourceIds: ids, sourceLabels: labels || [], status: status || 'observing' }, sigs || []); }
+  const bHf = brief(['hf'], [{ source: 'hf', metric: 'trending_new', value: 563 }], ['Hugging Face']);
+  const bHeat = brief(['hf'], [{ source: 'hf', metric: 'trendingScore_delta', value: 500 }], ['Hugging Face'], 'rising');
+  const bOr = brief(['openrouter'], [{ source: 'openrouter', metric: 'new_model', value: 1 }], ['OpenRouter'], 'new');
+  const bGen = brief(['hf'], [], ['Hugging Face']);
+  const bOss = brief(['github'], [{ source: 'github', metric: 'new_repo_stars_24h', value: 88 }], ['GitHub']);
+  const bRank = brief(['ranking_diff'], [{ source: 'ranking_diff', metric: 'new_top20', value: 12 }], ['榜单变化']);
+  const bDisc = brief(['hn'], [{ source: 'hn', metric: 'stories_24h', value: 8 }], ['Hacker News']);
+  const bInd = brief(['baidu_hot'], [{ source: 'baidu_hot', metric: 'baidu_hot_rank', value: 16 }], ['百度热搜']);
+  const bOther = brief(['mystery'], [], ['未知']);
+  ok('leadBrief categories deterministic', bHf.kind === 'model_hf' && bHf.catLabel === '模型线索' && bHf.bucket === 'model' && bHeat.kind === 'model_heat' && bHeat.catLabel === '趋势分上升' && bOr.kind === 'model_openrouter' && bGen.kind === 'model_generic' && bOss.kind === 'oss' && bOss.catLabel === '开源项目' && bRank.kind === 'ranking' && bRank.catLabel === '名次变化' && bDisc.kind === 'discussion' && bDisc.bucket === 'industry' && bInd.kind === 'industry' && bOther.kind === 'other' && bOther.catLabel === '公开信号');
+  ok('leadBrief signals filtered by sourceIds', brief(['hf'], [{ source: 'openrouter', metric: 'new_model', value: 1 }], ['Hugging Face']).kind === 'model_generic');
+  ok('leadBrief facts neutral/accurate + single pending', bHf.fact === 'Hugging Face 公开趋势出现模型仓库' && bGen.fact === '公开模型线索（信号明细暂缺）' && bOr.fact === 'OpenRouter 公开列表出现模型标识' && bHeat.fact === 'Hugging Face 趋势分日增' && bOss.fact === 'GitHub 公开搜索出现仓库信号' && bRank.fact === '公开名次数据出现变化' && bInd.fact === '百度热搜公开榜出现相关词条' && bOther.fact === '公开信号雷达出现新动态' && [bHf,bHeat,bOr,bGen,bOss,bRank,bDisc,bInd,bOther].every(function(b){ return (b.care.match(/待确认/g) || []).length === 1; }) && [bHf,bGen,bOr,bHeat,bOss,bRank,bInd,bOther].every(function(b){ return b.care.indexOf('尚未官方发布') < 0 && b.care.indexOf('很快') < 0 && b.care.indexOf('新仓') < 0; }));
+  const bMulti = brief(['hf', 'baidu_hot'], [{ source: 'hf', metric: 'trending_new', value: 200 }, { source: 'baidu_hot', metric: 'baidu_hot_rank', value: 9 }], ['Hugging Face', '百度热搜']);
+  ok('leadBrief multi-source priority + single pending', bMulti.kind === 'model_hf' && bMulti.confLabel === '多源' && bMulti.fact === '多源信号：Hugging Face、百度热搜' && bMulti.care.indexOf('多源') >= 0 && (bMulti.care.match(/待确认/g) || []).length === 1);
+  const itOss = { key: 'g', query: 'acme/agent-kit', score: 66, status: 'new', observedAt: '2027-01-01T10:22:00+08:00', sourceIds: ['github'], sourceLabels: ['GitHub'], matched: false, platformMatched: false };
+  const dOss = view.decorateLead(itOss, [{ source: 'github', metric: 'new_repo_stars_24h', value: 88 }]);
+  ok('decorateLead oss explicit lens + formats', dOss.cat === 'oss' && dOss.catLabel === '开源项目' && dOss.conclusion.indexOf('GitHub 出现仓库信号') >= 0 && dOss.lensList.length === 3 && dOss.lensList[0].text.indexOf('开源项目线索') >= 0 && dOss.lensList[1].text.indexOf('许可证') >= 0 && dOss.lensList[1].text.indexOf('维护活跃度') >= 0 && dOss.signalList[0].name === 'GitHub · 新库 Star' && dOss.signalList[0].valueText === '88' && dOss.reason.indexOf('信号分') < 0 && dOss.reason.indexOf('状态') < 0 && dOss.reason.indexOf('公开信号：GitHub · 新库 Star 88（单源）') >= 0);
+  const dRank = view.decorateLead({ key: 'r', query: 'RankModel', score: 55, status: 'new', observedAt: '2027-01-01', sourceIds: ['ranking_diff'], sourceLabels: ['榜单变化'], matched: false, platformMatched: false }, [{ source: 'ranking_diff', metric: 'new_top20', value: 12 }]);
+  ok('decorateLead ranking semantics + review list', dRank.signalList[0].name === '榜单变化 · 新进前20' && dRank.signalList[0].valueText === '第 12 位' && dRank.unconfirmed.indexOf('是否正式发布或上架') < 0 && dRank.confirmSignals.indexOf('公开榜单收录或评测') < 0 && dRank.nextStep.indexOf('不提供关注或订阅') >= 0 && dRank.lensList.every(function(x){ return x.text.indexOf('投资建议') < 0 || x.name === '投资人'; }));
+  const dGen = view.decorateLead({ key: 'x', query: 'Old HF Model', score: 10, status: 'observing', observedAt: '2027-01-01', sourceIds: ['hf'], sourceLabels: ['Hugging Face'], matched: false, platformMatched: false });
+  ok('decorateLead old cloud no signals fact-only reason', dGen.signalList.length === 0 && dGen.reason === '公开模型线索（信号明细暂缺）。' && dGen.reason.split('信号明细暂缺').length === 2 && dGen.conclusion.indexOf('公开模型线索') >= 0 && dGen.care.indexOf('待确认') >= 0);
+  // copyQuery/goBack behavior with mocked wx/stack
+  let copied = '', toast = '', nav = '', switched = '';
+  const oldWx2 = global.wx, oldGetPages = global.getCurrentPages, oldGetApp = global.getApp;
+  global.wx = Object.assign({}, oldWx2, { setClipboardData: function (o) { copied = o.data; if (o.success) o.success({}); }, showToast: function (o) { toast = o.title; }, navigateBack: function () { nav = 'back'; }, switchTab: function (o) { switched = o.url; } });
+  const appMock = { globalData: {} };
+  global.getApp = function () { return appMock; };
+  global.getCurrentPages = function () { return [{}, {}]; };
+  global.Page = function (o) { global.__leadCfg = o; };
+  delete require.cache[require.resolve(leadJsPath)]; require(leadJsPath);
+  function mkP(lead) { return Object.assign({}, global.__leadCfg, { data: { lead: lead || null }, setData(p) { Object.assign(this.data, p); } }); }
+  const pc = mkP({ query: 'FermionResearch/Neutrino-2' });
+  pc.copyQuery();
+  ok('copyQuery copies query only, no extra toast', copied === 'FermionResearch/Neutrino-2' && toast === '' && nav === '');
+  const pc2 = mkP(null); pc2.copyQuery();
+  ok('copyQuery empty guard', copied === 'FermionResearch/Neutrino-2' && toast === '暂无可复制关键词');
+  // copy fail callback + missing clipboard
+  let toast2 = '';
+  global.wx = Object.assign({}, global.wx, { setClipboardData: function (o) { if (o.fail) o.fail({}); }, showToast: function (o) { toast2 = o.title; } });
+  pc.copyQuery();
+  ok('copyQuery fail callback toast', toast2 === '复制失败，请手动复制');
+  let toast3 = '';
+  global.wx = Object.assign({}, global.wx, { setClipboardData: undefined, showToast: function (o) { toast3 = o.title; } });
+  pc.copyQuery();
+  ok('copyQuery missing clipboard toast', toast3 === '复制失败，请手动复制');
+  global.wx = Object.assign({}, global.wx, { setClipboardData: function (o) { copied = o.data; if (o.success) o.success({}); }, navigateBack: function () { nav = 'back'; }, switchTab: function (o) { switched = o.url; }, showToast: function (o) { toast = o.title; } });
+  pc.goBack(); ok('goBack stack>1 navigateBack', nav === 'back' && switched === '');
+  global.getCurrentPages = function () { return [{}]; };
+  pc.goBack(); ok('goBack deep-link fallback switchTab + radar flag', switched === '/pages/frontier/frontier' && appMock.globalData.frontierRadar === true);
+  // frontier onShow consumes frontierRadar flag and clears it (mocked app/wx)
+  const flagApp = { globalData: { frontierRadar: true, launch: null } };
+  global.getApp = function () { return flagApp; };
+  global.wx = Object.assign({}, oldWx2, { setTabBarStyle: function () {}, setTabBarItem: function () {}, showToast: function () {}, cloud: { callFunction: function (o) { if (o && o.fail) o.fail({}); } } });
+  global.Page = function (o) { global.__frCfg = o; };
+  delete require.cache[require.resolve(path.join(ROOT, 'miniprogram/pages/frontier/frontier.js'))];
+  require(path.join(ROOT, 'miniprogram/pages/frontier/frontier.js'));
+  const frInst = Object.assign({}, global.__frCfg, { data: JSON.parse(JSON.stringify(global.__frCfg.data)), setData(p) { Object.assign(this.data, p); } });
+  try { frInst.onShow(); } catch (e) {}
+  ok('frontier onShow consumes frontierRadar into radar segment', frInst.data.segment === 'radar' && flagApp.globalData.frontierRadar === false);
+  global.wx = oldWx2; global.getCurrentPages = oldGetPages; global.getApp = oldGetApp;
 })();
 
 if (fail) { console.error('\nFRONTIER_RADAR_CHECK_FAILED ' + fail); process.exit(1); }

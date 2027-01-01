@@ -266,3 +266,8 @@
 ## v2.27.0 — 线索标题信息量 + 详情信号拆解（2027-01-01 代码完成，未部署/未上传）
 
 - 标题 org+model、卡片信号行（HF 趋势分 563 等）、详情信号拆解+口径；可选顶层 frontierLeadSignals（candidates 1.0 不变，旧客户端安全），pipeline/sync/update-data/publish 成对/清空/fail-closed；Post-review pass；quick/full 通过；headroom 22,779B；部署顺序客户端→云函数→pipeline。
+
+
+## v2.28.0 — 线索产品价值重做（2027-01-01 代码完成，未部署/未上传）
+
+- 线索分类分组、卡片一句话简报、详情五段决策简报（结论/能确认/不能确认+确认信号/三视角/下一步），跨页共享 leadBrief/leadSignalList；Post-review pass；quick/full 通过；headroom 22,234B；不改 schema/云函数/管道。
