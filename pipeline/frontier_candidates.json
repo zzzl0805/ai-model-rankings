@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.1",
-  "generatedAt": "2026-12-31T16:24:33+08:00",
-  "today": "2026-12-31",
+  "generatedAt": "2027-01-01T16:09:56+08:00",
+  "today": "2027-01-01",
   "sources": [
     {
       "id": "openai",
@@ -15,7 +15,7 @@
       "id": "google",
       "required": true,
       "ok": true,
-      "count": 2,
+      "count": 1,
       "skipped": false,
       "error": ""
     },
@@ -23,7 +23,7 @@
       "id": "anthropic",
       "required": true,
       "ok": true,
-      "count": 6,
+      "count": 5,
       "skipped": false,
       "error": ""
     },
@@ -39,7 +39,7 @@
       "id": "deepmind",
       "required": false,
       "ok": true,
-      "count": 4,
+      "count": 2,
       "skipped": false,
       "error": ""
     },
@@ -55,7 +55,7 @@
       "id": "seed",
       "required": false,
       "ok": true,
-      "count": 1,
+      "count": 0,
       "skipped": false,
       "error": ""
     },
@@ -63,7 +63,7 @@
       "id": "hf",
       "required": false,
       "ok": true,
-      "count": 3,
+      "count": 2,
       "skipped": false,
       "error": ""
     },
@@ -74,25 +74,10 @@
       "count": 7,
       "skipped": false,
       "error": "",
-      "observedAt": "2026-12-31T15:36:56+08:00"
+      "observedAt": "2027-01-01T10:22:00+08:00"
     }
   ],
   "candidates": [
-    {
-      "tier": "official",
-      "sourceId": "seed",
-      "sourceName": "ByteDance Seed",
-      "model": "World Model SeedWorld Launch",
-      "vendor": "ByteDance",
-      "title": "World Model SeedWorld Launch",
-      "url": "https://seed.bytedance.com/en/blog/world-model-seedworld-launch",
-      "publishedAt": "2026-12-29",
-      "contentKind": "product_update",
-      "autoPublishEligible": true,
-      "leadScore": 0.0,
-      "leadMatched": false,
-      "leadSignals": []
-    },
     {
       "tier": "official",
       "sourceId": "deepmind",
@@ -347,51 +332,6 @@
       "leadScore": 0.0,
       "leadMatched": false,
       "leadSignals": []
-    },
-    {
-      "tier": "official",
-      "sourceId": "anthropic",
-      "sourceName": "Anthropic News",
-      "model": "Progress on FlashProve",
-      "vendor": "Anthropic",
-      "title": "Progress on FlashProve: New features and improved efficiency",
-      "url": "https://www.anthropic.com/research/progress-on-flashprove",
-      "publishedAt": "2026-12-17",
-      "contentKind": "research",
-      "autoPublishEligible": true,
-      "leadScore": 0.0,
-      "leadMatched": false,
-      "leadSignals": []
-    },
-    {
-      "tier": "official",
-      "sourceId": "deepmind",
-      "sourceName": "Google DeepMind",
-      "model": "Gemini Live 1 & Gemini Live Duplex 1",
-      "vendor": "Google",
-      "title": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
-      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1",
-      "publishedAt": "2026-12-17",
-      "contentKind": "model_release",
-      "autoPublishEligible": true,
-      "leadScore": 0.0,
-      "leadMatched": false,
-      "leadSignals": []
-    },
-    {
-      "tier": "official",
-      "sourceId": "google",
-      "sourceName": "Google AI Blog",
-      "model": "Gemini Titanium",
-      "vendor": "Google",
-      "title": "Advancing frontier cyber defense with Gemini Titanium",
-      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense",
-      "publishedAt": "2026-12-17",
-      "contentKind": "model_release",
-      "autoPublishEligible": true,
-      "leadScore": 0.0,
-      "leadMatched": false,
-      "leadSignals": []
     }
   ],
   "platformCandidates": [
@@ -434,26 +374,6 @@
       ],
       "reason": "ok",
       "autoPublishEligible": false
-    },
-    {
-      "tier": "platform-candidate",
-      "org": "tencent",
-      "model": "Qwen4-35B-A3B-DSpine2-b8",
-      "vendor": "Tencent",
-      "url": "https://huggingface.co/tencent/Qwen4-35B-A3B-DSpine2-b8",
-      "createdAtBj": "2026-12-17",
-      "tags": [
-        "safetensors",
-        "qwen3",
-        "dspine",
-        "dspine2",
-        "speculative-decoding",
-        "draft-model",
-        "sglang",
-        "qwen4"
-      ],
-      "reason": "ok",
-      "autoPublishEligible": false
     }
   ],
   "leadOnly": [
@@ -462,14 +382,14 @@
       "key": "neutrino2",
       "query": "FermionResearch/Neutrino-2",
       "score": 100.0,
-      "rawValue": 692.0,
+      "rawValue": 563.0,
       "status": "observing",
-      "observedAt": "2026-12-31T15:36:56+08:00",
+      "observedAt": "2027-01-01T10:22:00+08:00",
       "sources": [
         {
           "source": "hf",
           "metric": "trending_new",
-          "value": 692.0,
+          "value": 563.0,
           "url": "https://huggingface.co/FermionResearch/Neutrino-2"
         }
       ],
@@ -484,14 +404,14 @@
       "key": "qwen435ba3b",
       "query": "Qwen/Qwen4-35B-A3B",
       "score": 100.0,
-      "rawValue": 576.0,
+      "rawValue": 594.0,
       "status": "observing",
-      "observedAt": "2026-12-31T15:36:56+08:00",
+      "observedAt": "2027-01-01T10:22:00+08:00",
       "sources": [
         {
           "source": "hf",
           "metric": "trending_new",
-          "value": 576.0,
+          "value": 594.0,
           "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
         }
       ],
@@ -506,14 +426,14 @@
       "key": "tinyasr",
       "query": "TelegramMessenger/TinyASR",
       "score": 100.0,
-      "rawValue": 2699.0,
+      "rawValue": 3074.0,
       "status": "observing",
-      "observedAt": "2026-12-31T15:36:56+08:00",
+      "observedAt": "2027-01-01T10:22:00+08:00",
       "sources": [
         {
           "source": "hf",
           "metric": "trending_new",
-          "value": 2699.0,
+          "value": 3074.0,
           "url": "https://huggingface.co/TelegramMessenger/TinyASR"
         }
       ],
@@ -525,39 +445,17 @@
     },
     {
       "tier": "lead",
-      "key": "museglimmer1530b",
-      "query": "meta-models/Muse-Glimmer-1.5-30B",
-      "score": 100.0,
-      "rawValue": 546.0,
-      "status": "observing",
-      "observedAt": "2026-12-31T15:36:56+08:00",
-      "sources": [
-        {
-          "source": "hf",
-          "metric": "trending_new",
-          "value": 546.0,
-          "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B"
-        }
-      ],
-      "urls": [
-        "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B"
-      ],
-      "matched": false,
-      "platformMatched": false
-    },
-    {
-      "tier": "lead",
       "key": "minicpmo55",
       "query": "openbmb/MiniCPM-o-5_5",
       "score": 100.0,
-      "rawValue": 689.0,
+      "rawValue": 803.0,
       "status": "observing",
-      "observedAt": "2026-12-31T15:36:56+08:00",
+      "observedAt": "2027-01-01T10:22:00+08:00",
       "sources": [
         {
           "source": "hf",
           "metric": "trending_new",
-          "value": 689.0,
+          "value": 803.0,
           "url": "https://huggingface.co/openbmb/MiniCPM-o-5_5"
         }
       ],
@@ -569,52 +467,74 @@
     },
     {
       "tier": "lead",
-      "key": "84岁老太认定ai男星看上自己",
-      "query": "84岁老太认定AI男星看上自己",
-      "score": 42.0,
-      "rawValue": 42,
+      "key": "magi2",
+      "query": "sand-ai/MAGI-2",
+      "score": 100.0,
+      "rawValue": 543.0,
       "status": "observing",
-      "observedAt": "2026-12-31T15:36:56+08:00",
+      "observedAt": "2027-01-01T10:22:00+08:00",
       "sources": [
         {
-          "source": "baidu_hot",
-          "metric": "baidu_hot_rank",
-          "value": 42,
-          "url": "https://www.baidu.com/s?wd=84%E5%B2%81%E8%80%81%E5%A4%AA%E8%AE%A4%E5%AE%9AAI%E7%94%B7%E6%98%9F%E7%9C%8B%E4%B8%8A%E8%87%AA%E5%B7%B1"
+          "source": "hf",
+          "metric": "trending_new",
+          "value": 543.0,
+          "url": "https://huggingface.co/sand-ai/MAGI-2"
         }
       ],
       "urls": [
-        "https://www.baidu.com/s?wd=84%E5%B2%81%E8%80%81%E5%A4%AA%E8%AE%A4%E5%AE%9AAI%E7%94%B7%E6%98%9F%E7%9C%8B%E4%B8%8A%E8%87%AA%E5%B7%B1"
+        "https://huggingface.co/sand-ai/MAGI-2"
       ],
       "matched": false,
       "platformMatched": false
     },
     {
       "tier": "lead",
-      "key": "华为mate90系列降价",
-      "query": "华为Mate90系列降价",
-      "score": 37.0,
-      "rawValue": 37,
+      "key": "英伟达2026年市值蒸发252万亿美元",
+      "query": "英伟达2026年市值蒸发2.52万亿美元",
+      "score": 16.0,
+      "rawValue": 16,
       "status": "observing",
-      "observedAt": "2026-12-31T15:36:56+08:00",
+      "observedAt": "2027-01-01T10:22:00+08:00",
       "sources": [
         {
           "source": "baidu_hot",
           "metric": "baidu_hot_rank",
-          "value": 37,
-          "url": "https://www.baidu.com/s?wd=%E5%8D%8E%E4%B8%BAMate90%E7%B3%BB%E5%88%97%E9%99%8D%E4%BB%B7"
+          "value": 16,
+          "url": "https://www.baidu.com/s?wd=%E8%8B%B1%E4%BC%9F%E8%BE%BE2026%E5%B9%B4%E5%B8%82%E5%80%BC%E8%92%B8%E5%8F%912.52%E4%B8%87%E4%BA%BF%E7%BE%8E%E5%85%83"
         }
       ],
       "urls": [
-        "https://www.baidu.com/s?wd=%E5%8D%8E%E4%B8%BAMate90%E7%B3%BB%E5%88%97%E9%99%8D%E4%BB%B7"
+        "https://www.baidu.com/s?wd=%E8%8B%B1%E4%BC%9F%E8%BE%BE2026%E5%B9%B4%E5%B8%82%E5%80%BC%E8%92%B8%E5%8F%912.52%E4%B8%87%E4%BA%BF%E7%BE%8E%E5%85%83"
+      ],
+      "matched": false,
+      "platformMatched": false
+    },
+    {
+      "tier": "lead",
+      "key": "特斯拉第三代人形机器人震撼亮相",
+      "query": "特斯拉第三代人形机器人震撼亮相",
+      "score": 15.0,
+      "rawValue": 15,
+      "status": "observing",
+      "observedAt": "2027-01-01T10:22:00+08:00",
+      "sources": [
+        {
+          "source": "baidu_hot",
+          "metric": "baidu_hot_rank",
+          "value": 15,
+          "url": "https://www.baidu.com/s?wd=%E7%89%B9%E6%96%AF%E6%8B%89%E7%AC%AC%E4%B8%89%E4%BB%A3%E4%BA%BA%E5%BD%A2%E6%9C%BA%E5%99%A8%E4%BA%BA%E9%9C%87%E6%92%BC%E4%BA%AE%E7%9B%B8"
+        }
+      ],
+      "urls": [
+        "https://www.baidu.com/s?wd=%E7%89%B9%E6%96%AF%E6%8B%89%E7%AC%AC%E4%B8%89%E4%BB%A3%E4%BA%BA%E5%BD%A2%E6%9C%BA%E5%99%A8%E4%BA%BA%E9%9C%87%E6%92%BC%E4%BA%AE%E7%9B%B8"
       ],
       "matched": false,
       "platformMatched": false
     }
   ],
   "summary": {
-    "official": 21,
-    "platformCandidate": 3,
+    "official": 17,
+    "platformCandidate": 2,
     "leadOnly": 7,
     "leadMatched": 0,
     "platformMatched": 0,
