@@ -8,6 +8,7 @@ const path = require('path');
 
 const CLI = '/Applications/wechatwebdevtools.app/Contents/MacOS/cli';
 const PROJECT = path.resolve(__dirname, '..');
+const WS_ENDPOINT = process.env.WECHAT_AUTOMATOR_WS || '';
 
 (async () => {
   let automator;
@@ -20,7 +21,9 @@ const PROJECT = path.resolve(__dirname, '..');
 
   let mp;
   try {
-    mp = await automator.launch({ cliPath: CLI, projectPath: PROJECT, trustProject: true, timeout: 60000 });
+    mp = WS_ENDPOINT
+      ? await automator.connect({ wsEndpoint: WS_ENDPOINT })
+      : await automator.launch({ cliPath: CLI, projectPath: PROJECT, trustProject: true, timeout: 60000 });
     const page = await mp.reLaunch('/pages/index/index');
     await page.waitFor(1500);
     await mp.evaluate(() => {
@@ -42,11 +45,11 @@ const PROJECT = path.resolve(__dirname, '..');
       fileID: String(r.fileID || '').split('/').pop(),
       err: r.__err || r.msg,
     }));
-    try { await mp.close(); } catch (e) {}
+    try { if (WS_ENDPOINT && typeof mp.disconnect === 'function') mp.disconnect(); else await mp.close(); } catch (e) {}
     process.exit(0);
   } catch (e) {
     console.log(JSON.stringify({ ok: false, err: (e && e.message) || String(e) }));
-    if (mp) { try { await mp.close(); } catch (e2) {} }
+    if (mp) { try { if (WS_ENDPOINT && typeof mp.disconnect === 'function') mp.disconnect(); else await mp.close(); } catch (e2) {} }
     process.exit(0);
   }
 })();

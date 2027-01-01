@@ -96,7 +96,11 @@ async function shutdown(code) {
     const instance = mp;
     mp = null;
     try {
-      await withTimeout(instance.close(), CLOSE_TIMEOUT_MS, 'close');
+      if (WS_ENDPOINT && typeof instance.disconnect === 'function') {
+        instance.disconnect();
+      } else {
+        await withTimeout(instance.close(), CLOSE_TIMEOUT_MS, 'close');
+      }
     } catch (e) {
       console.error('WARN close: ' + e.message);
     }
