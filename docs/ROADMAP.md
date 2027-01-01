@@ -231,3 +231,8 @@
 ## v2.20.0 — 前沿页面 Linear Light 统一（2027-01-01 代码完成，未上传）
 
 - 仅 frontier 页面级 Linear Light：lead 淡紫卡、白卡 hairline、无渐变阴影、reminder accent CTA、中性 seg；tabBar home accent+lav 图标精确恢复；门禁/回归/390 实测通过；未上传/未提审；Post-review 3 轮 fail 2→fail 1→pass（0 must_fix）；未上传/未提审。
+
+
+## v2.21.0 — 控件/内容比例体系（2027-01-01 代码完成，未上传）
+
+- 根因：44px 热区被当成控件视觉/整行高度，控件压过正文。前沿切换/筛选视觉 28px、行 36、热区 44（pills enable-flex 44 槽），首条正文 top 368→325；首页二级 scope 36、dim/region 30+热区 44；cat/filter/CTA 保持 44；删旧规则控包体 21,111B；quick/full 通过；未上传/未提审；Post-review fail 1→修→pass（0 must_fix）；未上传/未提审。

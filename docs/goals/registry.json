@@ -271,7 +271,8 @@
         "R-017",
         "R-018",
         "R-019",
-        "R-024"
+        "R-024",
+        "R-025"
       ],
       "gaps": [
         "xAI/Meta AI/Zhipu/ERNIE/Hunyuan 暂无可稳定公开抓取源；Qwen RSS 停更，仅 HF/lead 候选",
@@ -350,7 +351,8 @@
         "R-021",
         "R-022",
         "R-023",
-        "R-024"
+        "R-024",
+        "R-025"
       ],
       "gaps": [
         "搜一搜搜索词/曝光/点击无 API，只有少量 no_data 快照",
@@ -423,7 +425,8 @@
         "R-021",
         "R-022",
         "R-023",
-        "R-024"
+        "R-024",
+        "R-025"
       ],
       "gaps": [
         "审核驳回原因尚未结构化回写到 registry",
@@ -469,7 +472,8 @@
         "R-021",
         "R-022",
         "R-023",
-        "R-024"
+        "R-024",
+        "R-025"
       ],
       "gaps": [
         "L4 真实指标回写仍需人工/后台快照",
@@ -1549,6 +1553,52 @@
       "baseline": "v2.19 首页 Linear Light 已验收；前沿仍为 Quiet Premium 旧蓝/渐变/阴影；包体 2,069,969B / headroom 27,183B；about v2.19.0",
       "verification": "Preview Round 1 approve_with_changes（0 blocker，4 条约束已落实；Post-review 首轮 fail 2→已修；二轮 fail 1（lens content-box 68px/对齐）→已修→复核中）；实现仅 frontier 页面级 Linear Light remap + tabBar home 浅色 accent/lav 图标（onShow/onHide/onUnload 精确恢复）+ 门禁更新；check_frontier_ui/visual-tokens/quiet/superdesign 190/handoff 82/package（2,075,313B/headroom 21,839B）/quick 20/20（20270101T035908Z）/full 26/26（20270101T035912Z）；DevTools 390 实测前沿/产品库/线索（截图 /tmp/v220-390-frontier*.png）；320 仅静态；golden 未跑；未上传/未提审；Post-review 3 轮 fail 2→fail 1→pass（0 must_fix）。",
       "reviewAfter": "真机 390/320 看前沿/产品库/线索/订阅卡与 tabBar；用户确认后继续选型/我的/详情/榜单/工具/子页；上传唯一入口 scripts/release.sh 2.20.0 需用户明确允许；不提交审核。"
+    },
+    {
+      "id": "R-025",
+      "title": "v2.21 控件/内容比例体系（前沿 + 首页二级先落地）",
+      "goalIds": [
+        "G-001",
+        "G-002"
+      ],
+      "capabilityIds": [
+        "C-001",
+        "C-003",
+        "C-005",
+        "C-006"
+      ],
+      "status": "implemented",
+      "implementation": [
+        "docs/features/v2.21-control-density.md",
+        "docs/reviews/v2.21-control-density.md",
+        "miniprogram/pages/frontier/frontier.wxss",
+        "miniprogram/pages/frontier/frontier.wxml",
+        "miniprogram/pages/index/index.wxss",
+        "miniprogram/components/region-toggle/region-toggle.wxss",
+        "scripts/check_frontier_ui.js",
+        "scripts/check_superdesign_ui.js",
+        "scripts/check_quiet_ui.js",
+        "scripts/check_visual_tokens.js",
+        "scripts/visual_style_golden.js"
+      ],
+      "tests": [
+        "frontier-ui",
+        "superdesign-ui",
+        "quiet-ui",
+        "wechat-ai-handoff",
+        "visual-tokens",
+        "goal-smoke",
+        "regression-runner-contract"
+      ],
+      "releaseEvidence": [
+        "docs/features/v2.21-control-density.md",
+        "docs/reviews/v2.21-control-density.md",
+        "reports/regression/latest-quick.json",
+        "reports/regression/latest-full.json"
+      ],
+      "baseline": "v2.20 控件 32–44px 视觉/整行，前沿首条正文 top 368；包体 2,075,313B/headroom 21,839B",
+      "verification": "Review R1 设计/红队 reject（scroll 裁剪/旧 min-height 44/320 重叠/包体）→ R2 设计/工程 approve_with_changes + 红队 reject（scroll 内层裁剪）→ R3 红队 approve_with_changes；实现：pills 44 槽 enable-flex、seg/pill/lens 28+热区 44、320 row、scope/dim 36/30+hit、region linear 30+hit、删旧规则控包体；实测 frontier lead top 325（-43）、lens 同基线、seg/pill 行 36；包体 2,076,063B/headroom 21,089B；quick 20/20（20270101T055027Z）/full 26/26（20270101T055031Z）；320 仅静态；未上传/未提审；Post-review 首轮 fail 1（q-onlysub box-sizing 缺 → rect 30/热区 46 重叠 1px）→修（补 box-sizing，复测 28/44）→pass（0 must_fix）。",
+      "reviewAfter": "用户 390/320 真机看控件比例与热区误触；确认后按同比例铺选型/我的/详情/榜单/子页；上传唯一入口 scripts/release.sh 2.22.0 需用户明确允许；不提交审核。"
     }
   ],
   "decisions": [

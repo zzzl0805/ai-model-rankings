@@ -43,7 +43,7 @@
     </view>
 
     <view wx:if="{{segment !== 'radar'}}" class="pillrow">
-      <scroll-view wx:if="{{view !== 'investor'}}" scroll-x class="pills" enhanced show-scrollbar="{{false}}">
+      <scroll-view wx:if="{{view !== 'investor'}}" scroll-x class="pills" enable-flex enhanced show-scrollbar="{{false}}">
         <text class="q-pill {{preset === 'all' ? 'on' : ''}}" data-id="all" bindtap="setPreset">全部</text>
         <text wx:for="{{presets}}" wx:key="id" class="q-pill {{preset === item.id ? 'on' : ''}}" data-id="{{item.id}}" bindtap="setPreset">{{item.name}}</text>
       </scroll-view>

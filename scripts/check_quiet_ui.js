@@ -429,7 +429,7 @@ ok('small links/chips get 44px hit expansion', /\.q-weekly::after\s*\{[^}]*top:\
   /\.search-chip::after\s*\{[^}]*top:\s*-6px/.test(iCss) &&
   /\.search-chip\s*\{[^}]*min-height:\s*44px/.test(rCss) &&
   /\.section-action\s*\{[^}]*min-height:\s*44px/.test(mCss) &&
-  /@media \(max-width: 340px\)[\s\S]*?\.lens\s*\{[^}]*min-height:\s*44px/.test(fCss));
+  /\.lens::after\s*\{[^}]*top:\s*-8px[^}]*bottom:\s*-8px/.test(fCss) && /\.lens\s*\{[^}]*height:\s*28px[^}]*min-height:\s*28px/.test(fCss));
 ok('320 media rules present', ['miniprogram/pages/index/index.wxss', 'miniprogram/pages/frontier/frontier.wxss', 'miniprogram/pages/detail/detail.wxss', 'miniprogram/pages/recommend/recommend.wxss'].every(function (f) { return read(f).indexOf('@media (max-width: 340px)') >= 0; }));
 ok('index 320 does not hide overview/scene', !/@media[\s\S]*?\.(today|scenerail)[^{]*\{[^}]*display\s*:\s*none/.test(read('miniprogram/pages/index/index.wxss')));
 

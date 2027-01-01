@@ -67,8 +67,10 @@
   box-shadow: none;
   border: 0;
   padding: 0 2px;
+  height: 30px;
 }
-.region-toggle--linear .rt-item { color: #5E6675; border-radius: 9px; }
+.region-toggle--linear .rt-item { color: #5E6675; border-radius: 8px; height: 30px; position: relative; padding: 0 7px; }
+.region-toggle--linear .rt-item::after { content: ""; position: absolute; left: 0; right: 0; top: -8px; bottom: -8px; }
 .region-toggle--linear .rt-on {
   background: #FFFFFF;
   border-color: #5E6AD2;
