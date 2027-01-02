@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-02T03:37:02Z",
+  "generatedAt": "2027-01-02T11:02:25Z",
   "goal": {
     "northStar": "微信搜一搜自然搜索 UV",
     "stages": [
@@ -20,7 +20,7 @@
     "indexedPages": null
   },
   "inputs": {
-    "signalsObservedAt": "2027-01-02T11:36:52+08:00",
+    "signalsObservedAt": "2027-01-02T19:01:29+08:00",
     "sources": [
       "hf",
       "hn",
@@ -31,9 +31,16 @@
       "openrouter",
       "ranking_diff"
     ],
-    "sourceErrors": [],
+    "sourceErrors": [
+      {
+        "source": "hn",
+        "code": "timeout",
+        "message": "request timeout",
+        "at": "2027-01-02T19:02:24+08:00"
+      }
+    ],
     "candidates": 0,
-    "observing": 5,
+    "observing": 7,
     "searchQueries": 0
   },
   "warnings": [
