@@ -278,6 +278,6 @@
 - 新增 product-gates skill/参考库、feature §0.3 七问、check_product_gates.js、release.sh/quick suite/pulse/R-032/SOURCES；2.29.0 过、2.28.0 预期失败；Post-review pass；quick 22/22、full 28/28；无产品代码改动。
 
 
-## v2.30.0 — 首页国产选型入口（2027-01-02 代码完成，未上传）
+## v2.30.0 — 首页国产选型入口（2027-01-02 已上传体验版，未提审）
 
-- 选定楔子：国产模型选型（预算/场景）；home curated-head 单行「国产模型怎么选」按预算/按场景 44px 入口；两周验证计划（页面到达 UV 代理指标/周快照/止损，无自定义埋点）；Post-review pass；quick 22/22、full 28/28；headroom 20,609B；未改数据/云函数。
+- 选定楔子：国产模型选型（预算/场景）；home curated-head 单行「国产模型怎么选」按预算/按场景 44px 入口；两周验证计划（页面到达 UV 代理指标/周快照/止损，无自定义埋点）；Post-review pass；quick 22/22、full 28/28；headroom 20,609B；2027-01-02 已上传体验版（release-2.30.0 uploaded，83/83 页 0 error，TOTAL 2,094,157B/main 1,842,300B，未提审）；未改数据/云函数。
