@@ -1,13 +1,13 @@
 {
   "schemaVersion": "1.1",
-  "generatedAt": "2027-01-01T16:09:56+08:00",
-  "today": "2027-01-01",
+  "generatedAt": "2027-01-02T15:41:38+08:00",
+  "today": "2027-01-02",
   "sources": [
     {
       "id": "openai",
       "required": true,
       "ok": true,
-      "count": 8,
+      "count": 6,
       "skipped": false,
       "error": ""
     },
@@ -15,7 +15,7 @@
       "id": "google",
       "required": true,
       "ok": true,
-      "count": 1,
+      "count": 0,
       "skipped": false,
       "error": ""
     },
@@ -71,10 +71,10 @@
       "id": "lead",
       "required": false,
       "ok": true,
-      "count": 7,
+      "count": 5,
       "skipped": false,
       "error": "",
-      "observedAt": "2027-01-01T10:22:00+08:00"
+      "observedAt": "2027-01-02T11:36:52+08:00"
     }
   ],
   "candidates": [
@@ -287,51 +287,6 @@
       "leadScore": 0.0,
       "leadMatched": false,
       "leadSignals": []
-    },
-    {
-      "tier": "official",
-      "sourceId": "google",
-      "sourceName": "Google AI Blog",
-      "model": "EmbeddingGemma",
-      "vendor": "Google",
-      "title": "Introducing EmbeddingGemma for Biomedicine",
-      "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed",
-      "publishedAt": "2026-12-18",
-      "contentKind": "model_release",
-      "autoPublishEligible": true,
-      "leadScore": 0.0,
-      "leadMatched": false,
-      "leadSignals": []
-    },
-    {
-      "tier": "official",
-      "sourceId": "openai",
-      "sourceName": "OpenAI News",
-      "model": "Staying in the loop",
-      "vendor": "OpenAI",
-      "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
-      "url": "https://openai.com/index/human-oversight-of-ai-research",
-      "publishedAt": "2026-12-18",
-      "contentKind": "research",
-      "autoPublishEligible": true,
-      "leadScore": 0.0,
-      "leadMatched": false,
-      "leadSignals": []
-    },
-    {
-      "tier": "official",
-      "sourceId": "openai",
-      "sourceName": "OpenAI News",
-      "model": "OpenAI-Live-1.2",
-      "vendor": "OpenAI",
-      "title": "Introducing OpenAI-Live-1.2 with full-duplex video",
-      "url": "https://openai.com/index/introducing-gpt-live-1-2",
-      "publishedAt": "2026-12-18",
-      "contentKind": "model_release",
-      "autoPublishEligible": true,
-      "leadScore": 0.0,
-      "leadMatched": false,
-      "leadSignals": []
     }
   ],
   "platformCandidates": [
@@ -379,39 +334,17 @@
   "leadOnly": [
     {
       "tier": "lead",
-      "key": "neutrino2",
-      "query": "FermionResearch/Neutrino-2",
-      "score": 100.0,
-      "rawValue": 563.0,
-      "status": "observing",
-      "observedAt": "2027-01-01T10:22:00+08:00",
-      "sources": [
-        {
-          "source": "hf",
-          "metric": "trending_new",
-          "value": 563.0,
-          "url": "https://huggingface.co/FermionResearch/Neutrino-2"
-        }
-      ],
-      "urls": [
-        "https://huggingface.co/FermionResearch/Neutrino-2"
-      ],
-      "matched": false,
-      "platformMatched": false
-    },
-    {
-      "tier": "lead",
       "key": "qwen435ba3b",
       "query": "Qwen/Qwen4-35B-A3B",
       "score": 100.0,
-      "rawValue": 594.0,
+      "rawValue": 625.0,
       "status": "observing",
-      "observedAt": "2027-01-01T10:22:00+08:00",
+      "observedAt": "2027-01-02T11:36:52+08:00",
       "sources": [
         {
           "source": "hf",
           "metric": "trending_new",
-          "value": 594.0,
+          "value": 625.0,
           "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
         }
       ],
@@ -426,14 +359,14 @@
       "key": "tinyasr",
       "query": "TelegramMessenger/TinyASR",
       "score": 100.0,
-      "rawValue": 3074.0,
+      "rawValue": 3466.0,
       "status": "observing",
-      "observedAt": "2027-01-01T10:22:00+08:00",
+      "observedAt": "2027-01-02T11:36:52+08:00",
       "sources": [
         {
           "source": "hf",
           "metric": "trending_new",
-          "value": 3074.0,
+          "value": 3466.0,
           "url": "https://huggingface.co/TelegramMessenger/TinyASR"
         }
       ],
@@ -445,17 +378,39 @@
     },
     {
       "tier": "lead",
-      "key": "minicpmo55",
-      "query": "openbmb/MiniCPM-o-5_5",
+      "key": "neuttsmini1",
+      "query": "neuphonic/neutts-mini-1",
       "score": 100.0,
-      "rawValue": 803.0,
+      "rawValue": 500.0,
       "status": "observing",
-      "observedAt": "2027-01-01T10:22:00+08:00",
+      "observedAt": "2027-01-02T11:36:52+08:00",
       "sources": [
         {
           "source": "hf",
           "metric": "trending_new",
-          "value": 803.0,
+          "value": 500.0,
+          "url": "https://huggingface.co/neuphonic/neutts-mini-1"
+        }
+      ],
+      "urls": [
+        "https://huggingface.co/neuphonic/neutts-mini-1"
+      ],
+      "matched": false,
+      "platformMatched": false
+    },
+    {
+      "tier": "lead",
+      "key": "minicpmo55",
+      "query": "openbmb/MiniCPM-o-5_5",
+      "score": 100.0,
+      "rawValue": 908.0,
+      "status": "observing",
+      "observedAt": "2027-01-02T11:36:52+08:00",
+      "sources": [
+        {
+          "source": "hf",
+          "metric": "trending_new",
+          "value": 908.0,
           "url": "https://huggingface.co/openbmb/MiniCPM-o-5_5"
         }
       ],
@@ -470,14 +425,14 @@
       "key": "magi2",
       "query": "sand-ai/MAGI-2",
       "score": 100.0,
-      "rawValue": 543.0,
+      "rawValue": 587.0,
       "status": "observing",
-      "observedAt": "2027-01-01T10:22:00+08:00",
+      "observedAt": "2027-01-02T11:36:52+08:00",
       "sources": [
         {
           "source": "hf",
           "metric": "trending_new",
-          "value": 543.0,
+          "value": 587.0,
           "url": "https://huggingface.co/sand-ai/MAGI-2"
         }
       ],
@@ -486,64 +441,15 @@
       ],
       "matched": false,
       "platformMatched": false
-    },
-    {
-      "tier": "lead",
-      "key": "英伟达2026年市值蒸发252万亿美元",
-      "query": "英伟达2026年市值蒸发2.52万亿美元",
-      "score": 16.0,
-      "rawValue": 16,
-      "status": "observing",
-      "observedAt": "2027-01-01T10:22:00+08:00",
-      "sources": [
-        {
-          "source": "baidu_hot",
-          "metric": "baidu_hot_rank",
-          "value": 16,
-          "url": "https://www.baidu.com/s?wd=%E8%8B%B1%E4%BC%9F%E8%BE%BE2026%E5%B9%B4%E5%B8%82%E5%80%BC%E8%92%B8%E5%8F%912.52%E4%B8%87%E4%BA%BF%E7%BE%8E%E5%85%83"
-        }
-      ],
-      "urls": [
-        "https://www.baidu.com/s?wd=%E8%8B%B1%E4%BC%9F%E8%BE%BE2026%E5%B9%B4%E5%B8%82%E5%80%BC%E8%92%B8%E5%8F%912.52%E4%B8%87%E4%BA%BF%E7%BE%8E%E5%85%83"
-      ],
-      "matched": false,
-      "platformMatched": false
-    },
-    {
-      "tier": "lead",
-      "key": "特斯拉第三代人形机器人震撼亮相",
-      "query": "特斯拉第三代人形机器人震撼亮相",
-      "score": 15.0,
-      "rawValue": 15,
-      "status": "observing",
-      "observedAt": "2027-01-01T10:22:00+08:00",
-      "sources": [
-        {
-          "source": "baidu_hot",
-          "metric": "baidu_hot_rank",
-          "value": 15,
-          "url": "https://www.baidu.com/s?wd=%E7%89%B9%E6%96%AF%E6%8B%89%E7%AC%AC%E4%B8%89%E4%BB%A3%E4%BA%BA%E5%BD%A2%E6%9C%BA%E5%99%A8%E4%BA%BA%E9%9C%87%E6%92%BC%E4%BA%AE%E7%9B%B8"
-        }
-      ],
-      "urls": [
-        "https://www.baidu.com/s?wd=%E7%89%B9%E6%96%AF%E6%8B%89%E7%AC%AC%E4%B8%89%E4%BB%A3%E4%BA%BA%E5%BD%A2%E6%9C%BA%E5%99%A8%E4%BA%BA%E9%9C%87%E6%92%BC%E4%BA%AE%E7%9B%B8"
-      ],
-      "matched": false,
-      "platformMatched": false
     }
   ],
   "summary": {
-    "official": 17,
+    "official": 14,
     "platformCandidate": 2,
-    "leadOnly": 7,
+    "leadOnly": 5,
     "leadMatched": 0,
     "platformMatched": 0,
     "topLead": [
-      {
-        "query": "FermionResearch/Neutrino-2",
-        "score": 100.0,
-        "source": "hf"
-      },
       {
         "query": "Qwen/Qwen4-35B-A3B",
         "score": 100.0,
@@ -551,6 +457,11 @@
       },
       {
         "query": "TelegramMessenger/TinyASR",
+        "score": 100.0,
+        "source": "hf"
+      },
+      {
+        "query": "neuphonic/neutts-mini-1",
         "score": 100.0,
         "source": "hf"
       }

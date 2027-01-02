@@ -1,14 +1,14 @@
 {
   "schemaVersion": "2.0",
-  "updatedAt": "2027-01-01",
-  "lastRun": "2027-01-01",
+  "updatedAt": "2027-01-02",
+  "lastRun": "2027-01-02",
   "safetyAuto": false,
   "sources": [
     {
       "id": "openai",
       "required": true,
       "ok": true,
-      "count": 8,
+      "count": 6,
       "skipped": false,
       "error": ""
     },
@@ -16,7 +16,7 @@
       "id": "google",
       "required": true,
       "ok": true,
-      "count": 1,
+      "count": 0,
       "skipped": false,
       "error": ""
     },
@@ -72,10 +72,10 @@
       "id": "lead",
       "required": false,
       "ok": true,
-      "count": 7,
+      "count": 5,
       "skipped": false,
       "error": "",
-      "observedAt": "2027-01-01T10:22:00+08:00"
+      "observedAt": "2027-01-02T11:36:52+08:00"
     }
   ],
   "selected": [
@@ -127,7 +127,7 @@
     "evt_auto_inv_bytedanceproductupdateworldmodelseedworldlaunch20261229"
   ],
   "products": 19,
-  "changed": true,
+  "changed": false,
   "published": {
     "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6": {
       "eventId": "evt_auto_claudeopus56sonnet56",
@@ -725,16 +725,11 @@
     }
   },
   "candidateSummary": {
-    "official": 17,
+    "official": 14,
     "platformCandidate": 2,
-    "leadOnly": 7,
+    "leadOnly": 5,
     "leadMatched": 0,
     "topLead": [
-      {
-        "query": "FermionResearch/Neutrino-2",
-        "score": 100.0,
-        "source": "hf"
-      },
       {
         "query": "Qwen/Qwen4-35B-A3B",
         "score": 100.0,
@@ -742,6 +737,11 @@
       },
       {
         "query": "TelegramMessenger/TinyASR",
+        "score": 100.0,
+        "source": "hf"
+      },
+      {
+        "query": "neuphonic/neutts-mini-1",
         "score": 100.0,
         "source": "hf"
       }
