@@ -24,6 +24,13 @@
         <view class="curated-kicker"><text class="curated-kicker-main">本期精选</text><text class="curated-kicker-sep">/</text><text>国产优先</text><text class="curated-kicker-sep">/</text><text>{{curatedPicks.updatedText || lastUpdatedCN}}快照</text></view>
         <text class="curated-h1">{{curatedPicks.title}}</text>
         <text class="curated-sub">人民币价格 · 官网与代理价 · 分榜标注</text>
+        <view class="curated-select">
+          <text class="select-title">国产模型怎么选</text>
+          <view class="select-actions">
+            <view class="select-btn select-primary" bindtap="onGoBudget" hover-class="btn-hover" aria-role="button" aria-label="按预算选国产模型"><text>按预算选</text></view>
+            <view class="select-btn" bindtap="onGoRecommend" hover-class="btn-hover" aria-role="button" aria-label="按场景选国产模型"><text>按场景选</text></view>
+          </view>
+        </view>
       </view>
     </view>
 

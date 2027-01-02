@@ -451,7 +451,9 @@ ok('frontier empty payload shows empty agent state', fr2.data.filteredEvents.len
     ['onSearchClear', undefined],
     ['onSearchSceneTap', { currentTarget: { dataset: { path: '/pages/board-coding/board-coding' } } }],
     ['onViewAll', undefined],
-    ['onSearchInput', { detail: { value: 'x' } }]
+    ['onSearchInput', { detail: { value: 'x' } }],
+    ['onGoBudget', undefined],
+    ['onGoRecommend', undefined]
   ];
   let clearBad = [];
   handlers.forEach(function (h, i) {
@@ -466,6 +468,25 @@ ok('frontier empty payload shows empty agent state', fr2.data.filteredEvents.len
     if (cx.data.agentActive) clearBad.push(h[0]);
   });
   ok('index manual handlers clear agent view', clearBad.length === 0, clearBad.join(','));
+})();
+(function testIndexDomesticSelectionEntries() {
+  const prevPref = storage.regionPref;
+  const prevNav = nav.length;
+  try {
+    storage.regionPref = 'all';
+    nav.length = 0;
+    const cx = loadPage('pages/index/index.js', makeApp({}), 131);
+    cx.onLoad({});
+    cx.onGoBudget();
+    ok('index budget entry navigates and keeps regionPref', nav[nav.length - 1] === '/pages/budget/budget' && storage.regionPref === 'all');
+    storage.regionPref = 'all';
+    nav.length = 0;
+    cx.onGoRecommend();
+    ok('index recommend entry saves cn and switchTab', nav[nav.length - 1] === '/pages/recommend/recommend' && storage.regionPref === 'cn');
+  } finally {
+    storage.regionPref = prevPref;
+    nav.length = prevNav;
+  }
 })();
 
 // ---------- 6) frontier clears + subscription success path ----------

@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "project": "ai-model-rankings",
-  "updatedAt": "2027-01-01",
+  "updatedAt": "2027-01-02",
   "ownerPolicy": {
     "goalIds": "append-only；修改/废弃必须新增决策记录，不原地改名",
     "orphanReview": "每季度或每次大版本前检查 requirements 是否仍指向有效 goal/capability 与验收测试",
@@ -277,7 +277,8 @@
         "R-028",
         "R-029",
         "R-030",
-        "R-031"
+        "R-031",
+        "R-033"
       ],
       "gaps": [
         "xAI/Meta AI/Zhipu/ERNIE/Hunyuan 暂无可稳定公开抓取源；Qwen RSS 停更，仅 HF/lead 候选",
@@ -363,7 +364,8 @@
         "R-028",
         "R-029",
         "R-030",
-        "R-031"
+        "R-031",
+        "R-033"
       ],
       "gaps": [
         "搜一搜搜索词/曝光/点击无 API，只有少量 no_data 快照",
@@ -444,7 +446,8 @@
         "R-029",
         "R-030",
         "R-031",
-        "R-032"
+        "R-032",
+        "R-033"
       ],
       "gaps": [
         "审核驳回原因尚未结构化回写到 registry",
@@ -498,7 +501,8 @@
         "R-029",
         "R-030",
         "R-031",
-        "R-032"
+        "R-032",
+        "R-033"
       ],
       "gaps": [
         "L4 真实指标回写仍需人工/后台快照",
@@ -1976,6 +1980,53 @@
       "baseline": "无产品七问门禁；L1+ feature 可跳过 7 个方向的价值门禁；开源 PM skills 仅方法参考",
       "verification": "product-lead 路由 product-change-loop；3 方多轮评审（红队 R1-R6 reject→R7 approve_with_changes，工程 R1/R2/R6 reject→R7 approve_with_changes，设计 approve_with_changes，0 blocker）；实现 scripts/check_product_gates.js（L0 跳过0.3+依据/路径、L1/L2 分级与方向词/去重/待验证可测/不适用原因/纯重构例外、解析容错、contract/self-test 正反）；模板/SOP/CLAUDE/product-lead/product-change-loop/product-gates skill/references/SOURCES 许可更正/release.sh 门禁/quick suite/pulse meta；2.29.0 通过、2.28.0 失败；独立 Post-review 首轮 fail（L2 待验证可过/getTechPaths 边界/self-test 缺口）→修复→pass 0 must_fix；quick 22/22（20270101T151359Z）、full 28/28（20270101T151403Z）；package 不变；未改产品代码/数据/云函数/未部署/未上传。",
       "reviewAfter": "观察后续 5 个 L1+ feature 是否填写 0.3、评审是否引用 7 项、误拦/漏拦与返工是否下降；4 周后按填写率/引用率决定保留或修订；不 vendor 外部 PM skills。"
+    },
+    {
+      "id": "R-033",
+      "title": "v2.30 首页国产选型入口（定位落地 + 两周验证计划）",
+      "goalIds": [
+        "G-001",
+        "G-002",
+        "G-005"
+      ],
+      "capabilityIds": [
+        "C-001",
+        "C-003",
+        "C-005",
+        "C-006"
+      ],
+      "status": "implemented",
+      "implementation": [
+        "docs/features/v2.30-domestic-selection-entry.md",
+        "docs/reviews/v2.30-domestic-selection-entry.md",
+        "docs/product/2027-01-02-domestic-selection-wedge-v2.30.md",
+        "miniprogram/pages/index/index.wxml",
+        "miniprogram/pages/index/index.js",
+        "miniprogram/pages/index/index.wxss",
+        "scripts/check_ai_handoff.js",
+        "scripts/check_quiet_ui.js",
+        "scripts/check_superdesign_ui.js",
+        "reports/ui-qa/v2.30.json"
+      ],
+      "tests": [
+        "frontier-ui",
+        "superdesign-ui",
+        "quiet-ui",
+        "wechat-ai-handoff",
+        "visual-tokens",
+        "regression-runner-contract",
+        "product-gates-contract"
+      ],
+      "releaseEvidence": [
+        "docs/features/v2.30-domestic-selection-entry.md",
+        "docs/reviews/v2.30-domestic-selection-entry.md",
+        "reports/ui-qa/v2.30.json",
+        "reports/regression/latest-quick.json",
+        "reports/regression/latest-full.json"
+      ],
+      "baseline": "首页精选区仅 3 模型 + 查看全部榜单与筛选，无明确的国产选型决策入口；定位/留存/增长均为待验证假设",
+      "verification": "product-lead 路由 product-change-loop, role-ui-designer, ui-design-system, ux-ui-review, ai-product-eval；3 方评审（设计 approve_with_changes、工程 approve_with_changes、红队 R1 reject→R2 approve_with_changes，0 blocker）；实现 curated-head 内单行 44px 国产模型怎么选入口（按预算→budget；按场景→save cn+switchTab recommend；清 agent；01→02→03 序列保留）；390 实测入口 204–248/44px、p-main 262–507、curated-entry 686–745；320 静态；测试/门禁 handoff 98、quiet、superdesign 197、visual、package 2,076,543B/headroom 20,609B、product-gates 2.30.0；quick 22/22（013807Z）、full 28/28（013819Z）；独立 Post-review pass 0 must_fix；两周验证计划（页面到达 UV 代理指标/周快照/止损，无归因夸大）已写入产品文档；未改数据/云函数；未上传/未提审。",
+      "reviewAfter": "用户按验证计划执行两周（需明确允许上传/分发后）：记录预算页/选型页/对比页/计算器页到达 UV 基线→上线后 2 周；到达无提升或选型页无到达则改入口/不新增页面；有效则进入渠道实验；不宣称入口归因。"
     }
   ],
   "decisions": [

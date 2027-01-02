@@ -1052,6 +1052,15 @@ Page({
     }
   },
 
+  onGoBudget: function () {
+    this.clearAgentView();
+    wx.navigateTo({url:'/pages/budget/budget'});
+  },
+  onGoRecommend: function () {
+    this.clearAgentView();
+    try{regionUtil.save('cn')}catch(e){}
+    wx.switchTab({url:'/pages/recommend/recommend'});
+  },
   openFullRanking: function (mode) {
     var m = (typeof mode === 'string') ? mode : '';
     this.clearAgentView();

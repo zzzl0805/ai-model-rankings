@@ -1,0 +1,93 @@
+{
+  "version": "v2.30",
+  "skills": [
+    "role-ui-designer",
+    "ui-design-system",
+    "ux-ui-review",
+    "ai-product-eval"
+  ],
+  "viewports": {
+    "390": "devtools screenshot+rect (2027-01-02): curated home with domestic selection entry; budget navigation verified",
+    "320": "static: .curated-select single flex row min-height 44; .select-title min-width:0 ellipsis; .select-btn height/min-height 44, padding 0 10px, nowrap, flex-shrink 0; entry inline width ~235px <= 296px; no horizontal overflow"
+  },
+  "screenshots": [
+    "/tmp/v230-390-home.png"
+  ],
+  "measurements": [
+    {
+      "screen": "home 390",
+      "element": "curated-head",
+      "top": 91,
+      "bottom": 262
+    },
+    {
+      "screen": "home 390",
+      "element": "curated-select",
+      "top": 204,
+      "bottom": 248,
+      "height": 44,
+      "note": "inside curated-head after curated-sub; 01→02→03 sequence preserved"
+    },
+    {
+      "screen": "home 390",
+      "element": "select-title",
+      "top": 217,
+      "bottom": 235,
+      "text": "国产模型怎么选"
+    },
+    {
+      "screen": "home 390",
+      "element": "select-btn",
+      "top": 204,
+      "bottom": 248,
+      "height": 44,
+      "note": "按预算选 / 按场景选; primary soft accent + secondary control border"
+    },
+    {
+      "screen": "home 390",
+      "element": "p-main",
+      "top": 262,
+      "bottom": 507
+    },
+    {
+      "screen": "home 390",
+      "element": "p-alt",
+      "top": 519,
+      "bottom": 674
+    },
+    {
+      "screen": "home 390",
+      "element": "curated-entry",
+      "top": 686,
+      "bottom": 745,
+      "note": "查看全部榜单与筛选 remains visible in 390 viewport in QA snapshot; not guaranteed at 320 (accepted)"
+    },
+    {
+      "screen": "navigation",
+      "note": "runtime onGoBudget -> pages/budget/budget verified; unit tests: onGoBudget keeps regionPref, onGoRecommend saves regionPref='cn' + switchTab /pages/recommend/recommend"
+    },
+    {
+      "screen": "agent mode",
+      "note": "entry inside curated-head only rendered when !fullRankingOpen/!searchMode/!agentActive; handlers still clear agent as defensive tests"
+    },
+    {
+      "screen": "copy/limits",
+      "note": "header existing note 人民币价格 · 官网与代理价 · 分榜标注; budget only programming/domestic CNY official prices; regionPref cn consumed by index/recommend; calculator defaults all and writes pref on toggle"
+    },
+    {
+      "screen": "verify",
+      "note": "Post-review pass (0 must_fix); package 2,076,543B/headroom 20,609B; quick 22/22 013807Z, full 28/28 013819Z; runtime budget/recommend navigation verified"
+    }
+  ],
+  "contrast": {
+    "accentText/accentSoft": "5.32",
+    "inkMuted/surface1": "9.35",
+    "control/surface1": "4.45",
+    "inkSubtle/surface1": "5.78"
+  },
+  "golden": {
+    "status": "waiver",
+    "reason": "visual_style_golden baseline 仍为 v2.10；v2.30 首页入口用 390 DevTools 截图+rect 实测，脚本未重录，发版前实跑/重录"
+  },
+  "postReview": "pass"
+}
