@@ -3,11 +3,13 @@ name: ux-ui-review
 description: UX 研究与界面审查：persona/journey/可用性测试/信息架构；适用于核心 5 页与微信原生体验审查。
 ---
 
+> **本项目规则（2027-01-02）**：不安排用户访谈/问卷/联系用户，也不要求用户提供研究样本；仅可整理用户主动提供的现成材料，不生成访谈计划/招募/问卷。以下外部方法中与访谈/问卷/招募/可用性测试冲突的步骤一律跳过；验证只用现有代码/数据、公开资料/竞品、原型走查、微信后台路径、人工快照、可测指标、回归/门禁。
+
 > 来源：alirezarezvani/claude-skills · product-team/ux-researcher-designer（MIT，commit a360dba）。本项目适配：微信小程序优先遵循微信设计规范，不套 Apple HIG；不假设已有外部调研数据。
 
 # UX Researcher & Designer
 
-Generate user personas from research data, create journey maps, plan usability tests, and synthesize research findings into actionable design recommendations.
+Generate user personas from existing data/public research, create journey maps, review prototypes without user testing, and synthesize existing materials into actionable recommendations（本项目不安排访谈/问卷/联系用户/招募/可用性测试）.
 
 ---
 
@@ -17,7 +19,7 @@ Generate user personas from research data, create journey maps, plan usability t
 - [Workflows](#workflows)
   - [Workflow 1: Generate User Persona](#workflow-1-generate-user-persona)
   - [Workflow 2: Create Journey Map](#workflow-2-create-journey-map)
-  - [Workflow 3: Plan Usability Test](#workflow-3-plan-usability-test)
+  - [Workflow 3: 原型走查与现有数据评审](#workflow-3-plan-usability-test)
   - [Workflow 4: Synthesize Research](#workflow-4-synthesize-research)
 - [Tool Reference](#tool-reference)
 - [Quick Reference Tables](#quick-reference-tables)
@@ -33,8 +35,8 @@ Use this skill when you need to:
 - "generate persona from data"
 - "build customer journey map"
 - "map user journey"
-- "plan usability test"
-- "design usability study"
+- "review prototype with existing data"
+- "public research / existing data review"
 - "analyze user research"
 - "synthesize interview findings"
 - "identify user pain points"
@@ -49,7 +51,7 @@ Use this skill when you need to:
 
 ### Workflow 1: Generate User Persona
 
-**Situation:** You have user data (analytics, surveys, interviews) and need to create a research-backed persona.
+**Situation:** You have existing data (analytics, public research, user-provided materials) and need a research-backed persona.
 
 **Steps:**
 
@@ -119,7 +121,7 @@ Use this skill when you need to:
 2. **Gather journey data**
 
    Sources:
-   - User interviews (ask "walk me through...")
+   - 现有 session recordings/analytics/support tickets/公开资料（本项目中访谈步骤已停用）
    - Session recordings
    - Analytics (funnel, drop-offs)
    - Support tickets
@@ -150,9 +152,9 @@ Use this skill when you need to:
 
 ---
 
-### Workflow 3: Plan Usability Test
+### Workflow 3: 原型走查与现有数据评审（不安排 usability test）
 
-**Situation:** You need to validate a design with real users.
+**Situation:** 用现有数据/公开资料/原型走查验证设计（不接触真实用户；本项目不安排 usability test）。
 
 **Steps:**
 
@@ -170,43 +172,37 @@ Use this skill when you need to:
 
    | Method | Participants | Duration | Best For |
    |--------|--------------|----------|----------|
-   | Moderated remote | 5-8 | 45-60 min | Deep insights |
-   | Unmoderated remote | 10-20 | 15-20 min | Quick validation |
-   | Guerrilla | 3-5 | 5-10 min | Rapid feedback |
+   | 现有数据/公开资料 | 公开来源/日志 | — | 仅作假设并标注来源 |
+   | 公开资料/现有数据 | 公开来源/日志 | — | 形成假设并标注来源 |
+   | 原型走查（团队自查） | — | — | 发现明显问题，不替代用户研究 |
 
-3. **Design tasks**
+3. **用现有数据/公开资料/原型走查核对**
 
-   Good task format:
-   ```
-   SCENARIO: "Imagine you're planning a trip to Paris..."
-   GOAL: "Book a hotel for 3 nights in your budget."
-   SUCCESS: "You see the confirmation page."
-   ```
+   把问题拆成可核对的证据项（不设计任务脚本、不招募用户）：
+   - 现有数据/日志指标
+   - 公开评价与公开研究
+   - 原型走查（团队自查）
+   - 用户主动提供的现成材料（如有）
 
-   Task progression: Warm-up → Core → Secondary → Edge case → Free exploration
+4. **定义证据与缺口**
 
-4. **Define success metrics**
+   | 证据来源 | 日期 | 结论/假设 | 缺口 |
+   |---|---|---|---|
+   | 现有数据/公开资料/原型走查 | 标注日期 | 事实或假设 | 待验证项 |
 
-   | Metric | Target |
-   |--------|--------|
-   | Completion rate | >80% |
-   | Time on task | <2× expected |
-   | Error rate | <15% |
-   | Satisfaction | >4/5 |
+5. **原型走查记录**
 
-5. **Prepare moderator guide**
+   - 团队按现有数据/公开资料核对原型
+   - 记录可用性问题、严重度、依据来源
+   - 不编造用户数量、完成率或满意度
 
-   - Think-aloud instructions
-   - Non-leading prompts
-   - Post-task questions
-
-6. **Reference:** See `references/usability-testing-frameworks.md` for full guide
+6. **Reference:** `references/usability-testing-frameworks.md` 仅作问题分类/严重度参考；本项目不安排用户测试/访谈/问卷/招募/同意书
 
 ---
 
 ### Workflow 4: Synthesize Research
 
-**Situation:** You have raw research data (interviews, surveys, observations) and need actionable insights.
+**Situation:** You have existing materials (public data, analytics, observations) and need actionable insights.
 
 **Steps:**
 
@@ -243,7 +239,7 @@ Use this skill when you need to:
    For each theme:
    - Finding statement
    - Supporting evidence (quotes, data)
-   - Frequency (X/Y participants)
+   - Frequency（公开来源/现有数据出现次数）
    - Business impact
    - Recommendation
 
@@ -337,18 +333,18 @@ Quote: "I need tools that can keep up with my workflow"
 | Question Type | Best Method | Sample Size |
 |---------------|-------------|-------------|
 | "What do users do?" | Analytics, observation | 100+ events |
-| "Why do they do it?" | Interviews | 8-15 users |
-| "How well can they do it?" | Usability test | 5-8 users |
-| "What do they prefer?" | Survey, A/B test | 50+ users |
-| "What do they feel?" | Diary study, interviews | 10-15 users |
+| "Why do they do it?" | 现有数据/公开研究（不安排访谈） | 公开来源/现有日志 |
+| "How well can they do it?" | 现有数据/公开资料 | 公开来源/现有日志 |
+| "What do they prefer?" | 现有数据/已有 A/B 记录 | 现有记录 |
+| "What do they feel?" | 现有日志/公开研究 | 公开来源/现有日志 |
 
 ### Persona Confidence Levels
 
 | Sample Size | Confidence | Use Case |
 |-------------|------------|----------|
-| 5-10 users | Low | Exploratory |
-| 11-30 users | Medium | Directional |
-| 31+ users | High | Production |
+| 公开来源/现有日志 | Low | Exploratory |
+| 多份现有数据/公开资料 | Medium | Directional |
+| 多来源交叉验证的现有数据/公开资料 | High | Production（仅作假设强度，不代表用户样本） |
 
 ### Usability Issue Severity
 
@@ -359,7 +355,7 @@ Quote: "I need tools that can keep up with my workflow"
 | 2 - Minor | Causes hesitation | Fix when possible |
 | 1 - Cosmetic | Noticed but not problematic | Low priority |
 
-### Interview Question Types
+### 公开研究/现有材料整理提纲（不用于访谈）
 
 | Type | Example | Use For |
 |------|---------|---------|
@@ -377,10 +373,10 @@ Detailed reference guides in `references/`:
 
 | File | Content |
 |------|---------|
-| `persona-methodology.md` | Validity criteria, data collection, analysis framework |
-| `journey-mapping-guide.md` | Mapping process, templates, opportunity identification |
-| `example-personas.md` | 3 complete persona examples with data |
-| `usability-testing-frameworks.md` | Test planning, task design, analysis |
+| `persona-methodology.md` | 现有数据/公开资料来源的 persona 方法（不安排访谈/问卷/招募） |
+| `journey-mapping-guide.md` | 现有数据/公开资料来源的旅程图指南（不安排访谈） |
+| `example-personas.md` | 示意 persona 模板（非真人研究） |
+| `usability-testing-frameworks.md` | 问题分类/严重度参考（不安排用户测试/访谈/招募/同意书） |
 
 ---
 
@@ -396,15 +392,15 @@ Detailed reference guides in `references/`:
 
 ### Journey Map Quality
 - [ ] Scope clearly defined (persona, goal, timeframe)
-- [ ] Based on real user data, not assumptions
+- [ ] Based on existing data/public sources, not assumptions
 - [ ] All layers filled (actions, touchpoints, emotions)
 - [ ] Pain points identified per stage
 - [ ] Opportunities prioritized
 
-### Usability Test Quality
+### 现有材料评审质量
 - [ ] Research questions are testable
 - [ ] Tasks are realistic scenarios, not instructions
-- [ ] 5+ participants per design
+- [ ] 不使用参与者数量门槛；以现有数据/公开来源/原型走查质量为准
 - [ ] Success metrics defined
 - [ ] Findings include severity ratings
 
@@ -418,4 +414,4 @@ Detailed reference guides in `references/`:
 ## Related Skills
 
 - **UI Design System** (`product-team/ui-design-system/`) — Research findings inform design system decisions
-- **Product Manager Toolkit** (`product-team/product-manager-toolkit/`) — Customer interview analysis complements persona research
+- **Product Manager Toolkit** (`product-team/product-manager-toolkit/`) — 仅参考现有材料分析结构（本项目不安排访谈）

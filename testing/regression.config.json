@@ -904,10 +904,23 @@
         "scripts/check_product_gates.js",
         "scripts/release.sh",
         "testing/regression.config.json",
-        "docs/product/SOURCES.md"
+        "docs/product/SOURCES.md",
+        ".claude/skills/product-design-brief/**",
+        "docs/templates/product-brief.md",
+        "docs/templates/review.md",
+        ".claude/skills/product-change-loop/references/reviewer-prompts.md",
+        ".claude/skills/product-change-loop/references/review-output.schema.json",
+        ".claude/skills/product-change-loop/references/gate-checklists.md",
+        "docs/product/README.md",
+        ".claude/skills/pm-discovery/**",
+        ".claude/skills/pm-synthesize-research/**",
+        ".claude/skills/role-ux-researcher/**",
+        ".claude/skills/ux-ui-review/**",
+        ".claude/agents/ux-researcher.md",
+        ".claude/agents/product-manager.md"
       ],
       "baseline": "无产品七问门禁；L1+ feature 可跳过 7 方向价值校验",
-      "threshold": "contract + self-test 全过（缺七问/占位/空话/分级绕过/接线缺失均被拒）",
+      "threshold": "contract + self-test 全过（缺七问/§0.4/Brief/访谈依赖/占位/接线/研究 skill 强制句均被拒）",
       "report": "stdout + regression JSON"
     }
   ],
@@ -1089,7 +1102,20 @@
         "scripts/check_product_gates.js",
         "scripts/release.sh",
         "docs/product/SOURCES.md",
-        "CLAUDE.md"
+        "CLAUDE.md",
+        ".claude/skills/product-design-brief/**",
+        "docs/templates/product-brief.md",
+        "docs/templates/review.md",
+        ".claude/skills/product-change-loop/references/reviewer-prompts.md",
+        ".claude/skills/product-change-loop/references/review-output.schema.json",
+        ".claude/skills/product-change-loop/references/gate-checklists.md",
+        "docs/product/README.md",
+        ".claude/skills/pm-discovery/**",
+        ".claude/skills/pm-synthesize-research/**",
+        ".claude/skills/role-ux-researcher/**",
+        ".claude/skills/ux-ui-review/**",
+        ".claude/agents/ux-researcher.md",
+        ".claude/agents/product-manager.md"
       ],
       "suites": [
         "regression-contract",

@@ -98,17 +98,17 @@ python3 scripts/health_check.py --cloud  # 含云端指针，需开发者工具�
 
 ## 工作约定
 
-- **所有 L1+ 产品改动必须先读 `docs/ops/product-change-sop.md`，并在 Claude Code 中调用 `product-change-loop` skill**；L0（错别字/纯文案/微样式）可跳过。首条回复写明级别和依据，分级理由写入功能文档或评审记录。
-- **以 `docs/reviews/` 的 reviewer manifest 为准：N/N 全部返回且无 reject 才能开工；L1+ 上线前必须有独立 Post-review。**
+- **所有级别（含 L0）产品改动必须先读 `docs/ops/product-change-sop.md`，并在 Claude Code 中调用 `product-change-loop` skill**；所有级别（含 L0）都必须写产品设计 Brief + feature §0.4，L0 仅可跳过 §0.3 与多角色评审。首条回复写明级别和依据，分级理由写入功能文档或评审记录。
+- **以 `docs/reviews/` 的 reviewer manifest 为准：N/N 全部返回且无 reject 才能开工；所有级别（含 L0）上线前必须有独立 Post-review。**
 - **评审 no_go/reject 不是停止条件**：进入 REVISE 循环，按 must_change 改方案，登记 round+1 并重新评审，直到 go；只有登录/上游数据源/平台规则/用户数据口径这类硬阻塞才停。
-- **L1+ 新需求/优化必须先写文档**（用 `docs/templates/feature.md`），再改代码
+- **所有级别（含 L0）新需求/优化必须先写文档**（用 `docs/templates/feature.md`），再改代码
 - 改动涉及数据管道时，同步更新 `docs/DATA_PIPELINE.md`
 - 做出重大技术选择时，在 `docs/DECISIONS.md` 追加一条 ADR
 - 功能上线后，更新 `docs/ROADMAP.md` 的状态
 
 ## 技能路由与证据（2027-01-01 起，硬门禁）
 
-- **L1+ 产品改动先由 `product-lead` 路由**：feature 文档必须有 `## 0.1 技能路由`（主导技能 `product-lead` + `本次启用技能`，含 `product-change-loop`）和 `## 0.2 技能证据`；无路由不进入评审/实现。L0 小修可跳过完整方案/独立评审，但**任何经 release.sh 上传的版本仍需最小 feature 路由 + review/Post-review 记录**，release 门禁不豁免。
+- **所有级别（含 L0）产品改动先由 `product-lead` 路由**：feature 文档必须有 `## 0.1 技能路由`（主导技能 `product-lead` + `本次启用技能`，含 `product-change-loop`）和 `## 0.2 技能证据`；无路由不进入评审/实现。所有级别（含 L0）强制产品设计 Brief + §0.4；L0 仅可跳过 §0.3 与多角色评审，但**任何经 release.sh 上传的版本仍需最小 feature 路由 + review/Post-review 记录**，release 门禁不豁免。
 - **UI 改动强制**：`role-ui-designer` + `ui-design-system`；必须有 `reports/ui-qa/v<major.minor>.json`（skills / 390+320 viewports / screenshots / measurements / contrast / golden run 或 waiver / Post-review pass）。设计评审用 UI 设计师角色，不用 general-purpose 顶替。
 - **领域强制（按路径）**：订阅/推送/云函数改动强制 `subscription-ops`；`package-ai`/小微/handoff/frontier 自动管道改动强制 `ai-product-eval`；落地页/榜单/SEO 入口改动强制 `landing-page-review`；UV/增长实验强制 `growth-experiment`。
 - **门禁**：`scripts/release.sh` 在上传前跑 `node scripts/check_skill_evidence.js <version>`；quick 回归含 `skill-evidence-contract`；缺证据不能上传。Post-review 通过后 review 文档必须保留独立一行 `Post-review: pass`（机器标记，不靠自然语言解析）。不要在所有 Edit/Write 上加 hook，只在发布/回归和 UI QA 产物上硬卡。
@@ -116,6 +116,13 @@ python3 scripts/health_check.py --cloud  # 含云端指针，需开发者工具�
 ## 产品七问门禁（2027-01-01 起，L1+ 硬门禁）
 
 - **L1+ feature 必须填写 `## 0.3 产品七问`**：用户与场景、价值主张与定位、核心体验闭环、内容/数据质量与信任、留存与理由、增长与分发、商业化与护城河；状态只允许 `[已明确]/[待验证假设]/[不适用]`，待验证须写验证方式与可测信号，不适用须写具体原因；规则唯一事实源 `docs/ops/product-change-sop.md §3.1`，skill 见 `.claude/skills/product-gates/SKILL.md`。
-- **门禁**：`node scripts/check_product_gates.js <version>` 在 `scripts/release.sh` 上传前强制运行（位于 check_skill_evidence 后、check_pages/upload 前）；quick 回归含 `product-gates-contract`（`--contract --self-test`）；L0 仅校验级别/依据/路径并跳过 0.3。
+- **门禁**：`node scripts/check_product_gates.js <version>` 在 `scripts/release.sh` 上传前强制运行（位于 check_skill_evidence 后、check_pages/upload 前）；quick 回归含 `product-gates-contract`（`--contract --self-test`）；所有级别均校验 §0.4+产品设计 Brief（含 L0），L0 仅跳过 §0.3 并继续校验级别/依据/路径。
 - **模板**：`docs/templates/feature.md` 的 `## 0.3 产品七问` 占位（`级别：L?`、`[状态]`）必须替换后才可通过；外部 PM skills 仅作 `references/pm-frameworks.md` 自有摘要参考，不 vendor、不整仓依赖。
+
+## 产品设计 Brief 流程（2027-01-02 起，所有级别硬门禁）
+
+- **用户给方向默认先做产品设计**：用户给想法/方向/优化/重设计/实现/流程固化时，默认走 `product-design-brief`（`.claude/skills/product-design-brief/SKILL.md`）：产品专家补全判断/方案/取舍/边界/验证，写 `docs/product/YYYY-MM-DD-<主题>.md`（模板 `docs/templates/product-brief.md`，五段+验证记录），再写 feature §0.4；不把原话当施工单，也不先把问题丢回用户。
+- **禁止访谈依赖**：本项目不安排访谈/问卷/联系用户（不安排用户访谈），也不要求用户提供研究样本；验证只用现有代码/数据、公开资料/竞品、原型走查、微信后台路径、人工快照、可测指标、回归/门禁/命令。缺失访谈不是问题，要求访谈才是问题。
+- **所有级别（含 L0）强制 Brief + §0.4**：feature 必须有 `## 0.4 产品设计 Brief 与方向对齐` 七字段并链接版本匹配的 Brief；L0 仅可跳过 §0.3 与多角色评审，不豁免 Brief/§0.4/Gate 2 预检/固定审查；不保留“按字面小改”豁免。
+- **门禁与评审**：Gate 2 前运行 `node scripts/check_product_gates.js <version>`（生成 `reports/product-gates/v<version>.txt`）并在 feature §0.2/review 记录实际输出；review 必须含 `产品设计 Brief：`、`Gate 2 预检：... PRODUCT_GATES_OK`、`方向对齐审查：...`、`非访谈验证审查：...`；规则唯一事实源 `docs/ops/product-change-sop.md §3.2`。
 

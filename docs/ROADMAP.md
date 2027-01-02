@@ -281,3 +281,10 @@
 ## v2.30.0 — 首页国产选型入口（2027-01-02 已上传体验版，未提审）
 
 - 选定楔子：国产模型选型（预算/场景）；home curated-head 单行「国产模型怎么选」按预算/按场景 44px 入口；两周验证计划（页面到达 UV 代理指标/周快照/止损，无自定义埋点）；Post-review pass；quick 22/22、full 28/28；headroom 20,609B；2027-01-02 已上传体验版（release-2.30.0 uploaded，83/83 页 0 error，TOTAL 2,094,157B/main 1,842,300B，未提审）；未改数据/云函数。
+
+
+## v2.31.0 — 产品设计 Brief 固化流程（2027-01-02 流程/门禁完成，未上传）
+
+- 用户给方向默认先 `product-design-brief` 写五段产品设计 Brief + feature §0.4；不安排访谈/问卷/联系用户，也不要求用户提供研究样本；所有级别（含 L0）强制 Brief+§0.4+Gate 2 预检+固定审查行；无 L0 设计豁免。
+- 新增 product-design-brief skill/reference、product-brief 模板（验证记录）、feature/review 模板 §0.4/固定审查、CLAUDE/SOP §3.2、研究类 skill/agent/ref 清理；check_product_gates 全文档扫描+否定语法+路径/版本/字段/复制校验；check_skill_evidence 校验 Gate 2 产物与固定审查行。
+- 3 独立评审（产品流程/工程/红队）Round 1–13 收敛 approve；quick 22/22、full 28/28；Post-review 见 review；未改产品 UI/数据/云函数；未上传。

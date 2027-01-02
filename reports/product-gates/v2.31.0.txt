@@ -1,0 +1,5 @@
+PRODUCT_GATES_OK 2.31.0 level=L2
+Version: v2.31.0
+Brief: docs/product/2027-01-02-product-design-brief-workflow.md
+Feature: docs/features/v2.31-product-design-brief.md
+CheckedAt: 2027-01-02T08:07:12.016Z

@@ -14,13 +14,14 @@
 - “让 ui-designer 审一下核心 5 页”
 - “用 product-design-review 做上线前评审”
 
-产物默认写到 `docs/product/`。
+产物默认写到 `docs/product/`。**用户给想法/方向/优化/重设计/实现时，默认先走 `product-design-brief` 写五段产品设计 Brief（模板 `docs/templates/product-brief.md`），再写 feature §0.4；不安排访谈/问卷/联系用户（不安排用户访谈），也不要求用户提供研究样本。**
 
 ## 技能清单
 
 | 技能 | 来源 | 用途 |
 |---|---|---|
 | `product-lead` | 本项目 | 主脑：判断任务、路由、统一输出 |
+| `product-design-brief` | 本项目 | 默认方向→产品设计 Brief（五段+验证记录；禁止访谈依赖；所有级别 §0.4） |
 | `pm-write-spec` | Anthropic knowledge-work-plugins | PRD / feature spec |
 | `pm-metrics-review` | Anthropic knowledge-work-plugins | 指标复盘 |
 | `pm-competitive-brief` | Anthropic knowledge-work-plugins | 竞品简报 |

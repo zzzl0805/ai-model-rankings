@@ -3,25 +3,95 @@
   "title": "ProductChangeReview",
   "type": "object",
   "properties": {
-    "reviewer": { "type": "string" },
-    "reviewed_artifacts": { "type": "array", "items": { "type": "string" } },
-    "verdict": { "type": "string", "enum": ["approve", "approve_with_changes", "reject"] },
+    "reviewer": {
+      "type": "string"
+    },
+    "reviewed_artifacts": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "verdict": {
+      "type": "string",
+      "enum": [
+        "approve",
+        "approve_with_changes",
+        "reject"
+      ]
+    },
     "must_change": {
       "type": "array",
       "items": {
         "type": "object",
         "properties": {
-          "id": { "type": "string" },
-          "severity": { "type": "string", "enum": ["blocker", "major", "minor"] },
-          "file": { "type": "string" },
-          "required_fix": { "type": "string" }
+          "id": {
+            "type": "string"
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "blocker",
+              "major",
+              "minor"
+            ]
+          },
+          "file": {
+            "type": "string"
+          },
+          "required_fix": {
+            "type": "string"
+          }
         },
-        "required": ["id", "severity", "file", "required_fix"]
+        "required": [
+          "id",
+          "severity",
+          "file",
+          "required_fix"
+        ]
       }
     },
-    "evidence": { "type": "array", "items": { "type": "string" } },
-    "blocking_risks": { "type": "array", "items": { "type": "string" } },
-    "stop_conditions": { "type": "array", "items": { "type": "string" } }
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "blocking_risks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "stop_conditions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "briefPath": {
+      "type": "string",
+      "description": "docs/product/... path of the product design brief"
+    },
+    "directionAlignment": {
+      "type": "string",
+      "description": "Direction alignment review: product-expert design vs literal implementation; brief non-backfilled/non-template"
+    },
+    "nonInterviewVerification": {
+      "type": "string",
+      "description": "Verification feasibility without interviews/questionnaires/contacting users/user-supplied research"
+    }
   },
-  "required": ["reviewer", "reviewed_artifacts", "verdict", "must_change", "evidence", "blocking_risks", "stop_conditions"]
+  "required": [
+    "reviewer",
+    "reviewed_artifacts",
+    "verdict",
+    "must_change",
+    "evidence",
+    "blocking_risks",
+    "stop_conditions",
+    "briefPath",
+    "directionAlignment",
+    "nonInterviewVerification"
+  ]
 }

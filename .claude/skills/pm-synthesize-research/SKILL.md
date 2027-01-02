@@ -3,13 +3,15 @@ name: pm-synthesize-research
 description: 用户研究综合：把访谈/问卷/反馈整理成主题、频次、影响、persona 与路线图建议；适用于访谈结束后的归纳。
 ---
 
+> **本项目规则（2027-01-02）**：不安排用户访谈/问卷/联系用户，也不要求用户提供研究样本；仅可整理用户主动提供的现成材料，不生成访谈计划/招募/问卷。以下外部方法中与访谈/问卷/招募/可用性测试冲突的步骤一律跳过；验证只用现有代码/数据、公开资料/竞品、原型走查、微信后台路径、人工快照、可测指标、回归/门禁。
+
 > 来源：anthropics/knowledge-work-plugins · product-management/synthesize-research（Apache-2.0，commit cda82fc）。本项目适配：优先用仓库内真实数据/文档，不假设已连接 Slack/Jira/Figma 等外部工具。
 
 # Synthesize Research
 
 > If you see unfamiliar placeholders or need to check which tools are connected, see [CONNECTORS.md](../_shared/CONNECTORS.md).
 
-Synthesize user research from multiple sources into structured insights and recommendations.
+Synthesize existing materials the user already provided (plus public data) into structured insights and recommendations. 本项目不安排/不生成访谈、问卷、联系用户或招募；仅整理用户主动提供的现成材料。
 
 ## Usage
 
@@ -30,7 +32,7 @@ Accept research from any combination of:
 - **~~meeting transcription** (if connected): Pull interview recordings, meeting summaries, and discussion notes
 
 Ask the user what they have:
-- What type of research? (interviews, surveys, usability tests, analytics, support tickets, sales call notes)
+- 现有材料类型？（用户主动提供的笔记/公开数据/日志/反馈记录；本项目不安排访谈/问卷/联系用户）
 - How many sources / participants?
 - Is there a specific question or hypothesis they are investigating?
 - What decisions will this research inform?
@@ -147,9 +149,9 @@ Strengthen findings by combining multiple data sources:
 
 A finding supported by multiple sources and methods is much stronger than one supported by a single source. When sources disagree, that is interesting — it may reveal different user segments or contexts.
 
-## Interview Note Analysis
+## Existing Material Analysis（仅用户主动提供的材料）
 
-### Extracting Insights from Interview Notes
+### Extracting Insights from Existing Materials
 For each interview, identify:
 
 **Observations**: What did the participant describe doing, experiencing, or feeling?
@@ -173,7 +175,7 @@ For each interview, identify:
 - Workarounds: how much effort do they expend working around the problem
 - Impact: what is the consequence when things go wrong
 
-### Cross-Interview Analysis
+### Cross-Material Analysis
 After processing individual interviews:
 - Look for patterns: which observations appear across multiple participants?
 - Note frequency: how many participants mentioned each theme?
@@ -181,7 +183,7 @@ After processing individual interviews:
 - Surface contradictions: where do participants disagree? This often reveals meaningful segments.
 - Find surprises: what challenged your prior assumptions?
 
-## Survey Data Interpretation
+## Existing Survey Data Interpretation（仅现成数据）
 
 ### Quantitative Survey Analysis
 - **Response rate**: How representative is the sample? Low response rates may introduce bias.
@@ -191,7 +193,7 @@ After processing individual interviews:
 - **Benchmark comparison**: How do scores compare to industry benchmarks or previous surveys?
 
 ### Open-Ended Survey Response Analysis
-- Treat open-ended responses like mini interview notes
+- Treat open-ended responses like short existing material notes
 - Code each response with themes
 - Count frequency of themes across responses
 - Pull representative quotes for each theme
@@ -207,14 +209,14 @@ After processing individual interviews:
 ## Combining Qualitative and Quantitative Insights
 
 ### The Qual-Quant Feedback Loop
-- **Qualitative first**: Interviews and observation reveal WHAT is happening and WHY. They generate hypotheses.
+- **Qualitative first**: 现有材料/公开研究与观察揭示 WHAT/WHY 并生成假设（不安排访谈）。
 - **Quantitative validation**: Surveys and analytics reveal HOW MUCH and HOW MANY. They test hypotheses at scale.
 - **Qualitative deep-dive**: Return to qualitative methods to understand unexpected quantitative findings.
 
 ### Integration Strategies
 - Use quantitative data to prioritize qualitative findings. A theme from interviews is more important if usage data shows it affects many users.
-- Use qualitative data to explain quantitative anomalies. A drop in retention is a number; interviews reveal it is because of a confusing onboarding change.
-- Present combined evidence: "47% of surveyed users report difficulty with X (survey), and interviews reveal this is because Y (qualitative finding)."
+- Use existing materials/public research to explain quantitative anomalies; mark unknowns instead of inventing interviews.
+- Present combined evidence from existing data and public sources with dates (不编造访谈).
 
 ### When Sources Disagree
 - Quantitative and qualitative sources may tell different stories. This is signal, not error.
@@ -279,7 +281,7 @@ Representative quotes:
 ### Estimating Opportunity Size
 For each research finding or opportunity area, estimate:
 
-- **Addressable users**: How many users could benefit from addressing this? Use product analytics, survey data, or market data to estimate.
+- **Addressable users**: How many users could benefit? Use existing product analytics, public data, or user-provided materials.
 - **Frequency**: How often do affected users encounter this issue? (Daily, weekly, monthly, one-time)
 - **Severity**: How much does this issue impact users when it occurs? (Blocker, significant friction, minor annoyance)
 - **Willingness to pay**: Would addressing this drive upgrades, retention, or new customer acquisition?
@@ -294,7 +296,7 @@ Score opportunities on a simple matrix:
 
 ### Presenting Opportunity Sizing
 - Be transparent about assumptions and confidence levels
-- Show the math: "Based on support ticket volume, approximately 2,000 users per month encounter this issue. Interview data suggests 60% of them consider it a significant blocker."
+- Show the math using existing data/public sources with dates (不编造访谈/样本).
 - Use ranges rather than false precision: "This affects 1,500-2,500 users monthly" not "This affects 2,137 users monthly"
 - Compare opportunities against each other to create a relative ranking, not just absolute scores
 
@@ -307,7 +309,7 @@ Use clear headers and structured formatting. Each finding should stand on its ow
 - Let the data speak. Do not force findings into a predetermined narrative.
 - Distinguish between what users say and what they do. Behavioral data is stronger than stated preferences.
 - Quotes are powerful evidence. Include them generously, with attribution to participant type (not name).
-- Be explicit about confidence levels. A finding from 2 interviews is a hypothesis, not a conclusion.
+- Be explicit about confidence levels; mark assumptions and unknowns.
 - Contradictions in the data are interesting, not inconvenient. They often reveal distinct user segments.
 - Recommendations should be specific enough to act on. "Improve onboarding" is not actionable. "Add a progress indicator to the setup flow" is.
 - Resist the temptation to synthesize too many themes. 5-8 strong findings are better than 20 weak ones.

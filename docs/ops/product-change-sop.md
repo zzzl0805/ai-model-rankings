@@ -1,5 +1,6 @@
 # 产品改动 SOP（L1+ 强制）
 
+> 版本：1.4（2027-01-02，按用户指令固化“方向→产品设计 Brief”默认流程：所有级别含 L0 强制 Brief+§0.4；不安排用户访谈/问卷/联系用户；Gate 2 前预检产物 + 评审固定两问；无 L0 设计豁免；规则见 §3.2）
 > 版本：1.3（2026-12-26，按用户指令新增 UI 验收策略：tokens 契约 + 运行时计算样式 golden；截图不作为验收、不逐页读图；**发版前**一次全页 sweep，日常不重复；DevTools/automator 串行不并发。变更经用户明确要求“固定流程相关的也要优化”授权，记录见 registry D-011）
 > 版本：1.2（2026-12-14，按 Round 4 评审修订：blocker-only gate、红队具体失败场景、方案/实现分离、L2 一轮+delta、用户豁免）
 > 适用范围：本项目所有 L1 及以上的产品、功能、页面、数据、UI 改动
@@ -21,7 +22,7 @@
 
 | 级别 | 典型场景 | 必须做什么 | 可以跳过什么 |
 |---|---|---|---|
-| L0 | 错别字、纯文案、单页样式微调、无逻辑的小修 | 直接改 + 基础自测 | 方案、评审、Post-review |
+| L0 | 错别字、纯文案、单页样式微调、无逻辑的小修 | 直接改 + 基础自测；**仍须产品设计 Brief + feature §0.4 + Gate 2 预检 + 固定审查行** | §0.3 产品七问、多角色独立评审（Brief/§0.4/预检/Post-review 不豁免） |
 | L1 | 单页、≤3 文件、无数据语义变化的小功能/交互 | 一页方案 + 1 个独立评审 + 目标回归 + 独立 Post-review + 上传 | 多角色 panel |
 | L2 | 新页面/新路由、数据字段或派生指标、用户可见数字、SEO 标题/入口结构、云函数、数据管道 | 方案 + 2–3 个角色独立评审 + 红队 + 实现 + 全量测试 + 独立 Post-review + 上传 | 8 角色全量调研 |
 | L3 | 产品定位、商业模式、数据模型、重大改版 | 8 个研究角色 + 2 个独立红队 + 最终可行性 + 分阶段实现 + Post-review | 无 |
@@ -38,7 +39,7 @@
 
 - 触达 `app.json`、新页面/新路由、数据字段/派生指标、用户可见数字、SEO 标题/入口结构、云函数 → **至少 L2**
 - 数据口径/公式改动不得判 L0/L1
-- L0 限纯展示/文案、≤2 文件/≤30 行；L1 限单页、≤3 文件、无数据语义变化，且写一页方案
+- L0 限纯展示/文案、≤2 文件/≤30 行；L1 限单页、≤3 文件、无数据语义变化，且写一页方案；**所有级别（含 L0）必须写产品设计 Brief + feature §0.4**，不存在跳过产品设计的 L0 路径
 
 L0 也不得绕过数据安全阀、隐私、平台合规和基础回归。每个需求首条回复必须写明级别和依据。
 
@@ -80,14 +81,16 @@ L0 也不得绕过数据安全阀、隐私、平台合规和基础回归。每�
 
 - 在 `docs/features/` 写/更新方案，使用 `docs/templates/feature.md`
 - 方案必须包含：范围、不做、数据、页面/交互、风险、验收、指标
-- 没有方案不进入评审（L0 除外）
+- 没有方案不进入评审（所有级别含 L0 都必须有产品设计 Brief + §0.4；L0 可简化方案长度，但不豁免 Brief/§0.4）
 
 ### Gate 2：独立评审
 
 - **必须使用独立 agent/角色**，不能由实现者自评
+- L0：1 个评审（单评审 + Post-review；仍需 Brief/§0.4/Gate 2 预检/固定审查行）
 - L1：1 个评审
 - L2：2–3 个相关角色 + 1 个红队
 - L3：8 个研究角色 + 2 个红队 + 1 个收敛
+- **Gate 2 前预检**：运行 `node scripts/check_product_gates.js <version>`（通过时生成 `reports/product-gates/v<version>.txt`，含版本/Brief/feature 路径/ISO CheckedAt），把实际输出 `PRODUCT_GATES_OK ...` 与产物路径记入 feature §0.2 与 review 的 `Gate 2 预检：` 行；Brief/§0.4 必须先于实现产出，不得补填
 - 先在 `docs/reviews/v<版本>-<主题>.md` 登记 reviewer manifest（角色/agent id/pending）
 - 并行分派只读评审，互不可见；用 `review-output.schema.json`
 - 评审输出：`approve` / `approve_with_changes` / `reject`、带 id 和 severity 的 must_change、证据、blocking_risks、stop_conditions
@@ -134,11 +137,13 @@ L0 也不得绕过数据安全阀、隐私、平台合规和基础回归。每�
 
 ### Gate 5：独立 Post-review
 
-- **L1+ 全部必须**；由未参与实现的 agent 只读复核：
+- **所有级别（含 L0）全部必须**；由未参与实现的 agent 只读复核：
   - must_change 是否闭环、有无范围外改动、测试证据是否覆盖
-  - 失败不得上传；L0 豁免但留一行记录
+  - 失败不得上传；所有级别（含 L0）均需 Post-review 与固定审查行，L0 仅可跳过 §0.3/多角色评审
 - 复核项：
   - 实现范围是否等于评审后方案（含全部 must_change）
+  - Brief/§0.4 是否先于实现、非补填、非模板/复述；Gate 2 预检产物是否存在且与 feature/review 记录一致
+  - review 是否含非空 `方向对齐审查：` 与 `非访谈验证审查：`，是否只是照字面施工或暗含访谈/问卷/联系用户/用户提供样本（缺失访谈不是 blocker，要求访谈才是 blocker）
   - 是否引入回归/合规风险
   - 测试是否覆盖
 - 不通过：修复后重跑；不得直接上传
@@ -207,11 +212,11 @@ L0 也不得绕过数据安全阀、隐私、平台合规和基础回归。每�
 
 ## 3.0 技能路由与证据（2027-01-01 起，硬门禁）
 
-- **入口**：所有 L1+ 改动先由 `product-lead` 路由，在 feature 文档写 `## 0.1 技能路由`（主导技能：product-lead；本次启用技能：必须含 product-change-loop）与 `## 0.2 技能证据`。没有路由不进入 Gate 1/2。
-- **强制技能**：UI 改动 → `role-ui-designer` + `ui-design-system`（并产出 `reports/ui-qa/v<major.minor>.json`：390/320、截图、rect、对比度、golden run/waiver、Post-review pass）；订阅/推送/云函数 → `subscription-ops`；`package-ai`/小微/handoff/frontier LLM 管道 → `ai-product-eval`。条件强制：核心页结构/导航 → `ux-ui-review`；落地/榜单/SEO → `landing-page-review`；UV/增长实验 → `growth-experiment`；复盘 → `pm-metrics-review`；真实研究 → `role-ux-researcher`/`pm-synthesize-research`。
+- **入口**：所有级别（含 L0）改动先由 `product-lead` 路由，在 feature 文档写 `## 0.1 技能路由`（主导技能：product-lead；本次启用技能：必须含 product-change-loop 与 product-design-brief）与 `## 0.2 技能证据`（L0 可简化但不能省略）。没有路由不进入 Gate 1/2。
+- **强制技能**：用户给方向/想法/优化/重设计/实现 → `product-design-brief`（写五段产品设计 Brief + feature §0.4）；UI 改动 → `role-ui-designer` + `ui-design-system`（并产出 `reports/ui-qa/v<major.minor>.json`：390/320、截图、rect、对比度、golden run/waiver、Post-review pass）；订阅/推送/云函数 → `subscription-ops`；`package-ai`/小微/handoff/frontier LLM 管道 → `ai-product-eval`。条件强制：核心页结构/导航 → `ux-ui-review`；落地/榜单/SEO → `landing-page-review`；UV/增长实验 → `growth-experiment`；复盘 → `pm-metrics-review`；`role-ux-researcher`/`pm-synthesize-research` 仅整理用户主动提供的现成材料，不安排访谈/问卷/联系用户。
 - **门禁接线**：Post-review 通过后在 review 文档保留独立一行 `Post-review: pass`；`scripts/release.sh` 上传前运行 `node scripts/check_skill_evidence.js <version>`；quick 回归运行 `node scripts/check_skill_evidence.js --contract --self-test`（suite `skill-evidence-contract`）。缺证据或 Post-review 未 pass 不上传；不提供静默跳过。
 - **不强制**：`pm-write-spec`（与 feature 文档重叠）、`pm-positioning`、`pm-competitive-brief`、`pm-discovery`、`pm-roadmap-update` 按需；`product-lead` 不直接改代码。
-- **L0 边界**：L0 可跳过方案评审/独立评审，但任何经 `release.sh` 上传的版本都必须有最小 feature 路由 + review/Post-review 记录（`check_skill_evidence` 不豁免）；无 UI 改动不要求 ui-qa。
+- **L0 边界**：L0 仅可跳过 §0.3 产品七问/多角色评审；**所有级别（含 L0）强制产品设计 Brief + feature §0.4 + Gate 2 预检 + review 固定审查行**；任何经 `release.sh` 上传的版本都必须有最小 feature 路由 + review/Post-review 记录（`check_skill_evidence` 不豁免）；无 UI 改动不要求 ui-qa。
 - **不建议 PreToolUse 拦截所有编辑**：易绕过且催生填表合规；强制点放在 release/quick 门禁与 UI QA 产物。
 
 ## 3.1 产品七问（L1+ 强制；唯一规则源）
@@ -227,3 +232,13 @@ L0 也不得绕过数据安全阀、隐私、平台合规和基础回归。每�
   * L2/L3：1-4 必须 `[已明确]`（纯内部重构例外除外）；5-7 可已明确/待验证/不适用。
 - **命令与接线**：`node scripts/check_product_gates.js <version>`（`release.sh` 在 `check_skill_evidence` 后、`check_pages`/upload 前强制）；`--contract --self-test` 纳入 quick 回归 `product-gates-contract`；模板占位（`级别：L?`、`[状态]`）必须失败。
 - **与现有门禁关系**：不替代 `check_skill_evidence`（路由/UI QA/Post-review）；本门禁只检查产品七问；模板/技能/参考库：`.claude/skills/product-gates/`（参考库仅自有摘要+链接+许可提示，不 vendor）。
+
+## 3.2 产品设计 Brief 与方向对齐（2027-01-02 起，所有级别强制；唯一规则源）
+
+- **默认模式**：用户给想法/方向/优化/重设计/实现/流程固化 → 先走 `product-design-brief`（`.claude/skills/product-design-brief/SKILL.md`），由产品专家补全产品判断/设计/取舍/非目标/验证，产出 `docs/product/YYYY-MM-DD-<主题>.md`（模板 `docs/templates/product-brief.md`，五段 + `### 验证记录` 子表）与 feature `## 0.4 产品设计 Brief 与方向对齐`（七字段：Brief 路径、用户原话/方向、我的产品判断与设计决策、砍掉/不做、验证方式、方向对齐、需用户拍板）；再进入 Gate 2 评审/实现。
+- **所有级别强制**：L1+ 与 L0 都必须写 Brief + §0.4；L0 仅可跳过 §0.3 与多角色评审，不豁免 Brief/§0.4/Gate 2 预检/固定审查；不保留“按字面小改”豁免。
+- **禁止访谈依赖**：不安排用户访谈/问卷/联系用户，也不要求用户提供研究样本；验证只用现有代码/数据、公开资料/竞品拆解、原型走查、微信后台路径、人工快照、可测指标、回归/门禁/命令。整份 feature 与 Brief 由 `check_product_gates.js` 扫描禁入规则（词表/否定语法/白名单/失败示例见 `.claude/skills/product-design-brief/references/interview-guard.md` 与 self-test）；缺失访谈不是 blocker，要求访谈/问卷/联系用户才是 blocker。
+- **需拍板**：Brief/§0.4 的需拍板字段只能写完整值“无需拍板”或 1–2 个用“；”分隔的明确决策项；超过 2 个真实决策时把默认假设写到 Brief §3 并继续（用户可推翻），不在需拍板字段塞政策句、不阻塞；用户说“实现/做/优化”即视为授权按 Brief→feature→review→实现闭环（Gate 2.5 不再二次确认，除非真 blocker 或 1–2 项需拍板）。
+- **Brief 校验**：路径 `docs/product/YYYY-MM-DD-*.md`、版本绑定（x.y.0 接受 vX.Y 或 vX.Y.0，补丁版本要求完整 vX.Y.Z）、拒绝越权/符号链接/模板冒充；恰好五个 `##` 标题（用户原话/方向、产品判断、设计方案、验证方式、方向对齐/需用户拍板）+ §2/§3 各字段阈值 + §4 未否定允许证据 + 验证记录表 + §5 方向对齐/需拍板语法；整份文档扫描禁入规则（不靠标题/测试名豁免）。
+- **预检与评审**：Gate 2 前运行 `node scripts/check_product_gates.js <version>`（成功写 `reports/product-gates/v<version>.txt`，含 PRODUCT_GATES_OK/level/Brief/feature/ISO CheckedAt），feature §0.2 与 review 记录 `Gate 2 预检：` 实际输出与产物路径；review 必须含 `产品设计 Brief：docs/product/...`、非空 `方向对齐审查：`、`非访谈验证审查：`；两份文档与 prompt/schema/checklist 固定两问（① 是否只是照字面施工而非产品专家设计/是否补填或模板冒充；② 验证是否暗含访谈/问卷/联系用户/用户提供样本）；Post-review 复核。
+- **路由与门禁**：`product-lead` 删除旧研究路由（仅整理用户主动提供的现成材料）；`pm-discovery`/`pm-synthesize-research`/`role-ux-researcher`/`ux-ui-review`/agents 顶部项目规则并改掉强制外部参与原句；`check_product_gates` 版本门禁/`--contract --self-test`、`check_skill_evidence` 版本门禁、`release.sh` 上传前、quick `product-gates-contract`/`skill-evidence-contract` 全部覆盖；contract 负例断言模板不得出现 L0 可跳过 Brief/§0.4/Gate 2 预检/固定审查的字样。

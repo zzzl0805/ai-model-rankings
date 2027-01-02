@@ -3,10 +3,12 @@ name: pm-discovery
 description: 产品 discovery 流程：从问题假设到访谈、综合、实验验证；适用于验证需求/留存/新功能假设。
 ---
 
+> **本项目规则（2027-01-02）**：不安排用户访谈/问卷/联系用户，也不要求用户提供研究样本；仅可整理用户主动提供的现成材料，不生成访谈计划/招募/问卷。以下外部方法中与访谈/问卷/招募/可用性测试冲突的步骤一律跳过；验证只用现有代码/数据、公开资料/竞品、原型走查、微信后台路径、人工快照、可测指标、回归/门禁。
+
 > 来源：deanpeters/Product-Manager-Skills · discovery-process（MIT，commit 222e27f）。本项目适配：访谈与数据以仓库真实材料为准；引用到的其他 Dean skills 可在完整 clone 中找到，本目录保留 interview-prep 与 workshop-facilitation 参考。
 
 ## Purpose
-Guide product managers through a complete discovery cycle—from initial problem hypothesis to validated solution—by orchestrating problem framing, customer interviews, synthesis, and experimentation skills into a structured process. Use this to systematically explore problem spaces, validate assumptions, and build confidence before committing to full development—avoiding "build it and they will come" syndrome and ensuring you're solving real customer problems.
+Guide product managers through a discovery cycle using existing data, public research, prototypes, and lightweight experiments. 本项目不安排访谈/问卷/联系用户或招募。 Use this to systematically explore problem spaces, validate assumptions, and build confidence before committing to full development—avoiding "build it and they will come" syndrome and ensuring you're solving real customer problems.
 
 This is not a one-time research project—it's a continuous discovery practice that runs in parallel with delivery, typically 1-2 discovery cycles per quarter.
 
@@ -132,83 +134,83 @@ This workflow orchestrates **6 phases** over **2-4 weeks**, using multiple compo
 
 ## Phase 2: Research Planning (Day 3)
 
-**Goal:** Design research approach, recruit participants, prepare interview guide.
+**Goal:** 本项目不招募外部参与者；只整理用户主动提供的现成材料或用现有数据/公开资料/原型。
 
 ### Activities
 
-**1. Prep Discovery Interviews**
-- **Use:** `references/discovery-interview-prep.md` (interactive)
+**1. 准备现有材料整理（不安排访谈）**
+- **Use:** 仅参考 `references/discovery-interview-prep.md` 的现有材料问题清单（不安排访谈/招募/同意书）
 - **Participants:** PM, design
 - **Duration:** 90 minutes
-- **Output:** Interview plan with methodology, questions, biases to avoid
+- **Output:** 现有材料整理清单（不生成访谈计划）
 
-**2. Recruit Participants**
-- **Target:** 5-10 customers per discovery cycle (Teresa Torres: continuous discovery = 1 interview/week)
+**2. 不招募外部参与者**
+- **Target:** 本项目不招募外部参与者（原 5-10 customers/cycle 方法已停用）
 - **Segment:** Focus on personas from Phase 1
-- **Recruitment channels:**
-  - Existing customers (email, in-app prompts)
-  - Churned customers (exit interviews)
-  - Cold outreach (LinkedIn, communities)
-- **Incentive:** $50-100 gift card or product credit
-- **Duration:** 2-3 days (parallel with Phase 1)
+- **替代做法（仅现有材料/公开资料）：**
+  - 现有行为数据与公开评价（不联系客户）
+  - 流失行为数据与公开评价（不做 exit interviews）
+  - 仅整理公开评价与现有材料
+- **Incentive:** 无（不招募外部参与者/不发放激励）
+- **Duration:** 仅整理现有材料/公开资料
 
-**3. Schedule Interviews**
-- **Format:** 45-60 min per interview (30-40 min conversation + buffer)
-- **Timeline:** Spread across 1-2 weeks
-- **Recording:** Get consent, record for synthesis
+**3. 不安排访谈日程**
+- **Format:** 不安排访谈（仅整理现有材料/公开资料）
+- **Timeline:** 不安排访谈日程
+- **Recording:** 不录音、不采集个人数据（仅整理用户主动提供的现成材料/公开资料）
 
 ### Outputs from Phase 2
 
-- **Interview guide:** 5-7 open-ended questions (Mom Test style)
-- **Participant roster:** 5-10 scheduled interviews
+- **整理提纲：** 仅用于阅读现有材料/公开资料
+- **Participant roster:** 仅用户主动提供的现成材料（不招募）
 - **Synthesis plan:** How you'll capture and analyze insights
 
 ---
 
 ## Phase 3: Conduct Research (Week 1-2)
 
-**Goal:** Gather qualitative evidence through customer interviews.
+**Goal:** 用现有数据/公开资料/原型走查获取证据；不安排访谈。
 
 ### Activities
 
-**1. Conduct Discovery Interviews**
-- **Methodology:** From `references/discovery-interview-prep.md` (Problem validation, JTBD, switch interviews, etc.)
+**1. 现有材料与公开研究整理（不安排访谈）**
+- **Methodology:** 现有数据/公开资料/原型走查与 JTBD 框架（不安排访谈）
 - **Participants:** PM + optional observer (design, eng)
-- **Duration:** 5-10 interviews over 1-2 weeks
-- **Focus areas:**
-  - Past behavior (not hypotheticals): "Tell me about the last time you [experienced this problem]"
-  - Workarounds: "How do you currently handle this?"
-  - Alternatives tried: "Have you tried other solutions? Why did you stop?"
-  - Pain intensity: "How much time/money does this cost you?"
+- **Duration:** 不安排访谈；按现有材料/公开资料整理
+- **Focus areas（仅基于现有材料/公开资料）:**
+  - 过去行为证据：公开评价、现有日志与数据中的真实使用记录
+  - Workarounds：公开评价/现有数据中体现的替代做法
+  - Alternatives tried：公开来源中可见的替代方案
+  - Pain intensity：现有指标/公开资料中的成本与抱怨频率
 
 **2. Take Structured Notes**
-- **Template:**
-  - Participant: [Name, role, company size]
-  - Context: [When/where they experience problem]
-  - Actions: [What they do, step-by-step]
-  - Pain points: [Frustrations, blockers]
-  - Workarounds: [Current solutions]
-  - Quotes: [Verbatim customer language]
-  - Insights: [Patterns, surprises]
+- **Template（仅现有材料/公开来源，不采集个人数据）:**
+  - Source: [公开来源/现有数据/日期]
+  - Context: [材料中描述的使用场景]
+  - Actions: [材料中描述的行为步骤]
+  - Pain points: [材料中可见的痛点/阻碍]
+  - Workarounds: [现有替代方案]
+  - Quotes: [引用公开来源原话并标注日期；不编造]
+  - Insights: [模式、异常与假设]
 
 **3. Review Support Tickets & Analytics (Parallel)**
 - **Support tickets:** Tag by theme (onboarding, feature confusion, bugs)
 - **Analytics:** Identify drop-off points, feature usage, cohort behavior
-- **Surveys:** Review NPS comments, exit surveys, feature requests
+- **现有反馈数据：** 公开评论、已有反馈记录、功能请求（不发放问卷）
 
 ### Outputs from Phase 3
 
-- **Interview transcripts:** Recorded sessions + detailed notes
+- **现有材料：** 用户主动提供的现成记录与公开资料（不收集访谈）
 - **Support ticket themes:** Top 10 issues by frequency
 - **Analytics insights:** Quantitative data on behavior (e.g., "60% abandon onboarding at step 3")
 
 ### Decision Point 2: Have we reached saturation?
 
-**Saturation = same pain points emerge across 3+ interviews, no new insights**
+**证据收敛 = 现有数据/公开资料/原型走查反复指向同一结论**
 
-**If YES (saturated after 5-7 interviews):** Proceed to Phase 4 (Synthesis)
+**If YES（现有证据已收敛）：** Proceed to Phase 4 (Synthesis)
 
-**If NO (still learning new things):** Schedule 3-5 more interviews
+**If NO：** 继续补公开资料/现有数据/原型走查（不安排访谈）
 - **Time impact:** +1 week
 
 ---
@@ -277,8 +279,8 @@ This workflow orchestrates **6 phases** over **2-4 weeks**, using multiple compo
 **2. Design Experiments**
 - **For each solution:** Define "What's the least work to learn the next most important thing?"
 - **Experiment types:**
-  - **Concierge test:** Manually deliver solution to 10 customers, observe
-  - **Prototype test:** Clickable mockup, usability test with 10 users
+  - **Manual review:** 用现有公开材料/原型走查核对（不接触外部参与者）
+  - **Prototype walkthrough:** 团队按公开资料/原型走查核对（不安排 usability test）
   - **Landing page test:** Fake door test (show feature, measure interest)
   - **A/B test:** Build minimal version, test with 50% of users
 - **Success criteria:** What metric/behavior validates hypothesis?
@@ -362,15 +364,15 @@ Week 1:
 │
 ├─ Day 3: Research Planning
 │  ├─ references/discovery-interview-prep.md (90 min)
-│  ├─ Recruit participants (2-3 days)
-│  └─ Schedule 5-10 interviews
+│  ├─ 不招募参与者；整理现有材料/公开资料
+│  └─ 不安排访谈；使用现有材料/公开资料
 │
 └─ Day 4-5: Conduct Research (Start)
-   └─ First 2-3 customer interviews
+   └─ 首批公开资料/现有数据
 
 Week 2:
 ├─ Day 1-3: Conduct Research (Continue)
-│  └─ Remaining customer interviews (3-7 more)
+│  └─ 补充公开资料/现有数据
 │
 ├─ Day 4-5: Synthesize Insights
 │  ├─ Affinity mapping (120 min)
@@ -378,7 +380,7 @@ Week 2:
 │  ├─ Prioritize pain points
 │  └─ Update problem statement
 │
-└─ Decision: Reached saturation? (if NO, +1 week more interviews)
+└─ Decision: 证据收敛？(if NO，继续补现有数据/公开资料/原型走查)
 
 Week 3:
 ├─ Day 1-2: Generate & Validate Solutions
@@ -386,7 +388,7 @@ Week 3:
 │  └─ Design experiments
 │
 ├─ Day 3-5: Run Experiments
-│  ├─ Concierge tests, prototypes, or A/B tests
+│  ├─ 现有材料/公开资料/原型走查或已有 A/B 数据
 │  └─ Gather validation data
 │
 └─ Decision: Validated? (if NO, pivot to next solution, +1-2 weeks)
@@ -400,9 +402,9 @@ Week 4:
 ```
 
 **Total Time Investment:**
-- **Fast track:** 3 weeks (5 interviews, 1 experiment)
-- **Typical:** 4 weeks (7-10 interviews, 1-2 experiments)
-- **Thorough:** 6-8 weeks (10+ interviews, multiple experiment rounds)
+- **Fast track:** 3 weeks (现有材料/公开资料 + 1 experiment)
+- **Typical:** 4 weeks (现有材料/公开资料 + 1-2 experiments)
+- **Thorough:** 6-8 weeks (多轮现有数据/公开资料 + experiments)
 
 ---
 
@@ -420,12 +422,12 @@ Mini example excerpt:
 
 ## Common Pitfalls
 
-### Pitfall 1: Skipping Customer Interviews
+### Pitfall 1: 只凭假设、不看现有证据
 **Symptom:** Rely only on analytics and support tickets, no qualitative research
 
 **Consequence:** Miss "why" behind behavior, build wrong solutions
 
-**Fix:** Always interview 5-10 customers per discovery cycle (even if you have data)
+**Fix:** 本项目不安排访谈；用现有数据/公开资料/原型/可观测指标替代，并标注假设与未知。
 
 ---
 
@@ -434,16 +436,16 @@ Mini example excerpt:
 
 **Consequence:** Confirmation bias, customers say "yes" to be polite
 
-**Fix:** Use Mom Test questions from `references/discovery-interview-prep.md` (focus on past behavior)
+**Fix:** 用公开行为数据/原型走查与过去行为证据核对
 
 ---
 
 ### Pitfall 3: Not Reaching Saturation
-**Symptom:** Interview 2-3 customers, declare discovery complete
+**Symptom:** 只看少量公开材料就宣布 discovery 完成
 
 **Consequence:** Small sample, not representative
 
-**Fix:** Continue interviews until same patterns emerge across 3+ customers (typically 5-7 interviews minimum)
+**Fix:** 继续用现有数据/公开资料/原型走查验证直到收敛（不安排访谈）
 
 ---
 
@@ -461,7 +463,7 @@ Mini example excerpt:
 
 **Consequence:** Miss evolving customer needs, market changes
 
-**Fix:** Continuous discovery (Teresa Torres): 1 customer interview per week, ongoing
+**Fix:** 持续用现有数据/公开资料/原型走查验证（不安排访谈）
 
 ---
 
@@ -476,7 +478,7 @@ Mini example excerpt:
 - `skills/jobs-to-be-done/SKILL.md` (component, optional)
 
 **Phase 2:**
-- `references/discovery-interview-prep.md` (interactive)
+- `references/discovery-interview-prep.md`（仅现有材料问题清单，不安排访谈/招募/同意书）
 
 **Phase 4:**
 - `skills/customer-journey-mapping-workshop/SKILL.md` (interactive, optional)

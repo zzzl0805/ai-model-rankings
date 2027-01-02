@@ -321,3 +321,9 @@ Workflow 已改为同一天 3 个 cron：18:00 / 21:00 / 00:00 UTC（北京 02:0
 - 数据：`pipeline/frontier.approved.json` + `miniprogram/data/frontier.js`；CI 合并进 `dist/rankings.json.frontier`。
 - 只上传体验版；平台预审通过前提审。
 - 内容为 walking skeleton 种子；正式 15+15 与内容管道在 v2.0.0。
+
+
+## v2.31.0 产品设计 Brief 固化流程（2027-01-02，未上传）
+
+- 无产品代码/数据/云函数改动；`reports/product-gates/v2.31.0.txt`；quick 22/22（20270102T080411Z）、full 28/28（20270102T080416Z）；3 独立评审 N/N approve；未上传/未提审。
+- 所有级别（含 L0）强制产品设计 Brief + feature §0.4 + Gate 2 预检 + 固定审查行；不安排访谈/问卷/联系用户；`check_product_gates` 全文档扫描/否定/路径/版本/字段校验；`check_skill_evidence` 校验 Gate 2 产物与固定审查行。

@@ -447,7 +447,8 @@
         "R-030",
         "R-031",
         "R-032",
-        "R-033"
+        "R-033",
+        "R-034"
       ],
       "gaps": [
         "审核驳回原因尚未结构化回写到 registry",
@@ -502,7 +503,8 @@
         "R-030",
         "R-031",
         "R-032",
-        "R-033"
+        "R-033",
+        "R-034"
       ],
       "gaps": [
         "L4 真实指标回写仍需人工/后台快照",
@@ -2027,6 +2029,49 @@
       "baseline": "首页精选区仅 3 模型 + 查看全部榜单与筛选，无明确的国产选型决策入口；定位/留存/增长均为待验证假设",
       "verification": "product-lead 路由 product-change-loop, role-ui-designer, ui-design-system, ux-ui-review, ai-product-eval；3 方评审（设计 approve_with_changes、工程 approve_with_changes、红队 R1 reject→R2 approve_with_changes，0 blocker）；实现 curated-head 内单行 44px 国产模型怎么选入口（按预算→budget；按场景→save cn+switchTab recommend；清 agent；01→02→03 序列保留）；390 实测入口 204–248/44px、p-main 262–507、curated-entry 686–745；320 静态；测试/门禁 handoff 98、quiet、superdesign 197、visual、package 2,076,543B/headroom 20,609B、product-gates 2.30.0；quick 22/22（013807Z）、full 28/28（013819Z）；独立 Post-review pass 0 must_fix；两周验证计划（页面到达 UV 代理指标/周快照/止损，无归因夸大）已写入产品文档；未改数据/云函数；未上传/未提审。",
       "reviewAfter": "用户按验证计划执行两周（需明确允许上传/分发后）：记录预算页/选型页/对比页/计算器页到达 UV 基线→上线后 2 周；到达无提升或选型页无到达则改入口/不新增页面；有效则进入渠道实验；不宣称入口归因。"
+    },
+    {
+      "id": "R-034",
+      "title": "v2.31 产品设计 Brief 固化流程（方向→产品专家设计→无访谈验证）",
+      "goalIds": [
+        "G-001",
+        "G-002",
+        "G-005"
+      ],
+      "capabilityIds": [
+        "C-005",
+        "C-006"
+      ],
+      "status": "implemented",
+      "implementation": [
+        "docs/features/v2.31-product-design-brief.md",
+        "docs/reviews/v2.31-product-design-brief.md",
+        "docs/product/2027-01-02-product-design-brief-workflow.md",
+        "docs/templates/product-brief.md",
+        "docs/templates/feature.md",
+        "docs/templates/review.md",
+        "CLAUDE.md",
+        "docs/ops/product-change-sop.md",
+        ".claude/skills/product-design-brief/SKILL.md",
+        ".claude/skills/product-design-brief/references/interview-guard.md",
+        ".claude/skills/product-lead/SKILL.md",
+        ".claude/skills/product-change-loop/SKILL.md",
+        ".claude/skills/product-gates/SKILL.md",
+        "scripts/check_product_gates.js",
+        "scripts/check_skill_evidence.js",
+        "testing/regression.config.json"
+      ],
+      "tests": [
+        "product-gates-contract",
+        "skill-evidence-contract",
+        "regression-contract"
+      ],
+      "releaseEvidence": [
+        "reports/product-gates/v2.31.0.txt",
+        "docs/features/v2.31-product-design-brief.md",
+        "docs/reviews/v2.31-product-design-brief.md"
+      ],
+      "reviewAfter": "4 周后按 Brief §4 验证记录抽查 5 个 L1+ feature（独立 reviewer 四项评分 ≥3/4），返工 ≤1 次，§0.4 合规率 ≥80%"
     }
   ],
   "decisions": [
