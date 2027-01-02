@@ -1,13 +1,13 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2027-01-01T23:26:44Z",
+  "generatedAt": "2027-01-02T03:37:02Z",
   "searchDate": "2026-12-20",
   "searchStatus": "no_data",
   "uv": null,
   "indexedPages": null,
   "warnings": [
     "search_daily_no_data",
-    "search_daily_stale_12d",
+    "search_daily_stale_13d",
     "search_queries_empty"
   ],
   "actions": [
